@@ -78,21 +78,20 @@ rounded cards, the illustrated Home icons, Nunito (Latin) with Fredoka
   `AddEntry` with its capability, area, icon, label and `open`); the tab
   never imports another feature. Rows the account lacks the capability
   for are hidden; with no row, no "+".
-* Today: Health (Quick log, Follow a problem, Record, Appointment or due
-  date, Medicine, Care routine, Yearly plan), Community (Share a moment,
+* Today: Health (Quick log, Follow a problem, Record, Medicine, Care
+  routine, Yearly plan), Community (Share a moment,
   Ask a question, Recommend a place or product, Lost or found, New chat),
   Outside (Plan a walk or play date, Going out now, Report a hazard,
-  Suggest a park), Store (Share a deal, Regular product, Expense).
-* **Accepted exception: the Health sheet's seventh row.** With the yearly
-  plan (Beta testers, `health.plans.view`) the Health sheet has seven
-  rows, one over the rule; everyone else sees six. It is accepted while
-  the plan is a beta. Before the plan leaves the beta group, fold
-  "Appointment or due date" into "Record" (the record form already
-  treats a future date as planned: "Planned for", the vet above the
-  fold), with Record's line saying "done or coming up"; the First days
-  checkup task still opens the form as an appointment (`record-form`
-  with `planned`). Waiting for the owner's approval of that fold
-  (October 2026 review).
+  Suggest a park), Store (Share a deal, Regular product, Expense). Every
+  sheet is within 3 to 6 rows with all capabilities (Health: six with the
+  yearly plan, five without; `test/widgets/add_sheet_test.dart` checks
+  it).
+* Something already reachable through a row's form is not a row of its
+  own: "Appointment or due date" was folded into **Record** (October
+  2026), whose form makes a record with a date ahead a planned one
+  ("Planned for"); Record's line says "A visit or vaccine, done or
+  ahead". The First days checkup task still opens the form as an
+  appointment (`record-form` with `planned`).
 * No other "add" button on a tab's pages: the "+" replaced Quick log /
   Add record on the Overview, the Schedule's Add, the Records' Add record,
   New post, New chat, New ad, Share a deal and the basket's add line. An

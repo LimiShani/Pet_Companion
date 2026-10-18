@@ -96,7 +96,8 @@ void main() {
       // Its one action opens the tab's Add sheet.
       await tapVisible(tester, find.text('Add to the schedule'));
       expect(find.text('Add to Health'), findsOneWidget);
-      expect(find.text('Appointment or due date'), findsOneWidget);
+      expect(find.text('Record'), findsOneWidget);
+      expect(find.text('Appointment or due date'), findsNothing);
       expect(find.text('Medicine'), findsOneWidget);
       expect(find.text('Care routine'), findsOneWidget);
     });

@@ -1037,12 +1037,6 @@ class HealthL10nHe extends HealthL10n {
   String get addToSchedule => 'הוספה ללוח הזמנים';
 
   @override
-  String get addAppointment => 'תור או תאריך יעד';
-
-  @override
-  String get addAppointmentNote => 'ביקור, חיסון או טיפול';
-
-  @override
   String get medicine => 'תרופה';
 
   @override
@@ -2263,7 +2257,7 @@ class HealthL10nHe extends HealthL10n {
   String get addSheetRecord => 'רשומה';
 
   @override
-  String get addSheetRecordNote => 'ביקור, חיסון או מסמך';
+  String get addSheetRecordNote => 'ביקור או חיסון, שהיה או שיהיה';
 
   @override
   String get addSheetRoutine => 'שגרת טיפול';

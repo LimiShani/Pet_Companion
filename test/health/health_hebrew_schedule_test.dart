@@ -142,7 +142,7 @@ void main() {
         expect(find.text('הוספה לבריאות'), findsOneWidget);
         expect(find.text('רישום מהיר'), findsOneWidget);
         expect(find.text('רשומה'), findsOneWidget);
-        expect(find.text('תור או תאריך יעד'), findsOneWidget);
+        expect(find.text(he.addSheetRecordNote), findsOneWidget);
         expect(find.text('תרופה'), findsOneWidget);
         expect(find.text('שגרת טיפול'), findsOneWidget);
         expect(find.text(he.addRoutineNote), findsOneWidget);
@@ -316,7 +316,7 @@ void main() {
         expect(find.text(he.scheduleEmpty), findsOneWidget);
         expect(find.text(he.scheduleEmptyNote('Soya')), findsOneWidget);
         await tapVisible(tester, find.text('הוספה ללוח הזמנים'));
-        expect(find.text(he.addAppointment), findsOneWidget);
+        expect(find.text(he.addSheetRecordNote), findsOneWidget);
       });
     });
   }

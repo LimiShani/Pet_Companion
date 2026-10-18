@@ -297,8 +297,6 @@
   "startNote": "אין צורך להזין את כל ההיסטוריה של \u2068{name}\u2069. אפשר להוסיף דברים כשהם עולים.",
 
   "addToSchedule": "הוספה ללוח הזמנים",
-  "addAppointment": "תור או תאריך יעד",
-  "addAppointmentNote": "ביקור, חיסון או טיפול",
   "medicine": "תרופה",
   "addMedicineNote": "מינון ושעות תזכורת",
   "routine": "שגרה",
@@ -648,6 +646,6 @@
   "addToHealth": "הוספה לבריאות",
   "addQuickLogNote": "משהו ששמת לב אליו היום",
   "addSheetRecord": "רשומה",
-  "addSheetRecordNote": "ביקור, חיסון או מסמך",
+  "addSheetRecordNote": "ביקור או חיסון, שהיה או שיהיה",
   "addSheetRoutine": "שגרת טיפול"
 }

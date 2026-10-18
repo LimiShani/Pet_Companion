@@ -427,8 +427,13 @@ void main() {
     testWidgets('a date that is still ahead becomes an upcoming item', (tester) async {
       final h = await pumpHealth(tester);
       await switchPet(tester, 'Soya');
-      await openAddRow(tester, 'appointment');
-      expect(find.text('New appointment'), findsOneWidget);
+      // Record covers what is coming up too: a date ahead makes it planned.
+      await openAddRow(tester, 'record');
+      expect(find.text('New record'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const Key('record-date')));
+      await tester.tap(find.descendant(of: find.byType(Dialog), matching: find.text('11')));
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
       expect(find.text('Planned for'), findsOneWidget);
       expect(find.text('11.06.25'), findsOneWidget);
       expect(find.textContaining('saved as an upcoming item in the Schedule'), findsOneWidget);
@@ -442,7 +447,7 @@ void main() {
       expect(find.byKey(const Key('getting-started')), findsNothing);
       final records = await real(tester, () => h.repository.fetchRecords('soya'));
       expect(records.single.isDone, isFalse);
-      expect(records.single.scheduledAt, DateTime(2025, 6, 11, 9));
+      expect(DateUtils.dateOnly(records.single.scheduledAt), DateTime(2025, 6, 11));
     });
 
     testWidgets('a failed save keeps the form open with the reason', (tester) async {

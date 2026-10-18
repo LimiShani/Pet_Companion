@@ -389,8 +389,6 @@
   "@startNote": {"placeholders": {"name": {"type": "String"}}},
 
   "addToSchedule": "Add to the schedule",
-  "addAppointment": "Appointment or due date",
-  "addAppointmentNote": "A visit, a vaccine, a treatment",
   "medicine": "Medicine",
   "addMedicineNote": "Doses and reminder times",
   "routine": "Routine",
@@ -821,7 +819,7 @@
   "@addQuickLogNote": {"description": "Add sheet: the line under \"Quick log\"."},
   "addSheetRecord": "Record",
   "@addSheetRecord": {"description": "Add sheet row: a new medical record."},
-  "addSheetRecordNote": "A visit, a vaccine or a document",
+  "addSheetRecordNote": "A visit or vaccine, done or ahead",
   "@addSheetRecordNote": {"description": "Add sheet: the line under \"Record\"."},
   "addSheetRoutine": "Care routine",
   "@addSheetRoutine": {"description": "Add sheet row: a routine of daily care (meals, walks, grooming)."}
