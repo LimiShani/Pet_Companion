@@ -78,28 +78,40 @@ abstract class PushMessaging {
 
 final pushMessagingProvider = Provider<PushMessaging?>((ref) => null);
 
-/// [PushMessaging] backed by Firebase Cloud Messaging (Android for now).
+/// [PushMessaging] backed by Firebase Cloud Messaging (Android and iPhone).
 class FirebasePushMessaging implements PushMessaging {
   FirebasePushMessaging._(this._messaging);
 
   final FirebaseMessaging _messaging;
 
   /// Starts Firebase with the build's settings and creates the phone's
-  /// "Community" channel. `null` without settings, on the web, on iOS
-  /// (until its push setup exists), or when Firebase does not start.
+  /// "Community" channel (Android). `null` without the platform's
+  /// settings, on the web, or when Firebase does not start.
   static Future<FirebasePushMessaging?> start({
     required String channelName,
   }) async {
-    if (!AppConfig.hasFirebase || kIsWeb || !Platform.isAndroid) return null;
-    try {
-      await Firebase.initializeApp(
-        options: const FirebaseOptions(
-          apiKey: AppConfig.firebaseApiKey,
-          appId: AppConfig.firebaseAppId,
-          messagingSenderId: AppConfig.firebaseSenderId,
-          projectId: AppConfig.firebaseProjectId,
-        ),
+    if (kIsWeb) return null;
+    final FirebaseOptions options;
+    if (Platform.isAndroid && AppConfig.hasFirebase) {
+      options = const FirebaseOptions(
+        apiKey: AppConfig.firebaseApiKey,
+        appId: AppConfig.firebaseAppId,
+        messagingSenderId: AppConfig.firebaseSenderId,
+        projectId: AppConfig.firebaseProjectId,
       );
+    } else if (Platform.isIOS && AppConfig.hasFirebaseIos) {
+      options = const FirebaseOptions(
+        apiKey: AppConfig.firebaseIosApiKey,
+        appId: AppConfig.firebaseIosAppId,
+        messagingSenderId: AppConfig.firebaseSenderId,
+        projectId: AppConfig.firebaseProjectId,
+        iosBundleId: 'com.limi.petCompanion',
+      );
+    } else {
+      return null;
+    }
+    try {
+      await Firebase.initializeApp(options: options);
       await FlutterLocalNotificationsPlugin()
           .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin
@@ -129,7 +141,20 @@ class FirebasePushMessaging implements PushMessaging {
   }
 
   @override
-  Future<String?> token() => _messaging.getToken();
+  Future<String?> token() async {
+    // On the iPhone, Firebase has no token until Apple has given the phone
+    // its own address, a moment after permission. If it is still missing,
+    // the token arrives later through [tokenRefreshes].
+    if (Platform.isIOS) {
+      var apns = await _messaging.getAPNSToken();
+      for (var tries = 0; apns == null && tries < 5; tries++) {
+        await Future<void>.delayed(const Duration(seconds: 1));
+        apns = await _messaging.getAPNSToken();
+      }
+      if (apns == null) return null;
+    }
+    return _messaging.getToken();
+  }
 
   @override
   Stream<String> get tokenRefreshes => _messaging.onTokenRefresh;

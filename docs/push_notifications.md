@@ -102,8 +102,10 @@ without the function secrets the outbox fills and waits.
 - **Privacy.** The notification text (who, and up to 140 characters of the
   comment or message) passes through Google's FCM. The legal document lists
   it.
-- **iPhone.** Not yet: it needs an Apple developer account and an APNs key
-  uploaded to Firebase. The app starts push on Android only.
+- **iPhone.** The app side is ready; it starts push on iOS once the build
+  has `FIREBASE_IOS_API_KEY` and `FIREBASE_IOS_APP_ID` (from the Firebase
+  console's iOS app). That needs an Apple developer account and an APNs
+  key uploaded to Firebase: the steps are in [IOS.md](IOS.md), step 4.
 
 ## Code
 

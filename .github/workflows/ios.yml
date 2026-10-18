@@ -6,6 +6,7 @@
 # (see docs/IOS.md).
 #
 # Production builds require both Supabase secrets. Missing settings fail the build.
+# The FIREBASE_* secrets are optional: without them the app has no push.
 name: iOS build
 
 on:
@@ -37,9 +38,15 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+          FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_SENDER_ID: ${{ secrets.FIREBASE_SENDER_ID }}
+          FIREBASE_IOS_API_KEY: ${{ secrets.FIREBASE_IOS_API_KEY }}
+          FIREBASE_IOS_APP_ID: ${{ secrets.FIREBASE_IOS_APP_ID }}
         run: |
           if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_PUBLISHABLE_KEY" ]; then
-            printf '{"SUPABASE_URL":"%s","SUPABASE_PUBLISHABLE_KEY":"%s"}' "$SUPABASE_URL" "$SUPABASE_PUBLISHABLE_KEY" > env.json
+            jq -n 'env | with_entries(select((.key | test("^(SUPABASE|FIREBASE)_")) and .value != ""))' > env.json
             echo "DEFINES=--dart-define-from-file=env.json" >> "$GITHUB_ENV"
           else
             echo "Both SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY secrets are required." >&2

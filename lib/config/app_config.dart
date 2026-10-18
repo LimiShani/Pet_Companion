@@ -47,6 +47,17 @@ abstract final class AppConfig {
       firebaseProjectId != '' &&
       firebaseSenderId != '';
 
+  /// The Firebase console's iOS app (`GoogleService-Info.plist`'s API_KEY
+  /// and GOOGLE_APP_ID). The iPhone has push only with these as well as
+  /// the values above.
+  static const firebaseIosApiKey = String.fromEnvironment(
+    'FIREBASE_IOS_API_KEY',
+  );
+  static const firebaseIosAppId = String.fromEnvironment('FIREBASE_IOS_APP_ID');
+
+  static const hasFirebaseIos =
+      hasFirebase && firebaseIosApiKey != '' && firebaseIosAppId != '';
+
   /// The currency amounts are entered and shown in unless a record carries
   /// its own code (ISO 4217). One place to change it for the whole app.
   static const defaultCurrency = 'ILS';
