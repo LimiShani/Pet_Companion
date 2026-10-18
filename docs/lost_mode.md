@@ -109,7 +109,7 @@ The limits:
 * only to members with a phone registered and `community.feed.view`;
 * at most 500 members per alert;
 * each member can switch them off with `push_preferences.lost_nearby`
-  (on by default).
+  (on by default): Settings › Notifications › "A pet missing near me".
 
 The push opens the post (`post:<id>`). `community-push` words it "A pet is
 missing near you", with the pet and the place. With push not configured

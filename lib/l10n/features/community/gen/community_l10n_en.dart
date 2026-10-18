@@ -995,6 +995,12 @@ class CommunityL10nEn extends CommunityL10n {
   String get pushComments => 'Comments on my posts';
 
   @override
+  String get pushLostNearby => 'A pet missing near me';
+
+  @override
+  String get pushLostNearbyNote => 'Lost mode alerts in towns where I saved a park, have a partner ad or posted lately.';
+
+  @override
   String get pushLikes => 'Likes on my posts';
 
   @override

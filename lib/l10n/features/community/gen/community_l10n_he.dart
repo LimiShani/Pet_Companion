@@ -1007,6 +1007,12 @@ class CommunityL10nHe extends CommunityL10n {
   String get pushComments => 'תגובות לפוסטים שלי';
 
   @override
+  String get pushLostNearby => 'חיה שאבדה באזור שלי';
+
+  @override
+  String get pushLostNearbyNote => 'התראות של מצב אבדה מאזורים שבהם שמרתי גינה, יש לי מודעת שותפים או פרסמתי לאחרונה.';
+
+  @override
   String get pushLikes => 'לייקים לפוסטים שלי';
 
   @override
