@@ -20,7 +20,7 @@ Admin tools > Usage ──> usage_summary(28) ──> 28-day table              
 
 | Kind | Counted when | Where (the success point) |
 | --- | --- | --- |
-| `today_tick` | a Today row is ticked | added by the lead with the Today list (the kind exists: `UsageKind.todayTick`) |
+| `today_tick` | a Today row is ticked (a meal, walk, routine or dose answered from Home's Today list) | `TodayController.tick`, `lib/services/today/today_providers.dart` |
 | `care_logged` | a meal, walk or routine is logged (done, skipped or not sure) | `CarePlanController.record`, `lib/services/pet_records/state/health_providers.dart` |
 | `dose_recorded` | a medicine dose is recorded | same call, when the log belongs to a medicine |
 | `record_added` | a new health record is saved (not edits, not "mark done") | `RecordsController.save`, same file |
