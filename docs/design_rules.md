@@ -20,7 +20,9 @@ rounded cards, the illustrated Home icons, Nunito (Latin) with Fredoka
 * **One door per destination.** Before adding a second entry point to a
   page, check whether the first one is enough. Today: Emergency = the pill
   (Home, Health) + "Looks urgent?" in the Quick log; Health profile = the
-  Health Overview row + the pet profile row.
+  Health Overview row + the pet profile row. The Emergency sheet is the one
+  safety door: Is it urgent?, Can they eat this? and Lost mode open only
+  from it.
 * **Pet context.** Home keeps its pet pills (owner's decision). Health uses
   the `PetSwitcher` chip. Store and Community filter by animal with a menu
   chip and never change the pet selected app-wide.
@@ -58,6 +60,11 @@ rounded cards, the illustrated Home icons, Nunito (Latin) with Fredoka
 * Call / Message / Directions appear once per contact, in one place.
 * Empty states invite with one sentence and one action, never a zero or a
   dash ("Add Soya's food and meal times to count calories." + Set up).
+* News worked out from the data is ONE line at the top of the page it
+  belongs to (an `AreaDisc`, one sentence, a link or a chevron) and is
+  absent when there is nothing to say: the hazard line above Partners and
+  Parks, the insight line on the Health Overview (at most one per pet a
+  week).
 
 ## One plus per tab
 
@@ -71,10 +78,13 @@ rounded cards, the illustrated Home icons, Nunito (Latin) with Fredoka
   `AddEntry` with its capability, area, icon, label and `open`); the tab
   never imports another feature. Rows the account lacks the capability
   for are hidden; with no row, no "+".
-* Today: Health (Quick log, Record, Appointment or due date, Medicine,
-  Care routine), Community (Share a moment, Ask a question, Recommend a
-  place or product, Lost or found, New chat), Outside (Plan a walk or play
-  date, Suggest a park), Store (Share a deal, Regular product, Expense).
+* Today: Health (Quick log, Follow a problem, Record, Appointment or due
+  date, Medicine, Care routine, Yearly plan), Community (Share a moment,
+  Ask a question, Recommend a place or product, Lost or found, New chat),
+  Outside (Plan a walk or play date, Going out now, Report a hazard,
+  Suggest a park), Store (Share a deal, Regular product, Expense). With the
+  yearly plan (Beta testers) the Health sheet has seven rows, one over the
+  rule: an open point.
 * No other "add" button on a tab's pages: the "+" replaced Quick log /
   Add record on the Overview, the Schedule's Add, the Records' Add record,
   New post, New chat, New ad, Share a deal and the basket's add line. An
@@ -101,6 +111,8 @@ rounded cards, the illustrated Home icons, Nunito (Latin) with Fredoka
   Activity yellow, Health peach) keep their colours.
 * A new disc goes where a row already shows a round icon, not on every
   row.
+* No red for danger: a dangerous answer is an ink tag with a warning icon
+  (Can they eat this?).
 
 ## Pages and forms
 
@@ -122,6 +134,10 @@ rounded cards, the illustrated Home icons, Nunito (Latin) with Fredoka
   `lib/l10n/GLOSSARY.md`; placeholders wrapped in U+2068 / U+2069 in Hebrew;
   no ICU `select` (the strings checker rejects it; use separate keys).
 * Find strings no code uses with `py -3 tool/find_unused_strings.py`.
+* Medical content (the yearly plan, the safety lists) is data with its
+  sources listed in the file and shown in the app under "Where this comes
+  from"; no doses or amounts; every answer leads to calling the vet; it
+  stays behind a Beta testers capability until a vet has reviewed it.
 
 ## Type, shape, components
 

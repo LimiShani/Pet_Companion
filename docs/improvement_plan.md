@@ -5,7 +5,62 @@ people back), the "simplify the use" direction and the colour code. The
 designs are on the canvas https://claude.ai/artifact/LYBq7u2gD5N2G5gfp5CRRG
 (principles, app map, Home with Today, Health, Emergency sheet, Community,
 Outside, Store, Household, components). This file is the work plan that
-agents build from. Nothing in it is built yet.
+agents build from; the status below says what is built.
+
+## Status (18 October 2026, `main` at 161c8d6)
+
+Built and merged:
+
+| Phase | Merge commits |
+|---|---|
+| 0 Colour code, "+" sheet | `62e6f31` feature/colour-and-add |
+| 1 Today, Done, usage counts | `071a109` feature/today, `cc66bb6` feature/notification-actions, `914c7b4` feature/usage-counts |
+| 3 Health weekly loop | `f04c0f2` feature/health-plan (3a yearly plan, 3c insights and the weekly summary), `0aa0ec5` feature/health-issues (3b) |
+| 4 Safety hub, lost mode | `690281f` feature/safety (4a and 4b) |
+| 5 Neighbourhood | `2dcd81b` feature/neighbourhood (5a, 5b and 5c) |
+
+Not started: **phase 2** (household phase 2 and the sitter card) and
+**phase 6** (buy again, QA and docs).
+
+Migrations as built: `0031_usage_counts.sql` (1c), `0033_health_issues.sql`
+(3b), `0034_lost_alerts.sql` (4a capabilities and 4b),
+`0035_neighbourhood.sql` (5a going out now and 5b hazards, one file),
+`0036_posts_locality.sql` (5c), `0038_health_plans.sql` (3a and 3c:
+`health_events.plan_item` and the two capabilities; the plan above said
+"no migration" for 3a). `0032` (household events) and `0037` (basket
+seller) stay reserved and are not written. All migrations through 0038
+are applied on the live project.
+
+Owner decisions taken: the recommended answer to every open question of
+the round, among them a 30-minute walk for a Today tick or a "Done" in the
+notification (a planned walk has no length), hazard reports moderated by
+the votes and the author's delete with no reports queue, and the going-now
+push on the existing new-ad push (three a day).
+
+Still needs the owner:
+
+* A vet's review of `lib/services/pet_records/plans/plan_templates.dart`,
+  `lib/services/safety/data/urgent_signs.dart` and
+  `lib/services/safety/data/food_safety.dart`, then the capabilities
+  `health.plans.view`, `health.insights.view`, `safety.view` and
+  `safety.lists` to Standard owners (SQL in the headers of 0038 and in
+  `docs/safety.md`). Until then they are Beta testers only; note that
+  every account joins Beta testers while
+  `rewards_private.settings.beta_auto_join` is on (it is, on the live
+  project).
+* The two housekeeping schedules, `supabase/scheduling/usage_housekeeping.sql`
+  and `supabase/scheduling/hazards_housekeeping.sql`. A read-only check of
+  the live project on 18 October 2026 already lists the jobs
+  `usage-housekeeping` and `hazards-housekeeping` in `cron.job`: confirm,
+  nothing to do if they are yours.
+* Redeploy `community-push` (it words `lost_nearby` from 0034 and the
+  going-now push from 0035); the live project has no `community-push` job
+  in `cron.job` yet, so push is not running there.
+* Republish the Privacy Policy 1.2 (`docs/legal/privacy.html`,
+  `privacy.he.html`; `docs/legal_pages.md`).
+
+Tests at 161c8d6: 1,898 Flutter tests, 152 node tests, every SQL suite in
+`tool/test_database.ps1` green.
 
 ## What was approved
 
