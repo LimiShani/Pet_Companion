@@ -23,7 +23,7 @@ Private chats (after 0023, 0024 and 0025 are in):
    *Community chat · Private chats* → Deny.
 5. Deploy the push function again (it words the new kinds):
    ```bash
-   npx supabase@2.119.0 functions deploy community-push --project-ref rogmiiusncgmxjqpwgsn --use-api
+   npx supabase@2.121.0 functions deploy community-push --project-ref rogmiiusncgmxjqpwgsn --use-api
    ```
    Nothing to change in its secrets or schedule.
 

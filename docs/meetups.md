@@ -27,7 +27,7 @@ Nothing here costs money.
    *· Post*) → Deny.
 2. **Push function.** Deploy it again (it words the two new kinds):
    ```bash
-   npx supabase@2.119.0 functions deploy community-push --project-ref rogmiiusncgmxjqpwgsn --use-api
+   npx supabase@2.121.0 functions deploy community-push --project-ref rogmiiusncgmxjqpwgsn --use-api
    ```
    Nothing to change in its secrets or schedule. The clean-up and the
    renewal reminder run inside `push_claim()`, i.e. on every run of the

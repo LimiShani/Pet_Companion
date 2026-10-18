@@ -48,7 +48,7 @@ pg_cron are on the Supabase free plan.
    SQL editor (backup first).
 6. **Deploy the function:**
    ```bash
-   npx supabase@2.119.0 functions deploy community-push --project-ref rogmiiusncgmxjqpwgsn --use-api
+   npx supabase@2.121.0 functions deploy community-push --project-ref rogmiiusncgmxjqpwgsn --use-api
    ```
 7. **Connect the database to the function.** Open
    `supabase/scheduling/community_push.sql`, replace `<project-ref>` and

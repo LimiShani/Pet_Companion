@@ -34,7 +34,7 @@ Nothing here costs money.
 3. **Push function**: deploy `community-push` again (it words the
    going-now push of 0035):
    ```bash
-   npx supabase@2.119.0 functions deploy community-push --project-ref rogmiiusncgmxjqpwgsn --use-api
+   npx supabase@2.121.0 functions deploy community-push --project-ref rogmiiusncgmxjqpwgsn --use-api
    ```
 4. If `0028_meetups.sql` is ever run again, run 0035 again after it (it
    replaces `meetup_save` and patches one line of `push_claim`), as for
