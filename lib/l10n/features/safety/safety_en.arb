@@ -184,7 +184,7 @@
       }
     }
   },
-  "lostWhoHears": "People in {town} who use PetLoop get one notification. Sightings come as comments.",
+  "lostWhoHears": "The post goes on the community feed, and members with a saved park, a partner ad or a post from the last 60 days in {town} get one notification. Sightings come as comments.",
   "@lostWhoHears": {
     "placeholders": {
       "town": {

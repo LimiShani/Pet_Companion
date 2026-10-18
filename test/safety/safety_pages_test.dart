@@ -209,7 +209,7 @@ void main() {
       expect(find.descendant(of: preview, matching: find.textContaining('Shy, do not chase')), findsOneWidget);
       expect(find.descendant(of: preview, matching: find.text('Lost and found')), findsOneWidget);
       expect(
-        find.text("People in Ra'anana who use PetLoop get one notification. Sightings come as comments."),
+        find.text("The post goes on the community feed, and members with a saved park, a partner ad or a post from the last 60 days in Ra'anana get one notification. Sightings come as comments."),
         findsOneWidget,
       );
       // Back keeps what was typed.
