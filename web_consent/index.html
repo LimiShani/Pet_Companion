@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Connect to PetLoop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coral: #EC6A48;
+      --coral-dark: #D4553A;
+      --cream: #FFF8EE;
+      --yellow: #FFD98B;
+      --sage: #CDD29B;
+      --ink: #2B2117;
+      --brown: #75562E;
+      --white: #FFFFFF;
+      --line: #F1E4D2;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    header {
+      background: var(--coral);
+      color: var(--white);
+      padding: 28px 20px 36px;
+      border-radius: 0 0 28px 28px;
+    }
+    header h1 { margin: 0; font-size: 26px; font-weight: 800; }
+    header p { margin: 6px 0 0; opacity: .95; }
+    main { max-width: 480px; margin: -18px auto 40px; padding: 0 16px; }
+    .card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(91, 70, 54, .10);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+    .card p { margin: 0 0 10px; color: var(--brown); }
+    label.field { display: block; margin: 12px 0 0; font-weight: 700; font-size: 14px; color: var(--brown); }
+    input[type=email], input[type=password] {
+      width: 100%; margin-top: 6px; padding: 12px 14px;
+      border: 1.5px solid var(--line); border-radius: 18px; font: inherit; color: var(--ink);
+      background: var(--cream);
+    }
+    input:focus { outline: 2px solid var(--yellow); border-color: var(--yellow); }
+    .scopes { list-style: none; margin: 8px 0 0; padding: 0; }
+    .scopes li {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 0; border-top: 1px solid var(--line); min-height: 44px;
+    }
+    .scopes li:first-child { border-top: 0; }
+    .scopes .text { flex: 1; }
+    .scopes .text strong { display: block; font-weight: 700; }
+    .scopes .text span { color: var(--brown); font-size: 14px; }
+    .switch { position: relative; width: 50px; height: 30px; flex: none; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch i {
+      position: absolute; inset: 0; background: var(--line); border-radius: 30px; cursor: pointer;
+      transition: background .15s;
+    }
+    .switch i::after {
+      content: ''; position: absolute; width: 24px; height: 24px; left: 3px; top: 3px;
+      background: var(--white); border-radius: 50%; transition: transform .15s;
+      box-shadow: 0 1px 3px rgba(0,0,0,.2);
+    }
+    .switch input:checked + i { background: var(--sage); }
+    .switch input:checked + i::after { transform: translateX(20px); }
+    .switch input:focus-visible + i { outline: 2px solid var(--yellow); }
+    .actions { display: flex; gap: 10px; margin-top: 16px; }
+    button {
+      flex: 1; min-height: 48px; border: 0; border-radius: 24px; font: inherit; font-weight: 800;
+      font-size: 16px; cursor: pointer;
+    }
+    button.primary { background: var(--coral-dark); color: var(--white); }
+    button.quiet { background: var(--cream); color: var(--brown); }
+    button:disabled { opacity: .6; cursor: default; }
+    .pill {
+      display: inline-block; background: var(--yellow); color: var(--ink); border-radius: 999px;
+      padding: 4px 12px; font-weight: 700; font-size: 14px;
+    }
+    .note { color: var(--brown); font-size: 14px; margin-top: 12px; }
+    .error { background: #FDE7E1; color: #8A2E1C; border-radius: 18px; padding: 12px 14px; margin-top: 12px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PetLoop</h1>
+    <p>Connect an assistant to your account</p>
+  </header>
+  <main>
+    <section id="loading" class="card">
+      <h2>One moment</h2>
+      <p>Checking the request…</p>
+    </section>
+
+    <section id="signin" class="card hidden">
+      <h2>Sign in to PetLoop</h2>
+      <p>Use the email and password of your PetLoop account.</p>
+      <form id="signin-form">
+        <label class="field">Email<input id="email" type="email" autocomplete="email" required></label>
+        <label class="field">Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <div class="actions">
+          <button class="primary" type="submit">Sign in</button>
+        </div>
+      </form>
+      <div id="signin-error" class="error hidden"></div>
+    </section>
+
+    <section id="consent" class="card hidden">
+      <h2><span id="client-name">An assistant</span> wants to use PetLoop as you</h2>
+      <p>It will act with your permissions. Everything it adds is marked "with AI" in the app, and you can undo it or disconnect it at any time from You → Connected AI.</p>
+      <ul class="scopes">
+        <li>
+          <div class="text"><strong>See pets and today's plan</strong><span>Your pets, what is due today, open health problems</span></div>
+          <label class="switch"><input type="checkbox" data-scope="read" checked><i></i></label>
+        </li>
+        <li>
+          <div class="text"><strong>Add reminders and log care</strong><span>Meals, walks, routines; marking them done</span></div>
+          <label class="switch"><input type="checkbox" data-scope="care.write" checked><i></i></label>
+        </li>
+        <li>
+          <div class="text"><strong>Add health notes</strong><span>Problems you noticed, journal entries, vet visits. Never a diagnosis, never medicine.</span></div>
+          <label class="switch"><input type="checkbox" data-scope="health.write" checked><i></i></label>
+        </li>
+        <li>
+          <div class="text"><strong>Send chat messages</strong><span>In your private chats only, shown "with AI"</span></div>
+          <label class="switch"><input type="checkbox" data-scope="chat.write"><i></i></label>
+        </li>
+      </ul>
+      <div class="actions">
+        <button id="deny" class="quiet" type="button">Not now</button>
+        <button id="allow" class="primary" type="button">Allow</button>
+      </div>
+      <p class="note">Signed in as <span id="who"></span>. <a href="#" id="switch">Not you?</a></p>
+      <div id="consent-error" class="error hidden"></div>
+    </section>
+
+    <section id="problem" class="card hidden">
+      <h2>Something is missing</h2>
+      <p id="problem-text"></p>
+    </section>
+  </main>
+
+  <script type="module">
+    // The consent page of PetLoop's OAuth 2.1 server (docs/ai_access.md).
+    // Supabase Auth sends the user here with ?authorization_id=...; the page
+    // signs them in, shows what the client asks for, and on Allow records
+    // the connection (agent_connect) before approving the authorization.
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm';
+
+    const $ = (id) => document.getElementById(id);
+    const show = (id) => {
+      for (const s of ['loading', 'signin', 'consent', 'problem']) $(s).classList.toggle('hidden', s !== id);
+    };
+    const fail = (text) => { $('problem-text').textContent = text; show('problem'); };
+
+    // config.js is made from config.example.js when the page is hosted.
+    let config;
+    try {
+      config = await import('./config.js');
+    } catch (_e) {
+      fail('This page is not set up yet: config.js is missing (see README.md).');
+      throw _e;
+    }
+
+    const authorizationId = new URLSearchParams(location.search).get('authorization_id');
+    if (!authorizationId) {
+      fail('This page only works when an assistant sends you here to connect it to PetLoop.');
+    }
+
+    const supabase = createClient(config.SUPABASE_URL, config.SUPABASE_PUBLISHABLE_KEY);
+    let details = null;
+
+    async function start() {
+      if (!authorizationId) return;
+      show('loading');
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) { show('signin'); return; }
+      const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId);
+      if (error) { fail(`We could not read this request (${error.message}). Ask the assistant to try again.`); return; }
+      // Already approved earlier: the server says where to go.
+      if (!data.authorization_id && data.redirect_url) { location.href = data.redirect_url; return; }
+      details = data;
+      $('client-name').textContent = (data.client && data.client.name) || 'An assistant';
+      $('who').textContent = session.user.email || '';
+      show('consent');
+    }
+
+    $('signin-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      $('signin-error').classList.add('hidden');
+      const button = event.target.querySelector('button');
+      button.disabled = true;
+      const { error } = await supabase.auth.signInWithPassword({
+        email: $('email').value.trim(),
+        password: $('password').value,
+      });
+      button.disabled = false;
+      if (error) {
+        $('signin-error').textContent = 'That email and password do not match a PetLoop account.';
+        $('signin-error').classList.remove('hidden');
+        return;
+      }
+      await start();
+    });
+
+    $('switch').addEventListener('click', async (event) => {
+      event.preventDefault();
+      await supabase.auth.signOut();
+      show('signin');
+    });
+
+    $('deny').addEventListener('click', async () => {
+      $('deny').disabled = $('allow').disabled = true;
+      const { data, error } = await supabase.auth.oauth.denyAuthorization(authorizationId);
+      if (error || !data || !data.redirect_url) { fail('We could not send the answer back. You can close this page.'); return; }
+      location.href = data.redirect_url;
+    });
+
+    $('allow').addEventListener('click', async () => {
+      $('consent-error').classList.add('hidden');
+      $('deny').disabled = $('allow').disabled = true;
+      const scopes = [...document.querySelectorAll('input[data-scope]')]
+        .filter((box) => box.checked)
+        .map((box) => box.dataset.scope);
+      // The client object of getAuthorizationDetails (supabase-js
+      // OAuthAuthorizationClient): {id, name, uri, logo_uri}, where id is the
+      // OAuth client's UUID. The access token's client_id claim must be this
+      // value for the database to find the connection; the spike (docs/
+      // ai_access.md, A1) confirms it on the live project.
+      const client = details.client || {};
+      const clientId = client.id || client.client_id;
+      if (!clientId) { fail('The request does not say which assistant is asking. Ask it to try again.'); return; }
+      const { error: connectError } = await supabase.rpc('agent_connect', {
+        p_client_id: String(clientId),
+        p_client_name: String(client.name || 'Assistant').slice(0, 80),
+        p_scopes: scopes,
+      });
+      if (connectError) {
+        $('consent-error').textContent = connectError.message === 'not_allowed'
+          ? 'Connected AI is not switched on for your account yet.'
+          : 'We could not save the connection. Please try again.';
+        $('consent-error').classList.remove('hidden');
+        $('deny').disabled = $('allow').disabled = false;
+        return;
+      }
+      const { data, error } = await supabase.auth.oauth.approveAuthorization(authorizationId);
+      if (error || !data || !data.redirect_url) { fail('The connection is saved, but we could not send you back. Close this page and try again from the assistant.'); return; }
+      location.href = data.redirect_url;
+    });
+
+    start();
+  </script>
+</body>
+</html>

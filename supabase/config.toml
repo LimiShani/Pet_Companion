@@ -25,3 +25,8 @@ verify_jwt = false
 
 [functions.parks-import]
 verify_jwt = false
+
+# The MCP server for AI assistants (docs/ai_access.md): the user's OAuth
+# access token is checked by PostgREST, not by the gateway.
+[functions.mcp]
+verify_jwt = false
