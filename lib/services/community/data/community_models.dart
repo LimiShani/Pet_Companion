@@ -476,12 +476,17 @@ class ChatMessage {
     this.replyTo,
     this.reactions = const [],
     this.system,
+    this.viaAgent = false,
   });
 
   final String id;
   final String channelId;
   final String authorId;
   final String authorName;
+
+  /// Sent by a connected AI assistant on the author's behalf (the row's
+  /// `via_agent`); shown with the "with AI" badge.
+  final bool viaAgent;
 
   /// May be empty when the message is a photo.
   final String text;

@@ -173,6 +173,7 @@ class HealthRecord {
     this.costAmount,
     this.costCurrency = AppConfig.defaultCurrency,
     this.planItem,
+    this.viaAgent = false,
   });
 
   /// Empty until the repository has stored the record.
@@ -213,6 +214,9 @@ class HealthRecord {
   /// added by hand. Copied to the next planned record when it is done.
   final String? planItem;
 
+  /// Planned by a connected AI assistant (the row's `via_agent`).
+  final bool viaAgent;
+
   bool get isFromPlan => planItem != null;
 
   bool get hasCost => costAmount != null;
@@ -249,6 +253,7 @@ class HealthRecord {
       costAmount: costAmount,
       costCurrency: costCurrency,
       planItem: planItem ?? this.planItem,
+      viaAgent: viaAgent,
     );
   }
 
@@ -268,6 +273,7 @@ class HealthRecord {
     costAmount: costAmount,
     costCurrency: costCurrency,
     planItem: planItem,
+    viaAgent: viaAgent,
   );
 
   /// The same record with another "next due" date (`null` clears it).
@@ -286,6 +292,7 @@ class HealthRecord {
     costAmount: costAmount,
     costCurrency: costCurrency,
     planItem: planItem,
+    viaAgent: viaAgent,
   );
 }
 
@@ -653,6 +660,7 @@ class CarePlanItem {
     this.startsOn,
     this.endsOn,
     this.active = true,
+    this.viaAgent = false,
   });
 
   static const everyDay = {1, 2, 3, 4, 5, 6, 7};
@@ -675,6 +683,9 @@ class CarePlanItem {
 
   /// Paused reminders stay in the plan but are not due.
   final bool active;
+
+  /// Added by a connected AI assistant (the row's `via_agent`).
+  final bool viaAgent;
 
   bool get isNew => id.isEmpty;
   bool get isMedication => kind == CareKind.medication;
@@ -711,6 +722,7 @@ class CarePlanItem {
       startsOn: startsOn ?? this.startsOn,
       endsOn: endsOn,
       active: active ?? this.active,
+      viaAgent: viaAgent,
     );
   }
 }
@@ -760,6 +772,7 @@ class CareLog {
     this.amountGrams,
     this.calories,
     this.minutes,
+    this.viaAgent = false,
   });
 
   final String id;
@@ -800,6 +813,9 @@ class CareLog {
   /// without households, and after that account was deleted.
   final String? loggedBy;
 
+  /// Logged by a connected AI assistant (the row's `via_agent`).
+  final bool viaAgent;
+
   /// The name of whoever recorded it when that was somebody other than
   /// [me] (another member of the pet's household), else `null`.
   String? loggedByOther(String? me) {
@@ -828,6 +844,7 @@ class CareLog {
     amountGrams: amountGrams,
     calories: calories,
     minutes: minutes,
+    viaAgent: viaAgent,
   );
 }
 
@@ -868,6 +885,7 @@ class Observation {
     this.value,
     this.note = '',
     this.issueId,
+    this.viaAgent = false,
   });
 
   static const weightCategory = 'weight';
@@ -887,6 +905,9 @@ class Observation {
   final String note;
   final DateTime observedAt;
 
+  /// Added by a connected AI assistant (the row's `via_agent`).
+  final bool viaAgent;
+
   bool get isNew => id.isEmpty;
   bool get isWeight => category == weightCategory && value != null;
 
@@ -899,6 +920,7 @@ class Observation {
     note: note,
     observedAt: observedAt,
     issueId: issueId,
+    viaAgent: viaAgent,
   );
 
   /// The same entry, part of the problem [id] (or of none when `null`).
@@ -911,6 +933,7 @@ class Observation {
     note: note,
     observedAt: observedAt,
     issueId: id,
+    viaAgent: viaAgent,
   );
 }
 

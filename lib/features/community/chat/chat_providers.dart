@@ -420,6 +420,7 @@ final chatConversationProvider = Provider.autoDispose
             replyToId: m.replyToId,
             replyTo: replied.asReplyPreview(),
             reactions: m.reactions,
+            viaAgent: m.viaAgent,
           );
         }
 

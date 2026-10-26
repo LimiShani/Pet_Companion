@@ -423,6 +423,7 @@ class SupabaseChatRepository implements ChatRepository {
                 ? null
                 : RemotePostPhoto(url: url, cacheKey: path),
             replyToId: replyId,
+            viaAgent: row['via_agent'] == true,
             replyTo: replied == null
                 ? null
                 : ChatReplyPreview(

@@ -30,6 +30,7 @@ class HealthIssue {
     this.status = IssueStatus.open,
     this.resolvedOn,
     this.createdBy,
+    this.viaAgent = false,
   });
 
   /// At most this many new problems per pet per day (the server's limit).
@@ -61,6 +62,9 @@ class HealthIssue {
   /// until stored and in the sample data.
   final String? createdBy;
 
+  /// Started by a connected AI assistant (the row's `via_agent`).
+  final bool viaAgent;
+
   bool get isNew => id.isEmpty;
   bool get isOpen => status == IssueStatus.open;
 
@@ -78,6 +82,7 @@ class HealthIssue {
     status: status,
     resolvedOn: resolvedOn,
     createdBy: createdBy,
+    viaAgent: viaAgent,
   );
 
   /// The same problem resolved on [day] (never before it started), or open
@@ -93,6 +98,7 @@ class HealthIssue {
         ? null
         : (dateOnly(day).isBefore(startedOn) ? startedOn : dateOnly(day)),
     createdBy: createdBy,
+    viaAgent: viaAgent,
   );
 
   /// Why this problem cannot be saved, or `null` when it can.

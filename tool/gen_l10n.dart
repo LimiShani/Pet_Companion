@@ -40,6 +40,7 @@ const modules = [
   L10nModule('today', 'lib/l10n/features/today', 'TodayL10n'),
   L10nModule('healthplan', 'lib/l10n/features/healthplan', 'HealthPlanL10n'),
   L10nModule('safety', 'lib/l10n/features/safety', 'SafetyL10n'),
+  L10nModule('ai_access', 'lib/l10n/features/ai_access', 'AiAccessL10n'),
 ];
 
 Future<void> main(List<String> args) async {

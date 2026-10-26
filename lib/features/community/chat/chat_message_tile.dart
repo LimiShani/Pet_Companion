@@ -5,6 +5,7 @@ import '../../../services/community/data/community_models.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/app_icon.dart';
+import '../../../widgets/with_ai_badge.dart';
 import '../community_words.dart';
 import '../widgets/author_avatar.dart';
 import '../widgets/auto_direction_text.dart';
@@ -144,18 +145,34 @@ class ChatMessageTile extends StatelessWidget {
         if (!mine && position.first)
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 8, bottom: 3),
-            child: GestureDetector(
-              onTap: onAuthorTap,
-              child: AutoDirectionText(
-                l10n.memberName(message.authorName),
-                style: AppText.label.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.brown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: GestureDetector(
+                    onTap: onAuthorTap,
+                    child: AutoDirectionText(
+                      l10n.memberName(message.authorName),
+                      style: AppText.label.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.brown,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+                if (message.viaAgent) ...[
+                  const SizedBox(width: 6),
+                  const WithAiBadge(),
+                ],
+              ],
             ),
+          )
+        else if (mine && message.viaAgent && position.first)
+          const Padding(
+            padding: EdgeInsetsDirectional.only(end: 8, bottom: 3),
+            child: WithAiBadge(),
           ),
         GestureDetector(
           onLongPress: entry.sending ? null : onLongPress,

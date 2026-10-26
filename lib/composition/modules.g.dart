@@ -4,40 +4,24 @@ import '../features/pets/module.dart';
 import '../features/care/module.dart';
 import '../features/health/module.dart';
 import '../features/community/module.dart';
+import '../features/outdoors/module.dart';
+import '../features/meetups/module.dart';
 import '../features/store/module.dart';
 import '../features/budget/module.dart';
 import '../features/basket/module.dart';
 import '../features/firstdays/module.dart';
 import '../features/findvet/module.dart';
 import '../features/household/module.dart';
-import '../features/outdoors/module.dart';
-import '../features/meetups/module.dart';
 import '../features/today/module.dart';
 import '../features/safety/module.dart';
+import '../features/ai_access/module.dart';
 
-const builtInFeatureIds = <String>{
-  'access',
-  'basket',
-  'budget',
-  'care',
-  'community',
-  'findvet',
-  'firstdays',
-  'health',
-  'household',
-  'meetups',
-  'outdoors',
-  'pets',
-  'safety',
-  'store',
-  'today',
-};
+const builtInFeatureIds = <String>{'access','ai_access','basket','budget','care','community','findvet','firstdays','health','household','meetups','outdoors','pets','safety','store','today'};
 final builtInFeatureModules = <FeatureModule>[
   petsModule,
   careModule,
   healthModule,
   communityModule,
-  // Outside sits between Community and Store in the bottom bar.
   outdoorsModule,
   meetupsModule,
   storeModule,
@@ -48,5 +32,6 @@ final builtInFeatureModules = <FeatureModule>[
   householdModule,
   todayModule,
   safetyModule,
+  aiAccessModule,
   const FeatureModule(id: 'access'),
 ];

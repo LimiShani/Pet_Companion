@@ -72,6 +72,7 @@ HealthRecord recordFromRow(Row row) => HealthRecord(
   costAmount: (row['cost_amount'] as num?)?.toDouble(),
   costCurrency: _textOr(row['cost_currency'], AppConfig.defaultCurrency),
   planItem: _text(row['plan_item']),
+  viaAgent: row['via_agent'] == true,
 );
 
 /// The columns of a record. `id` and `owner_id` are left to the caller:
@@ -209,6 +210,7 @@ CarePlanItem planItemFromRow(Row row) => CarePlanItem(
   startsOn: dayFromDbOrNull(row['starts_on']),
   endsOn: dayFromDbOrNull(row['ends_on']),
   active: (row['active'] as bool?) ?? true,
+  viaAgent: row['via_agent'] == true,
 );
 
 Row planItemToRow(CarePlanItem item) => {
@@ -243,6 +245,7 @@ CareLog logFromRow(Row row) => CareLog(
   amountGrams: (row['amount_grams'] as num?)?.toDouble(),
   calories: (row['calories'] as num?)?.toInt(),
   minutes: (row['minutes'] as num?)?.toInt(),
+  viaAgent: row['via_agent'] == true,
 );
 
 Row logToRow(CareLog log) => {
@@ -276,6 +279,7 @@ Observation observationFromRow(Row row) => Observation(
   note: _textOr(row['note']),
   observedAt: instantFromDb(row['observed_at']),
   issueId: _text(row['issue_id']),
+  viaAgent: row['via_agent'] == true,
 );
 
 Row observationToRow(Observation observation) => {
@@ -304,6 +308,7 @@ HealthIssue issueFromRow(Row row) => HealthIssue(
   status: IssueStatus.fromDb(_text(row['status'])),
   resolvedOn: dayFromDbOrNull(row['resolved_on']),
   createdBy: _text(row['created_by']),
+  viaAgent: row['via_agent'] == true,
 );
 
 /// The columns the app writes. `owner_id` and `created_by` are the

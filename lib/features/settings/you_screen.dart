@@ -41,6 +41,9 @@ class YouScreen extends ConsumerWidget {
   /// Where the Household module puts its row, under My pets.
   static const householdSlot = 'you-household';
 
+  /// Where the Connected AI module puts its row, before About.
+  static const aiSlot = 'you-ai';
+
   /// The location of the Community tab's safety page (rules, blocked
   /// members); `CommunityRoutes.safety` is this.
   static const _communitySafety = '/community/safety';
@@ -63,130 +66,141 @@ class YouScreen extends ConsumerWidget {
             bottom: _Account(user: user),
           ),
           Expanded(
-            child: ListView(
+            // A short page: every row is built at once, so Sign out and
+            // Delete account are always there to scroll to.
+            child: SingleChildScrollView(
               padding: EdgeInsets.fromLTRB(
                 AppSpacing.screen,
                 16,
                 AppSpacing.screen,
                 24 + MediaQuery.paddingOf(context).bottom,
               ),
-              children: [
-                MenuCard(
-                  children: [
-                    if (ref.watch(capabilityProvider('pets.view')))
-                      MenuEntry(
-                        key: myPetsKey,
-                        icon: const PetLoopIcon(PetLoopGlyph.pet),
-                        area: AppArea.care,
-                        title: l10n.menuMyPets,
-                        subtitle: l10n.homePetCount(petCount),
-                        subtitleMaxLines: 2,
-                        onTap: () =>
-                            openFeature<Object>(context, 'my-pets', ''),
-                      ),
-                    // Only when the module is in the build and allowed: an
-                    // empty slot would leave a line in the card.
-                    if (ref.watch(capabilityProvider('household.view')) &&
-                        canOpenFeature(context, 'household'))
-                      featureSlot(householdSlot, ''),
-                    if (ref.watch(capabilityProvider('budget.view')))
-                      MenuEntry(
-                        key: budgetKey,
-                        icon: const Icon(Icons.account_balance_wallet_rounded),
-                        area: AppArea.store,
-                        title: context.budgetL10n.budgetTitle,
-                        subtitle: context.budgetL10n.menuBudgetSummary,
-                        subtitleMaxLines: 2,
-                        onTap: () => openFeature<Object>(context, 'budget', ''),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                MenuCard(
-                  children: [
-                    MenuEntry(
-                      key: settingsKey,
-                      icon: const PetLoopIcon(PetLoopGlyph.settings),
-                      title: l10n.settingsTitle,
-                      subtitle: l10n.settingsSummary,
-                      subtitleMaxLines: 2,
-                      onTap: () => openSettings(context),
-                    ),
-                    if (ref.watch(
-                      capabilityProvider(
-                        'community.feed.view|community.chat.view',
-                      ),
-                    ))
-                      MenuEntry(
-                        key: safetyKey,
-                        icon: const Icon(Icons.shield_outlined),
-                        area: AppArea.community,
-                        title: context.communityL10n.safetyTitle,
-                        subtitle: l10n.youCommunitySafetySummary,
-                        subtitleMaxLines: 2,
-                        // Into the Community tab: this page closes with it.
-                        onTap: () =>
-                            GoRouter.maybeOf(context)?.go(_communitySafety),
-                      ),
-                    MenuEntry(
-                      key: aboutKey,
-                      icon: const Icon(Icons.info_outline_rounded),
-                      title: l10n.aboutTitle,
-                      onTap: () => openAbout(context),
-                    ),
-                  ],
-                ),
-                if (admin.any) ...[
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  MenuCard(
+                    children: [
+                      if (ref.watch(capabilityProvider('pets.view')))
+                        MenuEntry(
+                          key: myPetsKey,
+                          icon: const PetLoopIcon(PetLoopGlyph.pet),
+                          area: AppArea.care,
+                          title: l10n.menuMyPets,
+                          subtitle: l10n.homePetCount(petCount),
+                          subtitleMaxLines: 2,
+                          onTap: () =>
+                              openFeature<Object>(context, 'my-pets', ''),
+                        ),
+                      // Only when the module is in the build and allowed: an
+                      // empty slot would leave a line in the card.
+                      if (ref.watch(capabilityProvider('household.view')) &&
+                          canOpenFeature(context, 'household'))
+                        featureSlot(householdSlot, ''),
+                      if (ref.watch(capabilityProvider('budget.view')))
+                        MenuEntry(
+                          key: budgetKey,
+                          icon: const Icon(
+                            Icons.account_balance_wallet_rounded,
+                          ),
+                          area: AppArea.store,
+                          title: context.budgetL10n.budgetTitle,
+                          subtitle: context.budgetL10n.menuBudgetSummary,
+                          subtitleMaxLines: 2,
+                          onTap: () =>
+                              openFeature<Object>(context, 'budget', ''),
+                        ),
+                    ],
+                  ),
                   const SizedBox(height: 12),
                   MenuCard(
                     children: [
                       MenuEntry(
-                        key: adminKey,
-                        icon: const Icon(Icons.admin_panel_settings_outlined),
-                        title: l10n.youAdminTools,
-                        subtitle: l10n.youAdminToolsSummary,
+                        key: settingsKey,
+                        icon: const PetLoopIcon(PetLoopGlyph.settings),
+                        title: l10n.settingsTitle,
+                        subtitle: l10n.settingsSummary,
                         subtitleMaxLines: 2,
-                        onTap: () => openAdminTools(context),
+                        onTap: () => openSettings(context),
+                      ),
+                      if (ref.watch(
+                        capabilityProvider(
+                          'community.feed.view|community.chat.view',
+                        ),
+                      ))
+                        MenuEntry(
+                          key: safetyKey,
+                          icon: const Icon(Icons.shield_outlined),
+                          area: AppArea.community,
+                          title: context.communityL10n.safetyTitle,
+                          subtitle: l10n.youCommunitySafetySummary,
+                          subtitleMaxLines: 2,
+                          // Into the Community tab: this page closes with it.
+                          onTap: () =>
+                              GoRouter.maybeOf(context)?.go(_communitySafety),
+                        ),
+                      if (ref.watch(capabilityProvider('ai.connect')) &&
+                          canOpenFeature(context, 'connected-ai'))
+                        featureSlot(aiSlot, ''),
+                      MenuEntry(
+                        key: aboutKey,
+                        icon: const Icon(Icons.info_outline_rounded),
+                        title: l10n.aboutTitle,
+                        onTap: () => openAbout(context),
                       ),
                     ],
                   ),
+                  if (admin.any) ...[
+                    const SizedBox(height: 12),
+                    MenuCard(
+                      children: [
+                        MenuEntry(
+                          key: adminKey,
+                          icon: const Icon(Icons.admin_panel_settings_outlined),
+                          title: l10n.youAdminTools,
+                          subtitle: l10n.youAdminToolsSummary,
+                          subtitleMaxLines: 2,
+                          onTap: () => openAdminTools(context),
+                        ),
+                      ],
+                    ),
+                  ],
+                  const SizedBox(height: 24),
+                  OutlinedButton.icon(
+                    key: signOutKey,
+                    onPressed: () =>
+                        ref.read(authControllerProvider.notifier).signOut(),
+                    // The arrow leaves the door towards the end of the line,
+                    // so it is mirrored on a right-to-left screen.
+                    icon: const PetLoopIcon(
+                      PetLoopGlyph.logout,
+                      mirrorInRtl: true,
+                    ),
+                    label: Text(l10n.accountSignOut),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.coralDark,
+                      side: const BorderSide(
+                        color: AppColors.coralDark,
+                        width: 2,
+                      ),
+                      minimumSize: const Size.fromHeight(48),
+                      shape: const StadiumBorder(),
+                      textStyle: AppText.button(15),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  TextButton(
+                    key: deleteKey,
+                    onPressed: () => confirmAndDeleteAccount(context, ref),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.brown,
+                      textStyle: AppText.label.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    child: Text(l10n.accountDelete),
+                  ),
                 ],
-                const SizedBox(height: 24),
-                OutlinedButton.icon(
-                  key: signOutKey,
-                  onPressed: () =>
-                      ref.read(authControllerProvider.notifier).signOut(),
-                  // The arrow leaves the door towards the end of the line,
-                  // so it is mirrored on a right-to-left screen.
-                  icon: const PetLoopIcon(
-                    PetLoopGlyph.logout,
-                    mirrorInRtl: true,
-                  ),
-                  label: Text(l10n.accountSignOut),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.coralDark,
-                    side: const BorderSide(
-                      color: AppColors.coralDark,
-                      width: 2,
-                    ),
-                    minimumSize: const Size.fromHeight(48),
-                    shape: const StadiumBorder(),
-                    textStyle: AppText.button(15),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                TextButton(
-                  key: deleteKey,
-                  onPressed: () => confirmAndDeleteAccount(context, ref),
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppColors.brown,
-                    textStyle: AppText.label.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  child: Text(l10n.accountDelete),
-                ),
-              ],
+              ),
             ),
           ),
         ],

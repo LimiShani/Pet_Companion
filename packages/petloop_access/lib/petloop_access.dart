@@ -44,6 +44,7 @@ const capabilityCatalog = <String>[
   'firstdays.edit',
   'household.view',
   'household.manage',
+  'ai.connect',
   'safety.view',
   'safety.lists',
   'safety.lost',
@@ -52,10 +53,16 @@ const capabilityCatalog = <String>[
   'access.admin',
 ];
 
-String featureOf(String capability) => capability.split('.').first;
+/// The feature a capability belongs to: its first word, except
+/// `ai.connect`, which belongs to `access` (as in `0039_ai_access.sql`), so
+/// it is installed wherever the permissions are.
+String featureOf(String capability) =>
+    capability == 'ai.connect' ? 'access' : capability.split('.').first;
 
 String? requiredView(String capability) {
-  if (capability == 'access.admin' || capability == 'findvet.search') {
+  if (capability == 'access.admin' ||
+      capability == 'findvet.search' ||
+      capability == 'ai.connect') {
     return null;
   }
   if (capability == 'findvet.admin') return 'findvet.search';

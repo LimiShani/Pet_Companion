@@ -8,6 +8,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../widgets/empty_state.dart';
+import '../../../widgets/with_ai_badge.dart';
 import '../../../services/pet_records/data/health_models.dart';
 import '../../../services/pet_records/data/species_settings.dart';
 import '../../../presentation/health_format.dart';
@@ -173,11 +174,7 @@ class _RecordsSectionState extends ConsumerState<RecordsSection> {
         ),
       ];
     } else if (journal) {
-      final (journalHeader, journalBody) = _journal(
-        context,
-        filter,
-        settings,
-      );
+      final (journalHeader, journalBody) = _journal(context, filter, settings);
       header = journalHeader;
       body = journalBody;
     } else {
@@ -503,11 +500,7 @@ class _RecordsSectionState extends ConsumerState<RecordsSection> {
 /// own action. [leading] goes first (the journal's Category menu), at most
 /// half the line, so the count keeps room on a small phone.
 class _HeaderRow extends StatelessWidget {
-  const _HeaderRow({
-    required this.count,
-    required this.onShare,
-    this.leading,
-  });
+  const _HeaderRow({required this.count, required this.onShare, this.leading});
 
   final String? count;
   final VoidCallback? onShare;
@@ -709,13 +702,14 @@ class _RecordCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                if (due != null || files > 0 || cost != null)
+                if (due != null || files > 0 || cost != null || record.viaAgent)
                   Padding(
                     padding: const EdgeInsetsDirectional.only(top: 6),
                     child: Wrap(
                       spacing: 6,
                       runSpacing: 4,
                       children: [
+                        if (record.viaAgent) const WithAiBadge(),
                         if (due != null)
                           HealthTag(
                             l10n.nextDue(format.date(due)),
@@ -1015,6 +1009,11 @@ class _ObservationCard extends StatelessWidget {
                   ]),
                   style: AppText.secondary.copyWith(color: AppColors.brown),
                 ),
+                if (observation.viaAgent)
+                  const Padding(
+                    padding: EdgeInsetsDirectional.only(top: 6),
+                    child: WithAiBadge(),
+                  ),
               ],
             ),
           ),

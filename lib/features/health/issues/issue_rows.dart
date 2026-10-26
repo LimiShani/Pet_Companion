@@ -10,6 +10,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../widgets/area_disc.dart';
+import '../../../widgets/with_ai_badge.dart';
 import 'issue_page.dart';
 import 'issue_widgets.dart';
 
@@ -36,6 +37,7 @@ List<Widget> issueOverviewRows(
         key: ValueKey('overview-issue-${digest.issue.id}'),
         title: digest.issue.title,
         detail: issueOverviewLine(format, digest),
+        viaAgent: digest.issue.viaAgent,
         onTap: () => IssuePage.open(context, pet, digest.issue.id),
       ),
     if (rest.isNotEmpty && onMore != null)
@@ -56,11 +58,15 @@ class IssueOverviewRow extends StatelessWidget {
     required this.title,
     required this.detail,
     required this.onTap,
+    this.viaAgent = false,
   });
 
   final String title;
   final String detail;
   final VoidCallback onTap;
+
+  /// The problem was started by a connected assistant: a "with AI" badge.
+  final bool viaAgent;
 
   @override
   Widget build(BuildContext context) {
@@ -78,17 +84,25 @@ class IssueOverviewRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    TypedText(
-                      title,
-                      style: AppText.cardTitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                    Row(
+                      children: [
+                        Flexible(
+                          child: TypedText(
+                            title,
+                            style: AppText.cardTitle,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (viaAgent) ...[
+                          const SizedBox(width: 6),
+                          const WithAiBadge(),
+                        ],
+                      ],
                     ),
                     Text(
                       detail,
-                      style: AppText.secondary.copyWith(
-                        color: AppColors.brown,
-                      ),
+                      style: AppText.secondary.copyWith(color: AppColors.brown),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
