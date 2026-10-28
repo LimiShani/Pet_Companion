@@ -160,7 +160,7 @@ begin
  assert (select via_agent from public.health_observations where id=pg_temp.id('limp_entry')), 'The entry too';
  assert (select created_by from public.health_issues where id=pg_temp.id('limp'))='f1111111-1111-4111-8111-111111111111', 'Started by Hana';
  r := public.agent_report_health_issue(pg_temp.id('kelly'), 'Itchy ears', null, current_date, '', null, 'k-ears');
- assert r->'entry' is null and not (r->>'urgent_hint')::boolean, 'No note, no entry, nothing urgent';
+ assert r->'entry'='null'::jsonb and not (r->>'urgent_hint')::boolean, 'No note, no entry, nothing urgent';
  insert into pg_temp.ids values ('ears', r->'issue'->>'id');
  begin
   perform public.agent_report_health_issue(pg_temp.id('kelly'), repeat('x', 81));
@@ -308,10 +308,21 @@ do $$ begin
   raise exception 'Undid after a day';
  exception when raise_exception then assert sqlerrm='undo_expired', sqlerrm; end;
  assert exists(select 1 from public.health_events where id=pg_temp.id('vet')), 'The visit stays';
+ -- Omer's action is not Hana's to undo, edited or not.
+ begin
+  perform public.agent_undo(pg_temp.id('brush_action'));
+  raise exception 'Undid someone else''s action';
+ exception when raise_exception then assert sqlerrm='not_found', sqlerrm; end;
+end $$;
+reset role;
+-- Omer made it, but the app changed it since: left to the owner.
+select pg_temp.act_as('f2222222-2222-4222-8222-222222222222');
+do $$ begin
  begin
   perform public.agent_undo(pg_temp.id('brush_action'));
   raise exception 'Undid an edited row';
  exception when raise_exception then assert sqlerrm='undo_expired', sqlerrm; end;
+ assert exists(select 1 from public.care_plan_items where title='Brush gently'), 'The edited reminder stays';
 end $$;
 reset role;
 

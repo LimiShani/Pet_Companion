@@ -17,19 +17,20 @@ The exact contract is the last section of this file.
 
 **Not verified yet, in this order of importance:**
 
-1. **The SQL tests have not run.** Docker Desktop on the development
-   machine cannot start its engine (its Unix-socket files are refused by
-   the OS), so `tool/test_database.ps1` could not be executed. The
-   migration was reviewed by hand and parses, but run the script on a
-   machine with a working Docker before applying 0039 to the live project.
-2. **The OAuth flow end to end** (spike A1): that the access token's
+1. **The OAuth flow end to end** (spike A1): that the access token's
    `client_id` claim equals the `client.id` the consent page stores, and
    that Claude accepts the protected-resource metadata at the function's
    own path (`.../functions/v1/mcp/.well-known/oauth-protected-resource`,
    advertised in `WWW-Authenticate`) rather than at the host root. If it
    does not, the same Deno code moves to a free worker host; the database
    is untouched.
-3. The Hebrew copy and the badge placements on a phone.
+2. The Hebrew copy and the badge placements on a phone.
+
+The SQL tests ran on 28 October 2026 against every migration in order,
+on a portable PostgreSQL 17.8 (Docker Desktop could not start its engine
+on the development machine; the same `local_schema.sql`, migrations and
+test files were run with `psql` from a drive letter mapped so that
+`/tests` is the `supabase/` folder, as the container's bind mount is).
 
 **Owner steps, in order:**
 
