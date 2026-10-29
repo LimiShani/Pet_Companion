@@ -17,6 +17,9 @@ class TodayL10nHe extends TodayL10n {
   }
 
   @override
+  String get allDone => 'הכול בוצע להיום';
+
+  @override
   String withPet(String title, String pet) {
     return '\u2068$title\u2069 · \u2068$pet\u2069';
   }

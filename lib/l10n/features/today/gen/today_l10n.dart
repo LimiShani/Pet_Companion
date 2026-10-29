@@ -107,6 +107,12 @@ abstract class TodayL10n {
   /// **'{day} · {done} of {total} done'**
   String headerDone(String day, int done, int total);
 
+  /// The line beside the Today title once every item of the day is done (with the check disc), in place of the count.
+  ///
+  /// In en, this message translates to:
+  /// **'All done for today'**
+  String get allDone;
+
   /// A row's title with its pet's name, when the account has more than one pet: "Breakfast · Kelly".
   ///
   /// In en, this message translates to:

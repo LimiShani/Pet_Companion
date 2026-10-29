@@ -17,6 +17,9 @@ class TodayL10nEn extends TodayL10n {
   }
 
   @override
+  String get allDone => 'All done for today';
+
+  @override
   String withPet(String title, String pet) {
     return '$title · $pet';
   }

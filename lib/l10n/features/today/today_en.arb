@@ -19,6 +19,10 @@
       }
     }
   },
+  "allDone": "All done for today",
+  "@allDone": {
+    "description": "The line beside the Today title once every item of the day is done (with the check disc), in place of the count."
+  },
   "withPet": "{title} · {pet}",
   "@withPet": {
     "description": "A row's title with its pet's name, when the account has more than one pet: \"Breakfast · Kelly\".",

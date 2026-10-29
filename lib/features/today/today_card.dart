@@ -26,6 +26,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/area_disc.dart';
 import '../../widgets/pop_scale.dart';
+import 'all_done_moment.dart';
 
 /// Home's "Today" card, right under the hero: the day of every pet in one
 /// list (meals, walks, routines, doses; the basket products running low,
@@ -52,8 +53,10 @@ class TodayCard extends ConsumerWidget {
     final l10n = context.todayL10n;
     final value = ref.watch(todayProvider);
     final day = value.value;
+    final celebrate = ref.watch(celebrateAllDoneProvider);
     final Widget body;
     String? line;
+    var allDone = false;
     if (day == null) {
       body = value.hasError
           ? InkWell(
@@ -69,13 +72,17 @@ class TodayCard extends ConsumerWidget {
     } else {
       final progress = todayProgress(day.items);
       final date = _dayLabel(context, day.now);
+      allDone =
+          celebrate && progress.total > 0 && progress.done == progress.total;
       line = progress.total == 0
           ? date
+          : allDone
+          ? l10n.allDone
           : l10n.headerDone(date, progress.done, progress.total);
       body = day.isEmpty ? const _EmptyDay() : _TodayList(day: day);
     }
 
-    return _TodayKeeper(
+    final card = _TodayKeeper(
       child: Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.cardGap),
         child: Material(
@@ -90,7 +97,11 @@ class TodayCard extends ConsumerWidget {
               children: [
                 Semantics(
                   header: true,
-                  child: CardTitleRow(title: l10n.title, trailing: line),
+                  child: CardTitleRow(
+                    title: l10n.title,
+                    trailing: line,
+                    trailingIcon: allDone ? const AllDoneDisc() : null,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 body,
@@ -99,6 +110,12 @@ class TodayCard extends ConsumerWidget {
           ),
         ),
       ),
+    );
+    if (!celebrate) return card;
+    return AllDoneMoment(
+      allDone: allDone,
+      dayKey: day == null ? '' : DateFormat('yyyy-MM-dd').format(day.now),
+      child: card,
     );
   }
 

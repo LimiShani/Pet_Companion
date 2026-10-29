@@ -147,11 +147,17 @@ class CardTitleRow extends StatelessWidget {
     super.key,
     required this.title,
     this.trailing,
+    this.trailingIcon,
     this.labelBelow = false,
   });
 
   final String title;
   final String? trailing;
+
+  /// A small ([trailingIconSize] px) icon drawn before [trailing].
+  final Widget? trailingIcon;
+
+  static const trailingIconSize = 18.0;
 
   /// Always put the label on its own line under the title (a label that
   /// names the scope of the whole card, "All the home").
@@ -163,12 +169,26 @@ class CardTitleRow extends StatelessWidget {
     final titleText = Text(title, style: AppText.cardTitle, softWrap: true);
     if (label == null) return titleText;
     final labelStyle = AppText.label.copyWith(fontWeight: FontWeight.w600);
+    final icon = trailingIcon;
+    Widget labelText({required bool flexible}) {
+      final text = Text(label, style: labelStyle, softWrap: true);
+      if (icon == null) return text;
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox.square(dimension: trailingIconSize, child: icon),
+          const SizedBox(width: 6),
+          if (flexible) Flexible(child: text) else text,
+        ],
+      );
+    }
+
     Widget below() => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         titleText,
         const SizedBox(height: 2),
-        Text(label, style: labelStyle, softWrap: true),
+        labelText(flexible: true),
       ],
     );
     if (labelBelow) return below();
@@ -188,17 +208,20 @@ class CardTitleRow extends StatelessWidget {
         final fits =
             width(title, AppText.cardTitle) +
                 8 +
+                (icon == null ? 0 : trailingIconSize + 6) +
                 width(label, labelStyle) +
                 4 <=
             constraints.maxWidth;
         if (!fits) return below();
         return Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
+          crossAxisAlignment: icon == null
+              ? CrossAxisAlignment.baseline
+              : CrossAxisAlignment.center,
           textBaseline: TextBaseline.alphabetic,
           children: [
             Expanded(child: titleText),
             const SizedBox(width: 8),
-            Text(label, style: labelStyle, softWrap: true),
+            labelText(flexible: false),
           ],
         );
       },

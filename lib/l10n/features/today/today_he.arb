@@ -2,6 +2,7 @@
   "@@locale": "he",
   "title": "היום",
   "headerDone": "\u2068{day}\u2069 · {done} מתוך {total} בוצעו",
+  "allDone": "הכול בוצע להיום",
   "withPet": "\u2068{title}\u2069 · \u2068{pet}\u2069",
   "you": "אני",
   "doneBy": "\u2068{time}\u2069 · \u2068{who}\u2069",
