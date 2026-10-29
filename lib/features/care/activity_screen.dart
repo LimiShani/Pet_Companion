@@ -18,6 +18,7 @@ import '../../services/care/state/care_logic.dart';
 import '../../services/care/state/care_providers.dart';
 import 'walk_sheet.dart';
 import '../../presentation/care_widgets.dart';
+import '../../widgets/pulse_dot.dart';
 
 /// Opens the activity page of [pet] over the whole app.
 Future<void> openActivity(BuildContext context, Pet pet) =>
@@ -338,6 +339,9 @@ class _RunningWalkBoxState extends ConsumerState<RunningWalkBox> {
           const Icon(Icons.directions_walk_rounded, color: AppColors.coralDark),
           const SizedBox(width: 8),
         ],
+        // Something is running: a breathing dot before the clock.
+        const PulseDot(),
+        const SizedBox(width: 10),
         Expanded(child: line),
         if (!widget.onCard)
           TextButton(
