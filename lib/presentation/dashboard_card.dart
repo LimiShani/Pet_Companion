@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_icon.dart';
+import '../widgets/press_scale.dart';
 
 /// Shared shell of the feeding / activity / health cards: colored rounded
 /// box, illustrated icon disc at the start (an SVG drawing), content after
@@ -22,7 +23,9 @@ import '../widgets/app_icon.dart';
 /// * a card with nothing to do has no pill, and the whole card is the
 ///   button ([onTap]), with a chevron at the end. Home's cards are status
 ///   only: the day's ticks are in the Today list above them.
-class DashboardCard extends StatelessWidget {
+///
+/// A card that opens a page sinks a little under the finger ([PressScale]).
+class DashboardCard extends StatefulWidget {
   const DashboardCard({
     super.key,
     required this.color,
@@ -57,23 +60,38 @@ class DashboardCard extends StatelessWidget {
   static const chevronKey = Key('dashboard-card-chevron');
 
   @override
+  State<DashboardCard> createState() => _DashboardCardState();
+}
+
+class _DashboardCardState extends State<DashboardCard> {
+  var _pressed = false;
+
+  @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(AppSpacing.cardRadius);
-    return Material(
-      color: color,
-      borderRadius: radius,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Semantics(
-          onTapHint: tapLabel,
-          child: Padding(padding: AppSpacing.card, child: _content()),
+    return PressScale(
+      pressed: _pressed,
+      child: Material(
+        color: widget.color,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: widget.onTap,
+          onHighlightChanged: widget.onTap == null
+              ? null
+              : (value) => setState(() => _pressed = value),
+          child: Semantics(
+            onTapHint: widget.tapLabel,
+            child: Padding(padding: AppSpacing.card, child: _content()),
+          ),
         ),
       ),
     );
   }
 
   Widget _content() {
+    final iconRing = widget.iconRing;
+    final onTap = widget.onTap;
     return Row(
       children: [
         Container(
@@ -90,7 +108,7 @@ class DashboardCard extends StatelessWidget {
           ),
           child: ClipOval(
             child: SvgPicture.asset(
-              iconAsset,
+              widget.iconAsset,
               fit: BoxFit.cover,
               excludeFromSemantics: true,
             ),
@@ -101,9 +119,9 @@ class DashboardCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              CardTitleRow(title: title, trailing: trailing),
+              CardTitleRow(title: widget.title, trailing: widget.trailing),
               const SizedBox(height: 6),
-              child,
+              widget.child,
             ],
           ),
         ),
@@ -168,7 +186,10 @@ class CardTitleRow extends StatelessWidget {
           maxLines: 1,
         )..layout()).width;
         final fits =
-            width(title, AppText.cardTitle) + 8 + width(label, labelStyle) + 4 <=
+            width(title, AppText.cardTitle) +
+                8 +
+                width(label, labelStyle) +
+                4 <=
             constraints.maxWidth;
         if (!fits) return below();
         return Row(
