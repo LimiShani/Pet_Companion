@@ -17,6 +17,7 @@ import '../outdoors_words.dart';
 import '../parks/park_picker.dart';
 import 'hazard_line.dart';
 import '../../../widgets/app_toast.dart';
+import '../../../theme/app_motion.dart';
 
 /// "Report a hazard": what (five kinds), where (a saved park, another park,
 /// or somewhere else in Outside's city), a short note. [park] chosen
@@ -24,6 +25,7 @@ import '../../../widgets/app_toast.dart';
 Future<void> openReportHazard(BuildContext context, {DogPark? park}) =>
     showModalBottomSheet<void>(
       context: context,
+      sheetAnimationStyle: AppMotion.sheetStyle(context),
       useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,

@@ -5,6 +5,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/coral_header.dart';
+import '../theme/app_motion.dart';
 
 /// Minimum size of anything tappable in the pets pages.
 const kPetsTapTarget = 48.0;
@@ -848,6 +849,7 @@ Future<T?> showPetsSheet<T>(
 }) {
   return showModalBottomSheet<T>(
     context: context,
+    sheetAnimationStyle: AppMotion.sheetStyle(context),
     useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,

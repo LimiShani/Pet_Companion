@@ -27,6 +27,7 @@ import '../widgets/author_avatar.dart';
 import '../widgets/auto_direction_text.dart';
 import '../widgets/section_state.dart';
 import 'members_providers.dart';
+import '../../../theme/app_motion.dart';
 
 /// The slot another feature (meetups) fills on a member page, above their
 /// posts: their open walk and play ads. It gets `memberId`.
@@ -261,6 +262,7 @@ class MemberScreen extends ConsumerWidget {
   ) async {
     final saved = await showModalBottomSheet<bool>(
       context: context,
+      sheetAnimationStyle: AppMotion.sheetStyle(context),
       useRootNavigator: true,
       isScrollControlled: true,
       builder: (context) => _ProfileForm(profile: profile),

@@ -10,6 +10,7 @@ import '../../../widgets/primary_button.dart';
 import '../community_words.dart';
 import '../feed/post_actions.dart' show showCommunitySnack;
 import 'safety_providers.dart';
+import '../../../theme/app_motion.dart';
 
 /// Asks why something is being reported. `null` when the sheet was closed.
 Future<ReportReason?> askReportReason(
@@ -18,6 +19,7 @@ Future<ReportReason?> askReportReason(
   required String body,
 }) => showModalBottomSheet<ReportReason>(
   context: context,
+  sheetAnimationStyle: AppMotion.sheetStyle(context),
   useRootNavigator: true,
   isScrollControlled: true,
   builder: (context) => ReportReasonSheet(title: title, body: body),
@@ -82,6 +84,7 @@ Future<bool> ensureCommunityRules(BuildContext context, WidgetRef ref) async {
 Future<bool?> showCommunityRules(BuildContext context, {bool asking = false}) =>
     showModalBottomSheet<bool>(
       context: context,
+      sheetAnimationStyle: AppMotion.sheetStyle(context),
       useRootNavigator: true,
       isScrollControlled: true,
       builder: (context) => _RulesSheet(asking: asking),

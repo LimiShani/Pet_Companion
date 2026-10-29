@@ -21,6 +21,7 @@ import 'feed_controller.dart';
 import 'near_me.dart';
 import 'post_actions.dart';
 import '../safety/safety_flows.dart';
+import '../../../theme/app_motion.dart';
 
 /// Opens the full-screen composer above the bottom navigation bar: for a
 /// new post (of [kind], a moment unless told), or to change [editing] (one
@@ -109,6 +110,7 @@ class _PostComposerScreenState extends ConsumerState<PostComposerScreen> {
       case 'other':
         final city = await showModalBottomSheet<Locality>(
           context: context,
+          sheetAnimationStyle: AppMotion.sheetStyle(context),
           useRootNavigator: true,
           isScrollControlled: true,
           useSafeArea: true,

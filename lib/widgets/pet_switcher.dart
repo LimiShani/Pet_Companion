@@ -12,6 +12,7 @@ import '../state/pets_provider.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'app_icon.dart';
+import '../theme/app_motion.dart';
 
 /// A compact chip for a coral header that shows the selected pet (its
 /// picture and name) and opens a sheet to switch it.
@@ -82,6 +83,7 @@ class PetSwitcher extends ConsumerWidget {
   Future<void> _open(BuildContext context) async {
     final result = await showModalBottomSheet<_SheetResult>(
       context: context,
+      sheetAnimationStyle: AppMotion.sheetStyle(context),
       useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,

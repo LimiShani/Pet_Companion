@@ -12,6 +12,7 @@ import '../widgets/empty_state.dart';
 import 'health_format.dart';
 import '../services/pet_records/state/health_keeper.dart';
 import '../widgets/app_toast.dart';
+import '../theme/app_motion.dart';
 
 /// Minimum size of anything tappable in Health.
 const kHealthTapTarget = 48.0;
@@ -557,6 +558,7 @@ Future<T?> pushHealthPage<T>(BuildContext context, Widget page) => Navigator.of(
 Future<T?> showHealthSheet<T>(BuildContext context, Widget child) {
   return showModalBottomSheet<T>(
     context: context,
+    sheetAnimationStyle: AppMotion.sheetStyle(context),
     useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,

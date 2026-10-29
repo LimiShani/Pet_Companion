@@ -22,6 +22,7 @@ import 'form/meetup_form_screen.dart';
 import 'meetups_words.dart';
 import 'mine/meetup_screen.dart';
 import 'mine/my_meetups_screen.dart';
+import '../../theme/app_motion.dart';
 
 /// Opens the form for a new ad ([park] chosen already, or a copy of
 /// [copyOf]), or for changing [edit]. Full screen, over the bottom bar.
@@ -65,6 +66,7 @@ Future<void> joinMeetupFlow(
   if (!context.mounted) return;
   final draft = await showModalBottomSheet<String>(
     context: context,
+    sheetAnimationStyle: AppMotion.sheetStyle(context),
     useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,

@@ -23,6 +23,7 @@ import '../safety/safety_providers.dart';
 import 'post_actions.dart';
 import 'post_card.dart';
 import '../../../widgets/app_tag.dart';
+import '../../../theme/app_motion.dart';
 
 /// One post with its comments and an add-comment field.
 class PostDetailScreen extends ConsumerStatefulWidget {
@@ -273,6 +274,7 @@ class _CommentRow extends StatelessWidget {
     final canReport = ref.read(capabilityProvider('community.feed.post'));
     final action = await showModalBottomSheet<_CommentAction>(
       context: context,
+      sheetAnimationStyle: AppMotion.sheetStyle(context),
       useRootNavigator: true,
       builder: (context) => SafeArea(
         child: Column(

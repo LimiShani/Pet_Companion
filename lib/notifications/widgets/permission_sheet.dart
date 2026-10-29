@@ -5,6 +5,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/primary_button.dart';
 import '../notification_platform.dart';
+import '../../theme/app_motion.dart';
 
 /// Explains what PetLoop reminds about, then shows the phone's own
 /// permission prompt. On Android, when notifications are allowed but
@@ -19,6 +20,7 @@ Future<void> showNotificationPermissionSheet(
 }) {
   return showModalBottomSheet<void>(
     context: context,
+    sheetAnimationStyle: AppMotion.sheetStyle(context),
     useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,

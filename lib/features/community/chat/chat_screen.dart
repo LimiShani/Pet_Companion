@@ -32,6 +32,7 @@ import 'chat_message_tile.dart';
 import 'chat_providers.dart';
 import 'private_chat_providers.dart';
 import 'private_chat_widgets.dart';
+import '../../../theme/app_motion.dart';
 
 /// A chat room or a private chat: the live conversation and a message
 /// field.
@@ -193,6 +194,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final l10n = context.communityL10n;
     final source = await showModalBottomSheet<PhotoSource>(
       context: context,
+      sheetAnimationStyle: AppMotion.sheetStyle(context),
       useRootNavigator: true,
       builder: (context) => SafeArea(
         child: Column(
@@ -227,6 +229,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final l10n = context.communityL10n;
     await showModalBottomSheet<void>(
       context: context,
+      sheetAnimationStyle: AppMotion.sheetStyle(context),
       useRootNavigator: true,
       isScrollControlled: true,
       builder: (context) => SafeArea(
@@ -307,6 +310,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
     final action = await showModalBottomSheet<_MessageAction>(
       context: context,
+      sheetAnimationStyle: AppMotion.sheetStyle(context),
       useRootNavigator: true,
       isScrollControlled: true,
       builder: (context) => SafeArea(
@@ -448,6 +452,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final errorWords = communityErrorWords(context);
     final retry = await showModalBottomSheet<bool>(
       context: context,
+      sheetAnimationStyle: AppMotion.sheetStyle(context),
       useRootNavigator: true,
       builder: (context) => SafeArea(
         child: Column(

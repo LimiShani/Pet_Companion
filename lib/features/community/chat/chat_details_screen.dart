@@ -22,6 +22,7 @@ import 'new_chat_screen.dart';
 import 'private_chat_providers.dart';
 import 'private_chat_widgets.dart';
 import '../../../widgets/app_tag.dart';
+import '../../../theme/app_motion.dart';
 
 /// A private chat's details: its name (admins rename a group), who is in
 /// it and their roles, adding people (admins), muting and leaving. An
@@ -96,6 +97,7 @@ class _Details extends ConsumerWidget {
     final l10n = context.communityL10n;
     final name = await showModalBottomSheet<String>(
       context: context,
+      sheetAnimationStyle: AppMotion.sheetStyle(context),
       useRootNavigator: true,
       isScrollControlled: true,
       builder: (context) => _RenameSheet(initial: chat.name),

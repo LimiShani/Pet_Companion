@@ -13,12 +13,14 @@ import '../../../widgets/app_icon.dart';
 import '../../community/community_words.dart';
 import '../meetups_state.dart';
 import 'partners_view.dart';
+import '../../../theme/app_motion.dart';
 
 /// Opens the board's filters. Every choice applies at once (the ads behind
 /// the sheet follow it), so the button only closes the sheet.
 Future<void> openPartnersFilters(BuildContext context) =>
     showModalBottomSheet<void>(
       context: context,
+      sheetAnimationStyle: AppMotion.sheetStyle(context),
       useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,

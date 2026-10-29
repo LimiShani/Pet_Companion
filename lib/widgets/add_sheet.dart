@@ -8,6 +8,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'app_icon.dart';
 import 'area_disc.dart';
+import '../theme/app_motion.dart';
 
 /// Opens [tab]'s Add sheet (titled [title]) and, once a row is chosen and
 /// the sheet has closed, opens what the row adds for [petId]. Nothing
@@ -22,6 +23,7 @@ Future<void> showAddSheet(
   if (entries.isEmpty) return;
   final chosen = await showModalBottomSheet<AddEntry>(
     context: context,
+    sheetAnimationStyle: AppMotion.sheetStyle(context),
     useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,

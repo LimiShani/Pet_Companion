@@ -22,6 +22,7 @@ import '../../community/safety/safety_flows.dart' show ensureCommunityRules;
 import '../../outdoors/outdoors.dart' show PickedPark;
 import '../../outdoors/outdoors_words.dart';
 import '../meetups_words.dart';
+import '../../../theme/app_motion.dart';
 
 /// The white card at the top of Partners: "Going out soon? Tell people who
 /// saved your parks. Lasts 90 min." with an outlined "Going now" (the
@@ -120,6 +121,7 @@ class GoingOutCard extends ConsumerWidget {
 Future<void> openGoingNowSheet(BuildContext context) =>
     showModalBottomSheet<void>(
       context: context,
+      sheetAnimationStyle: AppMotion.sheetStyle(context),
       useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
