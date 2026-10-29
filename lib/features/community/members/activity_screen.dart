@@ -20,6 +20,7 @@ import '../widgets/author_avatar.dart';
 import '../widgets/auto_direction_text.dart';
 import '../widgets/section_state.dart';
 import 'members_providers.dart';
+import '../../../widgets/app_loader.dart';
 
 /// What happened to the member's posts and messages: invitations to a
 /// private chat first, then comments, likes and answers, newest first.
@@ -76,7 +77,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
     final Widget body;
     if (list == null) {
       body = activity.isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: AppLoader())
           : SectionState(
               icon: Icons.cloud_off_rounded,
               title: l10n.activityLoadFailed,
