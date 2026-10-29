@@ -14,6 +14,7 @@ import '../../presentation/health_widgets.dart';
 import '../../services/care/data/care_models.dart';
 import '../../services/care/state/care_logic.dart';
 import '../../services/care/state/care_providers.dart';
+import '../../widgets/app_toast.dart';
 
 /// Opens the walk (or play) sheet: start one now, or log one that
 /// happened. [entry] is the planned walk to start on.
@@ -50,9 +51,13 @@ Future<void> finishWalk(BuildContext context, WidgetRef ref, Pet pet) async {
           minutes: minutes,
         );
     await ref.read(runningWalkProvider(pet.id).notifier).clear();
-    messenger
-      ?..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(l10n.savedMinutes('$minutes'))));
+    if (messenger != null) {
+      showAppToastOn(
+        messenger,
+        l10n.savedMinutes('$minutes'),
+        kind: AppToastKind.success,
+      );
+    }
   } catch (error) {
     messenger
       ?..hideCurrentSnackBar()

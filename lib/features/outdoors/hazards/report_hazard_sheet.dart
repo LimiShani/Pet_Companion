@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/l10n.dart';
-import '../../../presentation/health_widgets.dart' show HealthSheetBody, SheetTitle;
+import '../../../presentation/health_widgets.dart'
+    show HealthSheetBody, SheetTitle;
 import '../../../services/findvet/regions/regions.dart' show Locality;
 import '../../../services/outdoors/data/hazard_models.dart';
 import '../../../services/outdoors/data/park_area.dart';
@@ -15,6 +16,7 @@ import '../../../widgets/primary_button.dart';
 import '../outdoors_words.dart';
 import '../parks/park_picker.dart';
 import 'hazard_line.dart';
+import '../../../widgets/app_toast.dart';
 
 /// "Report a hazard": what (five kinds), where (a saved park, another park,
 /// or somewhere else in Outside's city), a short note. [park] chosen
@@ -111,7 +113,11 @@ class _ReportHazardSheetState extends ConsumerState<ReportHazardSheet> {
               note: note,
             ),
           );
-      messenger.showSnackBar(SnackBar(content: Text(l10n.hazardReported)));
+      showAppToastOn(
+        messenger,
+        l10n.hazardReported,
+        kind: AppToastKind.success,
+      );
       navigator.pop();
     } catch (e) {
       messenger.showSnackBar(

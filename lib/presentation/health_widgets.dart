@@ -11,6 +11,7 @@ import '../widgets/directional_icon.dart';
 import '../widgets/empty_state.dart';
 import 'health_format.dart';
 import '../services/pet_records/state/health_keeper.dart';
+import '../widgets/app_toast.dart';
 
 /// Minimum size of anything tappable in Health.
 const kHealthTapTarget = 48.0;
@@ -651,18 +652,7 @@ void showHealthSnack(
   String? actionLabel,
   VoidCallback? onAction,
 }) {
-  final messenger = ScaffoldMessenger.maybeOf(context);
-  if (messenger == null) return;
-  messenger
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(
-        content: Text(message),
-        action: actionLabel == null || onAction == null
-            ? null
-            : SnackBarAction(label: actionLabel, onPressed: onAction),
-      ),
-    );
+  showAppToast(context, message, actionLabel: actionLabel, onAction: onAction);
 }
 
 /// The loading state of a section.

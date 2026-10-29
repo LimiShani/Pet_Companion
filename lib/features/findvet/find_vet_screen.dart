@@ -28,6 +28,7 @@ import '../../services/findvet/regions/regions.dart';
 import '../../services/findvet/state/find_vet_providers.dart';
 import 'widgets/area_picker.dart';
 import 'widgets/vet_result_card.dart';
+import '../../widgets/app_toast.dart';
 
 /// Opens Find a vet over the whole app (also from the sign-in screen: it
 /// needs no account). With [mode], it opens straight on that path; the
@@ -440,9 +441,7 @@ class _ResultsState extends ConsumerState<_Results> {
       ),
     });
     if (saved != null && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.savedVet)));
+      showAppToast(context, l10n.savedVet, kind: AppToastKind.success);
     }
   }
 
@@ -755,10 +754,7 @@ class _CallFirstBanner extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    l10n.callFirstTitle,
-                    style: AppText.rowTitle,
-                  ),
+                  Text(l10n.callFirstTitle, style: AppText.rowTitle),
                   Text(l10n.callFirstBody, style: AppText.body),
                 ],
               ),
@@ -821,10 +817,7 @@ class _SectionTitle extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Semantics(
-            header: true,
-            child: Text(title, style: AppText.rowTitle),
-          ),
+          Semantics(header: true, child: Text(title, style: AppText.rowTitle)),
           if (note != null)
             Text(
               note!,

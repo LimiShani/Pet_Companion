@@ -290,10 +290,23 @@ abstract final class AppTheme {
         checkmarkColor: AppColors.ink,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       ),
+      // Toasts: a white rounded card with ink text, as the toast helper
+      // (`showAppToast`) and every plain `SnackBar` draw it.
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.ink,
-        contentTextStyle: AppText.body.copyWith(color: AppColors.white),
+        backgroundColor: AppColors.white,
+        contentTextStyle: AppText.body.copyWith(
+          color: AppColors.ink,
+          fontWeight: FontWeight.w700,
+        ),
+        actionTextColor: AppColors.coralDark,
+        disabledActionTextColor: AppColors.brown,
+        closeIconColor: AppColors.brown,
+        elevation: 4,
+        insetPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.screen,
+          vertical: 12,
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.fieldRadius),
         ),

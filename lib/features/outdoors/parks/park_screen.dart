@@ -20,6 +20,7 @@ import '../outdoors_words.dart';
 import '../widgets/park_widgets.dart';
 import 'update_details_sheet.dart';
 import '../../../widgets/app_tag.dart';
+import '../../../widgets/app_toast.dart';
 
 /// The slots another feature (meetups) fills on the park page. Each gets
 /// the values `parkId`, `parkName` (with the city) and `parkTags` (the
@@ -149,9 +150,7 @@ class _ParkPage extends ConsumerWidget {
       ref.invalidate(parkProvider(park.id));
       ref.invalidate(parkReviewQueueProvider);
       await ref.read(parksControllerProvider.notifier).refresh();
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.reviewDone)));
+      showAppToastOn(messenger, l10n.reviewDone, kind: AppToastKind.success);
       if (status == ParkStatus.removed) navigator.maybePop();
     } catch (_) {
       messenger
@@ -173,7 +172,11 @@ class _ParkPage extends ConsumerWidget {
           const SizedBox(height: 14),
           for (final (app, key, label) in [
             (NavigationApp.waze, ParkScreen.wazeKey, l10n.waze),
-            (NavigationApp.googleMaps, ParkScreen.googleMapsKey, l10n.googleMaps),
+            (
+              NavigationApp.googleMaps,
+              ParkScreen.googleMapsKey,
+              l10n.googleMaps,
+            ),
           ])
             Padding(
               padding: const EdgeInsets.only(bottom: 10),

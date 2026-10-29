@@ -10,6 +10,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/app_tag.dart';
 import '../../widgets/empty_state.dart';
 import 'ai_access_words.dart';
+import '../../widgets/app_toast.dart';
 
 /// One assistant's page (`/connected-ai/<id>`): the switches of what it
 /// may do, what it did (with Undo for a day), and Disconnect.
@@ -40,9 +41,9 @@ class _ConnectionScreenState extends ConsumerState<ConnectionScreen> {
     try {
       await action();
       if (done != null) {
-        messenger
-          ?..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(done)));
+        if (messenger != null) {
+          showAppToastOn(messenger, done, kind: AppToastKind.success);
+        }
       }
     } catch (e) {
       messenger

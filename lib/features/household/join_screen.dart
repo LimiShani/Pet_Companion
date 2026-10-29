@@ -12,6 +12,7 @@ import '../../widgets/petloop_icon.dart';
 import '../../widgets/primary_button.dart';
 import 'household_routes.dart';
 import 'household_words.dart';
+import '../../widgets/app_toast.dart';
 import 'invite_sheet.dart' show InviteAllows;
 
 /// The join page (`/join`, `/join/<code>`): the invitation code, then the
@@ -104,9 +105,9 @@ class _JoinState extends ConsumerState<JoinHouseholdScreen> {
     final navigator = Navigator.of(context);
     try {
       await ref.read(householdsProvider.notifier).accept(preview.code);
-      messenger
-        ?..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.joinedSnack)));
+      if (messenger != null) {
+        showAppToastOn(messenger, l10n.joinedSnack, kind: AppToastKind.success);
+      }
       if (!mounted) return;
       // Back to the Household page this was opened from (it shows the new
       // household at once); a join page that came first opens it instead.
