@@ -38,6 +38,18 @@ abstract final class AppMotion {
       MediaQuery.disableAnimationsOf(context);
 
   /// [duration], or no time at all under reduced motion.
+  ///
+  /// Not for an `AnimatedSize`, which cannot take a zero duration: leave
+  /// it out under [reduced] instead, as `MoreDetails` does.
   static Duration of(BuildContext context, Duration duration) =>
       reduced(context) ? Duration.zero : duration;
+
+  /// How a bottom sheet rises (240 ms) and drops (180 ms): pass it as a
+  /// `showModalBottomSheet`'s `sheetAnimationStyle`.
+  static AnimationStyle sheetStyle(BuildContext context) => reduced(context)
+      ? AnimationStyle.noAnimation
+      : const AnimationStyle(
+          duration: Duration(milliseconds: 240),
+          reverseDuration: short,
+        );
 }
