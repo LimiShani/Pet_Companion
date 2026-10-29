@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/l10n.dart';
 import '../theme/app_theme.dart';
 import '../services/care/state/care_providers.dart';
+import '../widgets/card_skeleton.dart';
 
 class HomeCardState extends ConsumerWidget {
   const HomeCardState({super.key, required this.value, required this.petId});
@@ -22,7 +23,8 @@ class HomeCardState extends ConsumerWidget {
       );
     }
     // A quiet blank of the body's height: the data is usually there in a
-    // moment, and a spinner on every card would only flicker.
-    return const SizedBox(height: 56);
+    // moment, and anything moving on every card would only flicker. Only a
+    // load that takes longer shows the skeleton.
+    return const CardSkeleton(height: 56);
   }
 }
