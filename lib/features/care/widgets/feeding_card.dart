@@ -9,6 +9,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_theme.dart';
 import '../care.dart';
 import '../../../presentation/dashboard_card.dart';
+import '../../../widgets/app_progress_bar.dart';
 
 /// Today's calories toward the goal and the next feeding: status only (the
 /// meals are ticked in Home's Today list). A pet with nothing set up yet
@@ -83,11 +84,7 @@ class FeedingCard extends ConsumerWidget {
                     value: goal == null
                         ? null
                         : l10n.homeCaloriesOfGoal(day.calories, goal),
-                    child: LinearProgressIndicator(
-                      value: day.progress ?? 0,
-                      minHeight: 8,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
+                    child: AppProgressBar(value: day.progress ?? 0),
                   ),
                 ] else
                   Text(
