@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../platform/feature_module.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../access/access_provider.dart';
@@ -5,11 +7,16 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
 import 'petloop_icon.dart';
 
 /// Bottom navigation: Home, Health, Community, Outside, Store. On a right-to-left
 /// screen the row mirrors by itself, so Home sits on the right.
+///
+/// One pill sits behind the selected tab's icon and glides to the tapped
+/// tab ([AppMotion.base]), taking that tab's area colour on the way; the
+/// icon gives a small nudge as the pill arrives.
 class AppBottomNav extends ConsumerWidget {
   const AppBottomNav({
     super.key,
@@ -77,6 +84,14 @@ class AppBottomNav extends ConsumerWidget {
     final labels = registered == null
         ? [l10n.navHome, l10n.navHealth, l10n.navCommunity, l10n.navStore]
         : [l10n.navHome, for (final tab in registered) tab.label(context)];
+    // Where the selected tab sits among the tabs that are shown: -1 is the
+    // first slot, +1 the last, whatever the direction.
+    final shownCount = visible.where((v) => v).length;
+    final shownIndex =
+        visible.take(currentIndex + 1).where((v) => v).length - 1;
+    final pillX = shownCount > 1
+        ? -1 + 2 * math.max(shownIndex, 0) / (shownCount - 1)
+        : 0.0;
 
     return Container(
       decoration: const BoxDecoration(
@@ -98,19 +113,52 @@ class AppBottomNav extends ConsumerWidget {
           // Five tabs share the row: a narrower edge leaves each label
           // the room "Community" needs on a 320 px phone.
           padding: const EdgeInsets.fromLTRB(6, 10, 6, 10),
-          child: Row(
+          child: Stack(
             children: [
-              for (var i = 0; i < items.length; i++)
-                if (visible[i])
-                  Expanded(
-                    child: _NavItem(
-                      label: labels[i],
-                      icon: items[i],
-                      area: areas[i],
-                      selected: i == currentIndex,
-                      onTap: () => onSelect(i),
+              // The one pill, behind the row: it glides between the
+              // visible tabs' icon slots.
+              Positioned(
+                top: _NavItem.topPadding,
+                left: 0,
+                right: 0,
+                height: _NavItem.pillHeight,
+                child: AnimatedAlign(
+                  alignment: AlignmentDirectional(pillX, 0),
+                  duration: AppMotion.of(context, AppMotion.base),
+                  curve: AppMotion.curve,
+                  child: FractionallySizedBox(
+                    widthFactor: 1 / math.max(shownCount, 1),
+                    child: Center(
+                      child: AnimatedContainer(
+                        key: AppBottomNav.selectedPillKey,
+                        duration: AppMotion.of(context, AppMotion.base),
+                        curve: AppMotion.curve,
+                        width: _NavItem.pillWidth,
+                        height: _NavItem.pillHeight,
+                        decoration: ShapeDecoration(
+                          color: areas[currentIndex].disc,
+                          shape: const StadiumBorder(),
+                        ),
+                      ),
                     ),
                   ),
+                ),
+              ),
+              Row(
+                children: [
+                  for (var i = 0; i < items.length; i++)
+                    if (visible[i])
+                      Expanded(
+                        child: _NavItem(
+                          label: labels[i],
+                          icon: items[i],
+                          area: areas[i],
+                          selected: i == currentIndex,
+                          onTap: () => onSelect(i),
+                        ),
+                      ),
+                ],
+              ),
             ],
           ),
         ),
@@ -134,6 +182,12 @@ class _NavItem extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  /// The icon slot the pill glides between; the row's pill is drawn at
+  /// [topPadding] from the top of each item.
+  static const pillWidth = 52.0;
+  static const pillHeight = 30.0;
+  static const topPadding = 4.0;
+
   @override
   Widget build(BuildContext context) {
     return Semantics(
@@ -147,25 +201,26 @@ class _NavItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
+            padding: const EdgeInsets.symmetric(vertical: topPadding),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // The selected tab's icon on a pill of its area's colour.
-                AnimatedContainer(
-                  key: selected ? AppBottomNav.selectedPillKey : null,
-                  duration: const Duration(milliseconds: 180),
-                  width: 52,
-                  height: 30,
-                  decoration: ShapeDecoration(
-                    color: selected ? area.disc : Colors.transparent,
-                    shape: const StadiumBorder(),
-                  ),
-                  alignment: Alignment.center,
-                  child: PetLoopIcon(
-                    icon,
-                    size: 22,
-                    color: selected ? AppColors.ink : area.deep,
+                // The icon's slot; the pill behind it belongs to the row.
+                SizedBox(
+                  width: pillWidth,
+                  height: pillHeight,
+                  child: Center(
+                    child: _Nudge(
+                      // A new key when the tab becomes selected, so the
+                      // nudge plays once on arrival and not on rebuilds.
+                      key: ValueKey(selected),
+                      play: selected,
+                      child: PetLoopIcon(
+                        icon,
+                        size: 22,
+                        color: selected ? AppColors.ink : area.deep,
+                      ),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -191,6 +246,29 @@ class _NavItem extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Scales its child up to 108% and back once, when [play] is true.
+class _Nudge extends StatelessWidget {
+  const _Nudge({super.key, required this.play, required this.child});
+
+  final bool play;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!play) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: AppMotion.of(context, AppMotion.base),
+      curve: Curves.easeOut,
+      child: child,
+      builder: (context, t, child) => Transform.scale(
+        scale: 1 + 0.08 * math.sin(math.pi * t),
+        child: child,
       ),
     );
   }
