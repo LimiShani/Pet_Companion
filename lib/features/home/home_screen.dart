@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../state/pets_provider.dart';
 import '../../theme/app_theme.dart';
 import 'widgets/home_header.dart';
-import 'widgets/pet_hero.dart';
+import 'widgets/pet_hero_switcher.dart';
 
 /// The dashboard: a pinned top bar with the Emergency pill, then the pet
 /// selector, the profile hero and the feeding / activity / health cards,
@@ -61,7 +61,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 HomePetRow(topInset: barHeight),
                 if (pet.id.isNotEmpty &&
                     ref.watch(capabilityProvider('pets.view')))
-                  PetHero(pet: pet),
+                  PetHeroSwitcher(pet: pet),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
                     AppSpacing.screen,

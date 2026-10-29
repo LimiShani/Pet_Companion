@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../models/pet.dart';
 import '../state/pets_provider.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
 import 'app_icon.dart';
 
@@ -98,31 +99,48 @@ class _PetPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fg = selected ? AppColors.ink : AppColors.white;
+    final duration = AppMotion.of(context, AppMotion.short);
     return Semantics(
       button: true,
       selected: selected,
-      child: Material(
-        color: selected ? AppColors.yellow : AppColors.onCoralPill,
-        shape: StadiumBorder(
-          side: BorderSide(
-            color: selected ? AppColors.yellow : AppColors.onCoralOutline,
-            width: 2,
+      // The pill's colours glide to the selected look rather than flip.
+      child: AnimatedContainer(
+        duration: duration,
+        curve: AppMotion.curve,
+        decoration: ShapeDecoration(
+          color: selected ? AppColors.yellow : AppColors.onCoralPill,
+          shape: StadiumBorder(
+            side: BorderSide(
+              color: selected ? AppColors.yellow : AppColors.onCoralOutline,
+              width: 2,
+            ),
           ),
         ),
-        child: InkWell(
-          customBorder: const StadiumBorder(),
-          onTap: onTap,
-          onLongPress: onLongPress,
-          child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(8, 8, 16, 8),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // The pet's photo or icon (decorative here: the name follows).
-                ExcludeSemantics(child: PetAvatar(pet: pet, size: 22)),
-                const SizedBox(width: 8),
-                Text(pet.name, style: AppText.cardTitle.copyWith(color: fg)),
-              ],
+        child: Material(
+          type: MaterialType.transparency,
+          shape: const StadiumBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            customBorder: const StadiumBorder(),
+            onTap: onTap,
+            onLongPress: onLongPress,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(8, 8, 16, 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // The pet's photo or icon (decorative here: the name
+                  // follows).
+                  ExcludeSemantics(child: PetAvatar(pet: pet, size: 22)),
+                  const SizedBox(width: 8),
+                  AnimatedDefaultTextStyle(
+                    duration: duration,
+                    curve: AppMotion.curve,
+                    style: AppText.cardTitle.copyWith(color: fg),
+                    child: Text(pet.name),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
