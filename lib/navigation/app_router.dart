@@ -14,6 +14,7 @@ import '../features/home/home_screen.dart';
 import '../features/settings/settings_routes.dart';
 import '../state/pets_provider.dart';
 import '../widgets/app_bottom_nav.dart';
+import '../widgets/swipe_switcher.dart';
 
 abstract final class AppRoutes {
   static const resetPassword = '/reset-password';
@@ -35,6 +36,11 @@ abstract final class AppRoutes {
 final routerProvider = Provider<GoRouter>((ref) {
   final modules = ref.watch(featureModulesProvider);
   final tabs = modules.where((m) => m.tab != null).map((m) => m.tab!).toList();
+  // One per branch (Home first): the shell asks a branch's navigator
+  // whether a page is open inside the tab before a swipe changes tabs.
+  final branchKeys = [
+    for (var i = 0; i <= tabs.length; i++) GlobalKey<NavigatorState>(),
+  ];
   final refresh = _RouterRefresh();
   ref.listen(authControllerProvider, (_, _) => refresh.ping());
   // The first-pet gate: loading, failed, no pet yet, or ready for the tabs.
@@ -70,9 +76,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const SignUpScreen(),
       ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => _AppShell(shell: shell, tabs: tabs),
+        builder: (context, state, shell) =>
+            _AppShell(shell: shell, tabs: tabs, branchKeys: branchKeys),
         branches: [
           StatefulShellBranch(
+            navigatorKey: branchKeys[0],
             routes: [
               GoRoute(
                 path: AppRoutes.home,
@@ -80,7 +88,11 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
-          for (final tab in tabs) StatefulShellBranch(routes: tab.routes),
+          for (final (i, tab) in tabs.indexed)
+            StatefulShellBranch(
+              navigatorKey: branchKeys[i + 1],
+              routes: tab.routes,
+            ),
         ],
       ),
       // The first-pet welcome, the add-a-pet flow, the pet profile and "My
@@ -165,18 +177,26 @@ class _RouterRefresh extends ChangeNotifier {
 }
 
 /// Scaffold shared by the four tabs: keeps each tab's state and hosts the
-/// bottom navigation bar.
-class _AppShell extends StatefulWidget {
-  const _AppShell({required this.shell, required this.tabs});
+/// bottom navigation bar. On a tab's root page a sideways swipe goes to
+/// the neighbouring tab on that side of the bar ([SwipeSwitcher]).
+class _AppShell extends ConsumerStatefulWidget {
+  const _AppShell({
+    required this.shell,
+    required this.tabs,
+    required this.branchKeys,
+  });
   final List<FeatureTab> tabs;
 
   final StatefulNavigationShell shell;
+
+  /// The navigator of each branch, Home first.
+  final List<GlobalKey<NavigatorState>> branchKeys;
 
   /// The index of the Home branch.
   static const _homeTab = 0;
 
   @override
-  State<_AppShell> createState() => _AppShellState();
+  ConsumerState<_AppShell> createState() => _AppShellState();
 }
 
 /// The phone's back button: a page open inside a tab closes first (its own
@@ -190,8 +210,37 @@ class _AppShell extends StatefulWidget {
 /// root, report "cannot pop": the system then closed the app from the root
 /// of every tab. Away from Home this shell turns their reports into "can
 /// pop", and says so itself whenever the tab changes.
-class _AppShellState extends State<_AppShell> {
+class _AppShellState extends ConsumerState<_AppShell> {
   bool get _onHome => widget.shell.currentIndex == _AppShell._homeTab;
+
+  /// A page is open inside the current tab (its own navigator can pop),
+  /// so a swipe there is the page's, not the bar's.
+  bool get _insideTab =>
+      widget.branchKeys[widget.shell.currentIndex].currentState?.canPop() ??
+      false;
+
+  /// The visible tab [steps] away from the current one (the bar hides a
+  /// tab the account may not use), or null at the end of the bar.
+  int? _neighbour(int steps) {
+    final visible = [
+      true,
+      for (final tab in widget.tabs)
+        ref.watch(capabilityProvider(tab.capability)),
+    ];
+    var index = widget.shell.currentIndex;
+    while (true) {
+      index += steps;
+      if (index < 0 || index >= visible.length) return null;
+      if (visible[index]) return index;
+    }
+  }
+
+  VoidCallback? _swipeTo(int? index) => index == null
+      ? null
+      : () {
+          if (_insideTab) return;
+          widget.shell.goBranch(index);
+        };
 
   @override
   void initState() {
@@ -233,7 +282,11 @@ class _AppShellState extends State<_AppShell> {
           if (!didPop) shell.goBranch(_AppShell._homeTab);
         },
         child: Scaffold(
-          body: shell,
+          body: SwipeSwitcher(
+            onPrevious: _swipeTo(_neighbour(-1)),
+            onNext: _swipeTo(_neighbour(1)),
+            child: shell,
+          ),
           bottomNavigationBar: AppBottomNav(
             tabs: widget.tabs,
             currentIndex: shell.currentIndex,

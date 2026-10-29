@@ -216,6 +216,9 @@ void main() {
       await tester.scrollUntilVisible(find.text(guideDisclaimer), 300);
       final contact = find.text(contactProfessionalLabel);
       await tester.scrollUntilVisible(contact, 200);
+      // The tab's swipe detector competes for the drag: the last movement
+      // lands on the next frame.
+      await tester.pumpAndSettle();
       await tester.tap(contact);
       await settleHealth(tester);
       expect(find.text('Mitzi · Emergency'), findsOneWidget);
