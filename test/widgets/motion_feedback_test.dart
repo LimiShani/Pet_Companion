@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/community/feed/post_card.dart';
 import 'package:pet_companion/features/home/widgets/pet_hero.dart';
+import 'package:pet_companion/features/home/widgets/pet_hero_switcher.dart';
 import 'package:pet_companion/features/today/today_card.dart';
 import 'package:pet_companion/presentation/more_details.dart';
 import 'package:pet_companion/theme/app_colors.dart';
@@ -222,7 +223,7 @@ void main() {
       return (box.decoration! as ShapeDecoration).color!;
     }
 
-    testWidgets('the hero crossfades to the tapped pet; the pill glides', (
+    testWidgets('the hero fades to the tapped pet; the pill glides', (
       tester,
     ) async {
       await pumpApp(tester);
@@ -233,9 +234,18 @@ void main() {
 
       await tester.tap(pill('Soya'));
       await tester.pump();
-      await tester.pump(AppMotion.short ~/ 2);
-      // Both heroes are up while one fades into the other.
+      await tester.pump(PetHeroSwitcher.duration ~/ 2);
+      // Both heroes are up: the new one fading in over the old, which
+      // stays solid (no Opacity of its own) until it is covered.
       expect(find.byType(PetHero), findsNWidgets(2));
+      final fades = find.ancestor(
+        of: find.byType(PetHero),
+        matching: find.byType(Opacity),
+      );
+      expect(fades, findsOneWidget);
+      final fade = tester.widget<Opacity>(fades).opacity;
+      expect(fade, greaterThan(0));
+      expect(fade, lessThan(1));
       await tester.pumpAndSettle();
       expect(find.byType(PetHero), findsOneWidget);
       expect(tester.widget<PetHero>(find.byType(PetHero)).pet.name, 'Soya');
