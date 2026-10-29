@@ -74,8 +74,10 @@ void main() {
       expect(tester.getTopLeft(row(order[i - 1])).dy, lessThan(tester.getTopLeft(row(order[i])).dy), reason: order[i]);
     }
     // A done row is faded; every row is a comfortable tap target.
-    expect(find.ancestor(of: row('kelly:p-breakfast'), matching: find.byType(Opacity)), findsNothing);
-    expect(find.descendant(of: row('kelly:p-breakfast'), matching: find.byType(Opacity)), findsOneWidget);
+    double rowOpacity(String id) =>
+        tester.widget<AnimatedOpacity>(find.descendant(of: row(id), matching: find.byType(AnimatedOpacity))).opacity;
+    expect(rowOpacity('kelly:p-breakfast'), TodayRow.doneOpacity);
+    expect(rowOpacity('kelly:p-walk'), 1);
     for (final id in order) {
       expect(tester.getSize(row(id)).height, greaterThanOrEqualTo(48), reason: id);
     }

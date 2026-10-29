@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -20,9 +21,11 @@ import '../../services/today/today_providers.dart';
 import '../../state/pets_provider.dart';
 import '../../theme/app_area.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_motion.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/area_disc.dart';
+import '../../widgets/pop_scale.dart';
 
 /// Home's "Today" card, right under the hero: the day of every pet in one
 /// list (meals, walks, routines, doses; the basket products running low,
@@ -199,7 +202,11 @@ class _TodayListState extends State<_TodayList> {
 }
 
 class _FoldRow extends StatelessWidget {
-  const _FoldRow({required this.count, required this.open, required this.onTap});
+  const _FoldRow({
+    required this.count,
+    required this.open,
+    required this.onTap,
+  });
 
   final int count;
   final bool open;
@@ -277,7 +284,8 @@ class _EmptyDay extends ConsumerWidget {
               child: CarePillButton(
                 key: TodayCard.setUpKey,
                 label: l10n.setUpFeeding,
-                onPressed: () => openFeature<Object>(context, 'feeding', pet.id),
+                onPressed: () =>
+                    openFeature<Object>(context, 'feeding', pet.id),
               ),
             ),
           ],
@@ -320,6 +328,9 @@ class TodayRow extends ConsumerStatefulWidget {
 
 class _TodayRowState extends ConsumerState<TodayRow> {
   bool _busy = false;
+
+  /// A tick that is being written: the circle is already filled.
+  bool _ticking = false;
 
   TodayItem get _item => widget.item;
 
@@ -389,7 +400,14 @@ class _TodayRowState extends ConsumerState<TodayRow> {
       await _open();
       return;
     }
-    setState(() => _busy = true);
+    // The tick fills (and pops) at once, before the log is written: the
+    // row's own `isDone` follows once the list has been worked out again,
+    // and the ring comes back on its own if the write fails.
+    setState(() {
+      _busy = true;
+      _ticking = !item.isDone;
+    });
+    if (!item.isDone) HapticFeedback.lightImpact();
     final messenger = ScaffoldMessenger.maybeOf(context);
     String errorText(Object error) => healthErrorOf(context, error);
     try {
@@ -404,7 +422,12 @@ class _TodayRowState extends ConsumerState<TodayRow> {
         ?..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(errorText(error))));
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _ticking = false;
+        });
+      }
     }
   }
 
@@ -519,7 +542,7 @@ class _TodayRowState extends ConsumerState<TodayRow> {
           child: SizedBox(
             width: 44,
             height: 48,
-            child: Center(child: _TickCircle(done: done)),
+            child: Center(child: _TickCircle(done: done || _ticking)),
           ),
         ),
       );
@@ -578,29 +601,55 @@ class _TodayRowState extends ConsumerState<TodayRow> {
         ),
       ),
     );
-    return done ? Opacity(opacity: TodayRow.doneOpacity, child: row) : row;
+    // A done row fades to its resting opacity rather than snapping.
+    return AnimatedOpacity(
+      opacity: done ? TodayRow.doneOpacity : 1,
+      duration: AppMotion.of(context, AppMotion.settle),
+      curve: AppMotion.curve,
+      child: row,
+    );
   }
 }
 
 /// The tick: an empty 26 px ring in coral dark, or a filled circle with a
-/// white check once done.
+/// white check once done. Filling in, it pops a little (1 → 1.18 → 1);
+/// emptying, the fill just drains.
 class _TickCircle extends StatelessWidget {
   const _TickCircle({required this.done});
 
   final bool done;
 
+  /// The pop's size at its top.
+  static const popPeak = 1.18;
+
   @override
-  Widget build(BuildContext context) => Container(
-    width: 26,
-    height: 26,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      color: done ? AppColors.coralDark : null,
-      border: Border.all(color: AppColors.coralDark, width: 2),
+  Widget build(BuildContext context) => PopScale(
+    on: done,
+    peak: popPeak,
+    duration: AppMotion.emphasis,
+    child: AnimatedContainer(
+      duration: AppMotion.of(context, AppMotion.quick),
+      curve: AppMotion.curve,
+      width: 26,
+      height: 26,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: done
+            ? AppColors.coralDark
+            : AppColors.coralDark.withValues(alpha: 0),
+        border: Border.all(color: AppColors.coralDark, width: 2),
+      ),
+      alignment: Alignment.center,
+      child: AnimatedScale(
+        scale: done ? 1 : 0,
+        duration: AppMotion.of(context, AppMotion.quick),
+        curve: AppMotion.curve,
+        child: const AppIcon(
+          Icons.check_rounded,
+          size: 18,
+          color: AppColors.white,
+        ),
+      ),
     ),
-    alignment: Alignment.center,
-    child: done
-        ? const AppIcon(Icons.check_rounded, size: 18, color: AppColors.white)
-        : null,
   );
 }
