@@ -7,6 +7,7 @@ import '../../../widgets/app_icon.dart';
 import '../../../widgets/coral_header.dart';
 import '../../../services/store/state/store_providers.dart';
 import 'store_messages.dart';
+import '../../../widgets/pop_scale.dart';
 
 /// The heart that saves a deal for the signed-in user, or unsaves it.
 class SaveDealButton extends ConsumerWidget {
@@ -49,13 +50,18 @@ class SaveDealButton extends ConsumerWidget {
     }
 
     if (inHeader) {
-      return CoralHeaderAction(icon: icon, tooltip: tooltip, onPressed: toggle);
+      return CoralHeaderAction(
+        icon: icon,
+        tooltip: tooltip,
+        onPressed: toggle,
+        child: PopScale(on: saved, child: AppIcon(icon, size: 24)),
+      );
     }
 
     return IconButton(
       onPressed: toggle,
       tooltip: tooltip,
-      icon: AppIcon(icon, size: 22),
+      icon: PopScale(on: saved, child: AppIcon(icon, size: 22)),
       padding: EdgeInsets.zero,
       constraints: const BoxConstraints.tightFor(width: 44, height: 44),
       style: IconButton.styleFrom(

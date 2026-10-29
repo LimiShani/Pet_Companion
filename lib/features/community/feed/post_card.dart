@@ -19,6 +19,7 @@ import 'post_composer_screen.dart';
 import '../safety/safety_flows.dart';
 import 'post_actions.dart';
 import '../../../widgets/app_tag.dart';
+import '../../../widgets/pop_scale.dart';
 
 enum _PostAction { edit, delete, share, report, block }
 
@@ -233,6 +234,7 @@ class PostCard extends ConsumerWidget {
                     color: post.likedByMe
                         ? AppColors.coralDark
                         : AppColors.brown,
+                    pop: post.likedByMe,
                     count: format.integer(post.likeCount),
                     countInWords: l10n.likeCount(post.likeCount),
                     onTap: canLike
@@ -326,6 +328,7 @@ class _CountButton extends StatelessWidget {
     required this.tooltip,
     required this.icon,
     required this.color,
+    this.pop = false,
     required this.count,
     required this.countInWords,
     required this.onTap,
@@ -334,6 +337,9 @@ class _CountButton extends StatelessWidget {
   final String tooltip;
   final IconData icon;
   final Color color;
+
+  /// The icon pops when this turns true (the heart filling).
+  final bool pop;
 
   /// The number as shown: "14".
   final String count;
@@ -356,7 +362,10 @@ class _CountButton extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                DirectionalCommunityIcon(icon, size: 22, color: color),
+                PopScale(
+                  on: pop,
+                  child: DirectionalCommunityIcon(icon, size: 22, color: color),
+                ),
                 const SizedBox(width: 6),
                 Text(
                   count,

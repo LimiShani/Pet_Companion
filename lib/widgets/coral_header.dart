@@ -106,18 +106,22 @@ class CoralHeaderAction extends StatelessWidget {
     required this.icon,
     required this.tooltip,
     required this.onPressed,
+    this.child,
   });
 
   final IconData icon;
   final String tooltip;
   final VoidCallback? onPressed;
 
+  /// Drawn in place of [icon] (an icon with motion around it).
+  final Widget? child;
+
   @override
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: onPressed,
       tooltip: tooltip,
-      icon: AppIcon(icon, size: 24),
+      icon: child ?? AppIcon(icon, size: 24),
       color: AppColors.white,
       padding: EdgeInsets.zero,
       constraints: const BoxConstraints.tightFor(width: 44, height: 44),
