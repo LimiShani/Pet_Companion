@@ -33,6 +33,7 @@ import 'chat_providers.dart';
 import 'private_chat_providers.dart';
 import 'private_chat_widgets.dart';
 import '../../../theme/app_motion.dart';
+import '../../../widgets/app_loader.dart';
 
 /// A chat room or a private chat: the live conversation and a message
 /// field.
@@ -870,7 +871,7 @@ class _Messages extends ConsumerWidget {
 
     if (value == null) {
       if (conversation.isLoading) {
-        return const Center(child: CircularProgressIndicator());
+        return const Center(child: AppLoader());
       }
       return SectionState(
         icon: Icons.cloud_off_rounded,

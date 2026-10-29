@@ -16,6 +16,7 @@ import '../widgets/author_avatar.dart';
 import '../widgets/auto_direction_text.dart';
 import 'safety_flows.dart';
 import 'safety_providers.dart';
+import '../../../widgets/app_loader.dart';
 
 /// Community safety: the rules, the members the user blocked (with a way
 /// to unblock them), and for moderators the way to the reports.
@@ -116,7 +117,7 @@ class CommunitySafetyScreen extends ConsumerWidget {
                   ),
                   _ => const Padding(
                     padding: EdgeInsets.symmetric(vertical: 24),
-                    child: Center(child: CircularProgressIndicator()),
+                    child: Center(child: AppLoader()),
                   ),
                 },
               ],
@@ -176,10 +177,7 @@ class _LinkCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      title,
-                      style: AppText.rowTitle,
-                    ),
+                    Text(title, style: AppText.rowTitle),
                     if (subtitle != null)
                       Text(
                         subtitle!,

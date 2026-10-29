@@ -14,6 +14,7 @@ import '../../../presentation/health_format.dart';
 import '../../../presentation/health_strings.dart';
 import '../../../services/pet_records/state/health_providers.dart';
 import '../../../presentation/health_widgets.dart';
+import '../../../widgets/app_loader.dart';
 
 enum _AttachmentSource { camera, gallery, pdf }
 
@@ -404,7 +405,7 @@ class _PhotoViewScreenState extends ConsumerState<PhotoViewScreen> {
                 }
                 final data = snapshot.data;
                 if (data == null) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const Center(child: AppLoader());
                 }
                 return ColoredBox(
                   color: AppColors.ink,

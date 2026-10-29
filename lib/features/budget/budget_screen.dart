@@ -19,6 +19,7 @@ import 'expense_form_screen.dart';
 import '../../services/budget/state/budget_logic.dart';
 import '../../services/budget/state/budget_providers.dart';
 import '../../presentation/budget_widgets.dart';
+import '../../widgets/app_loader.dart';
 
 /// Opens the budget page over the whole app.
 Future<void> openBudget(BuildContext context) => Navigator.of(
@@ -71,7 +72,7 @@ class BudgetScreen extends ConsumerWidget {
     } else {
       body = const Padding(
         padding: EdgeInsets.symmetric(vertical: 48),
-        child: Center(child: CircularProgressIndicator()),
+        child: Center(child: AppLoader()),
       );
     }
 

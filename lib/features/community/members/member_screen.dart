@@ -28,6 +28,7 @@ import '../widgets/auto_direction_text.dart';
 import '../widgets/section_state.dart';
 import 'members_providers.dart';
 import '../../../theme/app_motion.dart';
+import '../../../widgets/app_loader.dart';
 
 /// The slot another feature (meetups) fills on a member page, above their
 /// posts: their open walk and play ads. It gets `memberId`.
@@ -56,7 +57,7 @@ class MemberScreen extends ConsumerWidget {
     final Widget body;
     if (value == null) {
       body = profile.isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: AppLoader())
           : profile.hasError
           ? SectionState(
               icon: Icons.cloud_off_rounded,
@@ -231,7 +232,7 @@ class MemberScreen extends ConsumerWidget {
               ),
               _ => const Padding(
                 padding: EdgeInsets.symmetric(vertical: 16),
-                child: Center(child: CircularProgressIndicator()),
+                child: Center(child: AppLoader()),
               ),
             },
           ],

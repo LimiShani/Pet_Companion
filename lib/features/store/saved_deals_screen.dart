@@ -11,6 +11,7 @@ import '../../services/store/data/deal.dart';
 import '../../services/store/state/store_providers.dart';
 import '../../presentation/store_strings.dart';
 import 'widgets/deal_grid.dart';
+import '../../widgets/app_loader.dart';
 
 /// The deals the signed-in user saved with the heart. Never narrowed to
 /// one pet: what was saved for the cat stays in view while shopping for
@@ -42,7 +43,7 @@ class SavedDealsScreen extends ConsumerWidget {
 
     final Widget body;
     if (loading) {
-      body = const Center(child: CircularProgressIndicator());
+      body = const Center(child: AppLoader());
     } else if (failed) {
       body = EmptyState(
         icon: Icons.cloud_off_rounded,

@@ -22,6 +22,7 @@ import 'household_words.dart';
 import 'invite_sheet.dart';
 import 'member_sheet.dart';
 import 'widgets/member_avatar.dart';
+import '../../widgets/app_loader.dart';
 
 /// The Household page (`/household`), from the You page: the people of the
 /// account's household (the owner first, then the carers and the open
@@ -57,7 +58,7 @@ class HouseholdScreen extends ConsumerWidget {
               )
             : const Padding(
                 padding: EdgeInsets.only(top: 48),
-                child: Center(child: CircularProgressIndicator()),
+                child: Center(child: AppLoader()),
               ),
       );
     }

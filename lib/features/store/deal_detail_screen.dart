@@ -21,6 +21,7 @@ import 'widgets/deal_card.dart';
 import 'widgets/deal_image.dart';
 import 'widgets/save_deal_button.dart';
 import 'widgets/store_messages.dart';
+import '../../widgets/app_loader.dart';
 
 /// Everything about one deal, with the button that opens the seller's page.
 class DealDetailScreen extends ConsumerStatefulWidget {
@@ -113,7 +114,7 @@ class _DealDetailScreenState extends ConsumerState<DealDetailScreen> {
                     onDelete: () => _delete(deal),
                   )
                 : deals.isLoading
-                ? const Center(child: CircularProgressIndicator())
+                ? const Center(child: AppLoader())
                 : EmptyState(
                     icon: Icons.search_off_rounded,
                     title: l10n.dealGoneTitle,

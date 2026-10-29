@@ -16,6 +16,7 @@ import '../feed/post_actions.dart' show showCommunitySnack;
 import '../widgets/author_avatar.dart';
 import '../widgets/auto_direction_text.dart';
 import 'private_chat_providers.dart';
+import '../../../widgets/app_loader.dart';
 
 /// Opens the page that starts a private chat, over the whole app.
 Future<void> openNewChat(BuildContext context) {
@@ -194,7 +195,7 @@ class _NewChatScreenState extends ConsumerState<NewChatScreen> {
                 ),
               ),
             )
-          : const Center(child: CircularProgressIndicator());
+          : const Center(child: AppLoader());
     } else {
       body = ListView(
         padding: const EdgeInsets.fromLTRB(

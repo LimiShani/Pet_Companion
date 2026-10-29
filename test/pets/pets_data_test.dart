@@ -633,7 +633,7 @@ void main() {
       final harness = PetsHarness(
         pets: FakePetsRepository(latency: const Duration(seconds: 5), instant: false),
       );
-      await pumpPetsApp(tester, harness: harness);
+      await pumpPetsApp(tester, harness: harness, wait: const Duration(seconds: 1));
       expect(find.text('Feeding'), findsNothing);
       expect(find.text('Welcome back'), findsNothing);
       expect(find.text('Add my first pet'), findsNothing);

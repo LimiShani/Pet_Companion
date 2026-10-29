@@ -14,6 +14,7 @@ import '../../../widgets/coral_header.dart';
 import '../outdoors_words.dart';
 import '../widgets/park_widgets.dart';
 import 'park_area_picker.dart';
+import '../../../widgets/app_loader.dart';
 
 /// The park a form chose (meetups: "Where? A park from the list").
 class PickedPark {
@@ -123,7 +124,7 @@ class ParkPickerScreen extends ConsumerWidget {
                       else
                         const Padding(
                           padding: EdgeInsets.all(24),
-                          child: Center(child: CircularProgressIndicator()),
+                          child: Center(child: AppLoader()),
                         ),
                     ],
                   ],

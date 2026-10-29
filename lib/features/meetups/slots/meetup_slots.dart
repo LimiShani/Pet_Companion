@@ -17,6 +17,7 @@ import '../meetup_actions.dart';
 import '../meetups_state.dart';
 import '../meetups_words.dart';
 import '../../../widgets/app_tag.dart';
+import '../../../widgets/app_loader.dart';
 
 /// "Post a meetup here": beside Navigate on a park's page; the form opens
 /// with the park chosen.
@@ -111,7 +112,7 @@ class ParkMeetupsSection extends ConsumerWidget {
             const Center(
               child: Padding(
                 padding: EdgeInsets.all(8),
-                child: CircularProgressIndicator(),
+                child: AppLoader(),
               ),
             )
           else if (ads.isEmpty)

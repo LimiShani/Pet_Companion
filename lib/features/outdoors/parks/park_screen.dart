@@ -21,6 +21,7 @@ import '../widgets/park_widgets.dart';
 import 'update_details_sheet.dart';
 import '../../../widgets/app_tag.dart';
 import '../../../widgets/app_toast.dart';
+import '../../../widgets/app_loader.dart';
 
 /// The slots another feature (meetups) fills on the park page. Each gets
 /// the values `parkId`, `parkName` (with the city) and `parkTags` (the
@@ -80,7 +81,7 @@ class ParkScreen extends ConsumerWidget {
                 ),
                 Expanded(
                   child: fetched.isLoading
-                      ? const Center(child: CircularProgressIndicator())
+                      ? const Center(child: AppLoader())
                       : Center(
                           child: EmptyState(
                             icon: Icons.park_outlined,

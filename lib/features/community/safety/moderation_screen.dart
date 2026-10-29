@@ -18,6 +18,7 @@ import '../widgets/post_photo_view.dart';
 import '../widgets/section_state.dart';
 import 'safety_providers.dart';
 import '../../../widgets/app_tag.dart';
+import '../../../widgets/app_loader.dart';
 
 /// The moderators' review: what members reported, newest report first.
 /// Keep shows it again (and starts a fresh count); Remove deletes it.
@@ -39,7 +40,7 @@ class ModerationScreen extends ConsumerWidget {
     final Widget body;
     if (list == null) {
       body = queue.isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: AppLoader())
           : SectionState(
               icon: Icons.cloud_off_rounded,
               title: l10n.reviewLoadFailed,

@@ -11,6 +11,7 @@ import '../../widgets/app_tag.dart';
 import '../../widgets/empty_state.dart';
 import 'ai_access_words.dart';
 import '../../widgets/app_toast.dart';
+import '../../widgets/app_loader.dart';
 
 /// One assistant's page (`/connected-ai/<id>`): the switches of what it
 /// may do, what it did (with Undo for a day), and Disconnect.
@@ -108,7 +109,7 @@ class _ConnectionScreenState extends ConsumerState<ConnectionScreen> {
         child: state == null
             ? const Padding(
                 padding: EdgeInsets.only(top: 48),
-                child: Center(child: CircularProgressIndicator()),
+                child: Center(child: AppLoader()),
               )
             : EmptyState(
                 icon: Icons.auto_awesome_rounded,

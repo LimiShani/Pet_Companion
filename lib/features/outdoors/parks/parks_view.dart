@@ -20,6 +20,7 @@ import '../widgets/park_widgets.dart';
 import 'park_area_picker.dart';
 import 'park_screen.dart';
 import 'suggest_park_screen.dart';
+import '../../../widgets/app_loader.dart';
 
 /// Outside > Parks: where to look (until an area is chosen; then it is the
 /// chip in the tab's header), one row of filters (the radius, then what is
@@ -106,7 +107,7 @@ class ParksView extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(vertical: 32),
               child: Semantics(
                 label: l10n.searching,
-                child: const Center(child: CircularProgressIndicator()),
+                child: const Center(child: AppLoader()),
               ),
             ),
           ],
@@ -227,7 +228,10 @@ class _SectionTitle extends StatelessWidget {
       header: true,
       child: Padding(
         padding: const EdgeInsetsDirectional.only(start: 6, bottom: 8),
-        child: Text(text, style: AppText.label.copyWith(color: AppColors.brown)),
+        child: Text(
+          text,
+          style: AppText.label.copyWith(color: AppColors.brown),
+        ),
       ),
     );
   }

@@ -29,6 +29,7 @@ import '../../services/findvet/state/find_vet_providers.dart';
 import 'widgets/area_picker.dart';
 import 'widgets/vet_result_card.dart';
 import '../../widgets/app_toast.dart';
+import '../../widgets/app_loader.dart';
 
 /// Opens Find a vet over the whole app (also from the sign-in screen: it
 /// needs no account). With [mode], it opens straight on that path; the
@@ -503,7 +504,7 @@ class _ResultsState extends ConsumerState<_Results> {
           padding: const EdgeInsets.symmetric(vertical: 40),
           child: Column(
             children: [
-              const CircularProgressIndicator(),
+              const AppLoader(),
               const SizedBox(height: 12),
               Text(
                 l10n.searching,

@@ -15,6 +15,7 @@ import '../../../services/firstdays/state/first_days_logic.dart';
 import '../../../services/firstdays/state/first_days_providers.dart';
 import 'arrival_question.dart';
 import 'first_days_keeper.dart';
+import '../../../widgets/app_loader.dart';
 
 /// The first 30 days on the pet's profile: "Start the first 30 days" for a
 /// pet that never had them (it asks for the arrival day), otherwise the
@@ -134,7 +135,7 @@ class _Summary extends StatelessWidget {
         child: Center(
           child: Padding(
             padding: EdgeInsets.all(8),
-            child: CircularProgressIndicator(),
+            child: AppLoader(),
           ),
         ),
       );

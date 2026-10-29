@@ -16,6 +16,7 @@ import '../widgets/auto_direction_text.dart';
 import '../widgets/small_tag.dart';
 import '../widgets/section_state.dart';
 import 'guides_providers.dart';
+import '../../../widgets/app_loader.dart';
 
 /// Opens a guide's source in the browser. Returns whether it opened. Behind
 /// a provider so tests do not reach the platform.
@@ -59,7 +60,7 @@ class GuideReaderScreen extends ConsumerWidget {
           Expanded(
             child: guide == null
                 ? library.isLoading
-                      ? const Center(child: CircularProgressIndicator())
+                      ? const Center(child: AppLoader())
                       : SectionState(
                           icon: Icons.menu_book_rounded,
                           title: l10n.guideNotFoundTitle,

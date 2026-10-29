@@ -20,6 +20,7 @@ import '../../../widgets/empty_state.dart';
 import '../outdoors_words.dart';
 import 'hazard_line.dart';
 import 'report_hazard_sheet.dart';
+import '../../../widgets/app_loader.dart';
 
 /// The hazard list, over the Outside tab (its bottom bar stays).
 Future<void> openHazards(BuildContext context) => Navigator.of(
@@ -118,7 +119,7 @@ class HazardsScreen extends ConsumerWidget {
                 actionLabel: context.l10n.commonTryAgain,
                 onAction: () => ref.invalidate(areaHazardsProvider),
               ),
-              _ => const Center(child: CircularProgressIndicator()),
+              _ => const Center(child: AppLoader()),
             },
           ),
         ],

@@ -21,6 +21,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/area_disc.dart';
 import '../../../widgets/primary_button.dart';
+import '../../../widgets/app_loader.dart';
 
 /// Opens [pet]'s yearly plan: the owner ticks items, sees each first date
 /// and why, adds them to the Schedule, and may share the dates to their
@@ -153,7 +154,7 @@ class _YearlyPlanSheetState extends ConsumerState<YearlyPlanSheet> {
           title,
           const Padding(
             padding: EdgeInsets.all(32),
-            child: CircularProgressIndicator(),
+            child: AppLoader(),
           ),
         ],
       );

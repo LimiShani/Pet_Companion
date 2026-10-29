@@ -23,6 +23,7 @@ import 'private_chat_providers.dart';
 import 'private_chat_widgets.dart';
 import '../../../widgets/app_tag.dart';
 import '../../../theme/app_motion.dart';
+import '../../../widgets/app_loader.dart';
 
 /// A private chat's details: its name (admins rename a group), who is in
 /// it and their roles, adding people (admins), muting and leaving. An
@@ -44,7 +45,7 @@ class ChatDetailsScreen extends ConsumerWidget {
     final Widget body;
     if (chat == null) {
       body = chats.isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: AppLoader())
           : SectionState(
               icon: Icons.forum_outlined,
               title: l10n.chatGoneTitle,

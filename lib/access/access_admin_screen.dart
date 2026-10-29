@@ -11,6 +11,7 @@ import '../widgets/coral_segmented_control.dart';
 import 'access_provider.dart';
 import 'access_audit_view.dart';
 import 'feature_gate.dart';
+import '../widgets/app_loader.dart';
 
 void openAccessAdministration(BuildContext context) =>
     Navigator.of(context, rootNavigator: true).push(
@@ -408,11 +409,8 @@ class _AdministrationState extends ConsumerState<_Administration> {
             child: _data == null
                 ? Center(
                     child: _error == null
-                        ? const CircularProgressIndicator()
-                        : TextButton(
-                            onPressed: _load,
-                            child: Text(l10n.retry),
-                          ),
+                        ? const AppLoader()
+                        : TextButton(onPressed: _load, child: Text(l10n.retry)),
                   )
                 : switch (_section) {
                     _Section.users => _users(),

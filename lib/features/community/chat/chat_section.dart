@@ -26,6 +26,7 @@ import '../safety/safety_providers.dart';
 import 'chat_providers.dart';
 import 'private_chat_providers.dart';
 import 'private_chat_widgets.dart';
+import '../../../widgets/app_loader.dart';
 
 /// The Chat section of the Community tab: invitations and the member's
 /// private chats ("My chats"), then the topic rooms for the chosen animal
@@ -49,7 +50,7 @@ class ChatSection extends ConsumerWidget {
 
     if (list == null) {
       if (channels.isLoading) {
-        return const Center(child: CircularProgressIndicator());
+        return const Center(child: AppLoader());
       }
       return SectionState(
         icon: Icons.cloud_off_rounded,
@@ -443,7 +444,7 @@ class _PrivateChats extends ConsumerWidget {
           chats.isLoading
               ? const Padding(
                   padding: EdgeInsets.only(bottom: 12),
-                  child: Center(child: CircularProgressIndicator()),
+                  child: Center(child: AppLoader()),
                 )
               : Padding(
                   padding: const EdgeInsets.symmetric(

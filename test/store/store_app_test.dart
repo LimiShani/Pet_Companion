@@ -5,6 +5,7 @@ import 'package:pet_companion/features/store/deal_detail_screen.dart';
 import 'package:pet_companion/features/store/saved_deals_screen.dart';
 import 'package:pet_companion/features/store/share_deal_screen.dart';
 import 'package:pet_companion/features/store/widgets/deal_card.dart';
+import 'package:pet_companion/widgets/app_loader.dart';
 
 import '../helpers.dart';
 import 'store_test_helpers.dart';
@@ -22,10 +23,10 @@ void main() {
     await tester.tap(find.text('Store'));
     await tester.pump();
     expect(find.byKey(const Key('store-screen')), findsOneWidget);
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(AppLoader), findsOneWidget);
 
     await tester.pumpAndSettle();
-    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byType(AppLoader), findsNothing);
     expect(find.text('23 deals for dogs'), findsOneWidget);
     expect(find.text('Squeaky rope tug toy, 2 pack'), findsOneWidget);
     expect(find.byKey(const Key('add-fab')), findsOneWidget);

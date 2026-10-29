@@ -10,6 +10,7 @@ import '../../../widgets/coral_header.dart';
 import '../../../widgets/empty_state.dart';
 import '../board/meetup_card.dart';
 import '../meetups_state.dart';
+import '../../../widgets/app_loader.dart';
 
 /// One ad on its own page: from a push ("a new walk at your park", "your
 /// ad has ended"), a member page or a park page. Its author gets their
@@ -41,7 +42,7 @@ class MeetupScreen extends ConsumerWidget {
                 Expanded(
                   child: ad == null
                       ? fetched.isLoading
-                            ? const Center(child: CircularProgressIndicator())
+                            ? const Center(child: AppLoader())
                             : Center(
                                 child: EmptyState(
                                   icon: Icons.event_busy_rounded,

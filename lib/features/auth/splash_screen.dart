@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_colors.dart';
 import '../../widgets/brand.dart';
+import '../../widgets/app_loader.dart';
 
 /// Shown while the previous session is being restored.
 class SplashScreen extends StatelessWidget {
@@ -14,7 +15,7 @@ class SplashScreen extends StatelessWidget {
       body: Center(
         child: Semantics(
           label: 'PetLoop',
-          child: const PetLoopMark(size: 112, tone: BrandTone.white),
+          child: const AppLoader(size: 112, tone: BrandTone.white),
         ),
       ),
     );

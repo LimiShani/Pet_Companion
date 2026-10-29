@@ -18,6 +18,7 @@ import '../widgets/scope_menu_chip.dart';
 import '../widgets/section_state.dart';
 import '../widgets/small_tag.dart';
 import 'guides_providers.dart';
+import '../../../widgets/app_loader.dart';
 
 /// The Guides section of the Community tab: one row of filters (the animal
 /// menu, then the categories) and the list of guides. The search opens from
@@ -48,7 +49,7 @@ class _GuidesSectionState extends ConsumerState<GuidesSection> {
 
     if (data == null) {
       if (library.isLoading) {
-        return const Center(child: CircularProgressIndicator());
+        return const Center(child: AppLoader());
       }
       return SectionState(
         icon: Icons.cloud_off_rounded,
@@ -234,10 +235,7 @@ class _GuideCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Text(
-                            guide.title,
-                            style: AppText.rowTitle,
-                          ),
+                          Text(guide.title, style: AppText.rowTitle),
                           const SizedBox(height: 2),
                           Text(
                             guide.summary,

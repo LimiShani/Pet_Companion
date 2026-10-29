@@ -15,6 +15,7 @@ import '../../widgets/area_disc.dart';
 import '../../widgets/empty_state.dart';
 import 'ai_access_routes.dart';
 import 'ai_access_words.dart';
+import '../../widgets/app_loader.dart';
 
 /// The Connected AI page (`/connected-ai`), from the You page: the
 /// assistants the account let in, with what each may do, the ones it
@@ -47,7 +48,7 @@ class ConnectedAiScreen extends ConsumerWidget {
               )
             : const Padding(
                 padding: EdgeInsets.only(top: 48),
-                child: Center(child: CircularProgressIndicator()),
+                child: Center(child: AppLoader()),
               ),
       );
     }

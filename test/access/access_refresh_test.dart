@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' show ClientException;
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/features/settings/you_screen.dart';
+import 'package:pet_companion/widgets/app_loader.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show AuthException, AuthRetryableFetchException, PostgrestException;
 
@@ -137,6 +137,6 @@ void main() {
 
     expect(find.text('Users'), findsOneWidget);
     expect(find.text('Could not load account permissions'), findsNothing);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byType(AppLoader), findsNothing);
   });
 }

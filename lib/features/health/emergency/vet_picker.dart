@@ -12,6 +12,7 @@ import '../../../services/pet_records/state/health_keeper.dart';
 import '../../../services/pet_records/state/health_providers.dart';
 import '../../../presentation/health_widgets.dart';
 import 'vet_form_screen.dart';
+import '../../../widgets/app_loader.dart';
 
 /// Lets the owner choose the vet of [petId] for [role]: one of the vets
 /// already saved for the account ("Use"), or a new one (the vet form).
@@ -275,9 +276,7 @@ class PetVetTile extends ConsumerWidget {
       );
     }
     if (!vets.hasValue) {
-      return const HealthCard(
-        child: Center(child: CircularProgressIndicator()),
-      );
+      return const HealthCard(child: Center(child: AppLoader()));
     }
 
     final vet = vets.value!.of(role);

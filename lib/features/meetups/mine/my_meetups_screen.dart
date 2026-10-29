@@ -15,6 +15,7 @@ import '../../../widgets/empty_state.dart';
 import '../board/meetup_card.dart';
 import '../meetup_actions.dart';
 import '../meetups_state.dart';
+import '../../../widgets/app_loader.dart';
 
 /// "My ads": the member's open ads, then those that ended (a regular one
 /// can be renewed, a one-off posted again), then the closed ones, each
@@ -117,7 +118,7 @@ class MyMeetupsScreen extends ConsumerWidget {
                       else if (!mine.hasValue)
                         const Padding(
                           padding: EdgeInsets.all(24),
-                          child: Center(child: CircularProgressIndicator()),
+                          child: Center(child: AppLoader()),
                         )
                       else if (ads.isEmpty)
                         EmptyState(

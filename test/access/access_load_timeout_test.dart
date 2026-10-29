@@ -1,9 +1,12 @@
+import 'package:flutter/material.dart';
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
+import 'package:pet_companion/auth/fake_auth_repository.dart';
+import 'package:pet_companion/widgets/primary_button.dart';
 
 import '../helpers.dart';
 
@@ -49,7 +52,13 @@ void main() {
           accessLoadTimeoutProvider.overrideWithValue(const Duration(seconds: 2)),
         ],
       );
-      await signInAsDemo(tester);
+      // Signed in by hand: the splash moves while permissions load, so
+      // settling would run the clock past the limit.
+      await tester.enterText(find.byType(TextFormField).at(0), FakeAuthRepository.demoEmail);
+      await tester.enterText(find.byType(TextFormField).at(1), FakeAuthRepository.demoPassword);
+      await tester.tap(find.byType(PrimaryButton));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
 
       // Still waiting: the loading screen.
       expect(find.text('Could not load account permissions'), findsNothing);

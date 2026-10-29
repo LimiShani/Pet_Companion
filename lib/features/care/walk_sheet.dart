@@ -15,6 +15,7 @@ import '../../services/care/data/care_models.dart';
 import '../../services/care/state/care_logic.dart';
 import '../../services/care/state/care_providers.dart';
 import '../../widgets/app_toast.dart';
+import '../../widgets/app_loader.dart';
 
 /// Opens the walk (or play) sheet: start one now, or log one that
 /// happened. [entry] is the planned walk to start on.
@@ -208,7 +209,7 @@ class _WalkSheetState extends ConsumerState<WalkSheet> {
     if (day == null) {
       return const Padding(
         padding: EdgeInsets.all(32),
-        child: Center(child: CircularProgressIndicator()),
+        child: Center(child: AppLoader()),
       );
     }
     final now = ref.watch(healthClockProvider)();

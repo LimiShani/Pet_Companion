@@ -12,6 +12,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/primary_button.dart';
 import 'household_words.dart';
+import '../../widgets/app_loader.dart';
 
 /// Hands text to the phone's share sheet. Tests replace it.
 final householdShareProvider = Provider<Future<void> Function(String text)>(
@@ -93,7 +94,7 @@ class _InviteSheetState extends ConsumerState<InviteSheet> {
             ] else if (invite == null)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 20),
-                child: Center(child: CircularProgressIndicator()),
+                child: Center(child: AppLoader()),
               )
             else ...[
               InviteCodeBox(code: invite.code),

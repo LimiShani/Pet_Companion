@@ -19,6 +19,7 @@ import 'places_group.dart';
 import 'post_actions.dart';
 import 'post_card.dart';
 import 'post_composer_screen.dart';
+import '../../../widgets/app_loader.dart';
 
 /// The Feed section of the Community tab: post cards, newest first, under
 /// one row of filters (the animal menu, then the kinds of post) and the
@@ -59,7 +60,7 @@ class _FeedSectionState extends ConsumerState<FeedSection> {
 
     if (posts == null) {
       if (feed.isLoading) {
-        return const Center(child: CircularProgressIndicator());
+        return const Center(child: AppLoader());
       }
       return SectionState(
         icon: Icons.cloud_off_rounded,

@@ -24,6 +24,7 @@ import 'post_actions.dart';
 import 'post_card.dart';
 import '../../../widgets/app_tag.dart';
 import '../../../theme/app_motion.dart';
+import '../../../widgets/app_loader.dart';
 
 /// One post with its comments and an add-comment field.
 class PostDetailScreen extends ConsumerStatefulWidget {
@@ -84,7 +85,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
           if (post == null)
             Expanded(
               child: feed.isLoading
-                  ? const Center(child: CircularProgressIndicator())
+                  ? const Center(child: AppLoader())
                   : SectionState(
                       icon: Icons.search_off_rounded,
                       title: l10n.postGoneTitle,
@@ -180,7 +181,7 @@ class _Comments extends ConsumerWidget {
       if (comments.isLoading) {
         return const Padding(
           padding: EdgeInsets.symmetric(vertical: 24),
-          child: Center(child: CircularProgressIndicator()),
+          child: Center(child: AppLoader()),
         );
       }
       return Card(

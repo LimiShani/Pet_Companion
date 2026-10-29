@@ -23,6 +23,7 @@ import 'going_now.dart';
 import 'meetup_card.dart';
 import 'meetups_area_picker.dart';
 import 'partners_filters_sheet.dart';
+import '../../../widgets/app_loader.dart';
 
 /// Outside > Partners: until Outside has an area (the profile's city by
 /// default), where to look; then one row ("Filters", the distance, "My
@@ -78,7 +79,7 @@ class PartnersView extends ConsumerWidget {
       if (area == null && state.resolving)
         const Padding(
           padding: EdgeInsets.all(24),
-          child: Center(child: CircularProgressIndicator()),
+          child: Center(child: AppLoader()),
         )
       else if (area == null)
         MeetupsAreaPicker(
@@ -133,7 +134,7 @@ class PartnersView extends ConsumerWidget {
           _ => [
             const Padding(
               padding: EdgeInsets.all(24),
-              child: Center(child: CircularProgressIndicator()),
+              child: Center(child: AppLoader()),
             ),
           ],
         },

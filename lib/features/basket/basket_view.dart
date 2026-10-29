@@ -18,6 +18,7 @@ import '../../services/budget/state/budget_providers.dart';
 import '../../presentation/budget_widgets.dart';
 import 'basket_item_form_screen.dart';
 import 'bought_again_dialog.dart';
+import '../../widgets/app_loader.dart';
 
 /// The Store's "My basket": the products the owner buys again and again,
 /// what is left of each, when it runs out, the Store's deals on it, and
@@ -101,7 +102,7 @@ class BasketView extends ConsumerWidget {
         ],
       );
     } else {
-      child = const Center(child: CircularProgressIndicator());
+      child = const Center(child: AppLoader());
     }
     return BudgetKeeper(
       child: KeyedSubtree(key: viewKey, child: child),

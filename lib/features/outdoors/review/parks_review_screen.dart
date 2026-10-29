@@ -15,6 +15,7 @@ import '../../../widgets/coral_header.dart';
 import '../../../widgets/empty_state.dart';
 import '../outdoors_words.dart';
 import '../widgets/park_widgets.dart';
+import '../../../widgets/app_loader.dart';
 
 /// The park reviewers' page: members' suggestions (new parks, details) and
 /// the parks that vanished from OpenStreetMap. Every decision is checked
@@ -75,7 +76,7 @@ class _ParksReviewScreenState extends ConsumerState<ParksReviewScreen> {
 
     Widget body;
     if (queue.isLoading && !queue.hasValue) {
-      body = const Center(child: CircularProgressIndicator());
+      body = const Center(child: AppLoader());
     } else if (queue.hasError && !queue.hasValue) {
       body = Center(
         child: EmptyState(

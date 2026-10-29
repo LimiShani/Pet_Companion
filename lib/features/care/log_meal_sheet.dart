@@ -14,6 +14,7 @@ import '../../presentation/health_widgets.dart';
 import '../../services/care/data/care_models.dart';
 import '../../services/care/state/care_logic.dart';
 import '../../services/care/state/care_providers.dart';
+import '../../widgets/app_loader.dart';
 
 /// Opens the "Log a meal" sheet. [entry] is the meal to start on; without
 /// one the sheet picks the open meal closest to now, or an extra meal.
@@ -135,7 +136,7 @@ class _LogMealSheetState extends ConsumerState<LogMealSheet> {
     if (day == null) {
       return const Padding(
         padding: EdgeInsets.all(32),
-        child: Center(child: CircularProgressIndicator()),
+        child: Center(child: AppLoader()),
       );
     }
     final now = ref.watch(healthClockProvider)();
@@ -263,10 +264,7 @@ class _LogMealSheetState extends ConsumerState<LogMealSheet> {
               borderRadius: BorderRadius.circular(AppSpacing.fieldRadius),
             ),
             title: Text(l10n.time, style: AppText.body),
-            trailing: Text(
-              format.timeOfDay(_time!),
-              style: AppText.rowTitle,
-            ),
+            trailing: Text(format.timeOfDay(_time!), style: AppText.rowTitle),
             onTap: _pickTime,
           ),
         ),

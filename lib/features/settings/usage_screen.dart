@@ -9,6 +9,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/coral_header.dart';
 import '../../widgets/empty_state.dart';
+import '../../widgets/app_loader.dart';
 
 /// Opens the Usage page (Admin tools), full screen.
 Future<void> openUsage(BuildContext context) => Navigator.of(
@@ -55,7 +56,7 @@ class UsageScreen extends ConsumerWidget {
                 actionLabel: l10n.commonTryAgain,
                 onAction: () => ref.invalidate(usageSummaryProvider),
               ),
-              _ => const Center(child: CircularProgressIndicator()),
+              _ => const Center(child: AppLoader()),
             },
           ),
         ],

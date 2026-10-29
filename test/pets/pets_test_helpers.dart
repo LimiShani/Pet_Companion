@@ -127,18 +127,22 @@ void _phone(WidgetTester tester, Size size) {
   addTearDown(tester.view.reset);
 }
 
-/// Pumps the whole app on fakes at phone size and signs in.
+/// Pumps the whole app on fakes at phone size and signs in. With [wait]
+/// the sign-in pumps that long instead of settling: for a look at the app
+/// while it still loads (the splash moves, so settling would run the
+/// clock on).
 Future<PetsHarness> pumpPetsApp(
   WidgetTester tester, {
   PetsHarness? harness,
   SignedIn as = SignedIn.demo,
   Size size = const Size(390, 844),
+  Duration? wait,
 }) async {
   _phone(tester, size);
   final h = harness ?? PetsHarness();
   await tester.pumpWidget(ProviderScope(overrides: h.overrides(), child: const PetLoopApp()));
   await tester.pumpAndSettle();
-  await signIn(tester, as);
+  await signIn(tester, as, wait: wait);
   return h;
 }
 
@@ -171,14 +175,21 @@ Future<PetsHarness> pumpPetsHost(
 }
 
 /// Signs in through the auth controller (not the login form).
-Future<void> signIn(WidgetTester tester, SignedIn as) async {
+Future<void> signIn(WidgetTester tester, SignedIn as, {Duration? wait}) async {
   if (as == SignedIn.nobody) return;
   final auth = appContainer(tester).read(authControllerProvider.notifier);
   // Not awaited: the fake's delays only elapse while the tester pumps.
   unawaited(as == SignedIn.demo
       ? auth.signIn(email: FakeAuthRepository.demoEmail, password: FakeAuthRepository.demoPassword)
       : auth.signUp(displayName: 'Limor', email: 'limor@example.com', password: 'walkies123'));
-  await tester.pumpAndSettle();
+  if (wait == null) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+    await tester.pump(wait);
+    // The page transition away from the login screen.
+    await tester.pump(const Duration(milliseconds: 400));
+  }
 }
 
 /// The provider container of the widget tree under test.

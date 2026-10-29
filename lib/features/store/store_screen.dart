@@ -25,6 +25,7 @@ import 'store_routes.dart';
 import '../../presentation/store_strings.dart';
 import 'widgets/deal_grid.dart';
 import 'widgets/store_messages.dart';
+import '../../widgets/app_loader.dart';
 
 /// The Store tab: a marketplace of bargain pet products. Each deal links
 /// out to its seller; nothing is bought inside the app.
@@ -206,9 +207,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                         hasScrollBody: false,
                         child: Padding(
                           padding: EdgeInsets.only(bottom: clearance),
-                          child: const Center(
-                            child: CircularProgressIndicator(),
-                          ),
+                          child: const Center(child: AppLoader()),
                         ),
                       )
                     else if (failed)

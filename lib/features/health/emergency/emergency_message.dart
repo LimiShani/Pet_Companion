@@ -14,6 +14,7 @@ import '../../../services/pet_records/state/health_providers.dart';
 import '../../../presentation/health_widgets.dart';
 import 'contact_actions.dart';
 import '../../../platform/contact_launcher.dart';
+import '../../../widgets/app_loader.dart';
 
 /// One removable line of the pre-filled message.
 class MessageLine {
@@ -262,7 +263,7 @@ class _EmergencyMessageSheetState extends ConsumerState<EmergencyMessageSheet> {
               if (summary.isLoading && data == null)
                 const Padding(
                   padding: EdgeInsetsDirectional.all(12),
-                  child: Center(child: CircularProgressIndicator()),
+                  child: Center(child: AppLoader()),
                 )
               else if (summary.hasError && data == null)
                 Padding(

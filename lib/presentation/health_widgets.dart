@@ -13,6 +13,7 @@ import 'health_format.dart';
 import '../services/pet_records/state/health_keeper.dart';
 import '../widgets/app_toast.dart';
 import '../theme/app_motion.dart';
+import '../widgets/app_loader.dart';
 
 /// Minimum size of anything tappable in Health.
 const kHealthTapTarget = 48.0;
@@ -664,7 +665,7 @@ class HealthLoading extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const Padding(
     padding: EdgeInsets.symmetric(vertical: 48),
-    child: Center(child: CircularProgressIndicator()),
+    child: Center(child: AppLoader()),
   );
 }
 
