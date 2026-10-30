@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/home/widgets/pet_hero.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/widgets/app_bottom_nav.dart';
+import 'package:pet_companion/widgets/pet_selector.dart';
 import 'package:pet_companion/widgets/swipe_switcher.dart';
 
 import '../helpers.dart';
@@ -114,6 +115,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.widget<PetHero>(hero).pet.name, 'Kelly');
       // The tab did not change under the hero's swipe.
+      expect(find.byType(PetHero), findsOneWidget);
+
+      // The pill row above the hero switches pets too.
+      await tester.fling(find.byType(PetSelector), const Offset(250, 0), 900);
+      await tester.pumpAndSettle();
+      expect(tester.widget<PetHero>(hero).pet.name, 'Soya');
       expect(find.byType(PetHero), findsOneWidget);
       // The fakes' own timers.
       await tester.pump(const Duration(seconds: 1));

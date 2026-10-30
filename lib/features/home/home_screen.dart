@@ -3,12 +3,11 @@ import '../../access/access_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../widgets/swipe_switcher.dart';
-import '../../models/pet.dart';
 import '../../state/pets_provider.dart';
 import '../../theme/app_theme.dart';
 import 'widgets/home_header.dart';
 import 'widgets/pet_hero_switcher.dart';
+import 'widgets/pet_swipe.dart';
 
 /// The dashboard: a pinned top bar with the Emergency pill, then the pet
 /// selector, the profile hero and the feeding / activity / health cards,
@@ -44,16 +43,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     if (scrolled != _scrolled) setState(() => _scrolled = scrolled);
   }
 
-  /// Selects the pet [steps] places from [pet] in the pill row, or null
-  /// when there is none.
-  VoidCallback? _selectNeighbour(WidgetRef ref, Pet pet, int steps) {
-    final pets = ref.watch(petsProvider);
-    final index = pets.indexWhere((p) => p.id == pet.id) + steps;
-    if (index < 0 || index >= pets.length) return null;
-    return () =>
-        ref.read(selectedPetIdProvider.notifier).select(pets[index].id);
-  }
-
   @override
   Widget build(BuildContext context) {
     final pet = ref.watch(selectedPetProvider);
@@ -70,16 +59,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                HomePetRow(topInset: barHeight),
+                // A swipe over the pill row or the hero steps to the pet
+                // on that side of the row.
+                PetSwipe(child: HomePetRow(topInset: barHeight)),
                 if (pet.id.isNotEmpty &&
                     ref.watch(capabilityProvider('pets.view')))
-                  // A swipe over the hero steps to the pet on that side of
-                  // the pill row.
-                  SwipeSwitcher(
-                    onPrevious: _selectNeighbour(ref, pet, -1),
-                    onNext: _selectNeighbour(ref, pet, 1),
-                    child: PetHeroSwitcher(pet: pet),
-                  ),
+                  PetSwipe(child: PetHeroSwitcher(pet: pet)),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(
                     AppSpacing.screen,
