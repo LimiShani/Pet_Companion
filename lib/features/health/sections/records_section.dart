@@ -23,6 +23,7 @@ import '../widgets/weight_trend.dart';
 import '../../../services/pet_records/state/health_issues.dart';
 import '../issues/issue_page.dart';
 import '../issues/issue_widgets.dart';
+import '../../../widgets/swipe_switcher.dart';
 
 /// Everything on record, under one search field and one row of chips: the
 /// timeline of visits, vaccinations, preventive treatments, procedures,
@@ -262,6 +263,7 @@ class _RecordsSectionState extends ConsumerState<RecordsSection> {
         SingleChildScrollView(
           key: const Key('records-chips'),
           scrollDirection: Axis.horizontal,
+          physics: SwipeSwitcher.chipRowPhysics,
           child: Row(
             children: [
               _FilterChip(

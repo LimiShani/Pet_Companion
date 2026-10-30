@@ -5,9 +5,9 @@ import '../../../state/pets_provider.dart';
 import '../../../widgets/swipe_switcher.dart';
 
 /// A sideways swipe over [child] selects the neighbouring pet in the pill
-/// row, on the side the finger points to ([SwipeSwitcher]). On Home it
-/// covers the pill row itself and the hero. Nothing at either end of the
-/// row, and nothing with one pet.
+/// row, on the side the finger points to, going round at either end
+/// ([SwipeSwitcher]). On Home it covers the pill row itself and the hero.
+/// Nothing with one pet.
 class PetSwipe extends ConsumerWidget {
   const PetSwipe({super.key, required this.child});
 
@@ -20,8 +20,8 @@ class PetSwipe extends ConsumerWidget {
     final current = pets.indexWhere((p) => p.id == selectedId);
 
     VoidCallback? neighbour(int steps) {
-      final index = current + steps;
-      if (current < 0 || index < 0 || index >= pets.length) return null;
+      final index = SwipeSwitcher.looped(current, pets.length, steps);
+      if (index == null) return null;
       return () =>
           ref.read(selectedPetIdProvider.notifier).select(pets[index].id);
     }

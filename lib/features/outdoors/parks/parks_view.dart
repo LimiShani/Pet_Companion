@@ -21,6 +21,7 @@ import 'park_area_picker.dart';
 import 'park_screen.dart';
 import 'suggest_park_screen.dart';
 import '../../../widgets/app_loader.dart';
+import '../../../widgets/swipe_switcher.dart';
 
 /// Outside > Parks: where to look (until an area is chosen; then it is the
 /// chip in the tab's header), one row of filters (the radius, then what is
@@ -258,6 +259,7 @@ class _FilterRow extends StatelessWidget {
     return SingleChildScrollView(
       key: ParksView.filterRowKey,
       scrollDirection: Axis.horizontal,
+      physics: SwipeSwitcher.chipRowPhysics,
       child: Row(
         children: [
           ParkRadiusChip(

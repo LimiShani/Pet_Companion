@@ -7,6 +7,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/app_icon.dart';
 import '../community_words.dart';
+import '../../../widgets/swipe_switcher.dart';
 
 /// The animal the Feed, Chat and Guides sections show ("Dogs ▾"), as one
 /// chip that opens a menu of Dogs, Cats and Everything.
@@ -96,6 +97,7 @@ class ScopeFilterRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
+      physics: SwipeSwitcher.chipRowPhysics,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
       child: Row(
         children: [

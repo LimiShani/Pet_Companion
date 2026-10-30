@@ -24,6 +24,7 @@ import 'meetup_card.dart';
 import 'meetups_area_picker.dart';
 import 'partners_filters_sheet.dart';
 import '../../../widgets/app_loader.dart';
+import '../../../widgets/swipe_switcher.dart';
 
 /// Outside > Partners: until Outside has an area (the profile's city by
 /// default), where to look; then one row ("Filters", the distance, "My
@@ -190,6 +191,7 @@ class _ControlRow extends ConsumerWidget {
         Expanded(
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
+            physics: SwipeSwitcher.chipRowPhysics,
             child: Row(
               children: [
                 Semantics(

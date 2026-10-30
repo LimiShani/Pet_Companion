@@ -219,20 +219,20 @@ class _AppShellState extends ConsumerState<_AppShell> {
       widget.branchKeys[widget.shell.currentIndex].currentState?.canPop() ??
       false;
 
-  /// The visible tab [steps] away from the current one (the bar hides a
-  /// tab the account may not use), or null at the end of the bar.
+  /// The visible tab [steps] away from the current one, going round the
+  /// bar (it hides a tab the account may not use).
   int? _neighbour(int steps) {
     final visible = [
-      true,
-      for (final tab in widget.tabs)
-        ref.watch(capabilityProvider(tab.capability)),
+      _AppShell._homeTab,
+      for (final (i, tab) in widget.tabs.indexed)
+        if (ref.watch(capabilityProvider(tab.capability))) i + 1,
     ];
-    var index = widget.shell.currentIndex;
-    while (true) {
-      index += steps;
-      if (index < 0 || index >= visible.length) return null;
-      if (visible[index]) return index;
-    }
+    final next = SwipeSwitcher.looped(
+      visible.indexOf(widget.shell.currentIndex),
+      visible.length,
+      steps,
+    );
+    return next == null ? null : visible[next];
   }
 
   VoidCallback? _swipeTo(int? index) => index == null

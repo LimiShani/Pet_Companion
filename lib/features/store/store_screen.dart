@@ -26,6 +26,7 @@ import '../../presentation/store_strings.dart';
 import 'widgets/deal_grid.dart';
 import 'widgets/store_messages.dart';
 import '../../widgets/app_loader.dart';
+import '../../widgets/swipe_switcher.dart';
 
 /// The Store tab: a marketplace of bargain pet products. Each deal links
 /// out to its seller; nothing is bought inside the app.
@@ -424,6 +425,7 @@ class _CategoryChips extends StatelessWidget {
 
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
+      physics: SwipeSwitcher.chipRowPhysics,
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacing.screen,
         12,
