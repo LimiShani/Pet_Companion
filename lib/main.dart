@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -81,6 +82,10 @@ Future<void> main() async {
       overrides: [
         featureModulesProvider.overrideWithValue(defaultFeatureModules),
         crashReporterProvider.overrideWithValue(crashes),
+        if (!kIsWeb)
+          emptyPhotoCacheProvider.overrideWithValue(
+            () => CachedNetworkImageProvider.defaultCacheManager.emptyCache(),
+          ),
         if (supabaseAuth != null)
           authRepositoryProvider.overrideWithValue(supabaseAuth),
         if (settings != null) settingsStoreProvider.overrideWithValue(settings),

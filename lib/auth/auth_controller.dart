@@ -1,3 +1,4 @@
+import 'package:flutter/painting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/l10n.dart';
@@ -18,6 +19,41 @@ final authRepositoryProvider = Provider<AuthRepository>(
 /// never stops the sign-out.
 final beforeSignOutProvider = Provider<List<Future<void> Function()>>(
   (ref) => const [],
+);
+
+/// What the phone keeps of an account and forgets once it signs out or is
+/// deleted (a shared phone must not show the next person the last one's
+/// tallies, queued reports or photos). The phone's own choices, such as the
+/// language, stay.
+const accountKeyPrefixes = [
+  'usage_counts.',
+  'care.walk.',
+  'notifications.done.queue.',
+  'crash_reports.',
+];
+
+/// Empties the photos cached on disk. `main.dart` sets it on a phone; tests
+/// and the web preview have none.
+final emptyPhotoCacheProvider = Provider<Future<void> Function()?>(
+  (ref) => null,
+);
+
+/// Clean-up after a sign-out or a deletion, once the session is gone. Each
+/// runs at most a few seconds; a failure never undoes the sign-out.
+final afterSignOutProvider = Provider<List<Future<void> Function()>>(
+  (ref) => [
+    () async {
+      final store = ref.read(settingsStoreProvider);
+      final keys = store.keys
+          .where((key) => accountKeyPrefixes.any(key.startsWith))
+          .toList();
+      for (final key in keys) {
+        await store.write(key, null);
+      }
+    },
+    () async => PaintingBinding.instance.imageCache.clear(),
+    () async => ref.read(emptyPhotoCacheProvider)?.call(),
+  ],
 );
 
 /// The signed-in user (`null` when signed out). Loading while a session is
@@ -59,8 +95,19 @@ class AuthController extends AsyncNotifier<AppUser?> {
       }
     }
     await ref.read(authRepositoryProvider).signOut();
+    await _forgetAccount();
     return null;
   });
+
+  Future<void> _forgetAccount() async {
+    for (final task in ref.read(afterSignOutProvider)) {
+      try {
+        await task().timeout(const Duration(seconds: 4));
+      } catch (_) {
+        // The session is gone already; what is left goes with the next one.
+      }
+    }
+  }
 
   /// Deletes the account for good (after the same farewell tasks as a
   /// sign-out, so the server stops pushing to this phone). Returns `null`
@@ -77,6 +124,7 @@ class AuthController extends AsyncNotifier<AppUser?> {
     try {
       await ref.read(authRepositoryProvider).deleteAccount();
       state = const AsyncData(null);
+      await _forgetAccount();
       return null;
     } on AuthException catch (e) {
       return e;

@@ -201,5 +201,8 @@ class _BrokenStore implements SettingsStore {
   String? read(String key) => null;
 
   @override
+  Iterable<String> get keys => const [];
+
+  @override
   Future<void> write(String key, String? value) => Future.error(StateError('no storage'));
 }

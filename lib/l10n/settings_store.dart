@@ -16,6 +16,9 @@ abstract class SettingsStore {
 
   /// Saves [value] under [key]; `null` removes it.
   Future<void> write(String key, String? value);
+
+  /// Every key saved, also those written directly to the preferences.
+  Iterable<String> get keys;
 }
 
 /// Keeps the settings in memory only. Also the fake used by tests: hand the
@@ -27,6 +30,9 @@ class MemorySettingsStore implements SettingsStore {
 
   @override
   String? read(String key) => values[key];
+
+  @override
+  Iterable<String> get keys => values.keys;
 
   @override
   Future<void> write(String key, String? value) async {
@@ -52,6 +58,9 @@ class SharedPrefsSettingsStore implements SettingsStore {
       return null;
     }
   }
+
+  @override
+  Iterable<String> get keys => _prefs.getKeys();
 
   @override
   String? read(String key) {

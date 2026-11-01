@@ -369,6 +369,9 @@ class _BrokenStore implements SettingsStore {
   String? read(String key) => throw StateError('no preferences');
 
   @override
+  Iterable<String> get keys => throw StateError('no preferences');
+
+  @override
   Future<void> write(String key, String? value) async =>
       throw StateError('no preferences');
 }
