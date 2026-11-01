@@ -72,7 +72,15 @@ class PetsStore extends Notifier<PetsState> {
 
   @override
   PetsState build() {
-    ref.watch(accessProvider.select((access) => !access.hasError && access.value?.can('pets.view') == true));
+    // Loads again when pets.view is taken away or given back, not when the
+    // first permissions snapshot lands: "not known yet" and "allowed" are
+    // the same here (the server decides either way), so a cold start
+    // fetches the pets once and the gate never falls back to the splash.
+    ref.watch(
+      accessProvider.select(
+        (access) => access.value != null && !access.value!.can('pets.view'),
+      ),
+    );
     final ownerId = ref.watch(
       authControllerProvider.select((auth) => auth.value?.id),
     );
