@@ -70,8 +70,9 @@ void main() {
       await tester.tap(find.byKey(InviteSheet.shareKey));
       await settle(tester);
       expect(shared, hasLength(1));
-      expect(shared.single, contains('https://petloop.app/join/KELY7Q4M'));
       expect(shared.single, contains('KELY-7Q4M'));
+      expect(shared.single, contains(l10n.haveCode));
+      expect(shared.single, isNot(contains('http')), reason: 'no link until one opens the app');
       expect(tester.takeException(), isNull);
     },
   );

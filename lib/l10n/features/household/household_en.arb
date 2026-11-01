@@ -71,10 +71,10 @@
   "inviteShare": "Share the invitation",
   "copyCode": "Copy the code",
   "codeCopied": "Code copied.",
-  "inviteShareText": "Join {household} on PetLoop. Open {link} or enter the code {code} in PetLoop (You › Household).",
+  "inviteShareText": "Join {household} on PetLoop. In the app, open You › Household › I have an invitation code and enter {code}.",
   "@inviteShareText": {
     "description": "The message the inviter sends, usually over WhatsApp.",
-    "placeholders": {"household": {"type": "String"}, "link": {"type": "String"}, "code": {"type": "String"}}
+    "placeholders": {"household": {"type": "String"}, "code": {"type": "String"}}
   },
   "joinTitle": "Join a household",
   "joinCodeHint": "For example KELY-7Q4M",

@@ -236,6 +236,3 @@ bool looksLikeInviteCode(String typed) {
 /// A code as shown and read aloud: KELY-7Q4M.
 String formatInviteCode(String code) =>
     code.length == 8 ? '${code.substring(0, 4)}-${code.substring(4)}' : code;
-
-/// The link that opens the join page.
-String inviteLink(String code) => 'https://petloop.app/join/$code';

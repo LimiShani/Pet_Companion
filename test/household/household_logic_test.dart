@@ -16,9 +16,8 @@ void main() {
       expect(looksLikeInviteCode('IELY7Q4M'), isFalse, reason: 'no I');
     });
 
-    test('read in two halves, and lead to the join page', () {
+    test('read in two halves', () {
       expect(formatInviteCode('KELY7Q4M'), 'KELY-7Q4M');
-      expect(inviteLink('KELY7Q4M'), 'https://petloop.app/join/KELY7Q4M');
     });
   });
 

@@ -32,7 +32,6 @@ Future<void> shareInvitation(
   return ref.read(householdShareProvider)(
     l10n.inviteShareText(
       householdName(l10n, household),
-      inviteLink(code),
       formatInviteCode(code),
     ),
   );

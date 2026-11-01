@@ -380,8 +380,8 @@ abstract class HouseholdL10n {
   /// The message the inviter sends, usually over WhatsApp.
   ///
   /// In en, this message translates to:
-  /// **'Join {household} on PetLoop. Open {link} or enter the code {code} in PetLoop (You › Household).'**
-  String inviteShareText(String household, String link, String code);
+  /// **'Join {household} on PetLoop. In the app, open You › Household › I have an invitation code and enter {code}.'**
+  String inviteShareText(String household, String code);
 
   /// No description provided for @joinTitle.
   ///

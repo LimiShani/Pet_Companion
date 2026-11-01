@@ -195,8 +195,8 @@ class HouseholdL10nHe extends HouseholdL10n {
   String get codeCopied => 'הקוד הועתק.';
 
   @override
-  String inviteShareText(String household, String link, String code) {
-    return 'הזמנה להצטרפות: \u2068$household\u2069 ב־PetLoop. אפשר לפתוח את \u2068$link\u2069 או להזין את הקוד \u2068$code\u2069 ב־PetLoop (החשבון שלי › הבית).';
+  String inviteShareText(String household, String code) {
+    return 'הזמנה להצטרפות: \u2068$household\u2069 ב־PetLoop. באפליקציה צריך לפתוח את החשבון שלי › הבית › יש לי קוד הזמנה, ולהזין את הקוד \u2068$code\u2069.';
   }
 
   @override

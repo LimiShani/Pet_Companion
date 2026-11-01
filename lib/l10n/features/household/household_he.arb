@@ -47,7 +47,7 @@
   "inviteShare": "שיתוף ההזמנה",
   "copyCode": "העתקת הקוד",
   "codeCopied": "הקוד הועתק.",
-  "inviteShareText": "הזמנה להצטרפות: \u2068{household}\u2069 ב־PetLoop. אפשר לפתוח את \u2068{link}\u2069 או להזין את הקוד \u2068{code}\u2069 ב־PetLoop (החשבון שלי › הבית).",
+  "inviteShareText": "הזמנה להצטרפות: \u2068{household}\u2069 ב־PetLoop. באפליקציה צריך לפתוח את החשבון שלי › הבית › יש לי קוד הזמנה, ולהזין את הקוד \u2068{code}\u2069.",
   "joinTitle": "הצטרפות לבית",
   "joinCodeHint": "למשל KELY-7Q4M",
   "joinContinue": "המשך",

@@ -105,9 +105,9 @@ a later option too.
   it); a new account gets one on sign-up (`handle_new_user`). New pets go to
   `profiles.default_household_id`. Membership in other people's households
   is unlimited; owning several (after a hand-over) is allowed.
-- **Joining.** Any member creates an invite and shares
-  a link (`https://petloop.app/join/<code>`) or the code itself, usually
-  over WhatsApp. The invitee signs in (or up), the app opens the join card
+- **Joining.** Any member creates an invite and shares the code, usually
+  over WhatsApp. The invitee signs in (or up), enters the code under You ›
+  Household › "I have an invitation code", the app opens the join card
   (household name, the pets, who invited, what joining allows) and they
   accept or decline. One invite, one person, seven days; up to 10
   members per household; 10 invites per account per day ("That was
@@ -555,10 +555,10 @@ shared care feel shared.
 - **Children.** The terms draft needs an age line; a child under 13 should
   use a parent's account or the parent decides. The feature does not
   verify age.
-- **Links.** `petloop.app/join/<code>` needs the domain's
-  `assetlinks.json` (Android) and `apple-app-site-association` (iOS) for
-  the link to open the app; until then the share text carries the code and
-  the Household page has the code field.
+- **Links.** The share text carries the code only. A link can come back
+  once a domain the project owns serves `assetlinks.json` (Android) and
+  `apple-app-site-association` (iOS), so that it opens the app; the route
+  `/join/:code` is ready for it.
 - **Per-pet exclusions** inside one household (the walker who handles one
   of two dogs) are not in scope: a `household_member_pets` allow-list
   would slot into `pet_role` later without touching the policies.

@@ -192,8 +192,8 @@ class HouseholdL10nEn extends HouseholdL10n {
   String get codeCopied => 'Code copied.';
 
   @override
-  String inviteShareText(String household, String link, String code) {
-    return 'Join $household on PetLoop. Open $link or enter the code $code in PetLoop (You › Household).';
+  String inviteShareText(String household, String code) {
+    return 'Join $household on PetLoop. In the app, open You › Household › I have an invitation code and enter $code.';
   }
 
   @override
