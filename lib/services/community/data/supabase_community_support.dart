@@ -208,7 +208,9 @@ class CommunityPhotos {
     final wanted = paths.toSet();
     final missing = [
       for (final path in wanted)
-        if (_links[path] case final link when link == null || link.until.isBefore(now)) path,
+        if (_links[path] case final link
+            when link == null || link.until.isBefore(now))
+          path,
     ];
     if (missing.isNotEmpty) {
       try {

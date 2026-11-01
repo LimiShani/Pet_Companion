@@ -36,7 +36,11 @@ final communityModule = FeatureModule(
           PostKind.recommendation,
           (BuildContext c) => c.communityL10n.addRecommendation,
         ),
-        (3, PostKind.lostFound, (BuildContext c) => c.communityL10n.addLostFound),
+        (
+          3,
+          PostKind.lostFound,
+          (BuildContext c) => c.communityL10n.addLostFound,
+        ),
       ])
         AddEntry(
           id: 'post-${kind.name}',

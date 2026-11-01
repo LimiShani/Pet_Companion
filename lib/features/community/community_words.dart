@@ -170,8 +170,7 @@ extension CommunityWords on CommunityL10n {
   };
 
   /// Names as one part of a line: "Ron, Michal".
-  String nameList(Iterable<String> stored) =>
-      stored.map(memberName).join(', ');
+  String nameList(Iterable<String> stored) => stored.map(memberName).join(', ');
 
   /// A private chat's name as shown: its own, the other person's for a
   /// chat of two, or the names of the others in it.

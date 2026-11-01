@@ -177,12 +177,8 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
               spacing: 6,
               runSpacing: 6,
               children: [
-                AppTag(
-                  l10n.moderationKind(item.kind),
-                  tone: AppTagTone.yellow,
-                ),
-                if (item.hidden)
-                  AppTag(l10n.hiddenTag, tone: AppTagTone.peach),
+                AppTag(l10n.moderationKind(item.kind), tone: AppTagTone.yellow),
+                if (item.hidden) AppTag(l10n.hiddenTag, tone: AppTagTone.peach),
               ],
             ),
             const SizedBox(height: 10),
