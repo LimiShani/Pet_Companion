@@ -24,6 +24,24 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   AppConfig.validate();
 
+  // Nothing below waits on anything it does not need: the backend (which
+  // may refresh a token over the network), the phone's preferences and the
+  // app's version start together, then the notifications and push, which
+  // need the language, start while the backend finishes.
+  final backend = AppConfig.hasSupabase
+      ? Supabase.initialize(
+          url: AppConfig.supabaseUrl,
+          publishableKey: AppConfig.supabasePublishableKey,
+          httpClient: TimeoutClient(),
+          // Only the password-reset link the app sent may become a session;
+          // see isAuthCallbackLink for why the default is not safe.
+          authOptions: const FlutterAuthClientOptions(
+            detectSessionInUriPredicate: isAuthCallbackLink,
+          ),
+        )
+      : null;
+  final environment = CrashEnvironment.detect();
+
   // The phone's saved choices (language, week layout), read before the
   // first frame so the app opens in the chosen language. When they cannot
   // be read the app still runs and simply does not remember them.
@@ -32,23 +50,31 @@ Future<void> main() async {
   // Crash reports, caught from here on; they queue (in the preferences)
   // until the backend is ready below. See docs/crash_reports.md.
   final crashes = CrashReporter(
-    environment: await CrashEnvironment.detect(),
+    environment: await environment,
     store: settings,
   );
   installCrashHandlers(crashes);
 
+  // The phone's notifications (none on the web). The snooze and "Done"
+  // buttons of iOS are named once, here, in the language the app opens in.
+  final language = AppLanguage.fromCode(settings?.read(languageSettingKey));
+  final locale = resolveAppLocale(
+    language,
+    WidgetsBinding.instance.platformDispatcher.locales,
+    hebrewFollowsDevice: true,
+  );
+  final notificationsStart = FlutterNotificationPlatform.start(
+    snoozeLabel: lookupNotificationsL10n(locale).snooze,
+    doneLabel: lookupNotificationsL10n(locale).done,
+  );
+  // Push notifications from the community: only with Firebase settings.
+  final pushStart = FirebasePushMessaging.start(
+    channelName: lookupNotificationsL10n(locale).communityChannel,
+  );
+
   AuthRepository? supabaseAuth;
-  if (AppConfig.hasSupabase) {
-    await Supabase.initialize(
-      url: AppConfig.supabaseUrl,
-      publishableKey: AppConfig.supabasePublishableKey,
-      httpClient: TimeoutClient(),
-      // Only the password-reset link the app sent may become a session;
-      // see isAuthCallbackLink for why the default is not safe.
-      authOptions: const FlutterAuthClientOptions(
-        detectSessionInUriPredicate: isAuthCallbackLink,
-      ),
-    );
+  if (backend != null) {
+    await backend;
     supabaseAuth = SupabaseAuthRepository(Supabase.instance.client);
     crashes.sink = SupabaseCrashSink(Supabase.instance.client);
   } else {
@@ -61,23 +87,8 @@ Future<void> main() async {
     }
   }
   unawaited(crashes.flush());
-
-  // The phone's notifications (none on the web). The snooze and "Done"
-  // buttons of iOS are named once, here, in the language the app opens in.
-  final language = AppLanguage.fromCode(settings?.read(languageSettingKey));
-  final locale = resolveAppLocale(
-    language,
-    WidgetsBinding.instance.platformDispatcher.locales,
-    hebrewFollowsDevice: true,
-  );
-  final notifications = await FlutterNotificationPlatform.start(
-    snoozeLabel: lookupNotificationsL10n(locale).snooze,
-    doneLabel: lookupNotificationsL10n(locale).done,
-  );
-  // Push notifications from the community: only with Firebase settings.
-  final push = await FirebasePushMessaging.start(
-    channelName: lookupNotificationsL10n(locale).communityChannel,
-  );
+  final notifications = await notificationsStart;
+  final push = await pushStart;
 
   runApp(
     ProviderScope(

@@ -66,9 +66,7 @@ String? petAgeText(
   bool approxWord = true,
 }) {
   final age = pet.ageAt(now ?? DateTime.now());
-  return age == null
-      ? null
-      : petAgeWords(l10n, age, approxWord: approxWord);
+  return age == null ? null : petAgeWords(l10n, age, approxWord: approxWord);
 }
 
 /// Birds and reptiles are weighed in grams; the value is still stored in kg
