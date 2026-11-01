@@ -161,6 +161,21 @@ export function createMcpHandler(options: McpOptions): (req: Request) => Promise
     return { kind: 'error', status: 502, error: { error: 'unavailable' } };
   }
 
+  /**
+   * The key the database replays on: the tool and a hash of its input around
+   * the caller's key. JSON-RPC ids restart in every client session, so a bare
+   * id would answer a new call with an old, different action's result.
+   */
+  async function scopedKey(tool: string, params: Record<string, unknown>): Promise<string> {
+    const { p_key: key, ...input } = params;
+    const canonical = JSON.stringify(
+      Object.keys(input).sort().map((name) => [name, input[name]]),
+    );
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical));
+    const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    return `${tool}:${hex}:${key}`;
+  }
+
   /** Runs one tool: validation, then the function. */
   async function runTool(
     token: string,
@@ -177,6 +192,9 @@ export function createMcpHandler(options: McpOptions): (req: Request) => Promise
         status: 400,
         error: { error: 'invalid_request', detail: checked.detail },
       };
+    }
+    if (typeof checked.params.p_key === 'string') {
+      checked.params.p_key = await scopedKey(name, checked.params);
     }
     const started = Date.now();
     const outcome = await callRpc(token, tool.rpc, checked.params);

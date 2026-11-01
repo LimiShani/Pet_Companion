@@ -106,8 +106,11 @@ create table if not exists agent_private.ai_actions (
   created_at timestamptz not null default now(),
   undone_at timestamptz
 );
-create unique index if not exists ai_actions_connection_key_idx
-  on agent_private.ai_actions (connection_id, idempotency_key) where idempotency_key is not null;
+-- Not unique: a key is replayed for a day only, then it may come again.
+-- The mcp function puts the tool and a hash of the input in every key.
+create index if not exists ai_actions_connection_key_idx
+  on agent_private.ai_actions (connection_id, idempotency_key, created_at desc)
+  where idempotency_key is not null;
 create index if not exists ai_actions_connection_created_idx
   on agent_private.ai_actions (connection_id, created_at);
 create index if not exists ai_actions_user_created_idx
@@ -241,12 +244,26 @@ begin
   if p_chat and chats >= 20 then perform agent_private.fail('rate_limited', 'daily_chat'); end if;
 end $$;
 
--- A repeated idempotency key: the first answer again.
+-- A repeated idempotency key within a day: the first answer again. An
+-- undone action is not replayed (the retry makes it anew).
 create or replace function agent_private.replay(p_connection uuid, p_key text)
 returns jsonb language sql stable security definer set search_path = '' as $$
   select a.result from agent_private.ai_actions a
   where a.connection_id = p_connection and p_key is not null and a.idempotency_key = p_key
+    and a.created_at > now() - interval '24 hours' and a.undone_at is null
+  order by a.created_at desc
+  limit 1
 $$;
+
+-- Connections are managed from the app and the consent page only: an AI
+-- client's token cannot widen its own scopes, connect another client or
+-- undo its own revocation.
+create or replace function agent_private.require_app()
+returns void language plpgsql stable security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then perform agent_private.fail('not_allowed', 'sign_in'); end if;
+  if agent_private.client_id() is not null then perform agent_private.fail('not_allowed', 'app_only'); end if;
+end $$;
 
 -- Free text in the stored input is cut to 200 characters.
 create or replace function agent_private.trim_input(p_input jsonb)
@@ -327,7 +344,7 @@ create or replace function public.agent_connect(p_client_id text, p_client_name 
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); conn public.ai_connections;
 begin
-  if me is null then perform agent_private.fail('not_allowed', 'sign_in'); end if;
+  perform agent_private.require_app();
   if not access_private.evaluate(me, 'ai.connect') then
     perform agent_private.fail('not_allowed', 'ai.connect');
   end if;
@@ -352,7 +369,7 @@ create or replace function public.agent_set_scopes(p_connection uuid, p_scopes t
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare conn public.ai_connections;
 begin
-  if auth.uid() is null then perform agent_private.fail('not_allowed', 'sign_in'); end if;
+  perform agent_private.require_app();
   if not agent_private.valid_scopes(p_scopes) then
     perform agent_private.fail('invalid_request', 'scopes');
   end if;
@@ -366,7 +383,7 @@ end $$;
 create or replace function public.agent_revoke(p_connection uuid)
 returns void language plpgsql security definer set search_path = '' as $$
 begin
-  if auth.uid() is null then perform agent_private.fail('not_allowed', 'sign_in'); end if;
+  perform agent_private.require_app();
   update public.ai_connections set revoked_at = coalesce(revoked_at, now())
   where id = p_connection and user_id = auth.uid();
   if not found then perform agent_private.fail('not_found', 'connection'); end if;
@@ -375,7 +392,8 @@ end $$;
 create or replace function public.agent_my_connections()
 returns jsonb language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(agent_private.connection_json(c) order by c.created_at desc), '[]'::jsonb)
-  from public.ai_connections c where c.user_id = auth.uid()
+  from public.ai_connections c
+  where c.user_id = auth.uid() and agent_private.client_id() is null
 $$;
 
 create or replace function public.agent_my_actions(p_limit integer default 50)
@@ -827,5 +845,40 @@ grant execute on function
   public.agent_log_care_done(uuid, date, text, text, text),
   public.agent_send_chat_message(text, text, text)
   to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- An AI client's token is a full session of the owner. Confine it to the
+-- tools: PostgREST refuses every other path for it (tables, other
+-- functions), and Storage refuses it every file. The tools themselves still
+-- see the tables as the owner does (security invoker).
+-- ---------------------------------------------------------------------------
+create or replace function public.pgrst_pre_request()
+returns void language plpgsql stable set search_path = '' as $$
+declare claims jsonb := nullif(current_setting('request.jwt.claims', true), '')::jsonb;
+begin
+  if nullif(btrim(claims ->> 'client_id'), '') is not null
+     and coalesce(current_setting('request.path', true), '') not like '/rpc/agent\_%' then
+    raise exception 'not_allowed' using errcode = 'P0001', hint = 'ai_tools_only';
+  end if;
+end $$;
+revoke all on function public.pgrst_pre_request() from public;
+grant execute on function public.pgrst_pre_request() to anon, authenticated, service_role;
+
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'authenticator') then
+    alter role authenticator set pgrst.db_pre_request = 'public.pgrst_pre_request';
+    notify pgrst, 'reload config';
+  end if;
+end $$;
+
+do $$ begin
+  if to_regclass('storage.objects') is not null then
+    drop policy if exists "No files for AI clients" on storage.objects;
+    create policy "No files for AI clients" on storage.objects as restrictive
+      for all to authenticated
+      using ((select agent_private.client_id()) is null)
+      with check ((select agent_private.client_id()) is null);
+  end if;
+end $$;
 
 commit;

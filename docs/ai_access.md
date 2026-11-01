@@ -10,7 +10,7 @@ Branch `feature/ai-access`. Database `supabase/migrations/0039_ai_access.sql`
 (tested by `supabase/tests/ai_access_test.sql`, part of
 `tool/test_database.ps1`); the MCP server in `supabase/functions/mcp/`
 (logic in `_shared/mcp_handler.ts`, tools in `_shared/agent_tools.ts`,
-tests in `_tests/mcp_test.ts`); the consent page in `web_consent/`; app
+tests in `_tests/mcp.test.ts`); the consent page in `web_consent/`; app
 code in `lib/services/ai_access/` and `lib/features/ai_access/`, strings in
 `lib/l10n/features/ai_access/`, the badge in `lib/widgets/with_ai_badge.dart`.
 The exact contract is the last section of this file.
@@ -399,7 +399,7 @@ on OAuth-issued tokens and absent on app tokens (the docs say so).
 - Tool schemas (Zod) live in `_shared/agent_tools.ts`, one object per tool
   with `name`, `description` (the rules above, in plain words), `input`,
   and the RPC it calls. The handler is `_shared/mcp_handler.ts` so
-  `_tests/mcp_test.ts` can call it with a fake fetcher, like
+  `_tests/mcp.test.ts` can call it with a fake fetcher, like
   `find_vet_handler.ts`. Errors map to the existing `ApiError` codes plus
   `scope_missing`, `no_connection`, `not_supported`.
 - The same handler answers a plain `POST /mcp/api/<tool>` with a JSON body
@@ -435,7 +435,7 @@ free tiers) with only the URL changing; the Postgres contract is untouched.
   deletes, after it refuses; `ai.connect` off refuses everything. An app
   token (no `client_id`) leaves `via_agent` false and never hits
   `ai_connections`.
-- **Edge Function** (`supabase/functions/_tests/mcp_test.ts`): `tools/list`
+- **Edge Function** (`supabase/functions/_tests/mcp.test.ts`): `tools/list`
   shape, input validation (bad pet id, title too long), auth challenge
   without a token, 429 mapping, the plain-API path. Fake fetcher, no network.
 - **App** (`test/ai_access/`): Connected AI list, empty state, scope

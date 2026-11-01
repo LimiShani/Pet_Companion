@@ -175,7 +175,7 @@ test('notifications and client responses are accepted with 202; ping answers; un
   assert.equal((await h(new Request(PUBLIC, { method: 'DELETE' }))).status, 405);
 });
 
-test('tools/call maps the input to the function and its p_ parameters, with the request id as the key', async () => {
+test('tools/call maps the input to the function and its p_ parameters, with the request id in the key', async () => {
   const { h, calls } = harness(() =>
     new Response(
       JSON.stringify({
@@ -199,14 +199,31 @@ test('tools/call maps the input to the function and its p_ parameters, with the 
   assert.equal(calls[0].url, 'https://abc.supabase.co/rest/v1/rpc/agent_create_reminder');
   assert.equal(calls[0].headers.apikey, 'anon-key');
   assert.equal(calls[0].headers.authorization, 'Bearer user-token');
-  assert.deepEqual(calls[0].body, {
+  const { p_key: key, ...params } = calls[0].body as Record<string, unknown>;
+  assert.deepEqual(params, {
     p_pet: PET,
     p_kind: 'walk',
     p_title: 'Evening walk',
     p_time: '18:30',
     p_days: [1, 5],
-    p_key: 'req-9',
   });
+  assert.match(String(key), /^create_reminder:[0-9a-f]{64}:req-9$/);
+});
+
+test('the same request id on another tool or input is a different key', async () => {
+  const { h, calls } = harness();
+  const reminder = { pet: PET, kind: 'walk', title: 'Walk', time: '18:30' };
+  await h(rpc('tools/call', { name: 'create_reminder', arguments: reminder }, 3));
+  await h(rpc('tools/call', { name: 'create_reminder', arguments: reminder }, 3));
+  await h(rpc('tools/call', { name: 'create_reminder', arguments: { ...reminder, title: 'Run' } }, 3));
+  await h(rpc('tools/call', {
+    name: 'send_chat_message',
+    arguments: { channel: 'pc-1', body: 'Hi' },
+  }, 3));
+  const keys = calls.map((call) => (call.body as Record<string, unknown>).p_key);
+  assert.equal(keys[0], keys[1], 'A retry of the same call replays');
+  assert.notEqual(keys[0], keys[2], 'Different input');
+  assert.notEqual(keys[0], keys[3], 'Different tool');
 });
 
 test('an explicit key wins over the request id, and undo maps to agent_undo without a key', async () => {
@@ -217,7 +234,9 @@ test('an explicit key wins over the request id, and undo maps to agent_undo with
       arguments: { channel: 'pc-1', body: 'On my way', key: 'k-1' },
     }, 4),
   );
-  assert.deepEqual(calls[0].body, { p_channel: 'pc-1', p_body: 'On my way', p_key: 'k-1' });
+  const { p_key: chatKey, ...chat } = calls[0].body as Record<string, unknown>;
+  assert.deepEqual(chat, { p_channel: 'pc-1', p_body: 'On my way' });
+  assert.match(String(chatKey), /^send_chat_message:[0-9a-f]{64}:k-1$/);
   await h(rpc('tools/call', { name: 'undo_action', arguments: { action: PET } }, 5));
   assert.equal(calls[1].url.endsWith('/rpc/agent_undo'), true);
   assert.deepEqual(calls[1].body, { p_action: PET });

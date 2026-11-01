@@ -294,6 +294,17 @@ begin
  assert (select count(*) from jsonb_array_elements(public.agent_my_actions(50)) x where x->>'undone_at' is not null)=4, 'Four undone';
 end $$;
 reset role;
+-- The undone walk's key again: made anew, not the old answer replayed.
+select pg_temp.act_as_agent('f1111111-1111-4111-8111-111111111111','claude');
+do $$
+declare r jsonb;
+begin
+ r := public.agent_create_reminder(pg_temp.id('kelly'), 'walk', 'Evening walk', '18:30', array[1,2,3,4,5]::smallint[], null, 'k-walk');
+ assert r->>'action_id'<>pg_temp.id('walk_action')::text, 'A new action';
+ assert exists(select 1 from public.care_plan_items where id=(r->'reminder'->>'id')::uuid), 'A new reminder';
+ perform public.agent_undo((r->>'action_id')::uuid);
+end $$;
+reset role;
 -- A day later the visit cannot be undone; an edited reminder neither.
 update agent_private.ai_actions set created_at = now() - interval '25 hours' where id=pg_temp.id('vet_action');
 -- (The whole test is one transaction, so now() stands still: the edit's
@@ -364,6 +375,50 @@ begin
   raise exception 'Scopes on a connection that is not there';
  exception when raise_exception then assert sqlerrm='not_found', sqlerrm; end;
 end $$;
+-- The AI token cannot manage connections: no wider scopes, no revoking
+-- or re-connecting, no list of the owner's other clients.
+reset role;
+select pg_temp.act_as_agent('f1111111-1111-4111-8111-111111111111','claude');
+do $$ begin
+ begin
+  perform public.agent_set_scopes(pg_temp.id('conn'), array['read','care.write','health.write','chat.write']);
+  raise exception 'An AI widened its own scopes';
+ exception when raise_exception then assert sqlerrm='not_allowed', sqlerrm; end;
+ begin
+  perform public.agent_connect('other', 'Other', array['read']);
+  raise exception 'An AI connected another client';
+ exception when raise_exception then assert sqlerrm='not_allowed', sqlerrm; end;
+ begin
+  perform public.agent_revoke(pg_temp.id('conn'));
+  raise exception 'An AI managed its connection';
+ exception when raise_exception then assert sqlerrm='not_allowed', sqlerrm; end;
+ assert public.agent_my_connections()='[]'::jsonb, 'No list of connections for an AI';
+ -- Outside the tools, PostgREST refuses the token.
+ perform set_config('request.path', '/rpc/agent_list_pets', true);
+ perform public.pgrst_pre_request();
+ begin
+  perform set_config('request.path', '/health_documents', true);
+  perform public.pgrst_pre_request();
+  raise exception 'An AI token read a table directly';
+ exception when raise_exception then assert sqlerrm='not_allowed', sqlerrm; end;
+ begin
+  perform set_config('request.path', '/rpc/delete_my_account', true);
+  perform public.pgrst_pre_request();
+  raise exception 'An AI token called an app function';
+ exception when raise_exception then assert sqlerrm='not_allowed', sqlerrm; end;
+ perform set_config('request.path', '', true);
+end $$;
+reset role;
+select pg_temp.act_as('f1111111-1111-4111-8111-111111111111');
+do $$ begin
+ perform set_config('request.path', '/health_documents', true);
+ perform public.pgrst_pre_request();
+ perform set_config('request.path', '', true);
+ assert exists(select 1 from pg_policies where schemaname='storage' and tablename='objects'
+   and policyname='No files for AI clients' and permissive='RESTRICTIVE'), 'Files are closed to AI tokens';
+end $$;
+reset role;
+select pg_temp.act_as('f1111111-1111-4111-8111-111111111111');
 -- Hana opens a chat with Omer (the app), who accepts.
 insert into pg_temp.ids values ('chat', public.create_private_chat(array['f2222222-2222-4222-8222-222222222222']::uuid[], ''));
 reset role;
