@@ -21,6 +21,9 @@ class _SlowAccessRepository implements AccessRepository {
       hang ? Completer<AccessSnapshot>().future : _demo.fetch(userId);
 
   @override
+  Future<int?> currentRevision() async => null;
+
+  @override
   Future<Map<String, dynamic>> administration() => _demo.administration();
 
   @override

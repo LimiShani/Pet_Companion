@@ -1,6 +1,7 @@
 import '../composition/modules.g.dart';
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -48,14 +49,25 @@ bool isTransientAccessFailure(Object error) => switch (error) {
   _ => true,
 };
 
+/// How often the app checks whether its permissions changed, and how often
+/// it loads them in full whatever the check says (a safety net for a change
+/// that does not move the revision). Nothing is polled while the app is in
+/// the background; coming back loads them in full.
+const accessPollInterval = Duration(seconds: 60);
+const accessFullRefreshInterval = Duration(minutes: 15);
+
 class AccessController extends AsyncNotifier<AccessSnapshot> {
   int _request = 0;
   final _sinceConfirmed = Stopwatch();
+  final _sinceFetched = Stopwatch();
+
+  void _restart(Stopwatch watch) => watch
+    ..reset()
+    ..start();
 
   AccessSnapshot _confirmed(AccessSnapshot snapshot) {
-    _sinceConfirmed
-      ..reset()
-      ..start();
+    _restart(_sinceConfirmed);
+    _restart(_sinceFetched);
     return snapshot;
   }
 
@@ -64,11 +76,26 @@ class AccessController extends AsyncNotifier<AccessSnapshot> {
     final userId = ref.watch(authControllerProvider.select((a) => a.value?.id));
     final repository = ref.watch(accessRepositoryProvider);
     if (AppConfig.hasSupabase) {
-      final timer = Timer.periodic(
-        const Duration(seconds: 60),
-        (_) => refresh(),
+      Timer? timer;
+      void start() =>
+          timer ??= Timer.periodic(accessPollInterval, (_) => poll());
+      void stop() {
+        timer?.cancel();
+        timer = null;
+      }
+
+      start();
+      final lifecycle = AppLifecycleListener(
+        onHide: stop,
+        onShow: () {
+          start();
+          unawaited(refresh());
+        },
       );
-      ref.onDispose(timer.cancel);
+      ref.onDispose(() {
+        stop();
+        lifecycle.dispose();
+      });
     }
     return repository is FakeAccessRepository
         ? _confirmed(repository.snapshot(userId))
@@ -76,6 +103,30 @@ class AccessController extends AsyncNotifier<AccessSnapshot> {
               .fetch(userId)
               .timeout(ref.read(accessLoadTimeoutProvider))
               .then(_confirmed);
+  }
+
+  /// The periodic check: reads only the policy's revision, and loads the
+  /// snapshot when it moved, when the backend cannot tell, or when the last
+  /// full load is [accessFullRefreshInterval] old.
+  Future<void> poll() async {
+    final current = state.hasError ? null : state.value;
+    if (current == null || _sinceFetched.elapsed >= accessFullRefreshInterval) {
+      return refresh();
+    }
+    final ticket = SessionTicket(ref);
+    int? revision;
+    try {
+      revision = await ref
+          .read(accessRepositoryProvider)
+          .currentRevision()
+          .timeout(ref.read(accessLoadTimeoutProvider));
+    } catch (_) {
+      return refresh();
+    }
+    if (!ticket.current) return;
+    if (revision == null || revision != current.revision) return refresh();
+    // Unchanged, and the server said so: as good as a full answer.
+    _restart(_sinceConfirmed);
   }
 
   Future<void> refresh() async {
@@ -87,7 +138,9 @@ class AccessController extends AsyncNotifier<AccessSnapshot> {
           .fetch(ref.read(authControllerProvider).value?.id)
           .timeout(ref.read(accessLoadTimeoutProvider));
       if (ticket.current && request == _request) {
-        state = AsyncData(_confirmed(result));
+        _confirmed(result);
+        // The same grants again: keep the value, so nothing rebuilds.
+        if (state.hasError || state.value != result) state = AsyncData(result);
       }
     } catch (error, stack) {
       if (!ticket.current || request != _request) return;

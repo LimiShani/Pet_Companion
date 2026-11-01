@@ -7,6 +7,10 @@ export 'access_audit.dart';
 
 abstract interface class AccessRepository {
   Future<AccessSnapshot> fetch(String? userId);
+
+  /// The policy's revision number, a one-row read to poll between full
+  /// [fetch]es; `null` when the backend cannot tell (then fetch).
+  Future<int?> currentRevision();
   Future<Map<String, dynamic>> administration();
   Future<AccessSnapshot> preview(String userId);
   Future<void> change(String action, Map<String, dynamic> values);
@@ -40,6 +44,18 @@ class SupabaseAccessRepository implements AccessRepository {
   Future<AccessSnapshot> fetch(String? userId) async => AccessSnapshot.fromJson(
     Map<String, dynamic>.from(await client.rpc('get_my_access') as Map),
   );
+
+  @override
+  Future<int?> currentRevision() async {
+    try {
+      return (await client.rpc('get_my_access_revision') as num?)?.toInt();
+    } on PostgrestException catch (e) {
+      // Migration 0041 not applied yet: fall back to full fetches.
+      if (e.code == 'PGRST202') return null;
+      rethrow;
+    }
+  }
+
   @override
   Future<Map<String, dynamic>> administration() async =>
       Map<String, dynamic>.from(await client.rpc('access_admin_state') as Map);
@@ -148,6 +164,9 @@ class FakeAccessRepository implements AccessRepository {
 
   @override
   Future<AccessSnapshot> fetch(String? userId) async => snapshot(userId);
+
+  @override
+  Future<int?> currentRevision() async => revision;
 
   AccessSnapshot snapshot(String? userId) {
     final policy = AccessPolicy(

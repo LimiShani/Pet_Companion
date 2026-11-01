@@ -150,6 +150,32 @@ class AccessSnapshot {
 
   bool can(String capability) => allowed.contains(capability);
 
+  /// Two snapshots are equal when they grant the same, so a refresh that
+  /// changes nothing does not rebuild every screen that watches access.
+  @override
+  bool operator ==(Object other) =>
+      other is AccessSnapshot &&
+      other.userId == userId &&
+      other.revision == revision &&
+      other.allowed.length == allowed.length &&
+      other.allowed.containsAll(allowed) &&
+      _sameMap(other.enabled, enabled) &&
+      _sameMap(other.reasons, reasons);
+
+  @override
+  int get hashCode => Object.hash(
+    userId,
+    revision,
+    Object.hashAllUnordered(allowed),
+    Object.hashAllUnordered(
+      enabled.entries.map((e) => Object.hash(e.key, e.value)),
+    ),
+  );
+
+  static bool _sameMap<V>(Map<String, V> a, Map<String, V> b) =>
+      a.length == b.length &&
+      a.entries.every((e) => b.containsKey(e.key) && b[e.key] == e.value);
+
   factory AccessSnapshot.fromJson(Map<String, dynamic> json) => AccessSnapshot(
     userId: json['user_id'] as String?,
     allowed: (json['allowed'] as List? ?? const []).cast<String>(),

@@ -183,149 +183,147 @@ class _AccessAuditViewState extends ConsumerState<AccessAuditView> {
   Widget build(BuildContext context) {
     final l10n = _l10n;
     return Column(
-    children: [
-      Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Text(
-              ref.read(accessRepositoryProvider) is FakeAccessRepository
-                  ? l10n.auditIntroDemo
-                  : l10n.auditIntroSaved,
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _actor,
-              enabled: !_loading,
-              onSubmitted: (_) => _apply(),
-              decoration: InputDecoration(
-                labelText: l10n.auditActorFilter,
-              ),
-            ),
-            const SizedBox(height: 8),
-            DropdownButtonFormField<String>(
-              initialValue: _action ?? '',
-              key: ValueKey(_action),
-              isExpanded: true,
-              decoration: InputDecoration(
-                labelText: l10n.auditActionType,
-              ),
-              items: [
-                DropdownMenuItem(
-                  value: '',
-                  child: Text(l10n.auditAllActions),
-                ),
-                for (final action in [
-                  'feature_catalog',
-                  'access_groups',
-                  'access_group_members',
-                  'user_capability_rules',
-                  'group_capability_rules',
-                  'access_admins',
-                  'access_capabilities',
-                  'vet_directory',
-                ])
-                  DropdownMenuItem(
-                    value: action,
-                    child: Text(_category(action)),
-                  ),
-              ],
-              onChanged: _loading
-                  ? null
-                  : (value) =>
-                        setState(() => _action = value == '' ? null : value),
-            ),
-            Wrap(
-              spacing: 8,
-              children: [
-                TextButton.icon(
-                  onPressed: _loading ? null : _chooseDates,
-                  icon: const Icon(Icons.date_range),
-                  label: Text(
-                    _dates == null
-                        ? l10n.auditAnyDate
-                        : '${DateFormat('dd.MM.yy').format(_dates!.start)} – ${DateFormat('dd.MM.yy').format(_dates!.end)}',
-                  ),
-                ),
-                FilledButton(
-                  onPressed: _loading ? null : _apply,
-                  child: Text(l10n.auditSearch),
-                ),
-                TextButton(
-                  onPressed: _loading
-                      ? null
-                      : () {
-                          _actor.clear();
-                          setState(() {
-                            _action = null;
-                            _dates = null;
-                          });
-                          _apply();
-                        },
-                  child: Text(l10n.auditClearFilters),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-      if (_loading) const LinearProgressIndicator(),
-      if (_failed)
+      children: [
         Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              Text(l10n.auditLoadFailed),
-              TextButton(
-                onPressed: _loading
+              Text(
+                ref.read(accessRepositoryProvider) is FakeAccessRepository
+                    ? l10n.auditIntroDemo
+                    : l10n.auditIntroSaved,
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _actor,
+                enabled: !_loading,
+                onSubmitted: (_) => _apply(),
+                decoration: InputDecoration(labelText: l10n.auditActorFilter),
+              ),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<String>(
+                initialValue: _action ?? '',
+                key: ValueKey(_action),
+                isExpanded: true,
+                decoration: InputDecoration(labelText: l10n.auditActionType),
+                items: [
+                  DropdownMenuItem(
+                    value: '',
+                    child: Text(l10n.auditAllActions),
+                  ),
+                  for (final action in [
+                    'feature_catalog',
+                    'access_groups',
+                    'access_group_members',
+                    'user_capability_rules',
+                    'group_capability_rules',
+                    'access_admins',
+                    'access_capabilities',
+                    'vet_directory',
+                  ])
+                    DropdownMenuItem(
+                      value: action,
+                      child: Text(_category(action)),
+                    ),
+                ],
+                onChanged: _loading
                     ? null
-                    : () => _load(reset: _entries.isEmpty),
-                child: Text(l10n.retry),
+                    : (value) =>
+                          setState(() => _action = value == '' ? null : value),
+              ),
+              Wrap(
+                spacing: 8,
+                children: [
+                  TextButton.icon(
+                    onPressed: _loading ? null : _chooseDates,
+                    icon: const Icon(Icons.date_range),
+                    label: Text(
+                      _dates == null
+                          ? l10n.auditAnyDate
+                          : '${DateFormat('dd.MM.yy').format(_dates!.start)} – ${DateFormat('dd.MM.yy').format(_dates!.end)}',
+                    ),
+                  ),
+                  FilledButton(
+                    onPressed: _loading ? null : _apply,
+                    child: Text(l10n.auditSearch),
+                  ),
+                  TextButton(
+                    onPressed: _loading
+                        ? null
+                        : () {
+                            _actor.clear();
+                            setState(() {
+                              _action = null;
+                              _dates = null;
+                            });
+                            _apply();
+                          },
+                    child: Text(l10n.auditClearFilters),
+                  ),
+                ],
               ),
             ],
           ),
         ),
-      Expanded(
-        child: _entries.isEmpty && !_loading && !_failed
-            ? Center(
-                child: Text(l10n.auditEmpty),
-              )
-            : ListView.builder(
-                key: const Key('access-audit-list'),
-                itemCount: _entries.length + (_next == null ? 0 : 1),
-                itemBuilder: (context, index) {
-                  if (index == _entries.length) {
-                    return Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: OutlinedButton(
-                        onPressed: _loading ? null : () => _load(reset: false),
-                        child: Text(l10n.auditLoadOlder),
+        if (_loading) const LinearProgressIndicator(),
+        if (_failed)
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              children: [
+                Text(l10n.auditLoadFailed),
+                TextButton(
+                  onPressed: _loading
+                      ? null
+                      : () => _load(reset: _entries.isEmpty),
+                  child: Text(l10n.retry),
+                ),
+              ],
+            ),
+          ),
+        Expanded(
+          child: _entries.isEmpty && !_loading && !_failed
+              ? Center(child: Text(l10n.auditEmpty))
+              : ListView.builder(
+                  key: const Key('access-audit-list'),
+                  itemCount: _entries.length + (_next == null ? 0 : 1),
+                  itemBuilder: (context, index) {
+                    if (index == _entries.length) {
+                      return Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: OutlinedButton(
+                          onPressed: _loading
+                              ? null
+                              : () => _load(reset: false),
+                          child: Text(l10n.auditLoadOlder),
+                        ),
+                      );
+                    }
+                    final entry = _entries[index];
+                    final value =
+                        entry.after ??
+                        entry.before ??
+                        const <String, dynamic>{};
+                    final target = [
+                      value['name'],
+                      value['capability'],
+                      value['target_id'] ??
+                          value['user_id'] ??
+                          value['group_id'] ??
+                          value['id'],
+                    ].where((v) => v != null).join(' · ');
+                    return ListTile(
+                      title: Text(_category(entry.action)),
+                      subtitle: Text(
+                        '${_actorLabel(entry)} · ${_time(entry)}${target.isEmpty ? '' : '\n$target'}',
                       ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => _details(entry),
                     );
-                  }
-                  final entry = _entries[index];
-                  final value =
-                      entry.after ?? entry.before ?? const <String, dynamic>{};
-                  final target = [
-                    value['name'],
-                    value['capability'],
-                    value['target_id'] ??
-                        value['user_id'] ??
-                        value['group_id'] ??
-                        value['id'],
-                  ].where((v) => v != null).join(' · ');
-                  return ListTile(
-                    title: Text(_category(entry.action)),
-                    subtitle: Text(
-                      '${_actorLabel(entry)} · ${_time(entry)}${target.isEmpty ? '' : '\n$target'}',
-                    ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => _details(entry),
-                  );
-                },
-              ),
-      ),
-    ],
-  );
+                  },
+                ),
+        ),
+      ],
+    );
   }
 }
