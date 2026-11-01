@@ -87,10 +87,9 @@ class AccessController extends AsyncNotifier<AccessSnapshot> {
       start();
       final lifecycle = AppLifecycleListener(
         onHide: stop,
-        onShow: () {
-          start();
-          unawaited(refresh());
-        },
+        // The full load on coming back is the notifications host's
+        // (didChangeAppLifecycleState), so it is not made twice.
+        onShow: start,
       );
       ref.onDispose(() {
         stop();
