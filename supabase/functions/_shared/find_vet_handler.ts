@@ -8,6 +8,7 @@
 import { errorResponse, json, preflight, readJson } from './http.ts';
 import type { PlacesProvider } from './providers/types.ts';
 import {
+  CLIENT_DAILY_PROVIDER_CALLS,
   CLIENT_LIMIT,
   CLIENT_WINDOW_MINUTES,
   clientBucket,
@@ -75,8 +76,8 @@ export function createFindVetHandler(deps: FindVetDeps): (req: Request) => Promi
     // Per-client rate limit (searches and geocodes together). If the counter
     // itself is down the request goes on: the provider gates below then fail
     // closed, so no unmetered provider call can happen.
+    const bucket = await clientBucket(req.headers, deps.now(), deps.quotaSecret);
     try {
-      const bucket = await clientBucket(req.headers, deps.now(), deps.quotaSecret);
       if (!(await deps.store.takeQuota(bucket, CLIENT_LIMIT, CLIENT_WINDOW_MINUTES, null))) {
         return errorResponse('rate_limited');
       }
@@ -101,7 +102,11 @@ export function createFindVetHandler(deps: FindVetDeps): (req: Request) => Promi
         provider: deps.provider,
         store: deps.store,
         now: deps.now,
-        allowProviderCall: gate(PLACES_BUCKET, deps.dailyPlacesCap),
+        // The caller's own share of live searches first, then the day's cap.
+        allowProviderCall: async () => {
+          const own = await gate(`${bucket}:places`, CLIENT_DAILY_PROVIDER_CALLS)();
+          return own === 'ok' ? await gate(PLACES_BUCKET, deps.dailyPlacesCap)() : own;
+        },
       });
       if (response.provider.status !== 'ok' && response.provider.status !== 'disabled') {
         log(JSON.stringify({ fn: 'find-vet', event: 'provider_not_ok', status: response.provider.status }));

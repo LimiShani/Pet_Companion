@@ -281,6 +281,16 @@ void main() {
       expect(find.text(en.callToConfirm), findsWidgets);
     });
 
+    testWidgets('live search allowance used: says so, not that search is down', (tester) async {
+      final kit = FindVetKit()..repo.providerStatus = ProviderStatus.quota;
+      await openEmergencySignedOut(tester, kit);
+      await pickPlace(tester, 'Rehov', 'Rehovot');
+
+      expect(find.text(en.noticeQuotaUsed), findsOneWidget);
+      expect(find.text(en.noticeProviderDown), findsNothing);
+      expect(cardOf(demoCentre), findsOneWidget);
+    });
+
     testWidgets('a widened search says how far it went', (tester) async {
       final kit = FindVetKit()
         ..repo.respond = (request) => VetSearchResult(

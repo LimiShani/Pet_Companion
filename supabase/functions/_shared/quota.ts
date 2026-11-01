@@ -7,6 +7,13 @@
 export const CLIENT_LIMIT = 30;
 export const CLIENT_WINDOW_MINUTES = 10;
 
+/**
+ * Live (paid) provider searches one caller may use per UTC day. Well below
+ * the daily cap, so one caller cannot spend the whole day's allowance for
+ * everybody; past it the caller still gets the curated directory.
+ */
+export const CLIENT_DAILY_PROVIDER_CALLS = 3;
+
 /** Default daily provider caps (see docs/find_a_vet.md, "Backend setup", for the arithmetic). */
 export const DEFAULT_DAILY_PLACES_CAP = 30;
 export const DEFAULT_DAILY_GEOCODE_CAP = 300;
@@ -16,18 +23,19 @@ export const PLACES_BUCKET = 'provider:places';
 export const GEOCODE_BUCKET = 'provider:geocode';
 
 /**
- * The caller's IP as the edge reports it: the first x-forwarded-for entry,
- * else cf-connecting-ip, else 'unknown' (all unknown callers then share one
- * bucket, which fails safe).
+ * The caller's IP as the edge reports it: cf-connecting-ip (set by the edge,
+ * not the caller), else the last x-forwarded-for entry (the one the nearest
+ * proxy appended; the first is whatever the caller sent), else 'unknown'
+ * (all unknown callers then share one bucket, which fails safe).
  */
 export function clientIp(headers: Headers): string {
-  const xff = headers.get('x-forwarded-for');
-  if (xff) {
-    const first = xff.split(',')[0].trim();
-    if (first !== '') return first;
-  }
   const cf = headers.get('cf-connecting-ip');
   if (cf && cf.trim() !== '') return cf.trim();
+  const xff = headers.get('x-forwarded-for');
+  if (xff) {
+    const hops = xff.split(',').map((hop) => hop.trim()).filter((hop) => hop !== '');
+    if (hops.length > 0) return hops[hops.length - 1];
+  }
   return 'unknown';
 }
 

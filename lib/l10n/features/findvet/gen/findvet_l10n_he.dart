@@ -327,6 +327,12 @@ class FindVetL10nHe extends FindVetL10n {
   String get noticeProviderDownLongTerm => 'החיפוש החי לא זמין כרגע. המרפאות האלה מגיעות מהמאגר של PetLoop.';
 
   @override
+  String get noticeQuotaUsed => 'מכסת החיפוש החי להיום נוצלה. אלה מקומות חירום מהמאגר של PetLoop, כל אחד עם תאריך הבדיקה האחרונה.';
+
+  @override
+  String get noticeQuotaUsedLongTerm => 'מכסת החיפוש החי להיום נוצלה. המרפאות האלה מגיעות מהמאגר של PetLoop; החיפוש החי יחזור מחר.';
+
+  @override
   String noticeDirectoryCopy(String date) {
     return 'אין חיבור. זה העותק של המאגר של PetLoop שנשמר בטלפון ב־\u2068$date\u2069.';
   }

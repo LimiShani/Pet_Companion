@@ -327,6 +327,12 @@ class FindVetL10nEn extends FindVetL10n {
   String get noticeProviderDownLongTerm => 'Live search is not working right now. These practices come from PetLoop\'s own directory.';
 
   @override
+  String get noticeQuotaUsed => 'Today\'s live search allowance is used up. These are emergency facilities from PetLoop\'s own directory, each with the date we last checked it.';
+
+  @override
+  String get noticeQuotaUsedLongTerm => 'Today\'s live search allowance is used up. These practices come from PetLoop\'s own directory; live search is back tomorrow.';
+
+  @override
   String noticeDirectoryCopy(String date) {
     return 'No connection. This is the copy of PetLoop\'s directory saved on this phone on $date.';
   }

@@ -126,6 +126,18 @@ test('daily provider cap: provider skipped, curated still returned', async () =>
   assert.equal(provider.calls.length, 2);
 });
 
+test('one caller uses at most three live searches a day; the others keep theirs', async () => {
+  const provider = fakeProvider({ status: 'ok', value: [] });
+  const { h } = handler({ provider });
+  for (let i = 0; i < 3; i++) assert.equal((await (await h(post(searchBody))).json()).provider.status, 'ok');
+  const fourth = await (await h(post(searchBody))).json();
+  assert.equal(fourth.provider.status, 'quota');
+  assert.deepEqual(fourth.results.map((r: { key: string }) => r.key), ['f:A', 'f:B']);
+  const other = await (await h(post(searchBody, { 'x-forwarded-for': '198.51.100.9' }))).json();
+  assert.equal(other.provider.status, 'ok');
+  assert.equal(provider.calls.length, 4);
+});
+
 test('geocode: ok, region echoed; disabled provider -> 503; own daily cap', async () => {
   const provider = fakeProvider({ status: 'ok', value: [] }, { status: 'ok', value: [{ label: 'x', lat: 31.9, lng: 34.8 }] });
   const { h } = handler({ provider, dailyGeocodeCap: 1 });
@@ -170,9 +182,14 @@ test('logs never contain coordinates, queries or the IP', async () => {
 });
 
 test('client hash: never contains the raw IP, changes daily, stable within a day', async () => {
+  // The first hop is whatever the caller sent; the last one the proxy added.
   const headers = new Headers({ 'x-forwarded-for': '203.0.113.7, 10.0.0.1' });
-  assert.equal(clientIp(headers), '203.0.113.7');
-  assert.equal(clientIp(new Headers({ 'cf-connecting-ip': '198.51.100.1' })), '198.51.100.1');
+  assert.equal(clientIp(headers), '10.0.0.1');
+  assert.equal(clientIp(new Headers({ 'x-forwarded-for': '203.0.113.7' })), '203.0.113.7');
+  assert.equal(
+    clientIp(new Headers({ 'cf-connecting-ip': '198.51.100.1', 'x-forwarded-for': '1.2.3.4' })),
+    '198.51.100.1',
+  );
   assert.equal(clientIp(new Headers()), 'unknown');
 
   const a = await clientBucket(headers, NOW, 's');

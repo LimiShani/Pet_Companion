@@ -226,6 +226,8 @@
   },
   "noticeProviderDown": "Live search is not working right now. These are emergency facilities from PetLoop's own directory, each with the date we last checked it.",
   "noticeProviderDownLongTerm": "Live search is not working right now. These practices come from PetLoop's own directory.",
+  "noticeQuotaUsed": "Today's live search allowance is used up. These are emergency facilities from PetLoop's own directory, each with the date we last checked it.",
+  "noticeQuotaUsedLongTerm": "Today's live search allowance is used up. These practices come from PetLoop's own directory; live search is back tomorrow.",
   "noticeDirectoryCopy": "No connection. This is the copy of PetLoop's directory saved on this phone on {date}.",
   "@noticeDirectoryCopy": {
     "placeholders": {

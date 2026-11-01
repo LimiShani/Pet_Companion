@@ -569,6 +569,14 @@ class _ResultsState extends ConsumerState<_Results> {
           ),
         ),
       );
+    } else if (result.providerStatus == ProviderStatus.quota) {
+      children.add(
+        _Notice(
+          mode == VetSearchMode.emergency
+              ? l10n.noticeQuotaUsed
+              : l10n.noticeQuotaUsedLongTerm,
+        ),
+      );
     } else if (result.usedFallback) {
       children.add(
         _Notice(

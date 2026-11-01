@@ -659,6 +659,18 @@ abstract class FindVetL10n {
   /// **'Live search is not working right now. These practices come from PetLoop\'s own directory.'**
   String get noticeProviderDownLongTerm;
 
+  /// No description provided for @noticeQuotaUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s live search allowance is used up. These are emergency facilities from PetLoop\'s own directory, each with the date we last checked it.'**
+  String get noticeQuotaUsed;
+
+  /// No description provided for @noticeQuotaUsedLongTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s live search allowance is used up. These practices come from PetLoop\'s own directory; live search is back tomorrow.'**
+  String get noticeQuotaUsedLongTerm;
+
   /// No description provided for @noticeDirectoryCopy.
   ///
   /// In en, this message translates to:
