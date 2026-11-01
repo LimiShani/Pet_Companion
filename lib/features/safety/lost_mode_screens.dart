@@ -28,7 +28,10 @@ import 'safety_widgets.dart';
 
 /// The pet's own photo, for the preview of the post (`null`: none).
 final _petPhotoProvider = FutureProvider.autoDispose
-    .family<ImageProvider?, ({String? path, String? asset})>((ref, photo) async {
+    .family<ImageProvider?, ({String? path, String? asset})>((
+      ref,
+      photo,
+    ) async {
       final path = photo.path;
       if (path != null) {
         final data = await ref.watch(petsRepositoryProvider).loadPhoto(path);
@@ -506,7 +509,9 @@ class _PetPhoto extends ConsumerWidget {
       ColoredBox(
         color: AppColors.sage,
         child: photo == null
-            ? const Center(child: AppIcon(Icons.pets_rounded, color: AppColors.ink))
+            ? const Center(
+                child: AppIcon(Icons.pets_rounded, color: AppColors.ink),
+              )
             : Image(
                 image: photo,
                 fit: BoxFit.cover,
@@ -543,7 +548,8 @@ class _TownPickerState extends State<_TownPicker> {
     final safety = context.safetyL10n;
     final language = safetyLanguageOf(context);
     final found = [
-      for (final region in vetRegions) ...region.findLocalities(_query.text, limit: 8),
+      for (final region in vetRegions)
+        ...region.findLocalities(_query.text, limit: 8),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -558,7 +564,10 @@ class _TownPickerState extends State<_TownPicker> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             hintText: safety.lostTownHint,
-            prefixIcon: const AppIcon(Icons.search_rounded, color: AppColors.brown),
+            prefixIcon: const AppIcon(
+              Icons.search_rounded,
+              color: AppColors.brown,
+            ),
           ),
         ),
         const SizedBox(height: 8),
@@ -696,17 +705,24 @@ class _LostAlertScreenState extends ConsumerState<LostAlertScreen> {
     final format = HealthFormat.of(context);
     final now = ref.watch(healthClockProvider)();
     LostAlert? alert;
-    for (final a in ref.watch(lostAlertsProvider).value ?? const <LostAlert>[]) {
+    for (final a
+        in ref.watch(lostAlertsProvider).value ?? const <LostAlert>[]) {
       if (a.id == widget.alertId) alert = a;
     }
     final me = ref.watch(authControllerProvider).value?.id;
     final language = safetyLanguageOf(context);
-    final town = localityOfCodeIn(alert?.localityCode)?.nameIn(language) ??
+    final town =
+        localityOfCodeIn(alert?.localityCode)?.nameIn(language) ??
         alert?.localityCode ??
         '';
     final postId = alert?.postId;
     return HealthPage(
       title: safety.lostAlertTitle(widget.pet.name),
+      // The sightings are the most time-critical thing in the app: they
+      // come in while the page is open.
+      onRefresh: postId == null
+          ? null
+          : () => ref.refresh(_commentsProvider(postId).future),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -719,12 +735,16 @@ class _LostAlertScreenState extends ConsumerState<LostAlertScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    safety.lostSince(format.relativeDayTime(alert.lastSeenAt, now)),
+                    safety.lostSince(
+                      format.relativeDayTime(alert.lastSeenAt, now),
+                    ),
                     style: AppText.rowTitle.copyWith(fontSize: 17),
                   ),
                   TypedText(
-                    [town, if (alert.lastSeenPlace.isNotEmpty) alert.lastSeenPlace]
-                        .join(' · '),
+                    [
+                      town,
+                      if (alert.lastSeenPlace.isNotEmpty) alert.lastSeenPlace,
+                    ].join(' · '),
                     style: AppText.secondary.copyWith(
                       color: AppColors.ink,
                       fontWeight: FontWeight.w700,
@@ -737,13 +757,16 @@ class _LostAlertScreenState extends ConsumerState<LostAlertScreen> {
           if (postId != null)
             _Sightings(postId: postId, me: me)
           else
-            HealthCard(child: Text(safety.lostNoSightings, style: AppText.body)),
+            HealthCard(
+              child: Text(safety.lostNoSightings, style: AppText.body),
+            ),
           const SizedBox(height: 16),
           OutlinedButton.icon(
             key: LostAlertScreen.shareKey,
             onPressed: _busy
                 ? null
-                : () => openFeature<Object>(context, 'lost-card', widget.pet.id),
+                : () =>
+                      openFeature<Object>(context, 'lost-card', widget.pet.id),
             style: OutlinedButton.styleFrom(
               minimumSize: const Size.fromHeight(kHealthTapTarget),
             ),
@@ -763,13 +786,17 @@ class _LostAlertScreenState extends ConsumerState<LostAlertScreen> {
             child: HealthLink(
               safety.lostClose,
               key: LostAlertScreen.closeKey,
-              onPressed: _busy || alert == null ? null : () => _close(found: false),
+              onPressed: _busy || alert == null
+                  ? null
+                  : () => _close(found: false),
             ),
           ),
           if (_error != null)
             Text(
               _error!,
-              style: AppText.body.copyWith(color: Theme.of(context).colorScheme.error),
+              style: AppText.body.copyWith(
+                color: Theme.of(context).colorScheme.error,
+              ),
             ),
         ],
       ),
@@ -828,7 +855,10 @@ class _Sightings extends ConsumerWidget {
                 ),
               for (final c in sightings) ...[
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -837,7 +867,9 @@ class _Sightings extends ConsumerWidget {
                         backgroundColor: AppColors.neutral,
                         child: Text(
                           c.authorInitial,
-                          style: AppText.cardTitle.copyWith(color: AppColors.ink),
+                          style: AppText.cardTitle.copyWith(
+                            color: AppColors.ink,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 10),

@@ -34,8 +34,11 @@ class FeedFilterNotifier extends Notifier<FeedFilter> {
   @override
   FeedFilter build() => const FeedFilter();
 
-  void kind(PostKind? kind) =>
-      state = FeedFilter(kind: kind, search: state.search, nearMe: state.nearMe);
+  void kind(PostKind? kind) => state = FeedFilter(
+    kind: kind,
+    search: state.search,
+    nearMe: state.nearMe,
+  );
 
   void search(String words) => state = FeedFilter(
     kind: state.kind,
@@ -334,6 +337,13 @@ class FeedController extends SessionSafeAsyncNotifier<List<Post>> {
     }
   }
 
+  void commentRemoved(String postId) {
+    final post = _lookup(postId);
+    if (post != null && post.commentCount > 0) {
+      _replace(post.copyWith(commentCount: post.commentCount - 1));
+    }
+  }
+
   void _replace(Post post) {
     final outside = ref.read(outsidePostsProvider.notifier);
     if (ref.read(outsidePostsProvider).containsKey(post.id)) outside.put(post);
@@ -433,6 +443,25 @@ class CommentsController extends SessionSafeAsyncNotifier<List<Comment>> {
       ref.read(usageProvider).count(UsageKind.commentCreated);
       state = AsyncData([...?state.value, comment]);
       ref.read(feedControllerProvider.notifier).commentAdded(postId);
+    });
+  }
+
+  /// Deletes the viewer's own comment.
+  Future<void> delete(String commentId) async {
+    return sessionOperation(ref, () async {
+      requireCapability(ref, 'community.feed.edit');
+      final viewer = ref.read(authControllerProvider).value;
+      if (viewer == null) {
+        throw const CommunityException(CommunityFailure.signInAgain);
+      }
+      await ref
+          .read(feedRepositoryProvider)
+          .deleteComment(viewer: viewer, commentId: commentId);
+      state = AsyncData([
+        for (final c in state.value ?? const <Comment>[])
+          if (c.id != commentId) c,
+      ]);
+      ref.read(feedControllerProvider.notifier).commentRemoved(postId);
     });
   }
 

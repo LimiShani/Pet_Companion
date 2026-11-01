@@ -36,6 +36,8 @@ Finder inCard(String author, Finder matching) => find.descendant(of: cardOf(auth
 Finder headerTitle(String title) => find.descendant(of: find.byType(CoralHeader), matching: find.text(title));
 
 const maya = AppUser(id: 'u-maya', email: 'maya@example.test', displayName: 'Maya');
+// The signed-in demo account.
+const alex = AppUser(id: 'demo', email: 'demo@petloop.app', displayName: 'Alex');
 
 Future<void> chooseKind(WidgetTester tester, String name) async {
   // The row of kinds scrolls sideways on a phone.
@@ -196,6 +198,27 @@ void main() {
 
       await goBack(tester);
       expect(inCard('Alex', find.text('Answered')), findsOneWidget);
+    });
+
+    testWidgets('a member deletes their own comment, after saying yes', (tester) async {
+      final h = await pumpCommunity(tester);
+      await writePost(tester, 'Our first beach day');
+      final post = (await storedPosts(tester, h)).firstWhere((p) => p.text == 'Our first beach day');
+      final mine = await tester.runAsync(() => h.feed.addComment(author: alex, postId: post.id, text: 'Typo, ignore'));
+      await tester.runAsync(() => h.feed.addComment(author: maya, postId: post.id, text: 'Lovely!'));
+
+      await tester.tap(find.text('Our first beach day'));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Delete comment'), findsOneWidget, reason: "only on Alex's own comment");
+
+      await tester.tap(find.byKey(Key('comment-delete-${mine!.id}')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Your comment was deleted.'), findsOneWidget);
+      expect(find.text('Typo, ignore'), findsNothing);
+      expect(find.text('Lovely!'), findsOneWidget);
     });
 
     testWidgets('only the author of a question may mark an answer', (tester) async {

@@ -96,32 +96,42 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
             )
           else ...[
             Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.screen,
-                  16,
-                  AppSpacing.screen,
-                  16,
-                ),
-                children: [
-                  PostCard(
-                    post: post,
-                    onRemoved: () {
-                      if (mounted) Navigator.of(context).maybePop();
-                    },
+              child: RefreshIndicator(
+                onRefresh: () async {
+                  ref.invalidate(commentsProvider(widget.postId));
+                  await Future.wait([
+                    ref.read(commentsProvider(widget.postId).future),
+                    ref.read(feedControllerProvider.notifier).refresh(),
+                  ]);
+                },
+                child: ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.screen,
+                    16,
+                    AppSpacing.screen,
+                    16,
                   ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 18, 4, 8),
-                    child: Text(
-                      l10n.comments,
-                      style: AppText.label.copyWith(
-                        color: AppColors.brown,
-                        fontSize: 13,
+                  children: [
+                    PostCard(
+                      post: post,
+                      onRemoved: () {
+                        if (mounted) Navigator.of(context).maybePop();
+                      },
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 18, 4, 8),
+                      child: Text(
+                        l10n.comments,
+                        style: AppText.label.copyWith(
+                          color: AppColors.brown,
+                          fontSize: 13,
+                        ),
                       ),
                     ),
-                  ),
-                  _Comments(post: post),
-                ],
+                    _Comments(post: post),
+                  ],
+                ),
               ),
             ),
             MessageBar(
@@ -267,6 +277,39 @@ class _CommentRow extends StatelessWidget {
         Consumer(builder: (context, ref, _) => _buildAuthorized(context, ref)),
   );
 
+  Future<void> _delete(BuildContext context, WidgetRef ref) async {
+    final l10n = context.communityL10n;
+    final app = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final errorWords = communityErrorWords(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.deleteCommentTitle),
+        content: Text(l10n.deleteCommentBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(app.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(app.commonDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await ref
+          .read(commentsProvider(comment.postId).notifier)
+          .delete(comment.id);
+      showCommunitySnack(messenger, l10n.commentDeleted);
+    } catch (e) {
+      showCommunitySnack(messenger, errorWords(e));
+    }
+  }
+
   Future<void> _options(BuildContext context, WidgetRef ref) async {
     final l10n = context.communityL10n;
     final messenger = ScaffoldMessenger.of(context);
@@ -400,6 +443,19 @@ class _CommentRow extends StatelessWidget {
               ],
             ),
           ),
+          if (mine && ref.watch(capabilityProvider('community.feed.edit')))
+            IconButton(
+              key: Key('comment-delete-${comment.id}'),
+              onPressed: () => _delete(context, ref),
+              tooltip: l10n.deleteComment,
+              icon: const AppIcon(
+                Icons.delete_outline_rounded,
+                size: 20,
+                color: AppColors.brown,
+              ),
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints.tightFor(width: 40, height: 40),
+            ),
           if (!mine)
             IconButton(
               onPressed: () => _options(context, ref),

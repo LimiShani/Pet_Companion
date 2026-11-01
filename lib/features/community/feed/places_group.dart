@@ -34,13 +34,18 @@ List<RecommendedPlace> recommendedPlaces(List<Post> posts) {
     final name = post.placeName?.trim() ?? '';
     if (post.kind != PostKind.recommendation || name.isEmpty) continue;
     groups
-        .putIfAbsent('${name.toLowerCase()}|${post.localityCode ?? ''}', () => [])
+        .putIfAbsent(
+          '${name.toLowerCase()}|${post.localityCode ?? ''}',
+          () => [],
+        )
         .add(post);
   }
   final places = [
     for (final list in groups.values)
-      if (list..sort((a, b) => b.createdAt.compareTo(a.createdAt))
-          case [final newest, ...])
+      if (list..sort((a, b) => b.createdAt.compareTo(a.createdAt)) case [
+        final newest,
+        ...,
+      ])
         // The newest recommendation's spelling.
         RecommendedPlace(newest.placeName!.trim(), newest.localityCode, list),
   ];
@@ -77,19 +82,29 @@ class _PlacesGroupState extends ConsumerState<PlacesGroup> {
     final places = recommendedPlaces(widget.posts);
     if (places.isEmpty) return const SizedBox.shrink();
     final l10n = context.communityL10n;
-    final language = Localizations.localeOf(context).languageCode == 'he' ? 'he' : 'en';
+    final language = Localizations.localeOf(context).languageCode == 'he'
+        ? 'he'
+        : 'en';
     final shown = _all ? places : places.take(3).toList();
     Widget heading(String text) => Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 4, 8),
       child: Text(
         text,
-        style: AppText.label.copyWith(color: AppColors.brown, fontWeight: FontWeight.w800),
+        style: AppText.label.copyWith(
+          color: AppColors.brown,
+          fontWeight: FontWeight.w800,
+        ),
       ),
     );
 
     return Padding(
       key: PlacesGroup.groupKey,
-      padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 0, AppSpacing.screen, 4),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.screen,
+        0,
+        AppSpacing.screen,
+        4,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -105,14 +120,24 @@ class _PlacesGroupState extends ConsumerState<PlacesGroup> {
                 child: InkWell(
                   onTap: () => place.posts.length == 1
                       ? context.go(CommunityRoutes.post(place.posts.single.id))
-                      : ref.read(feedFilterProvider.notifier).search(place.name),
+                      : ref
+                            .read(feedFilterProvider.notifier)
+                            .search(place.name),
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: 56),
                     child: Padding(
-                      padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 10, 10),
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        14,
+                        10,
+                        10,
+                        10,
+                      ),
                       child: Row(
                         children: [
-                          const AreaDisc(Icons.place_rounded, area: AppArea.community),
+                          const AreaDisc(
+                            Icons.place_rounded,
+                            area: AppArea.community,
+                          ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
@@ -130,14 +155,21 @@ class _PlacesGroupState extends ConsumerState<PlacesGroup> {
                                 Text(
                                   dotted([
                                     ?_cityName(place.localityCode, language),
-                                    l10n.placeRecommendations(place.posts.length),
+                                    l10n.placeRecommendations(
+                                      place.posts.length,
+                                    ),
                                   ]),
-                                  style: AppText.secondary.copyWith(color: AppColors.brown),
+                                  style: AppText.secondary.copyWith(
+                                    color: AppColors.brown,
+                                  ),
                                 ),
                               ],
                             ),
                           ),
-                          const AppIcon(Icons.chevron_right_rounded, color: AppColors.brown),
+                          const AppIcon(
+                            Icons.chevron_right_rounded,
+                            color: AppColors.brown,
+                          ),
                         ],
                       ),
                     ),

@@ -593,6 +593,18 @@ class CommunityL10nHe extends CommunityL10n {
   String get chatReportThanks => 'תודה. הסתרנו את ההודעה ונבדוק אותה.';
 
   @override
+  String get deleteCommentTitle => 'למחוק את התגובה?';
+
+  @override
+  String get deleteCommentBody => 'היא תיעלם אצל כולם. אי אפשר לבטל את זה.';
+
+  @override
+  String get commentDeleted => 'התגובה שלך נמחקה.';
+
+  @override
+  String get deleteComment => 'מחיקת התגובה';
+
+  @override
   String get commentOptions => 'אפשרויות התגובה';
 
   @override

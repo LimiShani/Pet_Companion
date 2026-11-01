@@ -249,6 +249,22 @@ class FakeFeedRepository implements FeedRepository {
     return comment;
   }
 
+  @override
+  Future<void> deleteComment({
+    required AppUser viewer,
+    required String commentId,
+  }) async {
+    await _wait();
+    for (final record in _posts) {
+      final i = record.comments.indexWhere((c) => c.id == commentId);
+      if (i < 0) continue;
+      if (record.comments[i].authorId != viewer.id) break;
+      record.comments.removeAt(i);
+      return;
+    }
+    throw const CommunityException(CommunityFailure.notYourPost);
+  }
+
   // ---------------------------------------------------------------------
   // Sample content.
   // ---------------------------------------------------------------------

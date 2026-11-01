@@ -102,6 +102,21 @@ void main() {
       expect((await repo.fetchPosts(viewer: dana)).first.commentCount, after.length);
     });
 
+    test('only the author can delete a comment; the count follows', () async {
+      final post = (await repo.fetchPosts(viewer: dana)).first;
+      final comment = await repo.addComment(author: dana, postId: post.id, text: 'Oops, wrong post');
+      final count = (await repo.fetchPosts(viewer: dana)).first.commentCount;
+
+      await expectLater(
+        repo.deleteComment(viewer: alex, commentId: comment.id),
+        throwsA(isA<CommunityException>()),
+      );
+      await repo.deleteComment(viewer: dana, commentId: comment.id);
+
+      expect((await repo.fetchComments(postId: post.id)).any((c) => c.id == comment.id), isFalse);
+      expect((await repo.fetchPosts(viewer: dana)).first.commentCount, count - 1);
+    });
+
     test('only the author can delete a post', () async {
       final mine = (await repo.fetchPosts(viewer: alex)).firstWhere((p) => p.authorId == alex.id);
 

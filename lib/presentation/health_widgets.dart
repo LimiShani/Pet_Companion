@@ -508,11 +508,15 @@ class HealthPage extends StatelessWidget {
     required this.child,
     this.actions = const [],
     this.petId,
+    this.onRefresh,
   });
 
   final String title;
   final List<Widget> actions;
   final Widget child;
+
+  /// Pull to refresh, for a page whose content changes while it is open.
+  final Future<void> Function()? onRefresh;
 
   /// The pet whose health data the page reads and changes. When set, that
   /// data stays loaded and up to date for as long as the page is open,
@@ -525,19 +529,7 @@ class HealthPage extends StatelessWidget {
       body: Column(
         children: [
           CoralHeader(title: title, showBack: true, actions: actions),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsetsDirectional.fromSTEB(
-                AppSpacing.screen,
-                8,
-                AppSpacing.screen,
-                24 +
-                    MediaQuery.viewInsetsOf(context).bottom +
-                    MediaQuery.paddingOf(context).bottom,
-              ),
-              child: child,
-            ),
-          ),
+          Expanded(child: _refreshable(_scroll(context))),
         ],
       ),
     );
@@ -545,6 +537,27 @@ class HealthPage extends StatelessWidget {
     return id == null
         ? page
         : HealthKeeper(petId: id, keep: HealthKeep.everything, child: page);
+  }
+
+  Widget _scroll(BuildContext context) => SingleChildScrollView(
+    // A short page can still be pulled down to refresh.
+    physics: onRefresh == null ? null : const AlwaysScrollableScrollPhysics(),
+    padding: EdgeInsetsDirectional.fromSTEB(
+      AppSpacing.screen,
+      8,
+      AppSpacing.screen,
+      24 +
+          MediaQuery.viewInsetsOf(context).bottom +
+          MediaQuery.paddingOf(context).bottom,
+    ),
+    child: child,
+  );
+
+  Widget _refreshable(Widget scroll) {
+    final refresh = onRefresh;
+    return refresh == null
+        ? scroll
+        : RefreshIndicator(onRefresh: refresh, child: scroll);
   }
 }
 

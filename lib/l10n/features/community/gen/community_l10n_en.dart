@@ -585,6 +585,18 @@ class CommunityL10nEn extends CommunityL10n {
   String get chatReportThanks => 'Thanks. We have hidden this message and will review it.';
 
   @override
+  String get deleteCommentTitle => 'Delete this comment?';
+
+  @override
+  String get deleteCommentBody => 'It disappears for everyone. This cannot be undone.';
+
+  @override
+  String get commentDeleted => 'Your comment was deleted.';
+
+  @override
+  String get deleteComment => 'Delete comment';
+
+  @override
   String get commentOptions => 'Comment options';
 
   @override

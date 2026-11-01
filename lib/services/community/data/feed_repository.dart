@@ -82,4 +82,10 @@ abstract class FeedRepository {
     required String postId,
     required String text,
   });
+
+  /// Deletes a comment. Only its author may.
+  Future<void> deleteComment({
+    required AppUser viewer,
+    required String commentId,
+  });
 }

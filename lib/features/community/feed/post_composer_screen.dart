@@ -444,29 +444,29 @@ class _PostComposerScreenState extends ConsumerState<PostComposerScreen> {
                     const SizedBox(height: 12),
                   ],
                   if (!editing)
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _SourceButton(
-                          icon: Icons.photo_library_rounded,
-                          label: l10n.gallery,
-                          onPressed: _posting
-                              ? null
-                              : () => _pick(PhotoSource.gallery),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _SourceButton(
+                            icon: Icons.photo_library_rounded,
+                            label: l10n.gallery,
+                            onPressed: _posting
+                                ? null
+                                : () => _pick(PhotoSource.gallery),
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: _SourceButton(
-                          icon: Icons.photo_camera_rounded,
-                          label: l10n.camera,
-                          onPressed: _posting
-                              ? null
-                              : () => _pick(PhotoSource.camera),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _SourceButton(
+                            icon: Icons.photo_camera_rounded,
+                            label: l10n.camera,
+                            onPressed: _posting
+                                ? null
+                                : () => _pick(PhotoSource.camera),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
                 ],
               ),
             ),
@@ -500,8 +500,9 @@ class _LocalityChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.communityL10n;
-    final language =
-        Localizations.localeOf(context).languageCode == 'he' ? 'he' : 'en';
+    final language = Localizations.localeOf(context).languageCode == 'he'
+        ? 'he'
+        : 'en';
     final city = _localityOf(current);
     final label = city == null
         ? l10n.composerEverywhere
@@ -585,8 +586,9 @@ class _CitySheetState extends State<_CitySheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.communityL10n;
-    final language =
-        Localizations.localeOf(context).languageCode == 'he' ? 'he' : 'en';
+    final language = Localizations.localeOf(context).languageCode == 'he'
+        ? 'he'
+        : 'en';
     final found = [
       for (final region in vetRegions)
         ...region.findLocalities(_query, limit: 8),

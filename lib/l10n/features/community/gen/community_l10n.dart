@@ -1079,6 +1079,30 @@ abstract class CommunityL10n {
   /// **'Thanks. We have hidden this message and will review it.'**
   String get chatReportThanks;
 
+  /// No description provided for @deleteCommentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this comment?'**
+  String get deleteCommentTitle;
+
+  /// No description provided for @deleteCommentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It disappears for everyone. This cannot be undone.'**
+  String get deleteCommentBody;
+
+  /// No description provided for @commentDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your comment was deleted.'**
+  String get commentDeleted;
+
+  /// No description provided for @deleteComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete comment'**
+  String get deleteComment;
+
   /// No description provided for @commentOptions.
   ///
   /// In en, this message translates to:

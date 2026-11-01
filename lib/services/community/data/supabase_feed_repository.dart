@@ -50,7 +50,13 @@ class SupabaseFeedRepository implements FeedRepository {
       if (query.localities != null) return const [];
       try {
         // Before 0036 the words are looked for in the text alone.
-        rows = await _feedRows(query, before, limit, kinds: true, places: false);
+        rows = await _feedRows(
+          query,
+          before,
+          limit,
+          kinds: true,
+          places: false,
+        );
       } on sb.PostgrestException catch (e) {
         if (!_missingColumn(e)) rethrow;
         // Before 0022 there are no kinds or animals: every post is a moment
@@ -58,7 +64,13 @@ class SupabaseFeedRepository implements FeedRepository {
         if (query.kind != null && query.kind != PostKind.moment) {
           return const [];
         }
-        rows = await _feedRows(query, before, limit, kinds: false, places: false);
+        rows = await _feedRows(
+          query,
+          before,
+          limit,
+          kinds: false,
+          places: false,
+        );
       }
     }
     final urls = await _photos.links([
@@ -374,6 +386,22 @@ class SupabaseFeedRepository implements FeedRepository {
       text: body,
       createdAt: parseTimestamp(row['created_at']),
     );
+  });
+
+  @override
+  Future<void> deleteComment({
+    required AppUser viewer,
+    required String commentId,
+  }) => guardCommunity(() async {
+    final deleted = await _client
+        .from('community_comments')
+        .delete()
+        .eq('id', commentId)
+        .eq('author_id', viewer.id)
+        .select('id');
+    if (deleted.isEmpty) {
+      throw const CommunityException(CommunityFailure.notYourPost);
+    }
   });
 
   Post _toPost(Map<String, dynamic> row, Map<String, String> photoUrls) {

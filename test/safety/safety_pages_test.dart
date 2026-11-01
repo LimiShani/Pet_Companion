@@ -234,14 +234,24 @@ void main() {
       expect(find.text("Ra'anana · Ahuza park gate"), findsOneWidget);
       expect(find.text('No sightings yet. Sharing the card reaches more people.'), findsOneWidget);
 
-      // A neighbour comments; the page opened again lists it.
+      // A neighbour comments; pulling the open page down lists it.
       await real(tester, () => feed.addComment(author: _maya, postId: alert.postId!, text: 'Saw her by the school'));
       lost.addSighting(alert.id);
+      expect(find.byType(RefreshIndicator), findsOneWidget);
+      await tester.drag(find.byKey(LostAlertScreen.statusKey), const Offset(0, 500));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(find.text('Saw her by the school'), findsOneWidget);
+
+      // The page opened again lists it too.
+      await real(tester, () => feed.addComment(author: _maya, postId: alert.postId!, text: 'And near the bakery'));
       await tester.pageBack();
       await tester.pumpAndSettle();
       expect(find.byType(LostStartScreen), findsNothing);
       await tapVisible(tester, find.byKey(const Key('emergency-lost')));
       expect(find.text('Saw her by the school'), findsOneWidget);
+      expect(find.text('And near the bakery'), findsOneWidget);
       expect(find.byKey(LostAlertScreen.openPostKey), findsOneWidget);
 
       // Found: the alert closes and the page with it.
