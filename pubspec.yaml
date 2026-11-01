@@ -20,6 +20,9 @@ dependencies:
   flutter_riverpod: ^3.3.2
   flutter_svg: ^2.3.0
   geolocator: ^14.0.2
+  # The request timeout around every Supabase call (TimeoutClient); the
+  # repositories' tests also fake the network with it.
+  http: ^1.6.0
   go_router: ^17.2.3
   google_fonts: ^8.1.0
   image: ^4.10.1
@@ -41,8 +44,6 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  # A fake network for the Supabase repositories' tests; Supabase brings it in already.
-  http: ^1.6.0
 
 flutter:
   uses-material-design: true

@@ -18,6 +18,7 @@ import 'services/pet_records/data/reminder_scheduler.dart';
 import 'l10n/l10n.dart';
 import 'notifications/notifications.dart';
 import 'platform/crash_reporting.dart';
+import 'platform/timeout_client.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,6 +42,7 @@ Future<void> main() async {
     await Supabase.initialize(
       url: AppConfig.supabaseUrl,
       publishableKey: AppConfig.supabasePublishableKey,
+      httpClient: TimeoutClient(),
       // Only the password-reset link the app sent may become a session;
       // see isAuthCallbackLink for why the default is not safe.
       authOptions: const FlutterAuthClientOptions(
