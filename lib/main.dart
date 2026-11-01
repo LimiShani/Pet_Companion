@@ -9,6 +9,7 @@ import 'app.dart';
 import 'composition/feature_modules.dart';
 import 'platform/feature_module.dart';
 import 'auth/auth_controller.dart';
+import 'auth/auth_links.dart';
 import 'auth/auth_repository.dart';
 import 'auth/supabase_auth_repository.dart';
 import 'config/app_config.dart';
@@ -39,6 +40,11 @@ Future<void> main() async {
     await Supabase.initialize(
       url: AppConfig.supabaseUrl,
       publishableKey: AppConfig.supabasePublishableKey,
+      // Only the password-reset link the app sent may become a session;
+      // see isAuthCallbackLink for why the default is not safe.
+      authOptions: const FlutterAuthClientOptions(
+        detectSessionInUriPredicate: isAuthCallbackLink,
+      ),
     );
     supabaseAuth = SupabaseAuthRepository(Supabase.instance.client);
     crashes.sink = SupabaseCrashSink(Supabase.instance.client);
