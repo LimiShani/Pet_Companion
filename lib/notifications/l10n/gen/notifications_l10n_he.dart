@@ -151,6 +151,9 @@ class NotificationsL10nHe extends NotificationsL10n {
   String get askAppointments => 'תורים לווטרינר וחיסונים, בערב שלפני ושעתיים לפני';
 
   @override
+  String get askCommunity => 'וגם כשעונים לך בקהילה';
+
+  @override
   String get askFoot => 'בהגדרות אפשר לבחור מה מצלצל ולהוסיף שעות שקטות.';
 
   @override

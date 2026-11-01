@@ -42,10 +42,17 @@ final parkLauncherProvider = Provider<ParkLauncher>(
 enum OutsideView { partners, parks }
 
 /// Which side of Outside is showing: Partners first when a module fills it
-/// (meetups) for this account, else Parks.
+/// (meetups) for this account, else Parks. A board with nothing on it hands
+/// over to Parks when it first loads ([boardLoaded]): a new owner should
+/// meet the real parks around them, not "No ads around here yet".
 class OutsideViewController extends Notifier<OutsideView> {
+  /// The owner has chosen a side, or the board has answered once.
+  bool _settled = false;
+
   @override
   OutsideView build() {
+    ref.watch(authControllerProvider.select((auth) => auth.value?.id));
+    _settled = false;
     for (final module in ref.watch(featureModulesProvider)) {
       final slot = module.slots['outside-partners'];
       if (slot != null && ref.watch(capabilityProvider(slot.capability))) {
@@ -55,7 +62,19 @@ class OutsideViewController extends Notifier<OutsideView> {
     return OutsideView.parks;
   }
 
-  void show(OutsideView view) => state = view;
+  void show(OutsideView view) {
+    _settled = true;
+    state = view;
+  }
+
+  /// The Partners board has its answer. Only the first one counts, and only
+  /// before the owner chose a side: filters that empty the board later must
+  /// not send the owner away from it.
+  void boardLoaded({required bool empty}) {
+    if (_settled) return;
+    _settled = true;
+    if (empty) state = OutsideView.parks;
+  }
 }
 
 final outsideViewProvider =

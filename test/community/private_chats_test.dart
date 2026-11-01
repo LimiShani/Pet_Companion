@@ -54,8 +54,6 @@ class _Messaging implements PushMessaging {
   @override
   String get platform => 'android';
   @override
-  Future<bool> requestPermission() async => true;
-  @override
   Future<String?> token() async => 'token-1';
   @override
   Stream<String> get tokenRefreshes => const Stream.empty();

@@ -62,8 +62,7 @@ import 'firstdays_l10n_he.dart';
 /// be consistent with the languages listed in the FirstDaysL10n.supportedLocales
 /// property.
 abstract class FirstDaysL10n {
-  FirstDaysL10n(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  FirstDaysL10n(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class FirstDaysL10n {
     return Localizations.of<FirstDaysL10n>(context, FirstDaysL10n)!;
   }
 
-  static const LocalizationsDelegate<FirstDaysL10n> delegate =
-      _FirstDaysL10nDelegate();
+  static const LocalizationsDelegate<FirstDaysL10n> delegate = _FirstDaysL10nDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,18 +82,17 @@ abstract class FirstDaysL10n {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('he'),
+    Locale('he')
   ];
 
   /// Header of the first 30 days page.
@@ -498,26 +495,25 @@ class _FirstDaysL10nDelegate extends LocalizationsDelegate<FirstDaysL10n> {
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'he'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'he'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_FirstDaysL10nDelegate old) => false;
 }
 
 FirstDaysL10n lookupFirstDaysL10n(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return FirstDaysL10nEn();
-    case 'he':
-      return FirstDaysL10nHe();
+    case 'en': return FirstDaysL10nEn();
+    case 'he': return FirstDaysL10nHe();
   }
 
   throw FlutterError(
     'FirstDaysL10n.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

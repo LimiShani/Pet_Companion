@@ -39,7 +39,8 @@ String _lowerFirst(String text) =>
 
 /// An age in words: "3 years", "4 months", "Under a week", "About 3 years";
 /// in Hebrew with its own forms for one and two ("שנה", "שנתיים").
-String petAgeWords(PetsL10n l10n, PetAge age) {
+/// [approxWord] false leaves out "About", for a narrow place.
+String petAgeWords(PetsL10n l10n, PetAge age, {bool approxWord = true}) {
   final count = age.count;
   final String text;
   if (count == null) {
@@ -53,14 +54,21 @@ String petAgeWords(PetsL10n l10n, PetAge age) {
       PetAgeUnit.weeks => l10n.ageWeeks(count),
     };
   }
-  return age.approx ? l10n.ageAbout(_lowerFirst(text)) : text;
+  return age.approx && approxWord ? l10n.ageAbout(_lowerFirst(text)) : text;
 }
 
 /// The age of [pet] in words at [now] (today when not given), or `null`
 /// when it is not known.
-String? petAgeText(PetsL10n l10n, Pet pet, {DateTime? now}) {
+String? petAgeText(
+  PetsL10n l10n,
+  Pet pet, {
+  DateTime? now,
+  bool approxWord = true,
+}) {
   final age = pet.ageAt(now ?? DateTime.now());
-  return age == null ? null : petAgeWords(l10n, age);
+  return age == null
+      ? null
+      : petAgeWords(l10n, age, approxWord: approxWord);
 }
 
 /// Birds and reptiles are weighed in grams; the value is still stored in kg

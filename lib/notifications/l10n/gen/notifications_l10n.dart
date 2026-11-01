@@ -347,6 +347,12 @@ abstract class NotificationsL10n {
   /// **'Vet appointments and vaccinations, the evening before and 2 hours before'**
   String get askAppointments;
 
+  /// Last line of the list of what rings, in the sheet shown before the phone asks for permission. Shown when community pushes are available.
+  ///
+  /// In en, this message translates to:
+  /// **'And when someone answers you in the community'**
+  String get askCommunity;
+
   /// No description provided for @askFoot.
   ///
   /// In en, this message translates to:

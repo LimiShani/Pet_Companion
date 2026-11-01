@@ -160,6 +160,10 @@
   "askMeals": "Meals and walks",
   "askMedicines": "Medicine doses",
   "askAppointments": "Vet appointments and vaccinations, the evening before and 2 hours before",
+  "askCommunity": "And when someone answers you in the community",
+  "@askCommunity": {
+    "description": "Last line of the list of what rings, in the sheet shown before the phone asks for permission. Shown when community pushes are available."
+  },
   "askFoot": "In Settings you choose what rings, and you can add quiet hours.",
   "askAllow": "Turn on reminders",
   "askLater": "Not now",

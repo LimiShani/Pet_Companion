@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../auth/auth_controller.dart';
 import '../../auth/validators.dart';
 import '../../l10n/l10n.dart';
+import '../../navigation/app_router.dart';
 import '../../widgets/legal_notice.dart';
 import '../../widgets/primary_button.dart';
 import 'widgets/auth_scaffold.dart';
@@ -44,6 +46,10 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         );
     if (!ok && mounted) {
       final error = ref.read(authControllerProvider).error;
+      if (waitsForEmailConfirmation(error)) {
+        context.push(AppRoutes.checkInbox, extra: _email.text.trim());
+        return;
+      }
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(

@@ -240,18 +240,32 @@ class _NotificationsHostState extends ConsumerState<NotificationsHost>
     });
   }
 
+  /// Pushes reach this account, which may see the community.
+  bool get _communityPushes =>
+      _push != null && ref.read(capabilityProvider('community.feed.view'));
+
+  /// In the Community tab, where a push is about to matter.
+  bool get _inCommunity =>
+      _router?.routerDelegate.currentConfiguration.uri.path.startsWith(
+        AppRoutes.community,
+      ) ??
+      false;
+
   /// Asks once per phone, the first time the signed-in account has
   /// something that would ring and the owner is on a page other than Home:
   /// right after saving the first meal time or medicine, or on the first
-  /// move to another tab for an account that already had reminders. Never
-  /// again afterwards: Settings shows what the phone allows, with a button.
+  /// move to another tab for an account that already had reminders; for an
+  /// account with no reminders, on the first visit to Community, since
+  /// pushes need the same permission. Never again afterwards: Settings
+  /// shows what the phone allows, with a button.
   Future<void> _maybeAsk() async {
     final platform = _platform;
     if (platform == null ||
         _asking ||
         !_ready ||
         !_awayFromHome ||
-        !ref.read(somethingToRemindProvider)) {
+        !(ref.read(somethingToRemindProvider) ||
+            (_communityPushes && _inCommunity))) {
       return;
     }
     final store = ref.read(settingsStoreProvider);
@@ -277,6 +291,7 @@ class _NotificationsHostState extends ConsumerState<NotificationsHost>
         context,
         platform: platform,
         notificationsAllowed: access.allowed,
+        community: _communityPushes,
       );
       if (mounted) {
         await ref.read(notificationAccessProvider.notifier).refresh();

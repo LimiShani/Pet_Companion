@@ -208,9 +208,10 @@ void main() {
       expect(find.text('גזע'), findsOneWidget);
       expect(find.text('גיל'), findsOneWidget);
       expect(find.text('משקל'), findsOneWidget);
-      expect(find.text(_he.homeWeightKg('23')), findsOneWidget);
-      expect(stripBidiMarks(_he.homeWeightKg('23')), '23 ק״ג');
-      expect(find.text('13.6'), findsOneWidget);
+      final pets = lookupPetsL10n(hebrewLocale);
+      expect(find.text(pets.weightKg('23')), findsOneWidget);
+      expect(stripBidiMarks(pets.weightKg('23')), '23 ק״ג');
+      expect(find.text(pets.ageYearsExact('13.6')), findsOneWidget);
 
       // The cards.
       expect(find.text('האכלה'), findsOneWidget);
@@ -264,7 +265,10 @@ void main() {
       final photo = _centerX(tester, find.byType(PetAvatar).last);
       expect(photo, greaterThan(_centerX(tester, find.text('גזע'))));
       // In each pill the label is to the right of its value.
-      expect(_centerX(tester, find.text('משקל')), greaterThan(_centerX(tester, find.text(_he.homeWeightKg('23')))));
+      expect(
+        _centerX(tester, find.text('משקל')),
+        greaterThan(_centerX(tester, find.text(lookupPetsL10n(hebrewLocale).weightKg('23')))),
+      );
 
       // Pet pills start from the right.
       expect(_centerX(tester, find.text('Kelly').first), greaterThan(_centerX(tester, find.text('Soya'))));

@@ -113,8 +113,7 @@ class FirstDaysL10nEn extends FirstDaysL10n {
   String get arrivalDay => 'Arrival day';
 
   @override
-  String get arrivalNote =>
-      'We\'ll make a short checklist for the first 30 days.';
+  String get arrivalNote => 'We\'ll make a short checklist for the first 30 days.';
 
   @override
   String get sectionTitle => 'The first 30 days';
@@ -159,8 +158,7 @@ class FirstDaysL10nEn extends FirstDaysL10n {
   String get taskVaccines => 'Plan vaccinations with your vet';
 
   @override
-  String get taskDogFirstWalks =>
-      'Short first walks and calm hellos with people and dogs';
+  String get taskDogFirstWalks => 'Short first walks and calm hellos with people and dogs';
 
   @override
   String get taskDogHouseRules => 'Agree on house rules with everyone at home';
@@ -169,8 +167,7 @@ class FirstDaysL10nEn extends FirstDaysL10n {
   String get taskCatBasics => 'Get the basics: a litter box, bowls and food';
 
   @override
-  String get taskCatSafeRoom =>
-      'A quiet room to settle in, with everything close by';
+  String get taskCatSafeRoom => 'A quiet room to settle in, with everything close by';
 
   @override
   String get taskCatGuide => 'Read the guide on a cat\'s first week at home';
@@ -179,15 +176,13 @@ class FirstDaysL10nEn extends FirstDaysL10n {
   String get taskCatScratching => 'A scratching post near a favourite spot';
 
   @override
-  String get taskCatExplore =>
-      'Open up the rest of the home, one room at a time';
+  String get taskCatExplore => 'Open up the rest of the home, one room at a time';
 
   @override
   String get taskCatPlay => 'A short play session every day';
 
   @override
-  String get taskOtherHome =>
-      'Set up their home: a cage, tank or corner, with food and water';
+  String get taskOtherHome => 'Set up their home: a cage, tank or corner, with food and water';
 
   @override
   String get taskOtherQuiet => 'Give them a few quiet days to settle in';

@@ -9,7 +9,10 @@ import 'auth_repository.dart';
 /// (see README). A demo account is seeded so the app can be signed into
 /// right away: see [demoEmail] and [demoPassword].
 class FakeAuthRepository implements AuthRepository {
-  FakeAuthRepository({this.latency = const Duration(milliseconds: 400)}) {
+  FakeAuthRepository({
+    this.latency = const Duration(milliseconds: 400),
+    this.confirmEmails = false,
+  }) {
     _accounts[demoEmail] = _Account(
       user: const AppUser(id: 'demo', email: demoEmail, displayName: 'Alex'),
       password: demoPassword,
@@ -22,7 +25,17 @@ class FakeAuthRepository implements AuthRepository {
   /// Simulated network delay so loading states are visible.
   final Duration latency;
 
+  /// New accounts wait for the confirmation email, as on a Supabase project
+  /// with "Confirm email" on.
+  final bool confirmEmails;
+
+  /// Test hooks: where the confirmation email was sent again, and whether
+  /// that fails.
+  final resentTo = <String>[];
+  bool failResend = false;
+
   final _accounts = <String, _Account>{};
+  final _unconfirmed = <String>{};
   final _recovery = StreamController<bool>.broadcast();
   bool _recovering = false;
   @override
@@ -101,6 +114,12 @@ class FakeAuthRepository implements AuthRepository {
         AuthFailure.wrongPassword,
       );
     }
+    if (_unconfirmed.contains(_key(email))) {
+      throw const AuthException(
+        'Please confirm your email address first. Check your inbox for the link.',
+        AuthFailure.emailNotConfirmed,
+      );
+    }
     _set(account.user);
     return account.user;
   }
@@ -125,6 +144,13 @@ class FakeAuthRepository implements AuthRepository {
       displayName: displayName.trim(),
     );
     _accounts[key] = _Account(user: user, password: password);
+    if (confirmEmails) {
+      _unconfirmed.add(key);
+      throw const AuthException(
+        'Almost there: open the confirmation email we just sent, then sign in.',
+        AuthFailure.confirmEmailSent,
+      );
+    }
     _set(user);
     return user;
   }
@@ -152,6 +178,21 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<void> sendPasswordReset({required String email}) => _wait();
+
+  @override
+  Future<void> resendConfirmation({required String email}) async {
+    await _wait();
+    if (failResend) {
+      throw const AuthException(
+        'Too many attempts. Please wait a moment and try again.',
+        AuthFailure.rateLimited,
+      );
+    }
+    resentTo.add(_key(email));
+  }
+
+  /// Test hook: the link in the email was opened.
+  void confirm(String email) => _unconfirmed.remove(_key(email));
 }
 
 class _Account {

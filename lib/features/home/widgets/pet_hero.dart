@@ -1,6 +1,9 @@
 import '../../../access/access_provider.dart';
 import '../../../platform/feature_ui.dart';
 import '../../../presentation/pet_avatar.dart';
+import '../../../presentation/pet_words.dart';
+import '../../../services/pet_records/state/health_providers.dart'
+    show healthClockProvider;
 import '../../../services/pets/state/pet_completeness.dart' show PetInfoItem;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,9 +50,17 @@ class PetHero extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final format = AppFormat.of(context);
-    final age = pet.ageYears;
-    final weight = pet.weightKg;
+    final words = context.petsL10n;
+    // In the words of the profile: "4 months", not 0.3, and "35 g", not
+    // 0 kg. Without "About": the pill is narrow and already says "Age".
+    final age = petAgeText(
+      words,
+      pet,
+      now: ref.watch(healthClockProvider)(),
+      approxWord: false,
+    );
+    final kg = pet.weightKg;
+    final weight = kg == null ? null : petWeightText(words, kg, pet.species);
     final breed = (pet.breed ?? '').trim().isEmpty ? null : pet.breed;
     final canAdd =
         ref.watch(capabilityProvider('pets.edit')) &&
@@ -70,8 +81,6 @@ class PetHero extends ConsumerWidget {
         }),
       );
     }
-
-    final words = context.petsL10n;
 
     return Stack(
       children: [
@@ -139,15 +148,13 @@ class PetHero extends ConsumerWidget {
                       ),
                       pill(
                         l10n.homeAge,
-                        age == null ? null : format.decimal(age),
+                        age,
                         PetInfoItem.age,
                         words.actionAge(pet.name),
                       ),
                       pill(
                         l10n.homeWeight,
-                        weight == null
-                            ? null
-                            : l10n.homeWeightKg(format.decimal(weight)),
+                        weight,
                         PetInfoItem.weight,
                         words.actionWeight(pet.name),
                       ),

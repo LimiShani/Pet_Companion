@@ -77,8 +77,16 @@ PlannedNotification? _find(List<PlannedNotification> list, String key) => list.w
 
 void main() {
   group('routines and medicine times', () {
-    test('a week of meals, walks and medicine times rings, grooming does not', () {
+    test('the coming weeks are planned, so reminders go on without opening the app', () {
       final list = planReminders(_plan(), now: _now, l10n: _en);
+      expect(routineDaysAhead, 28);
+      // 28 days x (2 meals + 1 walk + 2 doses).
+      expect(list, hasLength(140));
+      expect(list.last.at, DateTime(2026, 10, 30, 20, 0));
+    });
+
+    test('a week of meals, walks and medicine times rings, grooming does not', () {
+      final list = planReminders(_plan(), now: _now, l10n: _en, days: 7);
 
       // 7 days x (2 meals + 1 walk + 2 doses).
       expect(list, hasLength(35));
@@ -165,6 +173,7 @@ void main() {
         ),
         now: _now,
         l10n: _en,
+        days: 7,
       );
       expect(list.map((n) => n.key), [
         'item:joint-am@2026-10-03',

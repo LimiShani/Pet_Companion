@@ -67,4 +67,7 @@ abstract class AuthRepository {
 
   /// Sends a reset link. Must not reveal whether the email is registered.
   Future<void> sendPasswordReset({required String email});
+
+  /// Sends the confirmation email of a new account again.
+  Future<void> resendConfirmation({required String email});
 }

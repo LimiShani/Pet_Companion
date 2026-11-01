@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../access/access_provider.dart';
 import '../../../l10n/l10n.dart';
 import '../../../presentation/health_widgets.dart' show kHealthTapTarget;
 import '../../../services/community/data/audience.dart';
@@ -67,6 +68,17 @@ class PartnersView extends ConsumerWidget {
     final filters = ref.watch(meetupFiltersProvider);
     final scope = ref.watch(meetupAnimalProvider);
     final filterCount = ref.watch(partnersFilterCountProvider);
+
+    // The first answer decides which side Outside stays on.
+    if (area != null) {
+      if (listing case AsyncValue(:final value?)) {
+        final empty = value.isEmpty;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!context.mounted) return;
+          ref.read(outsideViewProvider.notifier).boardLoaded(empty: empty);
+        });
+      }
+    }
 
     final children = <Widget>[
       if (demo) ...[
@@ -263,6 +275,7 @@ class _Empty extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.meetupsL10n;
+    final canPost = ref.watch(capabilityProvider(MeetupCapabilities.post));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -270,6 +283,8 @@ class _Empty extends ConsumerWidget {
           icon: Icons.directions_walk_rounded,
           title: filtered ? l10n.emptyFiltered : l10n.emptyTitle,
           message: filtered ? '' : l10n.emptyBody,
+          actionLabel: canPost ? l10n.addPlanWalk : null,
+          onAction: canPost ? () => openMeetupForm(context) : null,
         ),
         if (filtered)
           TextButton(

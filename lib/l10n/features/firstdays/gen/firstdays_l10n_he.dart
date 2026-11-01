@@ -158,8 +158,7 @@ class FirstDaysL10nHe extends FirstDaysL10n {
   String get taskVaccines => 'לתכנן חיסונים יחד עם הווטרינר';
 
   @override
-  String get taskDogFirstWalks =>
-      'טיולים ראשונים קצרים והיכרות רגועה עם אנשים וכלבים';
+  String get taskDogFirstWalks => 'טיולים ראשונים קצרים והיכרות רגועה עם אנשים וכלבים';
 
   @override
   String get taskDogHouseRules => 'לסכם חוקי בית עם כל בני הבית';
@@ -183,8 +182,7 @@ class FirstDaysL10nHe extends FirstDaysL10n {
   String get taskCatPlay => 'משחק קצר בכל יום';
 
   @override
-  String get taskOtherHome =>
-      'להכין מקום מגורים: כלוב, אקווריום או פינה, עם מזון ומים';
+  String get taskOtherHome => 'להכין מקום מגורים: כלוב, אקווריום או פינה, עם מזון ומים';
 
   @override
   String get taskOtherQuiet => 'כמה ימים שקטים להתאקלמות';

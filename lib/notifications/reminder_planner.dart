@@ -7,8 +7,11 @@ import 'notification_done.dart';
 import 'notification_sink.dart';
 
 /// How many days of routines and medicine times are planned ahead. The app
-/// plans again whenever it opens, so the week keeps moving.
-const routineDaysAhead = 7;
+/// plans again whenever it opens, so these days keep moving. Four weeks:
+/// the phone rings by itself, so the owner who relies on the reminders and
+/// does not open the app is the one they must not stop for. The sink's caps
+/// (per pet, and in all) can end the plan earlier.
+const routineDaysAhead = 28;
 
 /// The appointment reminder of the evening before rings at 18:00...
 const appointmentEveningHour = 18;

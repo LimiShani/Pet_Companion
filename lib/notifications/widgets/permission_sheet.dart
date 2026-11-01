@@ -12,11 +12,14 @@ import '../../theme/app_motion.dart';
 /// "Alarms & reminders" is not, a second step offers that too.
 ///
 /// [notificationsAllowed]: the phone already allows notifications, so the
-/// sheet starts at the second step. Completes when the sheet is closed.
+/// sheet starts at the second step. [community]: pushes from the community
+/// reach this account and the same permission covers them, so the sheet
+/// says so. Completes when the sheet is closed.
 Future<void> showNotificationPermissionSheet(
   BuildContext context, {
   required NotificationPlatform platform,
   bool notificationsAllowed = false,
+  bool community = false,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -27,6 +30,7 @@ Future<void> showNotificationPermissionSheet(
     builder: (context) => NotificationPermissionSheet(
       platform: platform,
       startWithExact: notificationsAllowed,
+      community: community,
     ),
   );
 }
@@ -36,6 +40,7 @@ class NotificationPermissionSheet extends StatefulWidget {
     super.key,
     required this.platform,
     this.startWithExact = false,
+    this.community = false,
   });
 
   static const sheetKey = Key('notification-permission-sheet');
@@ -45,6 +50,9 @@ class NotificationPermissionSheet extends StatefulWidget {
 
   final NotificationPlatform platform;
   final bool startWithExact;
+
+  /// Also says that answers from the community will ring.
+  final bool community;
 
   @override
   State<NotificationPermissionSheet> createState() =>
@@ -158,6 +166,12 @@ class _NotificationPermissionSheetState
               color: AppColors.peach,
               text: l10n.askAppointments,
             ),
+            if (widget.community)
+              _Point(
+                icon: Icons.forum_rounded,
+                color: AppColors.sage,
+                text: l10n.askCommunity,
+              ),
             const SizedBox(height: 8),
             Text(
               l10n.askFoot,

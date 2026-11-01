@@ -50,10 +50,6 @@ abstract class PushMessaging {
   /// `android` or `ios`, as the server stores it.
   String get platform;
 
-  /// Asks the owner to allow notifications (once; later calls answer at
-  /// once). Whether they are allowed.
-  Future<bool> requestPermission();
-
   /// This phone's address for the server; `null` when there is none yet.
   Future<String?> token();
 
@@ -132,13 +128,6 @@ class FirebasePushMessaging implements PushMessaging {
 
   @override
   String get platform => Platform.isIOS ? 'ios' : 'android';
-
-  @override
-  Future<bool> requestPermission() async {
-    final settings = await _messaging.requestPermission();
-    return settings.authorizationStatus == AuthorizationStatus.authorized ||
-        settings.authorizationStatus == AuthorizationStatus.provisional;
-  }
 
   @override
   Future<String?> token() async {
@@ -243,8 +232,11 @@ final pushArrivalsProvider = NotifierProvider<PushArrivals, int>(
 /// Keeps the server's record of this phone in step with the signed-in
 /// account, the phone's token and the app's language.
 ///
-/// Signing in registers the phone (and asks once for permission to show
-/// notifications); a new token or another language registers it again.
+/// Signing in registers the phone; a new token or another language
+/// registers it again. It never asks for permission: the phone has one
+/// permission for reminders and pushes, and the explanation in
+/// showNotificationPermissionSheet asks for it, in context. A push that
+/// arrives before that is simply not shown.
 /// [signingOut] removes it while the session still exists. A session that
 /// ended without that (signed out on another device, an expired session)
 /// forgets the phone's token, so the server's next send fails and the
@@ -264,7 +256,6 @@ class PushRegistrar {
   String? _registeredToken;
   String? _registeredFor;
   String? _registeredLanguage;
-  bool _asked = false;
   bool _disposed = false;
   StreamSubscription<String>? _refreshes;
   Future<void> _queue = Future.value();
@@ -334,10 +325,6 @@ class PushRegistrar {
   Future<void> _sync() async {
     final userId = _userId;
     if (userId == null) return;
-    if (!_asked) {
-      _asked = true;
-      await _messaging.requestPermission();
-    }
     final token = await _messaging.token();
     if (token == null || _userId != userId) return;
     if (token == _registeredToken &&

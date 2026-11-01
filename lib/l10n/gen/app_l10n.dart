@@ -311,6 +311,48 @@ abstract class AppL10n {
   /// **'Could not send a reset link. Please try again.'**
   String get authResetFailed;
 
+  /// No description provided for @authConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox'**
+  String get authConfirmTitle;
+
+  /// No description provided for @authConfirmSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a link to {email}. Open it to confirm your account, then come back here and sign in.'**
+  String authConfirmSentTo(String email);
+
+  /// No description provided for @authConfirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing there? Look in the spam folder, or send it again.'**
+  String get authConfirmHint;
+
+  /// No description provided for @authConfirmResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the email again'**
+  String get authConfirmResend;
+
+  /// No description provided for @authConfirmResent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. It can take a minute to arrive.'**
+  String get authConfirmResent;
+
+  /// No description provided for @authConfirmResendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Please wait a minute and try again.'**
+  String get authConfirmResendFailed;
+
+  /// No description provided for @authConfirmBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get authConfirmBack;
+
   /// No description provided for @authCreateTitle.
   ///
   /// In en, this message translates to:
@@ -988,12 +1030,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Weight'**
   String get homeWeight;
-
-  /// No description provided for @homeWeightKg.
-  ///
-  /// In en, this message translates to:
-  /// **'{value} kg'**
-  String homeWeightKg(String value);
 
   /// No description provided for @homeFeeding.
   ///

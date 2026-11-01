@@ -220,6 +220,37 @@ void main() {
     expect(tester.getTopLeft(first).dy, lessThan(view.height * 0.75));
   });
 
+  testWidgets('with nothing on the board Outside opens on the parks, and the board stays one tap away', (
+    tester,
+  ) async {
+    final kit = MeetupsKit(
+      repo: FakeMeetupsRepository(latency: Duration.zero, now: clock, seed: false),
+    );
+    await openPartners(tester, kit: kit, size: tall);
+    expect(board, findsNothing);
+    expect(find.byType(ParksView), findsOneWidget);
+
+    await tester.tap(find.byKey(OutsideSection.partnersKey));
+    await tester.pumpAndSettle();
+    expect(board, findsOneWidget, reason: 'chosen: it stays');
+    expect(find.byType(ParksView), findsNothing);
+
+    // An empty board always offers to post the first ad.
+    await tester.tap(find.text(en.addPlanWalk).first);
+    await tester.pumpAndSettle();
+    expect(find.byType(MeetupFormScreen), findsOneWidget);
+  });
+
+  testWidgets('filters that empty a board with ads do not send the owner to the parks', (tester) async {
+    await openPartners(tester, size: tall);
+    expect(board, findsOneWidget);
+    await changeArea(tester, 'Herzl', 'herzliya');
+    await chooseRadius(tester, ParkRadius.cityOnly);
+    expect(find.text(en.emptyFiltered), findsOneWidget);
+    expect(board, findsOneWidget);
+    expect(find.byType(ParksView), findsNothing);
+  });
+
   testWidgets('an area without ads offers to look further', (tester) async {
     await openPartners(tester, size: tall);
     await changeArea(tester, 'Herzl', 'herzliya');

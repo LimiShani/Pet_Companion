@@ -121,6 +121,29 @@ class AppL10nEn extends AppL10n {
   String get authResetFailed => 'Could not send a reset link. Please try again.';
 
   @override
+  String get authConfirmTitle => 'Check your inbox';
+
+  @override
+  String authConfirmSentTo(String email) {
+    return 'We sent a link to $email. Open it to confirm your account, then come back here and sign in.';
+  }
+
+  @override
+  String get authConfirmHint => 'Nothing there? Look in the spam folder, or send it again.';
+
+  @override
+  String get authConfirmResend => 'Send the email again';
+
+  @override
+  String get authConfirmResent => 'Sent. It can take a minute to arrive.';
+
+  @override
+  String get authConfirmResendFailed => 'That did not work. Please wait a minute and try again.';
+
+  @override
+  String get authConfirmBack => 'Back to sign in';
+
+  @override
   String get authCreateTitle => 'Create your account';
 
   @override
@@ -484,11 +507,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get homeWeight => 'Weight';
-
-  @override
-  String homeWeightKg(String value) {
-    return '$value kg';
-  }
 
   @override
   String get homeFeeding => 'Feeding';

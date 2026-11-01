@@ -121,6 +121,29 @@ class AppL10nHe extends AppL10n {
   String get authResetFailed => 'לא הצלחנו לשלוח קישור לאיפוס. אפשר לנסות שוב.';
 
   @override
+  String get authConfirmTitle => 'נשאר לאשר את האימייל';
+
+  @override
+  String authConfirmSentTo(String email) {
+    return 'שלחנו קישור אל \u2068$email\u2069. צריך לפתוח אותו כדי לאשר את החשבון, ואז לחזור לכאן ולהיכנס.';
+  }
+
+  @override
+  String get authConfirmHint => 'לא הגיע? כדאי לבדוק בתיקיית הספאם, או לשלוח שוב.';
+
+  @override
+  String get authConfirmResend => 'שליחה חוזרת של האימייל';
+
+  @override
+  String get authConfirmResent => 'נשלח. זה יכול לקחת דקה.';
+
+  @override
+  String get authConfirmResendFailed => 'זה לא הצליח. אפשר לנסות שוב בעוד דקה.';
+
+  @override
+  String get authConfirmBack => 'חזרה לכניסה';
+
+  @override
   String get authCreateTitle => 'יצירת חשבון חדש';
 
   @override
@@ -484,11 +507,6 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get homeWeight => 'משקל';
-
-  @override
-  String homeWeightKg(String value) {
-    return '\u2068$value\u2069 ק״ג';
-  }
 
   @override
   String get homeFeeding => 'האכלה';

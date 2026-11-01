@@ -15,6 +15,7 @@ Future<void> _pumpSheet(
   FakeNotificationPlatform phone, {
   Locale locale = englishLocale,
   bool allowed = false,
+  bool community = false,
   Size size = const Size(390, 844),
 }) async {
   tester.view.physicalSize = size * 3;
@@ -30,7 +31,12 @@ Future<void> _pumpSheet(
         builder: (context) => Scaffold(
           body: Center(
             child: TextButton(
-              onPressed: () => showNotificationPermissionSheet(context, platform: phone, notificationsAllowed: allowed),
+              onPressed: () => showNotificationPermissionSheet(
+                context,
+                platform: phone,
+                notificationsAllowed: allowed,
+                community: community,
+              ),
               child: const Text('open'),
             ),
           ),
@@ -63,6 +69,30 @@ void main() {
     expect(phone.permissionRequests, 1);
     expect(_sheet, findsNothing);
     expect(phone.exactRequests, 0);
+  });
+
+  testWidgets('it stays about reminders when pushes cannot reach the account', (tester) async {
+    await _pumpSheet(tester, FakeNotificationPlatform());
+    expect(find.text(lookupNotificationsL10n(englishLocale).askCommunity), findsNothing);
+  });
+
+  testWidgets('it mentions the community when pushes can reach the account', (tester) async {
+    final en = lookupNotificationsL10n(englishLocale);
+    await _pumpSheet(tester, FakeNotificationPlatform(), community: true);
+    expect(find.text(en.askCommunity), findsOneWidget);
+    expect(find.text(en.askMedicines), findsOneWidget);
+  });
+
+  testWidgets('with the community line it fits a small phone in Hebrew', (tester) async {
+    await _pumpSheet(
+      tester,
+      FakeNotificationPlatform(),
+      locale: hebrewLocale,
+      community: true,
+      size: const Size(320, 568),
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.text(lookupNotificationsL10n(hebrewLocale).askCommunity), findsOneWidget);
   });
 
   testWidgets('allowed, with exact times already allowed: no second step', (tester) async {

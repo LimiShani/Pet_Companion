@@ -37,6 +37,7 @@ Future<void> pumpApp(
   Size size = const Size(390, 844),
   double textScale = 1,
   DateTime? now,
+  FakeAuthRepository? auth,
   List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size * 3;
@@ -52,7 +53,7 @@ Future<void> pumpApp(
       // A fresh scope on every call, so one test can start the app twice.
       key: UniqueKey(),
       overrides: [
-        authRepositoryProvider.overrideWithValue(FakeAuthRepository(latency: Duration.zero)),
+        authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository(latency: Duration.zero)),
         settingsStoreProvider.overrideWithValue(store),
         if (now != null) ...[
           healthClockProvider.overrideWithValue(() => now),

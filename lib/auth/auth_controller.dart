@@ -94,6 +94,17 @@ class AuthController extends AsyncNotifier<AppUser?> {
     }
   }
 
+  /// Sends the confirmation email again. Whether it went out; refused while
+  /// the last one is very recent.
+  Future<bool> resendConfirmation({required String email}) async {
+    try {
+      await ref.read(authRepositoryProvider).resendConfirmation(email: email);
+      return true;
+    } on AuthException {
+      return false;
+    }
+  }
+
   /// Runs [action], exposing loading and error states through [state].
   /// Returns whether it succeeded.
   Future<bool> _run(Future<AppUser?> Function() action) async {
@@ -109,6 +120,13 @@ class AuthController extends AsyncNotifier<AppUser?> {
 final authControllerProvider = AsyncNotifierProvider<AuthController, AppUser?>(
   AuthController.new,
 );
+
+/// Whether [error] means the account waits for its confirmation email:
+/// the screen then shows the way out instead of a passing message.
+bool waitsForEmailConfirmation(Object? error) =>
+    error is AuthException &&
+    (error.failure == AuthFailure.confirmEmailSent ||
+        error.failure == AuthFailure.emailNotConfirmed);
 
 /// User-facing text for an auth failure, in the language of [l10n].
 String authErrorText(AppL10n l10n, Object error) {

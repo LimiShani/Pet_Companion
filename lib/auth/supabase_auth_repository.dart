@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import 'app_user.dart';
+import 'auth_links.dart';
 import 'auth_repository.dart';
 
 /// [AuthRepository] backed by Supabase Auth (email + password).
@@ -134,8 +135,17 @@ class SupabaseAuthRepository implements AuthRepository {
     try {
       await _auth.resetPasswordForEmail(
         email.trim(),
-        redirectTo: 'petloop://auth/reset-password',
+        redirectTo: passwordResetLink,
       );
+    } on sb.AuthException catch (e) {
+      throw _friendly(e);
+    }
+  }
+
+  @override
+  Future<void> resendConfirmation({required String email}) async {
+    try {
+      await _auth.resend(type: sb.OtpType.signup, email: email.trim());
     } on sb.AuthException catch (e) {
       throw _friendly(e);
     }

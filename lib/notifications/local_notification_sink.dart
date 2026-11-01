@@ -6,7 +6,7 @@ import 'notification_sink.dart';
 
 /// At most this many reminders of one group wait on the phone; the
 /// soonest are kept. A week of five daily routines is 35.
-const maxPerGroup = 48;
+const maxPerGroup = 150;
 
 /// A reminder closer than this to "now" is not scheduled any more: the
 /// phone refuses times in the past, and the moment would pass meanwhile.

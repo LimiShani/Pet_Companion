@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../auth/auth_controller.dart';
+import '../features/auth/check_inbox_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/signup_screen.dart';
 import '../features/auth/splash_screen.dart';
@@ -22,12 +23,13 @@ abstract final class AppRoutes {
   static const splash = '/';
   static const login = '/login';
   static const signUp = '/signup';
+  static const checkInbox = '/check-inbox';
   static const home = '/home';
   static const health = '/health';
   static const community = '/community';
   static const store = '/store';
 
-  static const _public = {login, signUp};
+  static const _public = {login, signUp, checkInbox};
   static bool isPublic(String location) => _public.contains(location);
 }
 
@@ -74,6 +76,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.signUp,
         builder: (context, state) => const SignUpScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.checkInbox,
+        // The address travels in `extra`, never in the location.
+        builder: (context, state) =>
+            CheckInboxScreen(email: state.extra as String? ?? ''),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) =>

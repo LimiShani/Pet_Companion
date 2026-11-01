@@ -151,6 +151,9 @@ class NotificationsL10nEn extends NotificationsL10n {
   String get askAppointments => 'Vet appointments and vaccinations, the evening before and 2 hours before';
 
   @override
+  String get askCommunity => 'And when someone answers you in the community';
+
+  @override
   String get askFoot => 'In Settings you choose what rings, and you can add quiet hours.';
 
   @override

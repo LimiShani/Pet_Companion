@@ -45,6 +45,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         .signIn(email: _email.text.trim(), password: _password.text);
     if (!ok && mounted) {
       final error = ref.read(authControllerProvider).error;
+      if (waitsForEmailConfirmation(error)) {
+        context.push(AppRoutes.checkInbox, extra: _email.text.trim());
+        return;
+      }
       _showMessage(authErrorText(context.l10n, error ?? Object()));
     }
   }

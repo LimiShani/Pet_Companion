@@ -10,16 +10,24 @@ import 'package:pet_companion/features/community/data/community_providers.dart';
 import 'package:pet_companion/features/community/data/fake_chat_repository.dart';
 import 'package:pet_companion/features/community/data/fake_feed_repository.dart';
 import 'package:pet_companion/features/settings/settings_pages.dart';
+import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/navigation/app_router.dart';
 import 'package:pet_companion/notifications/notifications.dart';
+import 'package:pet_companion/notifications/widgets/permission_sheet.dart';
 import 'package:pet_companion/services/community/data/push_preferences_repository.dart';
 import 'package:pet_companion/widgets/coral_header.dart';
 
 import '../helpers.dart';
+import 'notification_test_helpers.dart';
+
+/// An account with nothing that would ring.
+class _NothingToRemind extends SomethingToRemind {
+  @override
+  void found() {}
+}
 
 class FakePushMessaging implements PushMessaging {
   String? current = 'token-1';
-  var permissionAsks = 0;
   var deletes = 0;
   final refreshes = StreamController<String>.broadcast();
   final arrivalsController = StreamController<PushArrival>.broadcast();
@@ -28,12 +36,6 @@ class FakePushMessaging implements PushMessaging {
 
   @override
   String get platform => 'android';
-
-  @override
-  Future<bool> requestPermission() async {
-    permissionAsks++;
-    return true;
-  }
 
   @override
   Future<String?> token() async => current;
@@ -90,18 +92,16 @@ void main() {
     });
     tearDown(() => registrar.dispose());
 
-    test('signing in registers the phone in the app\'s language, asking once', () async {
+    test('signing in registers the phone in the app\'s language', () async {
       registrar.languageChanged('he');
       registrar.userChanged('u1');
       await registrar.idle;
       expect(devices.calls, ['register token-1 android he']);
-      expect(messaging.permissionAsks, 1);
 
       // Nothing changed: nothing sent again.
       registrar.userChanged('u1');
       await registrar.idle;
       expect(devices.calls, hasLength(1));
-      expect(messaging.permissionAsks, 1);
     });
 
     test('a new language or a new token registers again', () async {
@@ -193,6 +193,37 @@ void main() {
       messaging = FakePushMessaging();
       devices = FakePushDevices();
       preferences = FakePushPreferencesRepository();
+    });
+
+    testWidgets('an account with no reminders is asked on its first visit to Community, never at sign-in', (tester) async {
+      final phone = FakeNotificationPlatform();
+      final sheet = find.byKey(NotificationPermissionSheet.sheetKey);
+      await pumpApp(
+        tester,
+        now: DateTime(2025, 6, 10, 9),
+        overrides: [
+          ...overrides(),
+          ...notificationOverrides(phone),
+          somethingToRemindProvider.overrideWith(_NothingToRemind.new),
+        ],
+      );
+      await signInAsDemo(tester);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(sheet, findsNothing);
+      expect(phone.permissionRequests, 0);
+
+      final l10n = lookupAppL10n(englishLocale);
+      await tester.tap(find.text(l10n.navHealth).last);
+      await tester.pumpAndSettle();
+      expect(sheet, findsNothing, reason: 'nothing would ring yet');
+
+      await tester.tap(find.text(l10n.navCommunity).last);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pumpAndSettle();
+      expect(sheet, findsOneWidget);
+      expect(find.text(lookupNotificationsL10n(englishLocale).askCommunity), findsOneWidget);
+      expect(phone.permissionRequests, 0, reason: 'the explanation comes first');
     });
 
     testWidgets('signing in registers the phone; a tapped answer opens its room', (tester) async {
