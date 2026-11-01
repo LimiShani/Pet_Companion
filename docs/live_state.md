@@ -12,7 +12,7 @@ Last checked: 30 October 2026, read-only.
 
 | Item | State |
 |---|---|
-| Migrations | `0001` to `0038` applied. `0039` not applied; see "AI access" below. `0040` not applied yet. |
+| Migrations | `0001` to `0038` applied. `0039` not applied; see "AI access" below. `0040` and `0041` not applied yet. |
 | Migration tracking | None (`supabase_migrations` is empty). This table is the record. |
 | Backups | None on the free plan. Use `tool/backup_database.ps1`. |
 | Last backup | Not taken yet |
@@ -64,6 +64,10 @@ SQL editor and deployment:
    secrets, run `scheduling/community_push.sql`. Firebase settings must be in
    the build's `env.json`, or the app has no push at all.
 9. Decide on `scheduling/rewards_rollup.sql`.
+9a. Run `0041_access_revision.sql`. Until then every phone keeps loading its
+    whole permissions snapshot every minute (it works, at a higher cost).
+9b. Redeploy `find-vet`: it now gives each caller three live searches a day
+    and reads the caller from `cf-connecting-ip`.
 
 Decisions only the owner can make:
 
