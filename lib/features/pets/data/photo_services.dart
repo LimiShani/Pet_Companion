@@ -6,6 +6,7 @@ import 'package:image/image.dart' as img;
 import 'package:image_picker/image_picker.dart';
 
 import '../picture/crop_photo_screen.dart';
+import '../../../platform/photo_metadata.dart';
 import '../../../services/pets/data/pets_repository.dart';
 
 enum PetPhotoSource { camera, gallery }
@@ -37,7 +38,10 @@ class DevicePetPhotoPicker implements PetPhotoPicker {
         maxHeight: maxSide,
         imageQuality: 90,
       );
-      return file == null ? null : await file.readAsBytes();
+      if (file == null) return null;
+      // Without the camera's metadata (GPS position, time, device); the
+      // crop re-encodes anyway, this keeps the bytes clean meanwhile.
+      return stripPhotoMetadata(await file.readAsBytes()).bytes;
     } on PlatformException {
       throw PetsException.of(
         source == PetPhotoSource.camera
@@ -134,6 +138,9 @@ Uint8List squarePetPhoto(Uint8List cropped) {
     height: kPetPhotoSide,
     interpolation: img.Interpolation.average,
   );
+  // copyResize keeps the EXIF block (GPS position, time, device) of the
+  // original; the stored picture carries none.
+  resized.exif = img.ExifData();
   return img.encodeJpg(resized, quality: 85);
 }
 

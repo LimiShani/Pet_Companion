@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 import 'package:uuid/uuid.dart';
 
+import '../../../platform/photo_metadata.dart';
 import '../../../platform/storage_cleanup.dart';
 import 'community_models.dart';
 
@@ -167,11 +168,14 @@ class CommunityPhotos {
     final path = pathFor(authorId, extension, privateChatId: privateChatId);
     final client = _client();
     await StorageCleanup(client).reserve(bucket, path);
+    // The pickers strip the metadata already; this is the one door to the
+    // bucket, so nothing with a GPS position gets through another way.
+    final bytes = stripPhotoMetadata(photo.bytes, reencode: false).bytes;
     await client.storage
         .from(bucket)
         .uploadBinary(
           path,
-          photo.bytes,
+          bytes,
           fileOptions: sb.FileOptions(
             contentType: contentTypes[extension],
             cacheControl: '31536000',

@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart' show ImagePicker, ImageSource;
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../platform/photo_metadata.dart';
 import 'health_models.dart';
 
 /// Lets the owner choose a photo or a PDF to attach to a record. Behind an
@@ -36,11 +37,18 @@ class DeviceAttachmentPicker implements AttachmentPicker {
         imageQuality: _quality,
       );
       if (file == null) return null;
-      final name = file.name.isEmpty ? 'photo.jpg' : file.name;
+      // Without the camera's metadata (GPS position, time, device).
+      final clean = stripPhotoMetadata(await file.readAsBytes());
+      final picked = file.name.isEmpty ? 'photo.jpg' : file.name;
+      final name = clean.reencoded ? jpegName(picked) : picked;
       return PickedFile(
         name: name,
-        mimeType: file.mimeType ?? PickedFile.mimeTypeFor(name) ?? 'image/jpeg',
-        bytes: await file.readAsBytes(),
+        mimeType:
+            clean.mimeType ??
+            file.mimeType ??
+            PickedFile.mimeTypeFor(name) ??
+            'image/jpeg',
+        bytes: clean.bytes,
       );
     } catch (_) {
       throw HealthException.of(

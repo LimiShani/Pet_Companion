@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../platform/photo_metadata.dart';
 import '../../../services/community/data/community_models.dart';
 
 enum PhotoSource { gallery, camera }
@@ -36,10 +37,13 @@ class ImagePickerPhotoPicker implements PhotoPicker {
         imageQuality: 82,
       );
       if (file == null) return null;
+      // Without the camera's metadata (GPS position, time, device): the
+      // picture goes to every member.
+      final clean = stripPhotoMetadata(await file.readAsBytes());
       return PickedPhoto(
-        bytes: await file.readAsBytes(),
-        name: file.name,
-        mimeType: file.mimeType,
+        bytes: clean.bytes,
+        name: clean.reencoded ? jpegName(file.name) : file.name,
+        mimeType: clean.mimeType ?? file.mimeType,
       );
     } on PlatformException {
       throw CommunityException(
