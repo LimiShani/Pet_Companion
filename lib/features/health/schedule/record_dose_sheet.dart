@@ -202,6 +202,20 @@ class _RecordDoseSheetState extends ConsumerState<RecordDoseSheet> {
           ),
         ],
         const SizedBox(height: 14),
+        // The note first: each button below saves at once, so a note typed
+        // after one is pressed would never be saved.
+        TextField(
+          key: const Key('dose-note'),
+          controller: _note,
+          textCapitalization: TextCapitalization.sentences,
+          maxLines: 2,
+          minLines: 1,
+          decoration: InputDecoration(
+            labelText: l10n.noteOptional,
+            hintText: l10n.doseNoteHint,
+          ),
+        ),
+        const SizedBox(height: 14),
         FilledButton.icon(
           key: const Key('dose-given-now'),
           onPressed: _busy ? null : () => _record(CareLogStatus.done),
@@ -230,17 +244,6 @@ class _RecordDoseSheetState extends ConsumerState<RecordDoseSheet> {
             l10n.notSure,
             key: const Key('dose-not-sure'),
             onPressed: _busy ? null : () => _record(CareLogStatus.unknown),
-          ),
-        ),
-        TextField(
-          key: const Key('dose-note'),
-          controller: _note,
-          textCapitalization: TextCapitalization.sentences,
-          maxLines: 2,
-          minLines: 1,
-          decoration: InputDecoration(
-            labelText: l10n.noteOptional,
-            hintText: l10n.doseNoteHint,
           ),
         ),
         if (error != null) ...[

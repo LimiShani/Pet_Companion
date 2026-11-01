@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/features/settings/settings_pages.dart';
 import 'package:pet_companion/features/settings/settings_screen.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/notifications/notifications.dart';
 import 'package:pet_companion/notifications/widgets/notification_settings_card.dart';
+import 'package:pet_companion/services/insights/insight_providers.dart';
 import 'package:pet_companion/theme/app_theme.dart';
 
 import '../helpers.dart';
@@ -25,6 +27,7 @@ Future<ProviderContainer> _pumpSettings(
   SettingsStore? store,
   FakeNotificationPlatform? platform,
   Widget home = const NotificationSettingsScreen(),
+  bool insights = true,
 }) async {
   tester.view.physicalSize = const Size(390, 844) * 3;
   tester.view.devicePixelRatio = 3;
@@ -33,6 +36,7 @@ Future<ProviderContainer> _pumpSettings(
     overrides: [
       settingsStoreProvider.overrideWithValue(store ?? MemorySettingsStore()),
       if (platform != null) notificationPlatformProvider.overrideWithValue(platform),
+      capabilityProvider(insightsCapability).overrideWithValue(insights),
     ],
     child: MaterialApp(
       theme: AppTheme.light(),
@@ -58,6 +62,12 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
+  testWidgets('no weekly summary switch for an account that gets none', (tester) async {
+    await _pumpSettings(tester, insights: false);
+    expect(find.byKey(NotificationSettingsCard.kindKey(NotificationKind.walk)), findsOneWidget);
+    expect(find.byKey(NotificationSettingsCard.kindKey(NotificationKind.weekly)), findsNothing);
+  });
+
   setUpAll(() {
     GoogleFonts.config.allowRuntimeFetching = false;
   });

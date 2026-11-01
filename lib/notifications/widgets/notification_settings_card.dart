@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../access/access_provider.dart';
 import '../../l10n/l10n.dart';
+import '../../services/insights/insight_providers.dart' show insightsCapability;
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../notifications.dart';
@@ -46,6 +48,7 @@ class NotificationSettingsCard extends ConsumerWidget {
     final controller = ref.read(notificationSettingsProvider.notifier);
     final access = ref.watch(notificationAccessProvider).value;
     final on = settings.enabled;
+    final canSummarize = ref.watch(capabilityProvider(insightsCapability));
 
     final kinds = [
       (NotificationKind.meal, l10n.meals, null),
@@ -53,7 +56,8 @@ class NotificationSettingsCard extends ConsumerWidget {
       (NotificationKind.medicine, l10n.medicines, null),
       (NotificationKind.appointment, l10n.appointments, l10n.appointmentsNote),
       (NotificationKind.basket, l10n.basket, l10n.basketNote),
-      (NotificationKind.weekly, l10n.weekly, l10n.weeklyNote),
+      // Only for accounts that get it (the summary is built from insights).
+      if (canSummarize) (NotificationKind.weekly, l10n.weekly, l10n.weeklyNote),
     ];
     final week = ref.watch(weekSettingsProvider);
     final weeklyDay = settings.weeklyDayOr(week.firstDay);
@@ -61,7 +65,7 @@ class NotificationSettingsCard extends ConsumerWidget {
       hour: settings.weeklyMinutes ~/ 60,
       minute: settings.weeklyMinutes % 60,
     );
-    final weeklyOn = on && settings.weekly;
+    final weeklyOn = on && settings.weekly && canSummarize;
 
     return Material(
       color: AppColors.white,
