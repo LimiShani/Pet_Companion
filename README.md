@@ -18,6 +18,9 @@ The Terms of Use and the Privacy Policy (published from `docs/legal` with
 GitHub Pages, linked from sign-up and Settings): [Legal pages](docs/legal_pages.md).
 Self-service account deletion (migration 0025, what goes with the
 account): [Account deletion](docs/account_deletion.md).
+What the live project runs today, and the steps left before a beta:
+[What is live](docs/live_state.md). Back up first with
+`tool/backup_database.ps1`.
 
 ```bash
 flutter pub get

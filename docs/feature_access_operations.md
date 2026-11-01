@@ -90,8 +90,9 @@ serve as the procedure for a fresh project.
    check or administrator secret is embedded in the mobile client.
 3. Redeploy `find-vet`, whose caller authorization now uses `can_use` before
    search/provider access. Deploy `storage-cleanup` and set a strong
-   `PETLOOP_CLEANUP_SECRET` as an Edge Function secret. Invoke it periodically
-   from a server-owned scheduler with a POST and that secret as the bearer.
+   `PETLOOP_CLEANUP_SECRET` as an Edge Function secret, then run
+   `supabase/scheduling/storage_cleanup.sql`, which calls it every 15 minutes
+   with that secret as the bearer.
    Never put the service role key or worker secret in the app's `env.json`.
 4. Add `petloop://auth/reset-password` to the auth redirect URL allowlist.
    Android and iOS register the `petloop` URL scheme. Test a real recovery email
