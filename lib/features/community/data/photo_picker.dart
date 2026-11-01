@@ -23,7 +23,9 @@ class ImagePickerPhotoPicker implements PhotoPicker {
   final ImagePicker _picker;
 
   /// Longest side of an uploaded picture, in pixels.
-  static const maxDimension = 1600.0;
+  /// Shown at most phone-screen wide; every byte is downloaded by each
+  /// member who scrolls past it (egress), so 1280 px at quality 75.
+  static const maxDimension = 1280.0;
 
   @override
   Future<PickedPhoto?> pick(PhotoSource source) async {
@@ -34,7 +36,7 @@ class ImagePickerPhotoPicker implements PhotoPicker {
             : ImageSource.gallery,
         maxWidth: maxDimension,
         maxHeight: maxDimension,
-        imageQuality: 82,
+        imageQuality: 75,
       );
       if (file == null) return null;
       // Without the camera's metadata (GPS position, time, device): the

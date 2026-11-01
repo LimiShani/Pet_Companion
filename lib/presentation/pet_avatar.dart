@@ -8,6 +8,7 @@ import '../l10n/l10n.dart';
 import '../models/pet.dart';
 import '../services/pets/data/pets_repository.dart';
 import '../services/pets/data/pets_repository_provider.dart';
+import 'decode_width.dart';
 import 'pet_icon_bank.dart';
 
 Duration? _noRetry(int retryCount, Object error) => null;
@@ -145,6 +146,7 @@ class PetPictureCircle extends StatelessWidget {
         fit: BoxFit.cover,
         width: inner,
         height: inner,
+        memCacheWidth: decodeWidth(context, inner),
         placeholder: (_, _) => drawn,
         errorWidget: (_, _, _) => drawn,
       );

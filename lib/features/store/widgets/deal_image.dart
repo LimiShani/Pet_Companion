@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../../presentation/decode_width.dart';
 import '../../../theme/app_colors.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../services/store/data/deal.dart';
@@ -60,11 +61,14 @@ class DealImage extends StatelessWidget {
     if (url == null || url.isEmpty) return tile;
     return Opacity(
       opacity: faded ? 0.55 : 1,
-      child: CachedNetworkImage(
-        imageUrl: url,
-        fit: BoxFit.cover,
-        placeholder: (context, url) => tile,
-        errorWidget: (context, url, error) => tile,
+      child: LayoutBuilder(
+        builder: (context, constraints) => CachedNetworkImage(
+          imageUrl: url,
+          fit: BoxFit.cover,
+          memCacheWidth: decodeWidth(context, constraints.maxWidth),
+          placeholder: (context, url) => tile,
+          errorWidget: (context, url, error) => tile,
+        ),
       ),
     );
   }

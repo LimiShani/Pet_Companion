@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../l10n/l10n.dart';
+import '../../../presentation/decode_width.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/app_icon.dart';
@@ -34,41 +35,46 @@ class PostPhotoView extends StatelessWidget {
         borderRadius: BorderRadius.circular(
           rounded ? AppSpacing.fieldRadius : 0,
         ),
-        child: _shaped(
-          context,
-          switch (photo) {
-            AssetPostPhoto(:final asset) => Image.asset(
-              asset,
-              fit: fit,
-              excludeFromSemantics: true,
-              errorBuilder: (context, error, stack) => const _PhotoFallback(),
-            ),
-            PlaceholderPostPhoto(:final color, :final icon) => ColoredBox(
-              color: color,
-              child: Center(
-                child: AppIcon(
-                  icon,
-                  size: 72,
-                  color: AppColors.ink.withValues(alpha: 0.55),
-                ),
+        child: _shaped(context, switch (photo) {
+          AssetPostPhoto(:final asset) => Image.asset(
+            asset,
+            fit: fit,
+            excludeFromSemantics: true,
+            errorBuilder: (context, error, stack) => const _PhotoFallback(),
+          ),
+          PlaceholderPostPhoto(:final color, :final icon) => ColoredBox(
+            color: color,
+            child: Center(
+              child: AppIcon(
+                icon,
+                size: 72,
+                color: AppColors.ink.withValues(alpha: 0.55),
               ),
             ),
-            MemoryPostPhoto(:final bytes) => Image.memory(
-              bytes,
-              fit: fit,
-              excludeFromSemantics: true,
-              errorBuilder: (context, error, stack) => const _PhotoFallback(),
-            ),
-            RemotePostPhoto(:final url, :final cacheKey) => CachedNetworkImage(
+          ),
+          MemoryPostPhoto(:final bytes) => Image.memory(
+            bytes,
+            fit: fit,
+            excludeFromSemantics: true,
+            errorBuilder: (context, error, stack) => const _PhotoFallback(),
+          ),
+          RemotePostPhoto(:final url, :final cacheKey) => LayoutBuilder(
+            builder: (context, constraints) => CachedNetworkImage(
               imageUrl: url,
               cacheKey: cacheKey,
               fit: fit,
+              // In a card or a chat tile the picture is decoded at the
+              // size it is shown, not at its 1280 px; the full screen
+              // viewer keeps every pixel for zooming.
+              memCacheWidth: aspectRatio == null
+                  ? null
+                  : decodeWidth(context, constraints.maxWidth),
               placeholder: (context, url) =>
                   const _PhotoFallback(loading: true),
               errorWidget: (context, url, error) => const _PhotoFallback(),
             ),
-          },
-        ),
+          ),
+        }),
       ),
     );
   }
