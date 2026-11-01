@@ -112,6 +112,51 @@ void main() {
     });
   });
 
+  group('what leaves the phone', () {
+    test('the database\'s details and hint are dropped: they quote the row', () {
+      expect(
+        redactCrashText(
+          'PostgrestException(message: new row violates check constraint, '
+          'code: 23514, details: Failing row contains (Kelly, 054-1234567), '
+          'hint: null)',
+        ),
+        'PostgrestException(message: new row violates check constraint, code: 23514)',
+      );
+    });
+
+    test('addresses, ids, tokens and signed links are masked', () {
+      expect(
+        redactCrashText('User already registered: noa.levi+pets@example.co.il'),
+        'User already registered: <email>',
+      );
+      expect(
+        redactCrashText('No row for 0f8fad5b-d9cb-469f-a165-70867728950e'),
+        'No row for <id>',
+      );
+      expect(
+        redactCrashText('Failed: https://x.supabase.co/object/sign/a.jpg?token=abc.def&v=1'),
+        'Failed: https://x.supabase.co/object/sign/a.jpg?token=<token>&v=1',
+      );
+      expect(redactCrashText('Authorization: Bearer abc123'), 'Authorization: Bearer <token>');
+      expect(redactCrashText('jwt eyJhbGci.eyJzdWIi.c2lnbmF0dXJl'), 'jwt <token>');
+    });
+
+    test('an ordinary error stays as it is', () {
+      const text = 'Null check operator used on a null value';
+      expect(redactCrashText(text), text);
+    });
+
+    test('the report goes out clean, and the same error from two accounts is one', () async {
+      final sink = RecordingCrashSink();
+      final r = reporter(sink: sink);
+      await r.report(StateError('no account for noa@example.com'), null, context: 'for dana@example.com');
+      await r.report(StateError('no account for dana@example.com'), null);
+      expect(sink.sent, hasLength(1));
+      expect(sink.sent.single.message, 'Bad state: no account for <email>');
+      expect(sink.sent.single.context, 'for <email>');
+    });
+  });
+
   group('the queue', () {
     test('a report waits without a sink and goes once there is one', () async {
       final r = reporter();

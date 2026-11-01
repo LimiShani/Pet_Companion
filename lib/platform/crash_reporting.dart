@@ -101,6 +101,30 @@ class CrashReport {
   );
 }
 
+final _databaseDetails = RegExp(r',\s*details:.*$', dotAll: true);
+final _email = RegExp(r'[\w.+-]+@[\w-]+(\.[\w-]+)+');
+final _jwt = RegExp(r'eyJ[\w-]+\.[\w-]+\.[\w-]+');
+final _bearer = RegExp(r'Bearer\s+\S+', caseSensitive: false);
+final _urlToken = RegExp(r'([?&](?:token|code|access_token)=)[^&\s]+');
+final _uuid = RegExp(
+  r'\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b',
+  caseSensitive: false,
+);
+
+/// [text] without what could identify someone. An error's words are not
+/// written with a reader in mind: the database's `details` quote the row
+/// that failed, and a message can carry an address, an id or a signed link.
+/// What is left still tells which error it was, and the same error from two
+/// accounts now reads the same, so they count as one.
+String redactCrashText(String text) => text
+    // PostgrestException(message: ..., code: ..., details: ..., hint: ...)
+    .replaceFirst(_databaseDetails, ')')
+    .replaceAll(_jwt, '<token>')
+    .replaceAll(_bearer, 'Bearer <token>')
+    .replaceAllMapped(_urlToken, (match) => '${match[1]}<token>')
+    .replaceAll(_email, '<email>')
+    .replaceAll(_uuid, '<id>');
+
 /// Where reports go.
 abstract class CrashSink {
   /// Sends [reports] together; throws when none of them was stored.
@@ -266,7 +290,10 @@ class CrashReporter {
     String? context,
   }) async {
     try {
-      final message = _clip(_describe(error), CrashReport.maxMessage);
+      final message = _clip(
+        redactCrashText(_describe(error)),
+        CrashReport.maxMessage,
+      );
       final trace = stack == null ? null : _clip('$stack', CrashReport.maxStack);
       final key = '$kind|$message|${_firstLine(trace)}';
       if (_reported >= maxPerSession || !_seen.add(key)) return;
@@ -287,7 +314,7 @@ class CrashReporter {
             locale: _safe(_locale, ''),
             context: context == null
                 ? null
-                : _clip(context, CrashReport.maxContext),
+                : _clip(redactCrashText(context), CrashReport.maxContext),
           ),
         ),
       );

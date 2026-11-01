@@ -10,14 +10,16 @@ FlutterError.onError / PlatformDispatcher.onError      (lib/platform/crash_repor
   └─ CrashReporter.report ─ one report per distinct error, at most 20 a run
        ├─ queue, saved in the phone's preferences (survives a restart)
        └─ flush ──> crash_reports (RLS: own rows or ownerless; admins read)
-                     └─ trigger: 60 rows an hour per account, 300 ownerless
+                     └─ trigger: 60 rows an hour per account, 30 ownerless
 ```
 
 ## Setup (owner, once)
 
 1. Run `supabase/migrations/0024_crash_reports.sql` in the SQL editor
-   (after 0023). Idempotent.
-2. Rebuild the app. Nothing else: the sink is on whenever the app is built
+   (after 0023), then `0040_crash_reports_limits.sql`. Both idempotent.
+2. Run `supabase/scheduling/crash_reports_housekeeping.sql`, which clears
+   old rows every night.
+3. Rebuild the app. Nothing else: the sink is on whenever the app is built
    with its Supabase settings. The demo build prints reports to the console
    instead.
 
@@ -56,12 +58,20 @@ group by 1 order by 2 desc;
 
 ## Housekeeping
 
-Old rows are deleted by an administrator (or a scheduled job calling the
-same function):
+The scheduled job removes ownerless rows after 14 days and the others after
+90. An administrator can also delete old rows by hand:
 
 ```sql
 select public.crash_reports_prune(90);  -- rows older than 90 days; never under 7
 ```
+
+## What a report does not carry
+
+The app cleans the message and the context before they leave the phone
+(`redactCrashText`): the database's `details` and `hint` are dropped, because
+they quote the failing row, and email addresses, ids, tokens and signed links
+are masked. Ownerless reports are cut to 500 characters of message and 2,000
+of stack, because anyone holding the publishable key can write them.
 
 ## Behaviour on the phone
 
