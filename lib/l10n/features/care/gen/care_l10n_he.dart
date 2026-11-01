@@ -177,6 +177,9 @@ class CareL10nHe extends CareL10n {
   String get remove => 'הסרה';
 
   @override
+  String get editMealTitle => 'שינוי ארוחה';
+
+  @override
   String get logMealTitle => 'רישום ארוחה';
 
   @override
@@ -267,6 +270,18 @@ class CareL10nHe extends CareL10n {
 
   @override
   String get save => 'שמירה';
+
+  @override
+  String get cancelWalkTitle => 'לבטל את ההליכה?';
+
+  @override
+  String get cancelWalkMessage => 'הזמן עד עכשיו לא יירשם.';
+
+  @override
+  String get cancelWalkConfirm => 'לבטל את ההליכה';
+
+  @override
+  String get keepWalking => 'להמשיך ללכת';
 
   @override
   String get cancel => 'ביטול';

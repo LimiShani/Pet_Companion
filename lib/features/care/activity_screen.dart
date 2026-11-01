@@ -283,6 +283,8 @@ class RunningWalkBox extends ConsumerStatefulWidget {
   const RunningWalkBox({super.key, required this.pet, this.onCard = false});
 
   static const finishKey = Key('walk-finish');
+  static const cancelKey = Key('walk-cancel');
+  static const cancelConfirmKey = Key('walk-cancel-confirm');
 
   final Pet pet;
 
@@ -294,6 +296,31 @@ class RunningWalkBox extends ConsumerStatefulWidget {
 }
 
 class _RunningWalkBoxState extends ConsumerState<RunningWalkBox> {
+  /// A running walk is the time of a whole outing: asked before it goes.
+  Future<void> _cancel(BuildContext context) async {
+    final l10n = context.careL10n;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.cancelWalkTitle),
+        content: Text(l10n.cancelWalkMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.keepWalking),
+          ),
+          TextButton(
+            key: RunningWalkBox.cancelConfirmKey,
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.cancelWalkConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    ref.read(runningWalkProvider(widget.pet.id).notifier).clear();
+  }
+
   late final Stream<int> _ticks = Stream.periodic(
     const Duration(seconds: 1),
     (i) => i,
@@ -345,8 +372,8 @@ class _RunningWalkBoxState extends ConsumerState<RunningWalkBox> {
         Expanded(child: line),
         if (!widget.onCard)
           TextButton(
-            onPressed: () =>
-                ref.read(runningWalkProvider(widget.pet.id).notifier).clear(),
+            key: RunningWalkBox.cancelKey,
+            onPressed: () => _cancel(context),
             child: Text(l10n.cancel),
           ),
         const SizedBox(width: 8),

@@ -177,6 +177,9 @@ class CareL10nEn extends CareL10n {
   String get remove => 'Remove';
 
   @override
+  String get editMealTitle => 'Change a meal';
+
+  @override
   String get logMealTitle => 'Log a meal';
 
   @override
@@ -267,6 +270,18 @@ class CareL10nEn extends CareL10n {
 
   @override
   String get save => 'Save';
+
+  @override
+  String get cancelWalkTitle => 'Cancel this walk?';
+
+  @override
+  String get cancelWalkMessage => 'The time so far is not logged.';
+
+  @override
+  String get cancelWalkConfirm => 'Cancel the walk';
+
+  @override
+  String get keepWalking => 'Keep walking';
 
   @override
   String get cancel => 'Cancel';

@@ -171,6 +171,7 @@ class _Body extends ConsumerWidget {
             loggedBy: meal.log?.loggedByOther(me),
             actionLabel: l10n.fed,
             onAction: () => showLogMealSheet(context, pet, entry: meal),
+            onEdit: () => showLogMealSheet(context, pet, entry: meal),
             onRemove: () => _remove(context, ref, meal),
           ),
         CareAddLine(

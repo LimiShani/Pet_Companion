@@ -273,10 +273,7 @@ class _FoodFormState extends ConsumerState<_FoodForm> {
                 Row(
                   children: [
                     Expanded(
-                      child: Text(
-                        l10n.dailyGoal,
-                        style: AppText.sectionTitle,
-                      ),
+                      child: Text(l10n.dailyGoal, style: AppText.sectionTitle),
                     ),
                     if (canEstimate && !ownGoal)
                       Text(

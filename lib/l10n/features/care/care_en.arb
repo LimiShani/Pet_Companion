@@ -203,6 +203,7 @@
   "removeEntry": "Remove entry",
   "removeEntryQuestion": "Remove this entry? The time opens again.",
   "remove": "Remove",
+  "editMealTitle": "Change a meal",
   "logMealTitle": "Log a meal",
   "whichMeal": "Which meal",
   "extra": "Extra",
@@ -271,6 +272,10 @@
     }
   },
   "save": "Save",
+  "cancelWalkTitle": "Cancel this walk?",
+  "cancelWalkMessage": "The time so far is not logged.",
+  "cancelWalkConfirm": "Cancel the walk",
+  "keepWalking": "Keep walking",
   "cancel": "Cancel",
   "activityTitle": "Activity · {name}",
   "@activityTitle": {

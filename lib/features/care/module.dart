@@ -56,8 +56,11 @@ final careModule = FeatureModule(
     ),
     'walk-sheet': FeatureAction.task(
       capability: 'care.view',
-      open: (c, r) =>
-          showWalkSheet(c, requestPet(c, r), entry: r.value<CareEntry>('entry')),
+      open: (c, r) => showWalkSheet(
+        c,
+        requestPet(c, r),
+        entry: r.value<CareEntry>('entry'),
+      ),
     ),
     'food-settings': FeatureAction.task(
       capability: 'care.edit',

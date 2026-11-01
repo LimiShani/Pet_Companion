@@ -112,7 +112,7 @@ void main() {
     await pumpHome(tester);
 
     await tapVisible(tester, tick('kelly:p-breakfast'));
-    expect(find.text('Log a meal'), findsOneWidget);
+    expect(find.text('Change a meal'), findsOneWidget);
     await tester.tapAt(const Offset(20, 20));
     await tester.pumpAndSettle();
     expect(inRow('kelly:p-breakfast', en.doneBy('07:35', en.you)), findsOneWidget);

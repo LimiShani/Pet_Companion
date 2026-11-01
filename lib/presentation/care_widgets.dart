@@ -299,6 +299,7 @@ class CareEntryTile extends StatelessWidget {
     required this.actionLabel,
     required this.onAction,
     required this.onRemove,
+    this.onEdit,
     this.loggedBy,
   });
 
@@ -314,13 +315,17 @@ class CareEntryTile extends StatelessWidget {
   final VoidCallback onAction;
   final VoidCallback onRemove;
 
+  /// Opens the logged answer to change it (with Remove inside). Without it,
+  /// tapping an answered entry asks to remove it.
+  final VoidCallback? onEdit;
+
   @override
   Widget build(BuildContext context) {
     final format = AppFormat.of(context);
     final answered = entry.isAnswered;
     return CareBox(
       padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 10, 10),
-      onTap: answered ? onRemove : onAction,
+      onTap: answered ? (onEdit ?? onRemove) : onAction,
       child: Row(
         children: [
           Icon(

@@ -87,11 +87,39 @@ void main() {
     expect(find.text('Breakfast'), findsOneWidget);
     expect(find.text('Dinner'), findsOneWidget);
 
-    // A logged meal can be removed; its time opens again.
+    // Tapping a logged meal opens it to change, with what was logged.
     await tapVisible(tester, find.text('140 g · 504 cal'));
+    expect(find.text('Change a meal'), findsOneWidget);
+    expect(find.text('140 g'), findsOneWidget);
+    await tapVisible(tester, find.byKey(LogMealSheet.moreKey));
+    await tapVisible(tester, find.byKey(LogMealSheet.saveKey));
+    expect(find.text('150 g · 540 cal'), findsOneWidget);
+    expect(find.text('540 / 1,030 cal'), findsOneWidget);
+
+    // Removing it asks first; then its time opens again.
+    await tapVisible(tester, find.text('150 g · 540 cal'));
+    await tapVisible(tester, find.byKey(LogMealSheet.removeKey));
     await tapVisible(tester, find.text('Remove'));
     expect(find.text('0 / 1,030 cal'), findsOneWidget);
     expect(find.text('Fed'), findsNWidgets(2));
+  });
+
+  testWidgets('a running walk is cancelled only after asking', (tester) async {
+    await pumpHome(tester);
+    await tapVisible(tester, walkRow);
+    await tapVisible(tester, find.byKey(WalkSheet.startKey));
+    // Cancel is on the activity page (the card has room for Finish only).
+    await tapVisible(tester, find.text('Activity'));
+    expect(find.byKey(RunningWalkBox.cancelKey), findsOneWidget);
+
+    await tapVisible(tester, find.byKey(RunningWalkBox.cancelKey));
+    expect(find.text('Cancel this walk?'), findsOneWidget);
+    await tapVisible(tester, find.text('Keep walking'));
+    expect(find.byKey(RunningWalkBox.cancelKey), findsOneWidget, reason: 'still running');
+
+    await tapVisible(tester, find.byKey(RunningWalkBox.cancelKey));
+    await tapVisible(tester, find.byKey(RunningWalkBox.cancelConfirmKey));
+    expect(find.byKey(RunningWalkBox.cancelKey), findsNothing);
   });
 
   testWidgets("the owner's own goal replaces the estimate", (tester) async {

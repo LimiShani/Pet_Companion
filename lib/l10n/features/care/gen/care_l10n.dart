@@ -359,6 +359,12 @@ abstract class CareL10n {
   /// **'Remove'**
   String get remove;
 
+  /// No description provided for @editMealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change a meal'**
+  String get editMealTitle;
+
   /// No description provided for @logMealTitle.
   ///
   /// In en, this message translates to:
@@ -526,6 +532,30 @@ abstract class CareL10n {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
+
+  /// No description provided for @cancelWalkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this walk?'**
+  String get cancelWalkTitle;
+
+  /// No description provided for @cancelWalkMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The time so far is not logged.'**
+  String get cancelWalkMessage;
+
+  /// No description provided for @cancelWalkConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the walk'**
+  String get cancelWalkConfirm;
+
+  /// No description provided for @keepWalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep walking'**
+  String get keepWalking;
 
   /// No description provided for @cancel.
   ///

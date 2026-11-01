@@ -33,6 +33,7 @@ class LogMealSheet extends ConsumerStatefulWidget {
   static const extraKey = Key('log-meal-extra');
   static const lessKey = Key('log-meal-less');
   static const moreKey = Key('log-meal-more');
+  static const removeKey = Key('log-meal-remove');
 
   final Pet pet;
   final CareEntry? entry;
@@ -53,12 +54,52 @@ class _LogMealSheetState extends ConsumerState<LogMealSheet> {
 
   String get _petId => widget.pet.id;
 
+  /// The answer being changed, when the sheet opened on a logged meal.
+  CareLog? get _editing => widget.entry?.log;
+
   void _init(FeedingDay day, DateTime now) {
     if (_chosen) return;
     _chosen = true;
+    final log = _editing;
+    if (log != null) {
+      // What was logged, ready to change: an extra meal stays extra.
+      _meal = widget.entry!.isPlanned ? widget.entry : null;
+      _amount = log.status == CareLogStatus.done
+          ? _Amount.custom
+          : _Amount.notEaten;
+      _grams = log.amountGrams ?? day.settings.portionGrams;
+      _time = TimeOfDay.fromDateTime((log.doneAt ?? now).toLocal());
+      return;
+    }
     _meal = widget.entry ?? day.suggested(now);
     _grams = day.settings.portionGrams;
     _time = TimeOfDay.fromDateTime(now);
+  }
+
+  Future<void> _remove() async {
+    final l10n = context.careL10n;
+    final confirmed = await confirmDelete(
+      context,
+      title: l10n.removeEntry,
+      message: l10n.removeEntryQuestion,
+      confirmLabel: l10n.remove,
+    );
+    if (!confirmed || !mounted) return;
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    try {
+      await ref.read(carePlanProvider(_petId).notifier).removeLog(_editing!);
+      if (mounted) Navigator.of(context).pop();
+    } catch (error) {
+      if (mounted) {
+        setState(() {
+          _saving = false;
+          _error = error;
+        });
+      }
+    }
   }
 
   double? _gramsFor(CareSettings settings) {
@@ -98,18 +139,25 @@ class _LogMealSheetState extends ConsumerState<LogMealSheet> {
       _error = null;
     });
     try {
-      await ref
-          .read(carePlanProvider(_petId).notifier)
-          .record(
-            item: meal?.item,
-            kind: meal == null ? CareKind.feeding : null,
-            title: meal == null ? context.careL10n.mealTitleExtra : null,
-            dueOn: meal?.time ?? now,
-            status: eaten ? CareLogStatus.done : CareLogStatus.skipped,
-            doneAt: atTime(now, _time ?? TimeOfDay.fromDateTime(now)),
-            amountGrams: grams,
-            calories: grams == null ? null : settings.caloriesOf(grams),
-          );
+      final plan = ref.read(carePlanProvider(_petId).notifier);
+      final replaced = _editing;
+      await plan.record(
+        item: meal?.item,
+        kind: meal == null ? CareKind.feeding : null,
+        title: meal == null ? context.careL10n.mealTitleExtra : null,
+        dueOn: meal?.time ?? now,
+        status: eaten ? CareLogStatus.done : CareLogStatus.skipped,
+        doneAt: atTime(now, _time ?? TimeOfDay.fromDateTime(now)),
+        amountGrams: grams,
+        calories: grams == null ? null : settings.caloriesOf(grams),
+      );
+      // A planned meal's new answer takes the old one's place by itself;
+      // an extra meal, or one moved to another meal, leaves the old behind.
+      if (replaced != null &&
+          (replaced.planItemId == null ||
+              replaced.planItemId != meal?.item?.id)) {
+        await plan.removeLog(replaced);
+      }
       if (mounted) Navigator.of(context).pop();
     } catch (error) {
       if (mounted) {
@@ -154,7 +202,10 @@ class _LogMealSheetState extends ConsumerState<LogMealSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SheetTitle(l10n.logMealTitle, subtitle: widget.pet.name),
+        SheetTitle(
+          _editing == null ? l10n.logMealTitle : l10n.editMealTitle,
+          subtitle: widget.pet.name,
+        ),
         const SizedBox(height: 14),
         _Label(l10n.whichMeal),
         Wrap(
@@ -282,6 +333,14 @@ class _LogMealSheetState extends ConsumerState<LogMealSheet> {
           loading: _saving,
           onPressed: () => _save(day),
         ),
+        if (_editing != null) ...[
+          const SizedBox(height: 4),
+          TextButton(
+            key: LogMealSheet.removeKey,
+            onPressed: _saving ? null : _remove,
+            child: Text(l10n.removeEntry),
+          ),
+        ],
       ],
     );
   }
