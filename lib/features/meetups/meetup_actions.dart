@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../../platform/petloop_links.dart';
 import '../../platform/share_targets.dart';
 import '../../models/pet.dart';
 import '../../presentation/health_widgets.dart'
@@ -41,6 +42,7 @@ Future<void> shareMeetup(BuildContext context, WidgetRef ref, Meetup ad) {
       pet == null
           ? l10n.shareTextNoPet(kind, when, place)
           : l10n.shareText(kind, pet.name, when, place),
+      link: linkFor(context, LinkKind.meetup, ad.id),
     ),
   );
 }

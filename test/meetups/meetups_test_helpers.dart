@@ -15,6 +15,7 @@ import 'package:pet_companion/services/community/data/fake_feed_repository.dart'
 import 'package:pet_companion/services/community/data/members_repository.dart';
 import 'package:pet_companion/services/findvet/data/location_service.dart';
 import 'package:pet_companion/services/findvet/regions/regions.dart';
+import 'package:pet_companion/platform/petloop_links.dart';
 import 'package:pet_companion/platform/share_targets.dart';
 import 'package:pet_companion/widgets/app_bottom_nav.dart';
 
@@ -52,6 +53,7 @@ class MeetupsKit {
     ),
     this.profileCity,
     this.access,
+    this.linkHost = '',
     FakeHazardsRepository? hazards,
   }) : hazards =
            hazards ??
@@ -78,6 +80,9 @@ class MeetupsKit {
   final feed = FakeFeedRepository(latency: Duration.zero, now: clock);
   final chat = FakeChatRepository(latency: Duration.zero, now: clock);
   final FakeAccessRepository? access;
+
+  /// The host of PetLoop's shared links: none unless a test gives one.
+  final String linkHost;
 
   /// The demo account's profile city ("Tel Aviv" in the sample data).
   final String? profileCity;
@@ -107,6 +112,7 @@ class MeetupsKit {
     chatRepositoryProvider.overrideWithValue(chat),
     communityMembersRepositoryProvider.overrideWithValue(members),
     shareLauncherProvider.overrideWithValue(share),
+    linkHostProvider.overrideWithValue(linkHost),
     if (access != null) accessRepositoryProvider.overrideWithValue(access!),
   ];
 }

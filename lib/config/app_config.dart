@@ -16,7 +16,24 @@ abstract final class AppConfig {
     if ((supabaseUrl.isEmpty != supabasePublishableKey.isEmpty)) {
       throw StateError('Both Supabase settings are required.');
     }
+    if (linkHost.isNotEmpty && !isLinkHost(linkHost)) {
+      throw StateError(
+        'PETLOOP_LINK_HOST is a host name only, like petloop.co.il '
+        '(no https://, no slash).',
+      );
+    }
   }
+
+  /// The host PetLoop's shared links use (`petloop.co.il`), given at build
+  /// time with `PETLOOP_LINK_HOST`. The Android build reads the same
+  /// define for its App Links; iOS lists it under Associated Domains. It
+  /// must serve the files in `web_links/` (see its README). Empty: shares
+  /// carry no PetLoop link and no link opens the app.
+  static const linkHost = String.fromEnvironment('PETLOOP_LINK_HOST');
+
+  /// Whether [value] is a bare host name: lower-case labels and dots.
+  static bool isLinkHost(String value) =>
+      RegExp(r'^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$').hasMatch(value);
 
   static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
 

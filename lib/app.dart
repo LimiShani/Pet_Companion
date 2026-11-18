@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'l10n/l10n.dart';
 import 'navigation/app_router.dart';
+import 'navigation/link_host.dart';
 import 'notifications/notifications_host.dart';
 import 'theme/app_theme.dart';
 
@@ -31,13 +32,16 @@ class PetLoopApp extends ConsumerWidget {
       builder: (context, child) => StorageMaintenanceHost(
         child: SessionNavigationHost(
           child: NotificationsHost(
-            child: AppConfig.isDemo
-                ? Banner(
-                    message: 'DEMO',
-                    location: BannerLocation.topEnd,
-                    child: child ?? const SizedBox.shrink(),
-                  )
-                : child ?? const SizedBox.shrink(),
+            // A shared PetLoop link opens its page (inert in tests).
+            child: IncomingLinkHost(
+              child: AppConfig.isDemo
+                  ? Banner(
+                      message: 'DEMO',
+                      location: BannerLocation.topEnd,
+                      child: child ?? const SizedBox.shrink(),
+                    )
+                  : child ?? const SizedBox.shrink(),
+            ),
           ),
         ),
       ),

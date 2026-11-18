@@ -1,0 +1,5 @@
+# Every shared link shows the one fallback page; the address stays as it is.
+/p/*     /index.html  200
+/g/*     /index.html  200
+/m/*     /index.html  200
+/join/*  /index.html  200

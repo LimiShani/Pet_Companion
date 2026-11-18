@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PetLoop</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --cream: #FFF7E9;
+    --ink: #3A2E25;
+    --brown: #5B4636;
+    --coral-dark: #B4493A;
+    --yellow: #FFE29A;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--ink);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  main { width: 100%; max-width: 440px; }
+  .logo { width: 72px; height: 72px; display: block; margin-bottom: 20px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 12px; }
+  p { margin: 0 0 16px; color: var(--brown); }
+  .card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .code {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--ink);
+    border-radius: 18px;
+    padding: 8px 16px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    direction: ltr;
+  }
+  .button {
+    display: block;
+    min-height: 52px;
+    border-radius: 999px;
+    background: var(--coral-dark);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 14px 20px;
+    margin: 12px 0;
+  }
+  .button.quiet { background: transparent; color: var(--coral-dark); border: 2px solid var(--coral-dark); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/favicon.svg" alt="">
+  <h1 id="title">Shared from PetLoop</h1>
+  <p id="lead">If PetLoop is on this phone, this link opens in the app.</p>
+
+  <div class="card" id="code-card" hidden>
+    <p id="code-help">Your invitation code:</p>
+    <span class="code" id="code"></span>
+  </div>
+
+  <a class="button" id="open" href="#" hidden>Open in PetLoop</a>
+  <a class="button quiet" id="play" href="#" hidden>Get PetLoop on Google Play</a>
+  <a class="button quiet" id="appstore" href="#" hidden>Get PetLoop on the App Store</a>
+  <p id="testing" hidden>PetLoop is being tried by a small group of friends right now. Ask the person who sent you this link to invite you.</p>
+</main>
+<script>
+  // Fill these once the app is in the stores; until then the page says
+  // PetLoop is in testing.
+  const PLAY_URL = '';
+  const APP_STORE_URL = '';
+  const ANDROID_PACKAGE = 'com.limi.pet_companion';
+
+  const text = {
+    en: {
+      title: { p: 'A post from PetLoop', g: 'A guide from PetLoop', m: 'A walk or a play date on PetLoop', join: 'An invitation to share a pet’s care on PetLoop' },
+      fallback: 'Shared from PetLoop',
+      lead: 'If PetLoop is on this phone, this link opens in the app.',
+      codeHelp: 'Your invitation code. Once PetLoop is installed, open You › Household › I have an invitation code and enter it.',
+      open: 'Open in PetLoop',
+      play: 'Get PetLoop on Google Play',
+      appstore: 'Get PetLoop on the App Store',
+      testing: 'PetLoop is being tried by a small group of friends right now. Ask the person who sent you this link to invite you.'
+    },
+    he: {
+      title: { p: 'פוסט מ־PetLoop', g: 'מדריך מ־PetLoop', m: 'טיול או מפגש משחק ב־PetLoop', join: 'הזמנה לטפל יחד בחיה ב־PetLoop' },
+      fallback: 'שותף מ־PetLoop',
+      lead: 'אם PetLoop מותקנת בטלפון, הקישור נפתח באפליקציה.',
+      codeHelp: 'קוד ההזמנה שלך. אחרי שמתקינים את PetLoop פותחים את החשבון שלי › הבית › יש לי קוד הזמנה, ומזינים אותו.',
+      open: 'פתיחה ב־PetLoop',
+      play: 'הורדה מ־Google Play',
+      appstore: 'הורדה מ־App Store',
+      testing: 'כרגע קבוצה קטנה של חברים מנסה את PetLoop. אפשר לבקש הזמנה ממי ששלח את הקישור.'
+    }
+  };
+
+  const hebrew = (navigator.languages || [navigator.language || '']).some(l => /^he|^iw/i.test(l));
+  const t = hebrew ? text.he : text.en;
+  if (hebrew) { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; }
+
+  // The same shape the app accepts: /<kind>/<id>, nothing else.
+  const parts = location.pathname.split('/').filter(Boolean);
+  const kinds = ['p', 'g', 'm', 'join'];
+  const valid = parts.length === 2 && kinds.includes(parts[0]) && /^[A-Za-z0-9_-]{1,64}$/.test(parts[1]);
+  const kind = valid ? parts[0] : null;
+
+  const set = (id, value) => { document.getElementById(id).textContent = value; };
+  set('title', kind ? t.title[kind] : t.fallback);
+  document.title = kind ? t.title[kind] : 'PetLoop';
+  set('lead', t.lead);
+  set('code-help', t.codeHelp);
+  set('open', t.open);
+  set('play', t.play);
+  set('appstore', t.appstore);
+  set('testing', t.testing);
+
+  if (kind === 'join') {
+    const code = parts[1].toUpperCase();
+    set('code', code.length === 8 ? code.slice(0, 4) + '-' + code.slice(4) : code);
+    document.getElementById('code-card').hidden = false;
+  }
+
+  const android = /Android/i.test(navigator.userAgent);
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  // A browser inside another app may not hand the link to PetLoop; on
+  // Android an intent link asks the phone to, and falls back to this page.
+  if (valid && android) {
+    const open = document.getElementById('open');
+    open.href = 'intent://' + location.host + location.pathname +
+      '#Intent;scheme=https;package=' + ANDROID_PACKAGE +
+      ';S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+    open.hidden = false;
+  }
+  const show = (id, url) => { const a = document.getElementById(id); a.href = url; a.hidden = false; };
+  if (PLAY_URL && !ios) show('play', PLAY_URL);
+  if (APP_STORE_URL && !android) show('appstore', APP_STORE_URL);
+  if (!PLAY_URL && !APP_STORE_URL) document.getElementById('testing').hidden = false;
+</script>
+</body>
+</html>

@@ -82,6 +82,10 @@ Decisions only the owner can make:
     on one PC, and losing the keystore means a new app identity on Play.
 14. Seed two or three chat rooms and a few feed posts, so the community does not
     look abandoned on day one.
+15. Shared links that open the app: buy the domain, host `web_links/` on it,
+    fill the signing keys and Team ID, add Associated Domains in Xcode and
+    `PETLOOP_LINK_HOST` to `env.json` (steps in `web_links/README.md`). Until
+    then shares carry text only.
 
 ## AI access stays off for now
 

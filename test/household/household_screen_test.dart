@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pet_companion/features/household/household.dart';
+import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/widgets/coral_header.dart';
 import 'package:pet_companion/widgets/share_sheet.dart';
 
@@ -79,6 +80,21 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('with a link host the invitation carries a link that opens the join page', (tester) async {
+    final shared = <String>[];
+    await pumpHouseholdHome(tester, shared: shared, linkHost: 'petloop.example');
+    await openHouseholdPage(tester, AppLanguage.english);
+    await tester.tap(find.byKey(HouseholdScreen.inviteKey));
+    await settle(tester);
+    await tester.tap(find.byKey(InviteSheet.shareKey));
+    await settle(tester);
+    await tester.tap(find.byKey(ShareTargetsRow.moreKey));
+    await settle(tester);
+    final lines = shared.single.split('\n');
+    expect(lines.last, 'https://petloop.example/join/KELY7Q4M');
+    expect(lines.first, contains('KELY-7Q4M'), reason: 'the code still works after installing');
+  });
 
   testWidgetsInBothLanguages('the owner removes a carer, after asking', (
     tester,

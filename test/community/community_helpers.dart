@@ -22,6 +22,7 @@ import 'package:pet_companion/features/community/data/guides_repository.dart';
 import 'package:pet_companion/features/community/data/photo_picker.dart';
 import 'package:pet_companion/services/community/data/safety_repository.dart';
 import 'package:pet_companion/services/community/data/members_repository.dart';
+import 'package:pet_companion/platform/petloop_links.dart';
 import 'package:pet_companion/platform/share_targets.dart';
 import 'package:pet_companion/features/community/guides/guide_reader_screen.dart';
 import 'package:pet_companion/features/community/widgets/scope_menu_chip.dart';
@@ -114,6 +115,7 @@ class CommunityHarness {
     this.access,
     this.rulesAccepted = true,
     this.moderator = false,
+    this.linkHost = '',
     FakeCommunitySafetyRepository? safety,
   })  : feed = feed ?? FakeFeedRepository(latency: Duration.zero, now: testClock),
         // The demo's private chats only where a test asks for them.
@@ -134,6 +136,9 @@ class CommunityHarness {
 
   /// Every text handed to the share sheet.
   final shared = <String>[];
+
+  /// The host of PetLoop's shared links: none unless a test gives one.
+  final String linkHost;
 
   /// Whether the demo account already agreed to the community rules (most
   /// tests are not about them).
@@ -180,6 +185,7 @@ class CommunityHarness {
         communitySafetyRepositoryProvider.overrideWithValue(safety),
         communityMembersRepositoryProvider.overrideWithValue(members),
         shareLauncherProvider.overrideWithValue(RecordingShareLauncher(onShare: shared.add)),
+        linkHostProvider.overrideWithValue(linkHost),
         photoPickerProvider.overrideWithValue(picker),
         settingsStoreProvider.overrideWithValue(settings),
         if (language != null) communityLanguageProvider.overrideWithValue(language!),

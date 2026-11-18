@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["REPLACE_TEAM_ID.com.limi.petCompanion"],
+        "components": [
+          { "/": "/p/*" },
+          { "/": "/g/*" },
+          { "/": "/m/*" },
+          { "/": "/join/*" }
+        ]
+      }
+    ]
+  }
+}

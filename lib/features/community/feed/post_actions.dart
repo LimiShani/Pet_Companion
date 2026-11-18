@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../l10n/l10n.dart';
+import '../../../platform/petloop_links.dart';
 import '../../../platform/share_targets.dart';
 import '../../../widgets/share_sheet.dart';
 import '../community_words.dart';
@@ -16,7 +17,10 @@ Future<void> sharePost(BuildContext context, Post post) {
   final l10n = context.communityL10n;
   return showShareSheet(
     context,
-    ShareContent(l10n.shareText(l10n.memberName(post.authorName), post.text)),
+    ShareContent(
+      l10n.shareText(l10n.memberName(post.authorName), post.text),
+      link: linkFor(context, LinkKind.post, post.id),
+    ),
   );
 }
 
