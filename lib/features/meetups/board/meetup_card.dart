@@ -46,6 +46,8 @@ class MeetupCard extends ConsumerWidget {
   static Key againKey(String id) => Key('meetup-again-$id');
   static Key groupKey(String id) => Key('meetup-group-$id');
   static Key goingTagKey(String id) => Key('meetup-going-$id');
+  static Key shareKey(String id) => Key('meetup-share-$id');
+  static const shareItemKey = Key('meetup-menu-share');
   static const reportItemKey = Key('meetup-menu-report');
   static const blockItemKey = Key('meetup-menu-block');
 
@@ -175,10 +177,18 @@ class MeetupCard extends ConsumerWidget {
                       Icons.more_vert_rounded,
                       color: AppColors.brown,
                     ),
-                    onSelected: (choice) => choice == 'report'
-                        ? reportMeetupFlow(context, ref, ad)
-                        : blockMeetupAuthorFlow(context, ref, ad),
+                    onSelected: (choice) => switch (choice) {
+                      'share' => shareMeetup(context, ref, ad),
+                      'report' => reportMeetupFlow(context, ref, ad),
+                      _ => blockMeetupAuthorFlow(context, ref, ad),
+                    },
                     itemBuilder: (context) => [
+                      if (!ended && !closed)
+                        PopupMenuItem(
+                          key: shareItemKey,
+                          value: 'share',
+                          child: Text(context.l10n.commonShare),
+                        ),
                       PopupMenuItem(
                         key: reportItemKey,
                         value: 'report',
@@ -432,6 +442,14 @@ class _OwnerTools extends ConsumerWidget {
             style: style,
             icon: const AppIcon(Icons.replay_rounded),
             label: Text(l10n.postAgain),
+          ),
+        if (live && !ad.hidden)
+          OutlinedButton.icon(
+            key: MeetupCard.shareKey(ad.id),
+            onPressed: () => shareMeetup(context, ref, ad),
+            style: style,
+            icon: const AppIcon(Icons.ios_share_rounded),
+            label: Text(context.l10n.commonShare),
           ),
         if (canChat && ad.answerCount >= 2)
           FilledButton.icon(

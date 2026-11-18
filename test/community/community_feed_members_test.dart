@@ -6,6 +6,7 @@ import 'package:pet_companion/features/community/data/fake_feed_repository.dart'
 import 'package:pet_companion/features/community/feed/post_card.dart';
 import 'package:pet_companion/features/community/widgets/post_photo_view.dart';
 import 'package:pet_companion/widgets/coral_header.dart';
+import 'package:pet_companion/widgets/share_sheet.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 
 import 'community_helpers.dart';
@@ -236,6 +237,9 @@ void main() {
       await tester.tap(inCard('Maya', find.byTooltip('Post options')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Share'));
+      await tester.pumpAndSettle();
+      expect(find.text('Share with friends'), findsOneWidget);
+      await tester.tap(find.byKey(ShareTargetsRow.moreKey));
       await tester.pumpAndSettle();
       expect(h.shared.single, 'Maya on PetLoop: $mayaPost');
 

@@ -227,5 +227,12 @@
   "homeNextWalkUnset": "Next walk · not set",
   "homeHealth": "Health",
   "homeUpcoming": "Upcoming",
-  "homeNoHealthEvents": "No health events yet"
+  "homeNoHealthEvents": "No health events yet",
+  "shareSheetTitle": "Share with friends",
+  "@shareSheetTitle": {"description": "Title of the share sheet every Share button opens."},
+  "shareCopy": "Copy",
+  "@shareCopy": {"description": "Share sheet tile: copies the message to the clipboard."},
+  "shareCopied": "Copied. Paste it anywhere.",
+  "shareMore": "More",
+  "@shareMore": {"description": "Share sheet tile: opens the phone's own share sheet (SMS, email, other apps)."}
 }

@@ -22,7 +22,7 @@ import 'package:pet_companion/features/community/data/guides_repository.dart';
 import 'package:pet_companion/features/community/data/photo_picker.dart';
 import 'package:pet_companion/services/community/data/safety_repository.dart';
 import 'package:pet_companion/services/community/data/members_repository.dart';
-import 'package:pet_companion/features/community/feed/post_actions.dart' show communityShareProvider;
+import 'package:pet_companion/platform/share_targets.dart';
 import 'package:pet_companion/features/community/guides/guide_reader_screen.dart';
 import 'package:pet_companion/features/community/widgets/scope_menu_chip.dart';
 import 'package:pet_companion/features/settings/you_screen.dart';
@@ -179,7 +179,7 @@ class CommunityHarness {
         chatRepositoryProvider.overrideWithValue(chatBackend ?? chat),
         communitySafetyRepositoryProvider.overrideWithValue(safety),
         communityMembersRepositoryProvider.overrideWithValue(members),
-        communityShareProvider.overrideWithValue((text) async => shared.add(text)),
+        shareLauncherProvider.overrideWithValue(RecordingShareLauncher(onShare: shared.add)),
         photoPickerProvider.overrideWithValue(picker),
         settingsStoreProvider.overrideWithValue(settings),
         if (language != null) communityLanguageProvider.overrideWithValue(language!),

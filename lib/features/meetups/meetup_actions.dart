@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../../platform/share_targets.dart';
 import '../../models/pet.dart';
 import '../../presentation/health_widgets.dart'
     show HealthSheetBody, SheetTitle, kHealthTapTarget;
@@ -13,6 +14,7 @@ import '../../state/pets_provider.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/app_icon.dart';
+import '../../widgets/share_sheet.dart';
 import '../community/chat/private_chat_providers.dart'
     show openDirectChat, openGroupChat;
 import '../community/feed/post_actions.dart' show showCommunitySnack;
@@ -23,6 +25,25 @@ import 'meetups_words.dart';
 import 'mine/meetup_screen.dart';
 import 'mine/my_meetups_screen.dart';
 import '../../theme/app_motion.dart';
+
+/// Shares [ad] outside the app: what, with which pet, when and where.
+Future<void> shareMeetup(BuildContext context, WidgetRef ref, Meetup ad) {
+  final l10n = context.meetupsL10n;
+  final text = MeetupText(context, ref.read(weekSettingsProvider));
+  final now = ref.read(meetupsClockProvider)();
+  final kind = l10n.kind(ad.kind);
+  final when = text.when(ad.time, now);
+  final place = text.place(ad);
+  final pet = ad.pet;
+  return showShareSheet(
+    context,
+    ShareContent(
+      pet == null
+          ? l10n.shareTextNoPet(kind, when, place)
+          : l10n.shareText(kind, pet.name, when, place),
+    ),
+  );
+}
 
 /// Opens the form for a new ad ([park] chosen already, or a copy of
 /// [copyOf]), or for changing [edit]. Full screen, over the bottom bar.

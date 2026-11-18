@@ -550,5 +550,7 @@
   "searchPostsHeading": "Posts",
   "@searchPostsHeading": {
     "description": "Heading of the posts under the places in search."
-  }
+  },
+  "guideShareText": "A PetLoop guide: {title}. {summary}",
+  "@guideShareText": {"description": "What is shared outside the app when a member shares a guide.", "placeholders": {"title": {"type": "String"}, "summary": {"type": "String"}}}
 }

@@ -2398,6 +2398,12 @@ abstract class CommunityL10n {
   /// In en, this message translates to:
   /// **'Posts'**
   String get searchPostsHeading;
+
+  /// What is shared outside the app when a member shares a guide.
+  ///
+  /// In en, this message translates to:
+  /// **'A PetLoop guide: {title}. {summary}'**
+  String guideShareText(String title, String summary);
 }
 
 class _CommunityL10nDelegate extends LocalizationsDelegate<CommunityL10n> {

@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/household/household.dart';
 import 'package:pet_companion/features/settings/you_screen.dart';
 import 'package:pet_companion/l10n/l10n.dart';
+import 'package:pet_companion/platform/share_targets.dart';
 
 import '../helpers.dart';
 
@@ -59,8 +60,8 @@ Future<void> pumpHouseholdHome(
     overrides: [
       householdRepositoryProvider.overrideWithValue(repo),
       householdClockProvider.overrideWithValue(() => householdNow),
-      householdShareProvider.overrideWithValue(
-        (text) async => shared?.add(text),
+      shareLauncherProvider.overrideWithValue(
+        RecordingShareLauncher(onShare: (message) => shared?.add(message)),
       ),
     ],
   );

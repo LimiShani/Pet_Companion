@@ -15,6 +15,7 @@ import 'package:pet_companion/services/community/data/fake_feed_repository.dart'
 import 'package:pet_companion/services/community/data/members_repository.dart';
 import 'package:pet_companion/services/findvet/data/location_service.dart';
 import 'package:pet_companion/services/findvet/regions/regions.dart';
+import 'package:pet_companion/platform/share_targets.dart';
 import 'package:pet_companion/widgets/app_bottom_nav.dart';
 
 import '../helpers.dart';
@@ -90,6 +91,9 @@ class MeetupsKit {
 
   late final settings = MemorySettingsStore({'community.rules.demo': '1'});
 
+  /// What the share sheet would have handed to other apps.
+  final share = RecordingShareLauncher(apps: {ShareTarget.whatsApp});
+
   List<Override> get overrides => [
     meetupsRepositoryProvider.overrideWithValue(repo),
     meetupsClockProvider.overrideWithValue(clock),
@@ -102,6 +106,7 @@ class MeetupsKit {
     feedRepositoryProvider.overrideWithValue(feed),
     chatRepositoryProvider.overrideWithValue(chat),
     communityMembersRepositoryProvider.overrideWithValue(members),
+    shareLauncherProvider.overrideWithValue(share),
     if (access != null) accessRepositoryProvider.overrideWithValue(access!),
   ];
 }

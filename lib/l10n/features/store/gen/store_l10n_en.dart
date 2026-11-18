@@ -748,4 +748,14 @@ class StoreL10nEn extends StoreL10n {
 
   @override
   String get addToStore => 'Add to Store';
+
+  @override
+  String dealShareText(String title, String price, String seller) {
+    return '$title, $price at $seller. Found on PetLoop.';
+  }
+
+  @override
+  String dealShareTextNoSeller(String title, String price) {
+    return '$title, $price. Found on PetLoop.';
+  }
 }

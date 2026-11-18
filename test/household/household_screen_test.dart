@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pet_companion/features/household/household.dart';
 import 'package:pet_companion/widgets/coral_header.dart';
+import 'package:pet_companion/widgets/share_sheet.dart';
 
 import '../helpers.dart';
 import 'household_test_helpers.dart';
@@ -68,6 +69,8 @@ void main() {
       expect(find.text('KELY-7Q4M'), findsOneWidget);
       expect(find.text(l10n.inviteValidity), findsOneWidget);
       await tester.tap(find.byKey(InviteSheet.shareKey));
+      await settle(tester);
+      await tester.tap(find.byKey(ShareTargetsRow.moreKey));
       await settle(tester);
       expect(shared, hasLength(1));
       expect(shared.single, contains('KELY-7Q4M'));

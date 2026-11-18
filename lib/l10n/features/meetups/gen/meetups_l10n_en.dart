@@ -579,4 +579,14 @@ class MeetupsL10nEn extends MeetupsL10n {
 
   @override
   String get errNowLimit => 'That\'s three for today. You can post again tomorrow.';
+
+  @override
+  String shareText(String kind, String pet, String when, String place) {
+    return '$kind with $pet on PetLoop\n$when\n$place';
+  }
+
+  @override
+  String shareTextNoPet(String kind, String when, String place) {
+    return '$kind on PetLoop\n$when\n$place';
+  }
 }

@@ -1379,4 +1379,9 @@ class CommunityL10nEn extends CommunityL10n {
 
   @override
   String get searchPostsHeading => 'Posts';
+
+  @override
+  String guideShareText(String title, String summary) {
+    return 'A PetLoop guide: $title. $summary';
+  }
 }

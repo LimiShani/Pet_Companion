@@ -180,5 +180,9 @@
   "homeNextWalkUnset": "הטיול הבא · עוד לא נקבע",
   "homeHealth": "בריאות",
   "homeUpcoming": "בקרוב",
-  "homeNoHealthEvents": "עדיין אין אירועי בריאות"
+  "homeNoHealthEvents": "עדיין אין אירועי בריאות",
+  "shareSheetTitle": "שיתוף עם חברים",
+  "shareCopy": "העתקה",
+  "shareCopied": "הועתק. אפשר להדביק בכל מקום.",
+  "shareMore": "עוד"
 }

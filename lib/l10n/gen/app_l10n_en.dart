@@ -557,4 +557,16 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get homeNoHealthEvents => 'No health events yet';
+
+  @override
+  String get shareSheetTitle => 'Share with friends';
+
+  @override
+  String get shareCopy => 'Copy';
+
+  @override
+  String get shareCopied => 'Copied. Paste it anywhere.';
+
+  @override
+  String get shareMore => 'More';
 }

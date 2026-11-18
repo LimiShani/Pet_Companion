@@ -1,27 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../../l10n/l10n.dart';
+import '../../../platform/share_targets.dart';
+import '../../../widgets/share_sheet.dart';
 import '../community_words.dart';
 import '../../../services/community/data/community_models.dart';
 import '../safety/safety_flows.dart';
 import '../community_routes.dart';
 import 'feed_controller.dart';
 
-/// Hands text to the phone's share sheet. Tests replace it.
-final communityShareProvider = Provider<Future<void> Function(String text)>(
-  (ref) => (text) async {
-    await SharePlus.instance.share(ShareParams(text: text));
-  },
-);
-
 /// Shares a post's words, with who wrote them, outside the app.
-Future<void> sharePost(BuildContext context, WidgetRef ref, Post post) async {
+Future<void> sharePost(BuildContext context, Post post) {
   final l10n = context.communityL10n;
-  await ref.read(communityShareProvider)(
-    l10n.shareText(l10n.memberName(post.authorName), post.text),
+  return showShareSheet(
+    context,
+    ShareContent(l10n.shareText(l10n.memberName(post.authorName), post.text)),
   );
 }
 

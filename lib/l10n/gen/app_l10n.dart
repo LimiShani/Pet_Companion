@@ -1114,6 +1114,30 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'No health events yet'**
   String get homeNoHealthEvents;
+
+  /// Title of the share sheet every Share button opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with friends'**
+  String get shareSheetTitle;
+
+  /// Share sheet tile: copies the message to the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get shareCopy;
+
+  /// No description provided for @shareCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Paste it anywhere.'**
+  String get shareCopied;
+
+  /// Share sheet tile: opens the phone's own share sheet (SMS, email, other apps).
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get shareMore;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

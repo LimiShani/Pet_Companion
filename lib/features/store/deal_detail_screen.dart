@@ -5,12 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../auth/auth_controller.dart';
 import '../../l10n/l10n.dart';
+import '../../platform/share_targets.dart';
 import '../../platform/usage.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/coral_header.dart';
 import '../../widgets/empty_state.dart';
+import '../../widgets/share_sheet.dart';
 import '../../services/store/data/deal.dart';
 import '../../services/store/data/link_opener.dart';
 import '../../services/store/state/store_providers.dart';
@@ -28,6 +30,8 @@ class DealDetailScreen extends ConsumerStatefulWidget {
   const DealDetailScreen({super.key, required this.dealId});
 
   final String dealId;
+
+  static const shareKey = Key('deal-share');
 
   @override
   ConsumerState<DealDetailScreen> createState() => _DealDetailScreenState();
@@ -103,7 +107,16 @@ class _DealDetailScreenState extends ConsumerState<DealDetailScreen> {
             title: l10n.dealTitle,
             showBack: true,
             actions: [
-              if (deal != null) SaveDealButton(dealId: deal.id, inHeader: true),
+              if (deal != null) ...[
+                CoralHeaderAction(
+                  key: DealDetailScreen.shareKey,
+                  icon: Icons.ios_share_rounded,
+                  tooltip: context.l10n.commonShare,
+                  onPressed: () =>
+                      showShareSheet(context, dealShareContent(context, deal)),
+                ),
+                SaveDealButton(dealId: deal.id, inHeader: true),
+              ],
             ],
           ),
           Expanded(
@@ -713,4 +726,18 @@ class _InfoRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// What sharing [deal] sends: its title, price and shop, and the shop's
+/// page.
+ShareContent dealShareContent(BuildContext context, Deal deal) {
+  final l10n = context.storeL10n;
+  final price = StoreFormat.of(context).money(deal.price, deal.currency);
+  final seller = deal.sellerName.trim();
+  return ShareContent(
+    seller.isEmpty
+        ? l10n.dealShareTextNoSeller(deal.title, price)
+        : l10n.dealShareText(deal.title, price, seller),
+    link: safeDealLink(deal.link),
+  );
 }

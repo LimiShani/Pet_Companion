@@ -226,7 +226,6 @@ class _InvitationSheetState extends ConsumerState<_InvitationSheet> {
               ? null
               : () => shareInvitation(
                   context,
-                  ref,
                   widget.household,
                   widget.invitation.code,
                 ),

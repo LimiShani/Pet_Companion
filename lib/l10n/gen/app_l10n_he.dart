@@ -557,4 +557,16 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get homeNoHealthEvents => 'עדיין אין אירועי בריאות';
+
+  @override
+  String get shareSheetTitle => 'שיתוף עם חברים';
+
+  @override
+  String get shareCopy => 'העתקה';
+
+  @override
+  String get shareCopied => 'הועתק. אפשר להדביק בכל מקום.';
+
+  @override
+  String get shareMore => 'עוד';
 }

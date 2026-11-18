@@ -1386,4 +1386,9 @@ class CommunityL10nHe extends CommunityL10n {
 
   @override
   String get searchPostsHeading => 'פוסטים';
+
+  @override
+  String guideShareText(String title, String summary) {
+    return 'מדריך ב־PetLoop: \u2068$title\u2069. \u2068$summary\u2069';
+  }
 }
