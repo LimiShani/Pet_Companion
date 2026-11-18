@@ -1,4 +1,5 @@
 import '../../../models/pet.dart';
+import '../../../platform/group_links.dart';
 import '../../community/data/community_models.dart' show ReportReason;
 import '../../community/data/fake_chat_repository.dart';
 import '../../outdoors/data/fake_parks_repository.dart';
@@ -52,6 +53,9 @@ class FakeMeetupsRepository implements MeetupsRepository {
   /// Blocks, as (blocker, blocked).
   final blocks = <(String, String)>{};
 
+  /// Group links by ad, as the authors set them.
+  final groupLinks = <String, String>{};
+
   /// Saved parks with "Tell me about new meetups here" on.
   final notify = <String>{};
 
@@ -81,9 +85,12 @@ class FakeMeetupsRepository implements MeetupsRepository {
     } else if (liveOnly && !ad.isLiveAt(_now())) {
       return null;
     }
+    final answered = answers[ad.id]?.containsKey(viewer) ?? false;
     return ad.copyWith(
-      answered: answers[ad.id]?.containsKey(viewer) ?? false,
+      answered: answered,
       answerCount: answers[ad.id]?.length ?? ad.answerCount,
+      // As the database: the author and those who answered.
+      groupLink: () => own || answered ? groupLinks[ad.id] : null,
     );
   }
 
@@ -299,6 +306,23 @@ class FakeMeetupsRepository implements MeetupsRepository {
       final i = ads.indexWhere((ad) => ad.id == id);
       if (i >= 0) ads[i] = ads[i].copyWith(hidden: true);
     }
+  }
+
+  @override
+  Future<void> setGroupLink(String id, String? link) async {
+    await _wait();
+    if (!ads.any((ad) => ad.id == id && ad.authorId == _viewer())) {
+      throw const MeetupException(MeetupFailure.invalid);
+    }
+    final clean = link?.trim() ?? '';
+    if (clean.isEmpty) {
+      groupLinks.remove(id);
+      return;
+    }
+    if (groupInviteLink(clean) != clean) {
+      throw const MeetupException(MeetupFailure.invalidGroupLink);
+    }
+    groupLinks[id] = clean;
   }
 
   @override

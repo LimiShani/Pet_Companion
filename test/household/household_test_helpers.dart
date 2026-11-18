@@ -54,6 +54,7 @@ Future<void> pumpHouseholdHome(
   FakeHouseholdRepository? repository,
   List<String>? shared,
   String linkHost = '',
+  RecordingShareLauncher? launcher,
   Size size = const Size(390, 844),
 }) async {
   final repo = repository ?? demoHouseholds();
@@ -64,7 +65,8 @@ Future<void> pumpHouseholdHome(
       householdRepositoryProvider.overrideWithValue(repo),
       householdClockProvider.overrideWithValue(() => householdNow),
       shareLauncherProvider.overrideWithValue(
-        RecordingShareLauncher(onShare: (message) => shared?.add(message)),
+        launcher ??
+            RecordingShareLauncher(onShare: (message) => shared?.add(message)),
       ),
       linkHostProvider.overrideWithValue(linkHost),
     ],

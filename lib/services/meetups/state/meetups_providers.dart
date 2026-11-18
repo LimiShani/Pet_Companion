@@ -466,6 +466,12 @@ class MeetupsController extends Notifier<void> {
 
   Future<void> report(String id, ReportReason reason) =>
       _change(MeetupCapabilities.view, () => _repository.report(id, reason));
+
+  /// Sets (or with null removes) the group link of the viewer's own ad.
+  Future<void> setGroupLink(String id, String? link) => _change(
+    MeetupCapabilities.view,
+    () => _repository.setGroupLink(id, link),
+  );
 }
 
 final meetupsControllerProvider = NotifierProvider<MeetupsController, void>(

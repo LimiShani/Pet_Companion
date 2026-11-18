@@ -278,6 +278,26 @@ hour and a half.
   5 minutes; "now" once left) / "Dana: יציאה ל־פארק הירקון בעוד 25
   דקות", with the note, else "Open PetLoop to join".
 
+## A WhatsApp group for an ad (0042)
+
+People plan walks in WhatsApp, so the author can paste the invite link of a
+group they made there: **Add a WhatsApp group** in the ad's own tools (My ads,
+or the ad's page) opens `GroupLinkSheet` (`lib/widgets/group_link_sheet.dart`).
+It explains where WhatsApp keeps the link, takes the whole sentence WhatsApp
+copies and keeps only the link (`groupInviteLink`,
+`lib/platform/group_links.dart`), and refuses anything that is not
+`https://chat.whatsapp.com/<code>` or a Telegram `t.me/+<code>` invite.
+
+Whoever answered then sees **Open the WhatsApp group** under "Open chat"; it
+opens the group in WhatsApp (`ShareLauncher.openLink`). Nobody else sees the
+link: it lives in `community_meetup_group_links`, readable by the author and
+those who answered. The app asks for it only for ads the reader wrote or
+answered, in one small query after the list (the board view stays as 0028
+defines it, so 0028 can be run again). The author changes or removes it
+with `meetup_set_group_link(p_id, p_url)`; the database checks the same rule
+(`community_private.valid_group_link`). Until 0042 is applied there is no
+such table, the app shows no group button, and saving says it failed.
+
 ## Tests
 
 - `test/meetups/meetups_logic_test.dart`: sizes, times, the form's checks,

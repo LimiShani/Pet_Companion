@@ -68,6 +68,8 @@ SQL editor and deployment:
     whole permissions snapshot every minute (it works, at a higher cost).
 9b. Redeploy `find-vet`: it now gives each caller three live searches a day
     and reads the caller from `cf-connecting-ip`.
+9c. Run `0042_group_links.sql` (WhatsApp group links on meetup ads and
+    households). Until then the app shows no group buttons.
 
 Decisions only the owner can make:
 

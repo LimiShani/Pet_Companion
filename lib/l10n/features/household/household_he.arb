@@ -67,5 +67,7 @@
   "errOffline": "לא הצלחנו להתחבר ל־PetLoop. אפשר לנסות שוב.",
   "loadFailed": "לא הצלחנו לטעון את הבית.",
   "heroWith": "יחד עם \u2068{names}\u2069",
-  "heroWithLabel": "טיפול משותף עם \u2068{names}\u2069"
+  "heroWithLabel": "טיפול משותף עם \u2068{names}\u2069",
+  "groupLinkAudience": "הקישור יוצג לכל מי שבבית.",
+  "errGroupLink": "זה לא קישור הזמנה לקבוצה בוואטסאפ או בטלגרם."
 }

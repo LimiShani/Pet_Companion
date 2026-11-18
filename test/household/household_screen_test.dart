@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pet_companion/features/household/household.dart';
 import 'package:pet_companion/l10n/l10n.dart';
+import 'package:pet_companion/platform/share_targets.dart';
+import 'package:pet_companion/widgets/group_link_sheet.dart';
 import 'package:pet_companion/widgets/coral_header.dart';
 import 'package:pet_companion/widgets/share_sheet.dart';
 
@@ -80,6 +82,33 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('the owner adds a WhatsApp group for the household; members open it', (tester) async {
+    const link = 'https://chat.whatsapp.com/Fq3kL9mZp2Qw7Rt5Xy8Bv1';
+    final app = lookupAppL10n(englishLocale);
+    final repo = demoHouseholds();
+    final launcher = RecordingShareLauncher();
+    await pumpHouseholdHome(tester, repository: repo, launcher: launcher);
+    await openHouseholdPage(tester, AppLanguage.english);
+    expect(find.byKey(HouseholdScreen.groupOpenKey), findsNothing);
+
+    await tester.ensureVisible(find.byKey(HouseholdScreen.groupLinkKey));
+    await tester.tap(find.byKey(HouseholdScreen.groupLinkKey));
+    await settle(tester);
+    expect(find.text(householdStrings(AppLanguage.english).groupLinkAudience), findsOneWidget);
+    await tester.enterText(find.byKey(GroupLinkSheet.fieldKey), link);
+    await tester.tap(find.byKey(GroupLinkSheet.saveKey));
+    await settle(tester);
+    expect(find.text(app.groupLinkSaved), findsOneWidget);
+    expect((await repo.myHouseholds()).first.groupLink, link);
+
+    final open = find.byKey(HouseholdScreen.groupOpenKey);
+    await tester.ensureVisible(open);
+    await tester.tap(open);
+    await settle(tester);
+    expect(launcher.openedLinks.single, Uri.parse(link));
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('with a link host the invitation carries a link that opens the join page', (tester) async {
     final shared = <String>[];

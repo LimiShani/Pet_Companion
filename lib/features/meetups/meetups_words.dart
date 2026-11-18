@@ -56,6 +56,7 @@ extension MeetupsWords on MeetupsL10n {
       MeetupFailure.notOpen => errNotOpen,
       MeetupFailure.blocked => errBlocked,
       MeetupFailure.invalid => errInvalid,
+      MeetupFailure.invalidGroupLink => errGroupLink,
       MeetupFailure.unavailable => errUnavailable,
       MeetupFailure.other => errOther,
     },

@@ -39,6 +39,10 @@ abstract class ShareLauncher {
 
   /// Puts [text] on the clipboard.
   Future<void> copy(String text);
+
+  /// Opens [link] in the app it belongs to (a WhatsApp or Telegram group
+  /// invite). Returns whether something opened it.
+  Future<bool> openLink(Uri link);
 }
 
 /// Opens [target] with the message typed (null when [target] cannot take
@@ -112,6 +116,15 @@ class PhoneShareLauncher implements ShareLauncher {
   @override
   Future<void> copy(String text) =>
       Clipboard.setData(ClipboardData(text: text));
+
+  @override
+  Future<bool> openLink(Uri link) async {
+    try {
+      return await launchUrl(link, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      return false;
+    }
+  }
 }
 
 final shareLauncherProvider = Provider<ShareLauncher>(
@@ -147,6 +160,9 @@ class RecordingShareLauncher implements ShareLauncher {
   final shares = <RecordedShare>[];
   final copied = <String>[];
 
+  /// The links [openLink] was asked to open.
+  final openedLinks = <Uri>[];
+
   /// The messages of [shares], in order.
   List<String> get messages => [for (final s in shares) s.content.message];
 
@@ -169,4 +185,10 @@ class RecordingShareLauncher implements ShareLauncher {
 
   @override
   Future<void> copy(String text) async => copied.add(text);
+
+  @override
+  Future<bool> openLink(Uri link) async {
+    openedLinks.add(link);
+    return opens;
+  }
 }

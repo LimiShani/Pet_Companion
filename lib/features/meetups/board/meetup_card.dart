@@ -14,6 +14,7 @@ import '../../../state/pets_provider.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/app_icon.dart';
+import '../../../widgets/group_link_sheet.dart';
 import '../../community/chat/private_chat_providers.dart'
     show privateChatCapability;
 import '../../community/community_words.dart';
@@ -45,6 +46,8 @@ class MeetupCard extends ConsumerWidget {
   static Key renewKey(String id) => Key('meetup-renew-$id');
   static Key againKey(String id) => Key('meetup-again-$id');
   static Key groupKey(String id) => Key('meetup-group-$id');
+  static Key groupLinkKey(String id) => Key('meetup-group-link-$id');
+  static Key groupOpenKey(String id) => Key('meetup-group-open-$id');
   static Key goingTagKey(String id) => Key('meetup-going-$id');
   static Key shareKey(String id) => Key('meetup-share-$id');
   static const shareItemKey = Key('meetup-menu-share');
@@ -322,7 +325,7 @@ class MeetupCard extends ConsumerWidget {
                       icon: const AppIcon(Icons.tune_rounded),
                       label: Text(l10n.manage),
                     )
-                  else if (canChat && ad.answered)
+                  else if (canChat && ad.answered) ...[
                     OutlinedButton.icon(
                       key: chatKey(ad.id),
                       onPressed: () => reopenMeetupChat(context, ref, ad),
@@ -331,8 +334,13 @@ class MeetupCard extends ConsumerWidget {
                       ),
                       icon: const AppIcon(Icons.chat_bubble_outline_rounded),
                       label: Text(l10n.openChat),
-                    )
-                  else if (canChat && ad.isLiveAt(now))
+                    ),
+                    // The author's WhatsApp group, for those who answered.
+                    if (ad.groupLink case final link?) ...[
+                      const SizedBox(height: 8),
+                      GroupLinkButton(key: groupOpenKey(ad.id), link: link),
+                    ],
+                  ] else if (canChat && ad.isLiveAt(now))
                     // Outlined: "New ad" is the board's one filled button.
                     OutlinedButton.icon(
                       key: joinKey(ad.id),
@@ -450,6 +458,18 @@ class _OwnerTools extends ConsumerWidget {
             style: style,
             icon: const AppIcon(Icons.ios_share_rounded),
             label: Text(context.l10n.commonShare),
+          ),
+        if (live && !ad.hidden)
+          OutlinedButton.icon(
+            key: MeetupCard.groupLinkKey(ad.id),
+            onPressed: () => groupLinkFlow(context, ref, ad),
+            style: style,
+            icon: const AppIcon(Icons.link_rounded),
+            label: Text(
+              ad.groupLink == null
+                  ? context.l10n.groupLinkAdd
+                  : context.l10n.groupLinkChange,
+            ),
           ),
         if (canChat && ad.answerCount >= 2)
           FilledButton.icon(

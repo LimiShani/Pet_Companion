@@ -15,6 +15,7 @@ import '../../state/pets_provider.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/app_icon.dart';
+import '../../widgets/group_link_sheet.dart';
 import '../../widgets/share_sheet.dart';
 import '../community/chat/private_chat_providers.dart'
     show openDirectChat, openGroupChat;
@@ -179,6 +180,18 @@ Future<void> closeMeetupFlow(
     showCommunitySnack(messenger, l10n.failure(e));
   }
 }
+
+/// The author pastes (or removes) the invite link of a WhatsApp or Telegram
+/// group for [ad]; those who answered then see "Open the WhatsApp group".
+Future<void> groupLinkFlow(BuildContext context, WidgetRef ref, Meetup ad) =>
+    showGroupLinkSheet(
+      context,
+      current: ad.groupLink,
+      audience: context.meetupsL10n.groupLinkAudience,
+      save: (link) => ref
+          .read(meetupsControllerProvider.notifier)
+          .setGroupLink(ad.id, link),
+    );
 
 Future<void> renewMeetupFlow(
   BuildContext context,

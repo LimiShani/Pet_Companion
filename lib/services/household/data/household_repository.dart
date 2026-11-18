@@ -28,4 +28,8 @@ abstract class HouseholdRepository {
 
   /// The owner names the household; empty names it after its pets.
   Future<void> rename(String householdId, String name);
+
+  /// The owner sets (or with null removes) the household's group link: a
+  /// link `groupInviteLink` accepts.
+  Future<void> setGroupLink(String householdId, String? link);
 }

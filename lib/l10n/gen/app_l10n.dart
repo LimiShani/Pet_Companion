@@ -1138,6 +1138,96 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'More'**
   String get shareMore;
+
+  /// Title of the sheet where an ad's author or a household's owner pastes the invite link of a WhatsApp or Telegram group.
+  ///
+  /// In en, this message translates to:
+  /// **'Group link'**
+  String get groupLinkTitle;
+
+  /// No description provided for @groupLinkHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Made a group in WhatsApp or Telegram? Paste its invite link here. In WhatsApp: open the group, tap its name, then Invite via link › Copy link.'**
+  String get groupLinkHelp;
+
+  /// No description provided for @groupLinkLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link'**
+  String get groupLinkLabel;
+
+  /// No description provided for @groupLinkPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get groupLinkPaste;
+
+  /// No description provided for @groupLinkBad.
+  ///
+  /// In en, this message translates to:
+  /// **'This isn\'t a WhatsApp or Telegram group invite link.'**
+  String get groupLinkBad;
+
+  /// No description provided for @groupLinkSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get groupLinkSave;
+
+  /// No description provided for @groupLinkRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the link'**
+  String get groupLinkRemove;
+
+  /// No description provided for @groupLinkSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get groupLinkSaved;
+
+  /// No description provided for @groupLinkRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'The link is removed.'**
+  String get groupLinkRemoved;
+
+  /// No description provided for @groupLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Try again in a moment.'**
+  String get groupLinkFailed;
+
+  /// Button for the author/owner when no group link is set yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a WhatsApp group'**
+  String get groupLinkAdd;
+
+  /// No description provided for @groupLinkChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the group link'**
+  String get groupLinkChange;
+
+  /// No description provided for @groupOpenWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the WhatsApp group'**
+  String get groupOpenWhatsApp;
+
+  /// No description provided for @groupOpenTelegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Telegram group'**
+  String get groupOpenTelegram;
+
+  /// No description provided for @groupOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the group. Is the app on this phone?'**
+  String get groupOpenFailed;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

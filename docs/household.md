@@ -550,6 +550,16 @@ Phase 1 alone already solves the owner's own case (wife and daughter log
 and see everything, nobody is locked out); 2 and 3 are what makes the
 shared care feel shared.
 
+## The household's WhatsApp group (0042)
+
+Families already have a WhatsApp group for the dog. Once there is someone
+else in the household, the owner can paste its invite link (**Add a WhatsApp
+group** under the people, `household_set_group_link`), and every member gets
+**Open the WhatsApp group** on the Household page. The link is the nullable
+`households.group_link`, which only members can read; the app reads it with
+a plain select next to `my_households()`. Only WhatsApp and Telegram invite
+links are accepted (the same rule as for meetup ads, see `docs/meetups.md`).
+
 ## Limits and open questions
 
 - **Children.** The terms draft needs an age line; a child under 13 should

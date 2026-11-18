@@ -234,5 +234,22 @@
   "@shareCopy": {"description": "Share sheet tile: copies the message to the clipboard."},
   "shareCopied": "Copied. Paste it anywhere.",
   "shareMore": "More",
-  "@shareMore": {"description": "Share sheet tile: opens the phone's own share sheet (SMS, email, other apps)."}
+  "@shareMore": {"description": "Share sheet tile: opens the phone's own share sheet (SMS, email, other apps)."},
+  "groupLinkTitle": "Group link",
+  "@groupLinkTitle": {"description": "Title of the sheet where an ad's author or a household's owner pastes the invite link of a WhatsApp or Telegram group."},
+  "groupLinkHelp": "Made a group in WhatsApp or Telegram? Paste its invite link here. In WhatsApp: open the group, tap its name, then Invite via link › Copy link.",
+  "groupLinkLabel": "Invite link",
+  "groupLinkPaste": "Paste",
+  "groupLinkBad": "This isn't a WhatsApp or Telegram group invite link.",
+  "groupLinkSave": "Save",
+  "groupLinkRemove": "Remove the link",
+  "groupLinkSaved": "Saved.",
+  "groupLinkRemoved": "The link is removed.",
+  "groupLinkFailed": "That didn't work. Try again in a moment.",
+  "groupLinkAdd": "Add a WhatsApp group",
+  "@groupLinkAdd": {"description": "Button for the author/owner when no group link is set yet."},
+  "groupLinkChange": "Change the group link",
+  "groupOpenWhatsApp": "Open the WhatsApp group",
+  "groupOpenTelegram": "Open the Telegram group",
+  "groupOpenFailed": "Couldn't open the group. Is the app on this phone?"
 }

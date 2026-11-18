@@ -1108,6 +1108,18 @@ abstract class MeetupsL10n {
   /// In en, this message translates to:
   /// **'{kind} on PetLoop\n{when}\n{place}'**
   String shareTextNoPet(String kind, String when, String place);
+
+  /// Group link sheet, on an ad: who sees the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you and the people who answer this ad will see it.'**
+  String get groupLinkAudience;
+
+  /// No description provided for @errGroupLink.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t a WhatsApp or Telegram group invite link.'**
+  String get errGroupLink;
 }
 
 class _MeetupsL10nDelegate extends LocalizationsDelegate<MeetupsL10n> {

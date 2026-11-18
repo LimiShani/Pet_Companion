@@ -230,6 +230,7 @@ class Meetup {
     this.answerCount = 0,
     this.hidden = false,
     this.answered = false,
+    this.groupLink,
   });
 
   final String id;
@@ -263,6 +264,10 @@ class Meetup {
 
   /// Whether the reader answered it.
   final bool answered;
+
+  /// The invite link of the author's WhatsApp or Telegram group: only for
+  /// the author and those who answered (null for everyone else).
+  final String? groupLink;
   final DateTime createdAt;
   final DateTime expiresAt;
 
@@ -294,6 +299,7 @@ class Meetup {
     bool? answered,
     bool? hidden,
     DateTime? expiresAt,
+    String? Function()? groupLink,
   }) => Meetup(
     id: id,
     authorId: authorId,
@@ -313,6 +319,7 @@ class Meetup {
     answerCount: answerCount ?? this.answerCount,
     hidden: hidden ?? this.hidden,
     answered: answered ?? this.answered,
+    groupLink: groupLink == null ? this.groupLink : groupLink(),
   );
 }
 
@@ -381,6 +388,9 @@ enum MeetupFailure {
 
   /// No connection, or the server is down.
   unavailable,
+
+  /// Not a WhatsApp or Telegram group invite link.
+  invalidGroupLink,
 
   /// Anything else (no access).
   other,

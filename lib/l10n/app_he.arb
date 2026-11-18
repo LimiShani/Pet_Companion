@@ -184,5 +184,20 @@
   "shareSheetTitle": "שיתוף עם חברים",
   "shareCopy": "העתקה",
   "shareCopied": "הועתק. אפשר להדביק בכל מקום.",
-  "shareMore": "עוד"
+  "shareMore": "עוד",
+  "groupLinkTitle": "קישור לקבוצה",
+  "groupLinkHelp": "יצרתם קבוצה בוואטסאפ או בטלגרם? אפשר להדביק כאן את קישור ההזמנה שלה. בוואטסאפ: פותחים את הקבוצה, מקישים על השם שלה, ואז הזמנה לקבוצה באמצעות קישור › העתקת הקישור.",
+  "groupLinkLabel": "קישור הזמנה",
+  "groupLinkPaste": "הדבקה",
+  "groupLinkBad": "זה לא קישור הזמנה לקבוצה בוואטסאפ או בטלגרם.",
+  "groupLinkSave": "שמירה",
+  "groupLinkRemove": "הסרת הקישור",
+  "groupLinkSaved": "נשמר.",
+  "groupLinkRemoved": "הקישור הוסר.",
+  "groupLinkFailed": "זה לא הצליח. אפשר לנסות שוב בעוד רגע.",
+  "groupLinkAdd": "הוספת קבוצת וואטסאפ",
+  "groupLinkChange": "שינוי הקישור לקבוצה",
+  "groupOpenWhatsApp": "לקבוצה בוואטסאפ",
+  "groupOpenTelegram": "לקבוצה בטלגרם",
+  "groupOpenFailed": "לא הצלחנו לפתוח את הקבוצה. האפליקציה מותקנת בטלפון?"
 }

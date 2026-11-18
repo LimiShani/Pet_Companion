@@ -264,4 +264,10 @@ class HouseholdL10nHe extends HouseholdL10n {
   String heroWithLabel(String names) {
     return 'טיפול משותף עם \u2068$names\u2069';
   }
+
+  @override
+  String get groupLinkAudience => 'הקישור יוצג לכל מי שבבית.';
+
+  @override
+  String get errGroupLink => 'זה לא קישור הזמנה לקבוצה בוואטסאפ או בטלגרם.';
 }

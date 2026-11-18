@@ -65,6 +65,7 @@ String householdErrorText(HouseholdL10n l10n, Object error) {
     HouseholdFailure.ownerOnly ||
     HouseholdFailure.notMember => l10n.errOwnerOnly,
     HouseholdFailure.invalidName => l10n.errName,
+    HouseholdFailure.invalidGroupLink => l10n.errGroupLink,
     HouseholdFailure.offline => l10n.errOffline,
   };
 }

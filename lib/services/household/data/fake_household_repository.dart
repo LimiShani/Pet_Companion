@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import '../../../platform/group_links.dart';
+
 import 'household_models.dart';
 import 'household_repository.dart';
 
@@ -129,6 +131,7 @@ class FakeHouseholdRepository implements HouseholdRepository {
   Household _view(_House house) => Household(
     id: house.id,
     name: house.name,
+    groupLink: house.groupLink,
     ownerId: house.ownerId,
     myRole: _roleIn(house.id, _me) ?? HouseholdRole.carer,
     members: [
@@ -311,6 +314,19 @@ class FakeHouseholdRepository implements HouseholdRepository {
     }
     _households[householdId]!.name = clean;
   }
+
+  @override
+  Future<void> setGroupLink(String householdId, String? link) async {
+    await _wait();
+    if (_roleIn(householdId, _me) != HouseholdRole.owner) {
+      throw const HouseholdException(HouseholdFailure.ownerOnly);
+    }
+    final clean = link?.trim() ?? '';
+    if (clean.isNotEmpty && groupInviteLink(clean) != clean) {
+      throw const HouseholdException(HouseholdFailure.invalidGroupLink);
+    }
+    _households[householdId]!.groupLink = clean.isEmpty ? null : clean;
+  }
 }
 
 class _House {
@@ -324,6 +340,7 @@ class _House {
   final String id;
   final String ownerId;
   String name = '';
+  String? groupLink;
   final Map<String, (HouseholdRole, DateTime)> members;
   final List<HouseholdPet> pets;
 }

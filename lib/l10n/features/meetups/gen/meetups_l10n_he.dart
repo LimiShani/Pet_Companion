@@ -593,4 +593,10 @@ class MeetupsL10nHe extends MeetupsL10n {
   String shareTextNoPet(String kind, String when, String place) {
     return '\u2068$kind\u2069 ב־PetLoop\n\u2068$when\u2069\n\u2068$place\u2069';
   }
+
+  @override
+  String get groupLinkAudience => 'הקישור יוצג רק לך ולמי שעונה למודעה.';
+
+  @override
+  String get errGroupLink => 'זה לא קישור הזמנה לקבוצה בוואטסאפ או בטלגרם.';
 }
