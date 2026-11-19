@@ -408,5 +408,7 @@
   "placeRecommendations": "{count, plural, =1{המלצה אחת} =2{שתי המלצות} other{{count} המלצות}}",
   "searchAllPlaces": "כל המקומות ({count})",
   "searchPostsHeading": "פוסטים",
-  "guideShareText": "מדריך ב־PetLoop: \u2068{title}\u2069. \u2068{summary}\u2069"
+  "guideShareText": "מדריך ב־PetLoop: \u2068{title}\u2069. \u2068{summary}\u2069",
+  "unreadTitle": "{count, plural, =1{הודעה חדשה אחת} =2{שתי הודעות חדשות} other{{count} הודעות חדשות}}",
+  "unreadOpen": "לשיחות"
 }

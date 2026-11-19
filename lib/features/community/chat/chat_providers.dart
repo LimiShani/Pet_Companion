@@ -4,6 +4,7 @@ import '../../../access/access_provider.dart';
 import '../../../auth/app_user.dart';
 import '../../../auth/auth_controller.dart';
 import '../../../notifications/push.dart';
+import '../../../platform/app_resume.dart';
 import '../../../platform/session.dart';
 import '../../../platform/usage.dart';
 
@@ -35,8 +36,10 @@ final chatRoomSummariesProvider = FutureProvider<Map<String, ChatRoomSummary>>((
   ref,
 ) async {
   ref.watch(sessionEpochProvider);
-  // A push notification arrived while the app is open: load again.
+  // A push notification arrived while the app is open, or the app came
+  // back to the front: load again.
   ref.watch(pushArrivalsProvider);
+  ref.watch(appResumesProvider);
   final viewerId = ref.watch(
     authControllerProvider.select((auth) => auth.value?.id),
   );

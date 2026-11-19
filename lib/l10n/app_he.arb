@@ -199,5 +199,6 @@
   "groupLinkChange": "שינוי הקישור לקבוצה",
   "groupOpenWhatsApp": "לקבוצה בוואטסאפ",
   "groupOpenTelegram": "לקבוצה בטלגרם",
-  "groupOpenFailed": "לא הצלחנו לפתוח את הקבוצה. האפליקציה מותקנת בטלפון?"
+  "groupOpenFailed": "לא הצלחנו לפתוח את הקבוצה. האפליקציה מותקנת בטלפון?",
+  "navNewCount": "\u2068{label}\u2069, {count, plural, =1{הודעה חדשה אחת} =2{שתי הודעות חדשות} other{{count} הודעות חדשות}}"
 }

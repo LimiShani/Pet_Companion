@@ -614,4 +614,16 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get groupOpenFailed => 'לא הצלחנו לפתוח את הקבוצה. האפליקציה מותקנת בטלפון?';
+
+  @override
+  String navNewCount(String label, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count הודעות חדשות',
+      two: 'שתי הודעות חדשות',
+      one: 'הודעה חדשה אחת',
+    );
+    return '\u2068$label\u2069, $_temp0';
+  }
 }

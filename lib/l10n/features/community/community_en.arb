@@ -552,5 +552,8 @@
     "description": "Heading of the posts under the places in search."
   },
   "guideShareText": "A PetLoop guide: {title}. {summary}",
-  "@guideShareText": {"description": "What is shared outside the app when a member shares a guide.", "placeholders": {"title": {"type": "String"}, "summary": {"type": "String"}}}
+  "@guideShareText": {"description": "What is shared outside the app when a member shares a guide.", "placeholders": {"title": {"type": "String"}, "summary": {"type": "String"}}},
+  "unreadTitle": "{count, plural, =1{1 new message} other{{count} new messages}}",
+  "@unreadTitle": {"description": "Home card: unread messages in the member's private chats.", "placeholders": {"count": {"type": "int"}}},
+  "unreadOpen": "Open chats"
 }

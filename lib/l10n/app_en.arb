@@ -251,5 +251,7 @@
   "groupLinkChange": "Change the group link",
   "groupOpenWhatsApp": "Open the WhatsApp group",
   "groupOpenTelegram": "Open the Telegram group",
-  "groupOpenFailed": "Couldn't open the group. Is the app on this phone?"
+  "groupOpenFailed": "Couldn't open the group. Is the app on this phone?",
+  "navNewCount": "{label}, {count, plural, =1{1 new message} other{{count} new messages}}",
+  "@navNewCount": {"description": "What a screen reader says for a bottom-bar tab with unread messages.", "placeholders": {"label": {"type": "String"}, "count": {"type": "int"}}}
 }

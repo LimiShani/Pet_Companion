@@ -1228,6 +1228,12 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Couldn\'t open the group. Is the app on this phone?'**
   String get groupOpenFailed;
+
+  /// What a screen reader says for a bottom-bar tab with unread messages.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {count, plural, =1{1 new message} other{{count} new messages}}'**
+  String navNewCount(String label, int count);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

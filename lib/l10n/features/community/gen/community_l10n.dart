@@ -2404,6 +2404,18 @@ abstract class CommunityL10n {
   /// In en, this message translates to:
   /// **'A PetLoop guide: {title}. {summary}'**
   String guideShareText(String title, String summary);
+
+  /// Home card: unread messages in the member's private chats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new message} other{{count} new messages}}'**
+  String unreadTitle(int count);
+
+  /// No description provided for @unreadOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open chats'**
+  String get unreadOpen;
 }
 
 class _CommunityL10nDelegate extends LocalizationsDelegate<CommunityL10n> {

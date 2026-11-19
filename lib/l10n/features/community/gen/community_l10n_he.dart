@@ -1391,4 +1391,19 @@ class CommunityL10nHe extends CommunityL10n {
   String guideShareText(String title, String summary) {
     return 'מדריך ב־PetLoop: \u2068$title\u2069. \u2068$summary\u2069';
   }
+
+  @override
+  String unreadTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count הודעות חדשות',
+      two: 'שתי הודעות חדשות',
+      one: 'הודעה חדשה אחת',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unreadOpen => 'לשיחות';
 }

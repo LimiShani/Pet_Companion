@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import '../platform/feature_module.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import '../access/access_provider.dart';
 import 'package:flutter/material.dart';
 
@@ -31,6 +32,9 @@ class AppBottomNav extends ConsumerWidget {
 
   /// The pill behind the selected tab's icon, for tests.
   static const selectedPillKey = Key('nav-selected-pill');
+
+  /// The count of unread messages on a tab.
+  static const badgeKey = Key('nav-badge');
 
   /// The brand pack's line icons, each in its area's colour (see
   /// [AppArea]): the selected tab's icon sits on a pill of its area's fill,
@@ -144,20 +148,29 @@ class AppBottomNav extends ConsumerWidget {
                   ),
                 ),
               ),
-              Row(
-                children: [
-                  for (var i = 0; i < items.length; i++)
-                    if (visible[i])
-                      Expanded(
-                        child: _NavItem(
-                          label: labels[i],
-                          icon: items[i],
-                          area: areas[i],
-                          selected: i == currentIndex,
-                          onTap: () => onSelect(i),
-                        ),
-                      ),
+              _Badges(
+                // A count on a tab (Community's unread messages).
+                sources: [
+                  null,
+                  for (final tab in registered ?? const <FeatureTab>[])
+                    tab.badge,
                 ],
+                builder: (badges) => Row(
+                  children: [
+                    for (var i = 0; i < items.length; i++)
+                      if (visible[i])
+                        Expanded(
+                          child: _NavItem(
+                            label: labels[i],
+                            badge: i < badges.length ? badges[i] : 0,
+                            icon: items[i],
+                            area: areas[i],
+                            selected: i == currentIndex,
+                            onTap: () => onSelect(i),
+                          ),
+                        ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -170,6 +183,7 @@ class AppBottomNav extends ConsumerWidget {
 class _NavItem extends StatelessWidget {
   const _NavItem({
     required this.label,
+    this.badge = 0,
     required this.icon,
     required this.area,
     required this.selected,
@@ -177,6 +191,9 @@ class _NavItem extends StatelessWidget {
   });
 
   final String label;
+
+  /// Unread messages behind this tab; 0 shows no count.
+  final int badge;
   final PetLoopGlyph icon;
   final AppArea area;
   final bool selected;
@@ -193,7 +210,8 @@ class _NavItem extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: label,
+      label: badge > 0 ? context.l10n.navNewCount(label, badge) : label,
+      excludeSemantics: badge > 0,
       child: Material(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(16),
@@ -215,10 +233,13 @@ class _NavItem extends StatelessWidget {
                       // nudge plays once on arrival and not on rebuilds.
                       key: ValueKey(selected),
                       play: selected,
-                      child: PetLoopIcon(
-                        icon,
-                        size: 22,
-                        color: selected ? AppColors.ink : area.deep,
+                      child: _Badged(
+                        count: badge,
+                        child: PetLoopIcon(
+                          icon,
+                          size: 22,
+                          color: selected ? AppColors.ink : area.deep,
+                        ),
                       ),
                     ),
                   ),
@@ -247,6 +268,123 @@ class _NavItem extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The tabs' counts, from [sources] (null: none), listened to on the
+/// provider container rather than watched: a widget's watch pauses while a
+/// full-screen page covers the bar, and its provider would then refresh in
+/// the middle of the next build.
+class _Badges extends StatefulWidget {
+  const _Badges({required this.sources, required this.builder});
+
+  final List<ProviderListenable<int>?> sources;
+  final Widget Function(List<int> counts) builder;
+
+  @override
+  State<_Badges> createState() => _BadgesState();
+}
+
+class _BadgesState extends State<_Badges> {
+  final _subscriptions = <ProviderSubscription<int>>[];
+  var _counts = <int>[];
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_subscriptions.isEmpty) _listen();
+  }
+
+  @override
+  void didUpdateWidget(_Badges oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!_same(oldWidget.sources, widget.sources)) _listen();
+  }
+
+  static bool _same(List<Object?> a, List<Object?> b) =>
+      a.length == b.length &&
+      [
+        for (var i = 0; i < a.length; i++) identical(a[i], b[i]),
+      ].every((s) => s);
+
+  void _listen() {
+    _close();
+    final container = ProviderScope.containerOf(context, listen: false);
+    _counts = List.filled(widget.sources.length, 0);
+    for (final (i, source) in widget.sources.indexed) {
+      if (source == null) continue;
+      final subscription = container.listen<int>(source, (_, count) {
+        if (mounted && _counts[i] != count) {
+          setState(() => _counts[i] = count);
+        }
+      }, onError: (_, _) {});
+      _counts[i] = subscription.read();
+      _subscriptions.add(subscription);
+    }
+  }
+
+  void _close() {
+    for (final subscription in _subscriptions) {
+      subscription.close();
+    }
+    _subscriptions.clear();
+  }
+
+  @override
+  void dispose() {
+    _close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(_counts);
+}
+
+/// [child] with a small coral count at its top end corner ("9+" above
+/// nine), or just [child] when [count] is 0.
+class _Badged extends StatelessWidget {
+  const _Badged({required this.count, required this.child});
+
+  final int count;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (count <= 0) return child;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        PositionedDirectional(
+          top: -6,
+          end: -12,
+          child: Container(
+            key: AppBottomNav.badgeKey,
+            constraints: const BoxConstraints(minWidth: 18),
+            height: 18,
+            padding: const EdgeInsets.symmetric(horizontal: 5),
+            alignment: Alignment.center,
+            decoration: const ShapeDecoration(
+              color: AppColors.coralDark,
+              shape: StadiumBorder(
+                side: BorderSide(color: AppColors.white, width: 1.5),
+              ),
+            ),
+            child: Text(
+              count > 9 ? '9+' : '$count',
+              maxLines: 1,
+              textDirection: TextDirection.ltr,
+              style: AppText.navLabel.copyWith(
+                color: AppColors.white,
+                fontSize: 11,
+                height: 1,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

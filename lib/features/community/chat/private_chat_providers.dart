@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../platform/app_resume.dart';
 import '../../../access/access_provider.dart';
 import '../../../auth/app_user.dart';
 import '../../../auth/auth_controller.dart';
@@ -24,8 +25,10 @@ const privateChatCapability = 'community.chat.private';
 /// The private chats the member joined, most recently active first.
 final privateChatsProvider = FutureProvider<List<PrivateChat>>((ref) {
   ref.watch(sessionEpochProvider);
-  // A push notification arrived while the app is open: load again.
+  // A push notification arrived while the app is open, or the app came
+  // back to the front: load again.
   ref.watch(pushArrivalsProvider);
+  ref.watch(appResumesProvider);
   final viewerId = ref.watch(
     authControllerProvider.select((auth) => auth.value?.id),
   );

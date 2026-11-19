@@ -614,4 +614,15 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get groupOpenFailed => 'Couldn\'t open the group. Is the app on this phone?';
+
+  @override
+  String navNewCount(String label, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new messages',
+      one: '1 new message',
+    );
+    return '$label, $_temp0';
+  }
 }

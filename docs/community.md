@@ -198,6 +198,24 @@ words them in its language (`systemLine`). They follow the same read rule
 as messages, are never unread, and cannot be answered, reacted to or
 deleted from the app.
 
+### Unread messages: the tab's count and Home's card
+
+Messages waiting in the member's private chats (direct and group) show as
+a small coral count on the Community tab ("9+" above nine; a screen reader
+hears "Community, 3 new messages") and, on Home, as a "3 new messages" card
+naming the chats, which opens Community on its Chat section
+(`lib/features/community/chat/unread.dart`). Topic rooms are not counted:
+they are busy by design, and a number that never goes away gets ignored.
+Muted and closed chats, and chats with someone blocked, are left out.
+
+The count comes from the room summaries the chat list already loads
+(`chat_reads`, 0021/0026): no new query and no migration. It loads again
+when a push arrives while the app is open, when a chat is read, and when
+the app comes back to the front (`appResumesProvider`). The bar listens to
+it on the provider container (`FeatureTab.badge`), not with a widget's
+watch: Riverpod pauses a covered widget's watch, and the count would then
+refresh in the middle of the next build when a full-screen chat closes.
+
 ### Opening a chat from another feature
 
 ```dart

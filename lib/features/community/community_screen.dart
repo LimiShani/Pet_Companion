@@ -36,6 +36,10 @@ class CommunityGuidesRequest extends Notifier<bool> {
 final communityGuidesRequestProvider =
     NotifierProvider<CommunityGuidesRequest, bool>(CommunityGuidesRequest.new);
 
+/// The same for the Chat section (Home's "new messages" card).
+final communityChatRequestProvider =
+    NotifierProvider<CommunityGuidesRequest, bool>(CommunityGuidesRequest.new);
+
 /// The Community tab: a social feed, topic chat rooms and a library of
 /// guides, switched from the header.
 ///
@@ -141,6 +145,13 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
         if (!mounted) return;
         ref.read(communityGuidesRequestProvider.notifier).clear();
         _select(_guides);
+      });
+    }
+    if (ref.watch(communityChatRequestProvider)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ref.read(communityChatRequestProvider.notifier).clear();
+        _select(_chat);
       });
     }
     // Chat has no search: no magnifier there.
