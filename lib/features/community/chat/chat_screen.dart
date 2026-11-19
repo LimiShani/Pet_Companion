@@ -34,6 +34,7 @@ import 'private_chat_providers.dart';
 import 'private_chat_widgets.dart';
 import '../../../theme/app_motion.dart';
 import '../../../widgets/app_loader.dart';
+import 'contact_swap.dart';
 
 /// A chat room or a private chat: the live conversation and a message
 /// field.
@@ -585,6 +586,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 ),
                 child: const AdviceNotice(),
               ),
+            // A chat of two: continuing on WhatsApp, once someone asked.
+            if (privateChat != null && privateChat.direct)
+              ContactSwapBanner(chat: privateChat),
             Expanded(
               child: Stack(
                 children: [

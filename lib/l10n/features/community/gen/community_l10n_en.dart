@@ -1398,4 +1398,93 @@ class CommunityL10nEn extends CommunityL10n {
 
   @override
   String get unreadOpen => 'Open chats';
+
+  @override
+  String get swapStart => 'Continue on WhatsApp';
+
+  @override
+  String swapStartBody(String name) {
+    return 'If $name agrees, you both see each other\'s number and can carry on in WhatsApp. Until then nobody sees anything.';
+  }
+
+  @override
+  String get swapPhoneLabel => 'Your WhatsApp number';
+
+  @override
+  String get swapPhoneBad => 'That doesn\'t look like a phone number. Outside Israel, start with the country code (+44…).';
+
+  @override
+  String swapSend(String name) {
+    return 'Ask $name';
+  }
+
+  @override
+  String swapSent(String name) {
+    return 'Asked. $name sees it in this chat.';
+  }
+
+  @override
+  String swapWaiting(String name) {
+    return 'Waiting for $name to agree to WhatsApp.';
+  }
+
+  @override
+  String get swapWithdraw => 'Withdraw';
+
+  @override
+  String swapAsked(String name) {
+    return '$name would like to continue on WhatsApp.';
+  }
+
+  @override
+  String get swapAskedBody => 'If you agree, you swap numbers. Nothing is shared until you do.';
+
+  @override
+  String get swapAgree => 'Share my number';
+
+  @override
+  String get swapNotNow => 'Not now';
+
+  @override
+  String swapAgreeTitle(String name) {
+    return 'Swap numbers with $name?';
+  }
+
+  @override
+  String swapAgreeBody(String name) {
+    return '$name gave their number already and sees yours once you share it.';
+  }
+
+  @override
+  String get swapAccepted => 'Done. You can carry on in WhatsApp.';
+
+  @override
+  String swapOpen(String name) {
+    return 'Open WhatsApp with $name';
+  }
+
+  @override
+  String get swapStop => 'Stop sharing numbers';
+
+  @override
+  String get swapStopped => 'Numbers are no longer shared.';
+
+  @override
+  String swapDeclined(String name) {
+    return '$name said not now.';
+  }
+
+  @override
+  String swapDeclinedRecently(String name) {
+    return '$name said not now. You can ask again in a few weeks.';
+  }
+
+  @override
+  String get swapRateLimited => 'That\'s enough requests for today. Try again tomorrow.';
+
+  @override
+  String get swapFailed => 'That didn\'t work. Try again in a moment.';
+
+  @override
+  String get swapOpenFailed => 'Couldn\'t open WhatsApp. Is it on this phone?';
 }

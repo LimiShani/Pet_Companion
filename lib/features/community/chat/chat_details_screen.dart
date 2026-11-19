@@ -24,6 +24,7 @@ import 'private_chat_widgets.dart';
 import '../../../widgets/app_tag.dart';
 import '../../../theme/app_motion.dart';
 import '../../../widgets/app_loader.dart';
+import 'contact_swap.dart';
 
 /// A private chat's details: its name (admins rename a group), who is in
 /// it and their roles, adding people (admins), muting and leaving. An
@@ -260,6 +261,11 @@ class _Details extends ConsumerWidget {
             ],
           ),
         ),
+        // A chat of two: continue on WhatsApp, both agreeing.
+        if (chat.direct && !chat.closed) ...[
+          const SizedBox(height: AppSpacing.cardGap),
+          ContactSwapTile(chat: chat),
+        ],
         const SizedBox(height: AppSpacing.cardGap),
         Card(
           clipBehavior: Clip.antiAlias,

@@ -70,6 +70,8 @@ SQL editor and deployment:
     and reads the caller from `cf-connecting-ip`.
 9c. Run `0042_group_links.sql` (WhatsApp group links on meetup ads and
     households). Until then the app shows no group buttons.
+9d. Run `0043_contact_swap.sql` ("Continue on WhatsApp" in chats of two,
+    numbers swapped only when both agree). Until then asking says it failed.
 
 Decisions only the owner can make:
 

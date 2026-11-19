@@ -22,7 +22,9 @@ import 'package:pet_companion/features/community/data/guides_repository.dart';
 import 'package:pet_companion/features/community/data/photo_picker.dart';
 import 'package:pet_companion/services/community/data/safety_repository.dart';
 import 'package:pet_companion/services/community/data/members_repository.dart';
+import 'package:pet_companion/platform/contact_launcher.dart';
 import 'package:pet_companion/platform/petloop_links.dart';
+import 'package:pet_companion/services/community/data/contact_swap_repository.dart';
 import 'package:pet_companion/platform/share_targets.dart';
 import 'package:pet_companion/features/community/guides/guide_reader_screen.dart';
 import 'package:pet_companion/features/community/widgets/scope_menu_chip.dart';
@@ -140,6 +142,16 @@ class CommunityHarness {
   /// The host of PetLoop's shared links: none unless a test gives one.
   final String linkHost;
 
+  /// "Continue on WhatsApp" in the demo's chat with Maya ([FakeChatRepository.mayaChatId]).
+  final contactSwaps = FakeContactSwapRepository(
+    latency: Duration.zero,
+    viewerId: () => demoUser.id,
+    peopleOf: (channelId) => channelId == FakeChatRepository.mayaChatId ? const ['demo', 'u-maya'] : const [],
+  );
+
+  /// What WhatsApp, the dialler or maps would have been asked to open.
+  final contacts = RecordingContactLauncher();
+
   /// Whether the demo account already agreed to the community rules (most
   /// tests are not about them).
   final bool rulesAccepted;
@@ -186,6 +198,8 @@ class CommunityHarness {
         communityMembersRepositoryProvider.overrideWithValue(members),
         shareLauncherProvider.overrideWithValue(RecordingShareLauncher(onShare: shared.add)),
         linkHostProvider.overrideWithValue(linkHost),
+        contactSwapRepositoryProvider.overrideWithValue(contactSwaps),
+        contactLauncherProvider.overrideWithValue(contacts),
         photoPickerProvider.overrideWithValue(picker),
         settingsStoreProvider.overrideWithValue(settings),
         if (language != null) communityLanguageProvider.overrideWithValue(language!),
