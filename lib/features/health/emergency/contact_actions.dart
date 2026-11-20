@@ -1,6 +1,6 @@
 import '../../../presentation/launch_or_explain.dart';
 export '../../../presentation/launch_or_explain.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/l10n.dart';

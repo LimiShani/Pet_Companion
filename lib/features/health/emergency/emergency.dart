@@ -14,7 +14,7 @@
 /// in plain English, for logs.
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../services/pet_records/state/emergency_contacts.dart';
 import 'health_profile_form.dart';

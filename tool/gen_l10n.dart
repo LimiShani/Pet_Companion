@@ -82,6 +82,7 @@ Future<void> main(List<String> args) async {
     }
 
     _escapeDirectionMarks(Directory('${module.folder}/gen'), '.dart');
+    _useDesignPackages(File('${module.folder}/gen/${module.name}_l10n.dart'));
 
     final keys = _messageKeys(File('${module.folder}/${module.name}_en.arb'));
     final untranslated = _untranslated(File(report));
@@ -120,6 +121,23 @@ void _escapeDirectionMarks(Directory folder, String extension) {
     );
     if (escaped != source) file.writeAsStringSync(escaped);
   }
+}
+
+/// Flutter 3.50 moved the Material and Cupertino localizations into the
+/// material_ui and cupertino_ui packages, but `flutter gen-l10n` still
+/// imports the deprecated ones from flutter_localizations. This takes each
+/// delegate from its new home; GlobalWidgetsLocalizations stays put.
+void _useDesignPackages(File file) {
+  if (!file.existsSync()) return;
+  const legacy = "import 'package:flutter_localizations/flutter_localizations.dart';";
+  const current = [
+    "import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;",
+    "import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;",
+    "import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;",
+  ];
+  final source = file.readAsStringSync();
+  final fixed = source.replaceFirst(legacy, current.join('\n'));
+  if (fixed != source) file.writeAsStringSync(fixed);
 }
 
 List<String> _messageKeys(File arb) {

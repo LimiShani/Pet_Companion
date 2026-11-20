@@ -3,7 +3,7 @@ import 'dart:async';
 import '../../../access/access_provider.dart';
 import '../../../platform/session.dart';
 import '../../../platform/usage.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../widgets/app_toast.dart';
 
 /// Shows a short message at the bottom of the screen, replacing any

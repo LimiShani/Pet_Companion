@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The app's motion vocabulary: five named durations, two curves, and the
 /// one switch that turns all of it off.

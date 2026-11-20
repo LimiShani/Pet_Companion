@@ -1,7 +1,7 @@
 import 'config/app_config.dart';
 import 'platform/storage_cleanup.dart';
 import 'platform/session_navigation_host.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'l10n/l10n.dart';

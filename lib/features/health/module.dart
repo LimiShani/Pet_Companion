@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
 import '../../services/pet_records/state/health_providers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../platform/feature_module.dart';
 import '../../platform/feature_ui.dart';
 import '../../l10n/l10n.dart';

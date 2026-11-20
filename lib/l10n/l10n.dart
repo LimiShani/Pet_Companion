@@ -33,9 +33,10 @@
 /// `ref.watch(healthL10nProvider)`.
 library;
 
-import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'features/access/gen/access_l10n.dart';
 import 'features/budget/gen/budget_l10n.dart';

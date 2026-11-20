@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import '../platform/feature_module.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../access/access_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';

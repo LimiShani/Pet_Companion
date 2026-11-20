@@ -2,7 +2,7 @@ import '../../../services/pet_records/state/health_providers.dart'
     show healthClockProvider;
 import '../../../services/firstdays/state/arrival_controller.dart';
 export '../../../services/firstdays/state/arrival_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 

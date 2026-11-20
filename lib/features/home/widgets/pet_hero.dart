@@ -5,7 +5,7 @@ import '../../../presentation/pet_words.dart';
 import '../../../services/pet_records/state/health_providers.dart'
     show healthClockProvider;
 import '../../../services/pets/state/pet_completeness.dart' show PetInfoItem;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/l10n.dart';
