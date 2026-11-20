@@ -68,17 +68,17 @@ class DeviceAttachmentPicker implements AttachmentPicker {
   @override
   Future<PickedFile?> pickPdf() async {
     try {
-      final result = await FilePicker.pickFiles(
+      final file = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: const ['pdf'],
-        withData: true,
       );
-      final file = result == null || result.files.isEmpty
-          ? null
-          : result.files.first;
       if (file == null) return null;
-      final bytes = file.bytes;
-      if (bytes == null) throw HealthException.of(HealthFailure.fileUnreadable);
+      final Uint8List bytes;
+      try {
+        bytes = await file.readAsBytes();
+      } catch (_) {
+        throw HealthException.of(HealthFailure.fileUnreadable);
+      }
       return PickedFile(
         name: file.name,
         mimeType: 'application/pdf',
