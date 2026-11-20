@@ -100,10 +100,9 @@ class FakeUsageSummaryRepository implements UsageSummaryRepository {
   FakeUsageSummaryRepository({
     this.latency = const Duration(milliseconds: 300),
     DateTime Function()? now,
-    UsageSummary? summary,
+    this._summary,
     this.error,
-  }) : _now = now ?? DateTime.now,
-       _summary = summary;
+  }) : _now = now ?? DateTime.now;
 
   final Duration latency;
   final DateTime Function() _now;

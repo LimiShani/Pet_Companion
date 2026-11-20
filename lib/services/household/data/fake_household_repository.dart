@@ -13,15 +13,13 @@ import 'household_repository.dart';
 /// open), [demoExpiredCode] and [demoUsedCode].
 class FakeHouseholdRepository implements HouseholdRepository {
   FakeHouseholdRepository({
-    required String Function() viewerId,
-    required String Function() viewerName,
+    required this._viewerId,
+    required this._viewerName,
     DateTime Function()? now,
     this.latency = const Duration(milliseconds: 300),
     bool shared = true,
     Random? random,
-  }) : _viewerId = viewerId,
-       _viewerName = viewerName,
-       _now = now ?? DateTime.now,
+  }) : _now = now ?? DateTime.now,
        _random = random ?? Random() {
     _seed(shared);
   }

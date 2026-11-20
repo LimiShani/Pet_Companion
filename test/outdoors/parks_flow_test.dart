@@ -444,7 +444,7 @@ void main() {
     expect(find.bySemanticsLabel(en.detailAnswer(en.detailShade, en.answerUnknown)), findsOneWidget);
     expect(
       tester.getSemantics(find.byKey(SuggestParkScreen.answerKey(ParkDetail.shade, ParkAnswer.unknown))),
-      containsSemantics(isSelected: true, isButton: true, hasTapAction: true, label: en.detailAnswer(en.detailShade, en.answerUnknown)),
+      isSemantics(isSelected: true, isButton: true, hasTapAction: true, label: en.detailAnswer(en.detailShade, en.answerUnknown)),
     );
     expect(find.descendant(of: suggest, matching: find.text(en.imHereWhy)), findsOneWidget, reason: 'its position is sent');
     await tester.pageBack();
@@ -466,7 +466,7 @@ void main() {
     // The park's own answers are chosen: Ahuza is fenced.
     expect(
       tester.getSemantics(find.byKey(UpdateDetailsSheet.answerKey(ParkDetail.fenced, ParkAnswer.yes))),
-      containsSemantics(isSelected: true, isButton: true, hasTapAction: true, label: en.detailAnswer(en.detailFenced, en.answerYes)),
+      isSemantics(isSelected: true, isButton: true, hasTapAction: true, label: en.detailAnswer(en.detailFenced, en.answerYes)),
     );
   });
 }

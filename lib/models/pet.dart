@@ -10,7 +10,7 @@ class Pet {
     required this.name,
     this.species = PetSpecies.dog,
     this.breed,
-    double? ageYears,
+    this._ageYears,
     this.weightKg,
     this.photoAsset,
     this.feeding = const FeedingStatus(),
@@ -27,7 +27,7 @@ class Pet {
     this.createdAt,
     this.householdId,
     this.ownedByMe = true,
-  }) : _ageYears = ageYears;
+  });
 
   /// Stands in for "no pet" while the owner has none. The first-pet welcome
   /// is on screen then, so no tab ever shows it.

@@ -146,7 +146,7 @@ class CoralMenuChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (leading != null) leading!,
+          ?leading,
           if (label != null) ...[
             if (leading != null) const SizedBox(width: 8),
             ConstrainedBox(

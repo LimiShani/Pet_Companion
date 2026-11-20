@@ -63,9 +63,9 @@ enum DoneOutcome {
 class NotificationDoneRecorder {
   NotificationDoneRecorder(
     this._container, {
-    DateTime Function() now = DateTime.now,
+    this._now = DateTime.now,
     this.walkMinutes = doneWalkMinutes,
-  }) : _now = now;
+  });
 
   final ProviderContainer _container;
   final DateTime Function() _now;

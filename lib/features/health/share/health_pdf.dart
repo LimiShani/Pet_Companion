@@ -113,8 +113,8 @@ class HealthPdfFonts {
 class PdfHealthPdfBuilder implements HealthPdfBuilder {
   PdfHealthPdfBuilder({
     this.compress = true,
-    Future<ByteData> Function(String path)? loadFont,
-  }) : _loadFont = loadFont;
+    this._loadFont,
+  });
 
   /// Whether the PDF's content is compressed; tests read it when not.
   final bool compress;

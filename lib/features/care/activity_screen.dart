@@ -340,7 +340,7 @@ class _RunningWalkBoxState extends ConsumerState<RunningWalkBox> {
     final l10n = context.careL10n;
     final walks = walksPet(widget.pet.species);
     final line = StreamBuilder<int>(
-      stream: TickerMode.of(context) ? _ticks : null,
+      stream: TickerMode.valuesOf(context).enabled ? _ticks : null,
       builder: (context, _) {
         final elapsed = ref
             .read(healthClockProvider)()

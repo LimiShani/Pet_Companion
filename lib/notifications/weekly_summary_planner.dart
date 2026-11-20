@@ -123,18 +123,13 @@ class _WeekInput {
 /// change. No "Done" button: there is nothing to tick.
 class WeeklySummaryScheduler {
   WeeklySummaryScheduler({
-    required NotificationSink sink,
-    required NotificationsL10n Function() strings,
-    required NotificationSettings Function() settings,
-    required int Function() firstDay,
-    required bool Function() allowed,
-    DateTime Function() now = DateTime.now,
-  }) : _sink = sink,
-       _strings = strings,
-       _settings = settings,
-       _firstDay = firstDay,
-       _allowed = allowed,
-       _now = now;
+    required this._sink,
+    required this._strings,
+    required this._settings,
+    required this._firstDay,
+    required this._allowed,
+    this._now = DateTime.now,
+  });
 
   final NotificationSink _sink;
   final NotificationsL10n Function() _strings;

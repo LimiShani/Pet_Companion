@@ -231,10 +231,9 @@ ReminderScheduler notificationReminderScheduler(Ref ref) {
 class ReminderCoordinator {
   ReminderCoordinator(
     this._container, {
-    DateTime Function() now = DateTime.now,
-    Future<void> Function()? beforeLoad,
-  }) : _now = now,
-       _beforeLoad = beforeLoad;
+    this._now = DateTime.now,
+    this._beforeLoad,
+  });
 
   final ProviderContainer _container;
   final DateTime Function() _now;

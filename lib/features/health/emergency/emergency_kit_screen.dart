@@ -278,8 +278,10 @@ class _Summary extends StatelessWidget {
               minHeight: 8,
               color: AppColors.coralDark,
               backgroundColor: AppColors.white.withValues(alpha: 0.6),
+              // The value stays the bar's own percentage: since Flutter
+              // 3.50 a progress bar's semantic value must be a number. The
+              // "3 of 6 ready" title above already reads the count.
               semanticsLabel: l10n.emergencyKit,
-              semanticsValue: label,
             ),
           ),
         ],

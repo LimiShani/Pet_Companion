@@ -155,13 +155,12 @@ class _Tally {
 class UsageCounter {
   UsageCounter({
     required UsageSink this.sink,
-    required String? Function() userId,
+    required this._userId,
     SettingsStore? store,
     DateTime Function()? now,
     this.retryAfter = const Duration(hours: 6),
     this.keepDays = 3,
-  }) : _userId = userId,
-       _store = store ?? MemorySettingsStore(),
+  }) : _store = store ?? MemorySettingsStore(),
        _now = now ?? DateTime.now {
     _load();
   }

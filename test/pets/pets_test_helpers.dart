@@ -69,11 +69,10 @@ class PetsHarness {
   PetsHarness({
     FakePetsRepository? pets,
     FakeHealthRepository? health,
-    List<Override> extra = const [],
+    this._extra = const [],
     this.language = AppLanguage.english,
   })  : pets = pets ?? FakePetsRepository(latency: Duration.zero),
-        health = health ?? FakeHealthRepository(latency: Duration.zero, now: () => petsNow),
-        _extra = extra;
+        health = health ?? FakeHealthRepository(latency: Duration.zero, now: () => petsNow);
 
   final FakePetsRepository pets;
   final FakeHealthRepository health;
@@ -187,8 +186,9 @@ Future<void> signIn(WidgetTester tester, SignedIn as, {Duration? wait}) async {
   } else {
     await tester.pump();
     await tester.pump(wait);
-    // The page transition away from the login screen.
-    await tester.pump(const Duration(milliseconds: 400));
+    // The page transition away from the login screen: since Flutter 3.50
+    // Android's default is the predictive-back fade-forwards one (450 ms).
+    await tester.pump(const Duration(milliseconds: 500));
   }
 }
 

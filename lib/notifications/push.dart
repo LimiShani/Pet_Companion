@@ -243,10 +243,9 @@ final pushArrivalsProvider = NotifierProvider<PushArrivals, int>(
 /// server removes it.
 class PushRegistrar {
   PushRegistrar({
-    required PushMessaging messaging,
-    required PushDeviceRepository devices,
-  }) : _messaging = messaging,
-       _devices = devices;
+    required this._messaging,
+    required this._devices,
+  });
 
   final PushMessaging _messaging;
   final PushDeviceRepository _devices;

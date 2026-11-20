@@ -14,14 +14,11 @@ import 'reminder_planner.dart';
 /// to [replanAll] when the language changes.
 class NotificationReminderScheduler implements ReminderScheduler {
   NotificationReminderScheduler({
-    required NotificationSink sink,
-    required NotificationsL10n Function() strings,
-    DateTime Function() now = DateTime.now,
-    bool Function(String petId)? ringsFor,
-  }) : _sink = sink,
-       _strings = strings,
-       _now = now,
-       _ringsFor = ringsFor;
+    required this._sink,
+    required this._strings,
+    this._now = DateTime.now,
+    this._ringsFor,
+  });
 
   final NotificationSink _sink;
   final NotificationsL10n Function() _strings;

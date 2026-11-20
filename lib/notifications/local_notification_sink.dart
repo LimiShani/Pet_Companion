@@ -152,15 +152,12 @@ List<ScheduledNotification> notificationsToSchedule({
 class LocalNotificationSink implements NotificationSink {
   LocalNotificationSink(
     this._platform, {
-    NotificationSettings settings = NotificationSettings.defaults,
-    bool exact = false,
-    NotificationChrome chrome = const NotificationChrome(),
-    DateTime Function() now = DateTime.now,
+    this._settings = NotificationSettings.defaults,
+    this._exact = false,
+    this._chrome = const NotificationChrome(),
+    this._now = DateTime.now,
     this.onSomethingToRemind,
-  }) : _settings = settings,
-       _exact = exact,
-       _chrome = chrome,
-       _now = now;
+  });
 
   final NotificationPlatform _platform;
   final DateTime Function() _now;

@@ -22,11 +22,10 @@ import 'vet_models.dart';
 class SupabaseVetFinderRepository implements VetFinderRepository {
   SupabaseVetFinderRepository(
     this._backend, {
-    required SettingsStore store,
+    required this._store,
     DateTime Function()? now,
     this.timeout = const Duration(seconds: 15),
-  }) : _store = store,
-       _now = now ?? DateTime.now;
+  }) : _now = now ?? DateTime.now;
 
   final sb.SupabaseClient _backend;
   sb.SupabaseClient get _client {

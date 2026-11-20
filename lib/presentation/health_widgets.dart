@@ -132,7 +132,7 @@ class HealthSectionTitle extends StatelessWidget {
             ),
           ] else
             const Spacer(),
-          if (trailing != null) trailing!,
+          ?trailing,
         ],
       ),
     );
@@ -317,7 +317,7 @@ class LabeledValue extends StatelessWidget {
           Text(label, style: AppText.label.copyWith(color: AppColors.brown)),
           const SizedBox(height: 2),
           TypedText(value, style: AppText.cardTitle),
-          if (trailing != null) trailing!,
+          ?trailing,
         ],
       ),
     );
