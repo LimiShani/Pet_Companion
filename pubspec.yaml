@@ -9,7 +9,7 @@ environment:
 dependencies:
   petloop_access:
     path: packages/petloop_access
-  cached_network_image: ^3.4.1
+  cached_network_image: 4.0.7
   crop_your_image: ^2.0.1
   file_picker: 13.4.0
   flutter:
