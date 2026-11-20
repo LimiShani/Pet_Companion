@@ -146,10 +146,10 @@ void _syncReminders(
   List<HealthRecord>? records,
 }) {
   if (!ref.mounted) return;
-  plan ??= ref.exists(carePlanProvider(petId))
+  plan ??= ref.read(carePlanProvider(petId).exists)
       ? ref.read(carePlanProvider(petId)).value
       : null;
-  records ??= ref.exists(healthRecordsProvider(petId))
+  records ??= ref.read(healthRecordsProvider(petId).exists)
       ? ref.read(healthRecordsProvider(petId)).value
       : null;
   final now = ref.read(healthClockProvider)();
@@ -1274,7 +1274,7 @@ final prepareHealthFilesRemovalProvider = Provider<PrepareHealthFilesRemoval>((
         .prepareDeletingPet(petId);
     return () async {
       await removeFiles();
-      if (ref.exists(healthDocumentsProvider(petId))) {
+      if (ref.read(healthDocumentsProvider(petId).exists)) {
         ref.invalidate(healthDocumentsProvider(petId));
       }
     };
