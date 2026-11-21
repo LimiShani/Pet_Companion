@@ -115,3 +115,10 @@ flutter {
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
+
+// Kotlin compiles for the same Java version as Java (17, compileOptions
+// above). Without this it follows the JDK that runs Gradle (21 here), and
+// the build stops with "Inconsistent JVM Target Compatibility".
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+}
