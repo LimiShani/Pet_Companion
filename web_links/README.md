@@ -31,18 +31,24 @@ Files in this folder:
 
 ## Setting it up (owner, once)
 
-1. **Buy the domain**, for example at Cloudflare Registrar (sold at cost)
-   or any registrar.
-2. **Host this folder on Cloudflare Pages** (free): Workers & Pages →
-   Create → Pages → Upload assets → upload the `web_links` folder. Then
-   open the project's **Custom domains** and add your domain. If you bought
-   the domain elsewhere, Cloudflare tells you which DNS records to add.
-   Any static host with HTTPS works if it serves `/.well-known/` at the root
-   with `Content-Type: application/json`. A GitHub Pages *project* site
-   (`limishani.github.io/Pet_Companion`) cannot, because it lives under a
-   path.
-3. **Android: the signing keys' SHA-256.** In `assetlinks.json`, replace the
-   two `REPLACE:...` values:
+The domain is **getpetloop.com** (chosen 21 November 2026; `petloop.com`,
+`petloop.app` and `petloopapp.com` belong to others). The iOS entitlement
+already names it (`applinks:getpetloop.com` in
+`ios/Runner/Runner.entitlements`). Do the steps in this order: the app must
+not share links before the site answers, or friends get dead links.
+
+1. **Buy it at Cloudflare.** dash.cloudflare.com → Domain Registration →
+   Register Domains → search `getpetloop.com` → buy (about USD 10 a year,
+   privacy included). Turn on auto-renew: a lapsed domain can be bought by
+   anyone, and the invitation links would then go to them.
+2. **Put this folder on it.** Workers & Pages → Create → Pages → Upload
+   assets → name the project `getpetloop` → upload the `web_links` folder.
+   Then the project's **Custom domains** → Set up a domain → `getpetloop.com`.
+   Because the domain is at Cloudflare, it connects by itself in minutes.
+3. **Check it answers** (see "Checking it" below): the fallback page at
+   `https://getpetloop.com/p/test`, and both files under `/.well-known/`.
+4. **Android: the signing keys' SHA-256.** In `assetlinks.json`, replace the
+   two `REPLACE:...` values, then upload the folder again:
    - Play Console → the app → Test and release → App integrity → App
      signing: copy the *App signing key certificate* SHA-256 (Play signs
      what users install) and the *Upload key certificate* SHA-256.
@@ -51,29 +57,27 @@ Files in this folder:
    - To try links with a debug build, add this computer's debug key too:
      `keytool -list -v -keystore %USERPROFILE%\.android\debug.keystore -alias androiddebugkey`
      (the store password is `android`). Remove it before launch.
-4. **iOS: the Team ID.** In `apple-app-site-association`, replace
-   `REPLACE_TEAM_ID` with the Team ID from developer.apple.com →
-   Membership. Then, in Xcode, Runner → Signing & Capabilities → +
-   Capability → **Associated Domains**, add `applinks:<your domain>`. This
-   writes `ios/Runner/Runner.entitlements`; commit that change.
-5. **Tell the app the domain.** Add `"PETLOOP_LINK_HOST": "<your domain>"`
-   (no `https://`, no slash) to `env.json`. Builds made with
-   `--dart-define-from-file=env.json` then share links, and the Android
-   build registers the domain itself (`android/app/build.gradle.kts`). The
-   app refuses to start if the value is not a bare host name.
-6. **Re-upload the folder** whenever `assetlinks.json` or
-   `apple-app-site-association` changes.
+5. **Tell the app.** Add `"PETLOOP_LINK_HOST": "getpetloop.com"` to
+   `env.json`. Builds made with `--dart-define-from-file=env.json` then share
+   links, and the Android build registers the domain itself
+   (`android/app/build.gradle.kts`). Install the new build: Android checks
+   `assetlinks.json` when the app is installed.
+6. **iOS, once there is an Apple licence.** Replace `REPLACE_TEAM_ID` in
+   `apple-app-site-association` with the Team ID (developer.apple.com →
+   Membership), upload the folder again, and give the App ID the
+   **Associated Domains** capability (docs/IOS.md, step 2).
+7. **Upload the folder again** whenever a file in it changes.
 
 The AI access consent page (`web_consent/`) needs a host too. It can live on
 the same domain under `/oauth/consent/`.
 
 ## Checking it
 
-- Open `https://<host>/.well-known/assetlinks.json` and
-  `https://<host>/.well-known/apple-app-site-association` in a browser: both
+- Open `https://getpetloop.com/.well-known/assetlinks.json` and
+  `https://getpetloop.com/.well-known/apple-app-site-association` in a browser: both
   must show the JSON, with no redirect.
 - Google's checker:
-  `https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://<host>&relation=delegate_permission/common.handle_all_urls`
+  `https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://getpetloop.com&relation=delegate_permission/common.handle_all_urls`
 - On an Android phone with the app installed:
   `adb shell pm get-app-links com.limi.pet_companion` should list the
   domain as `verified`. To re-check after fixing the file:

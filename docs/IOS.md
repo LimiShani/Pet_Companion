@@ -38,8 +38,10 @@ until it is signed.
    provisioning profile (or an App Store Connect API key) as GitHub secrets,
    and switch the workflow from `--no-codesign` to `flutter build ipa` with
    an export options file. Then upload to **TestFlight** from the workflow.
-   The App ID needs the **Push Notifications** capability, or signing fails
-   on `ios/Runner/Runner.entitlements`.
+   The App ID needs the **Push Notifications** and **Associated Domains**
+   capabilities, or signing fails on `ios/Runner/Runner.entitlements`
+   (Associated Domains: shared links on `getpetloop.com` open the app; see
+   `web_links/README.md`).
 3. **Backend.** The repository secrets `SUPABASE_URL` and
    `SUPABASE_PUBLISHABLE_KEY` (the values of the local `env.json`) are
    needed for every build, signed or not: without them the workflow stops
