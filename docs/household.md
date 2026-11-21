@@ -550,15 +550,26 @@ Phase 1 alone already solves the owner's own case (wife and daughter log
 and see everything, nobody is locked out); 2 and 3 are what makes the
 shared care feel shared.
 
+## The household's WhatsApp group (0042)
+
+Families already have a WhatsApp group for the dog. Once there is someone
+else in the household, the owner can paste its invite link (**Add a WhatsApp
+group** under the people, `household_set_group_link`), and every member gets
+**Open the WhatsApp group** on the Household page. The link is the nullable
+`households.group_link`, which only members can read; the app reads it with
+a plain select next to `my_households()`. Only WhatsApp and Telegram invite
+links are accepted (the same rule as for meetup ads, see `docs/meetups.md`).
+
 ## Limits and open questions
 
 - **Children.** The terms draft needs an age line; a child under 13 should
   use a parent's account or the parent decides. The feature does not
   verify age.
-- **Links.** The share text carries the code only. A link can come back
-  once a domain the project owns serves `assetlinks.json` (Android) and
-  `apple-app-site-association` (iOS), so that it opens the app; the route
-  `/join/:code` is ready for it.
+- **Links.** Once the build has a link host (`PETLOOP_LINK_HOST`, see
+  `web_links/README.md`), the share carries `https://<host>/join/<code>`
+  under the text, which opens the join page with the code filled in; the
+  text keeps the code for whoever installs the app first. Without a host
+  it carries the code only.
 - **Per-pet exclusions** inside one household (the walker who handles one
   of two dogs) are not in scope: a `household_member_pets` allow-list
   would slot into `pet_role` later without touching the policies.

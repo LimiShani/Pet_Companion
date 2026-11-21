@@ -198,6 +198,47 @@ words them in its language (`systemLine`). They follow the same read rule
 as messages, are never unread, and cannot be answered, reacted to or
 deleted from the app.
 
+### Unread messages: the tab's count and Home's card
+
+Messages waiting in the member's private chats (direct and group) show as
+a small coral count on the Community tab ("9+" above nine; a screen reader
+hears "Community, 3 new messages") and, on Home, as a "3 new messages" card
+naming the chats, which opens Community on its Chat section
+(`lib/features/community/chat/unread.dart`). Topic rooms are not counted:
+they are busy by design, and a number that never goes away gets ignored.
+Muted and closed chats, and chats with someone blocked, are left out.
+
+The count comes from the room summaries the chat list already loads
+(`chat_reads`, 0021/0026): no new query and no migration. It loads again
+when a push arrives while the app is open, when a chat is read, and when
+the app comes back to the front (`appResumesProvider`). The bar listens to
+it on the provider container (`FeatureTab.badge`), not with a widget's
+watch: Riverpod pauses a covered widget's watch, and the count would then
+refresh in the middle of the next build when a full-screen chat closes.
+
+### Continue on WhatsApp (0043)
+
+Two people who met in a chat of two can move to WhatsApp, and neither
+number is shown until both said yes. In the chat's details, **Continue on
+WhatsApp** asks for the member's number (filled with the one given last on
+this phone; `toE164` in `lib/platform/phone_numbers.dart` turns
+"050-123-4567" into `+972501234567`) and sends the request. The other
+person sees it at the top of the chat: **Share my number** (with theirs) or
+**Not now**. Once both agreed, each sees **Open WhatsApp with Maya**, which
+opens WhatsApp on the other's number (`ContactLauncher.whatsApp`). Either
+one can **Stop sharing numbers** in the details; the numbers are then
+hidden again (`lib/features/community/chat/contact_swap.dart`).
+
+On the server the numbers sit in `community_private.contact_phones`, which
+the app cannot read; `contact_swap_phone(channel)` returns the other
+person's number only for an accepted request in a chat of two with both
+joined and no block between them. The request itself is a row in
+`chat_contact_swaps`, readable by the two. After a Not now the same person
+cannot ask again for 30 days, and nobody asks more than five times a day.
+There is no push for a request yet: the other person sees it when they open
+the chat. Until 0043 is applied there is no request to read, so nothing
+shows, and asking says it failed.
+
 ### Opening a chat from another feature
 
 ```dart

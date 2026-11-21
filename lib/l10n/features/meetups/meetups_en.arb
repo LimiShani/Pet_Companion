@@ -407,5 +407,12 @@
   },
   "goingPosted": "Posted for the next 90 minutes",
   "goingPickPark": "Choose a park first",
-  "errNowLimit": "That's three for today. You can post again tomorrow."
+  "errNowLimit": "That's three for today. You can post again tomorrow.",
+  "shareText": "{kind} with {pet} on PetLoop\n{when}\n{place}",
+  "@shareText": {"description": "What is shared outside the app for an ad: its kind (Walk, Play), the pet, when and where, one per line.", "placeholders": {"kind": {"type": "String"}, "pet": {"type": "String"}, "when": {"type": "String"}, "place": {"type": "String"}}},
+  "shareTextNoPet": "{kind} on PetLoop\n{when}\n{place}",
+  "@shareTextNoPet": {"description": "As shareText, for an ad without a pet.", "placeholders": {"kind": {"type": "String"}, "when": {"type": "String"}, "place": {"type": "String"}}},
+  "groupLinkAudience": "Only you and the people who answer this ad will see it.",
+  "@groupLinkAudience": {"description": "Group link sheet, on an ad: who sees the link."},
+  "errGroupLink": "That isn't a WhatsApp or Telegram group invite link."
 }

@@ -18,6 +18,7 @@ import 'services/pet_records/data/reminder_scheduler.dart';
 import 'l10n/l10n.dart';
 import 'notifications/notifications.dart';
 import 'platform/crash_reporting.dart';
+import 'platform/petloop_links.dart';
 import 'platform/timeout_client.dart';
 
 Future<void> main() async {
@@ -102,6 +103,10 @@ Future<void> main() async {
         if (supabaseAuth != null)
           authRepositoryProvider.overrideWithValue(supabaseAuth),
         if (settings != null) settingsStoreProvider.overrideWithValue(settings),
+        // Shared PetLoop links open their page (Android and iOS, once the
+        // build has a link host).
+        if (!kIsWeb && AppConfig.linkHost.isNotEmpty)
+          incomingLinksProvider.overrideWithValue(PhoneIncomingLinks()),
         if (push != null) ...[
           pushMessagingProvider.overrideWithValue(push),
           beforeSignOutProvider.overrideWith(

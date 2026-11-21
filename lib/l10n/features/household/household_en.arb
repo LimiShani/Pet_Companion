@@ -101,5 +101,8 @@
     "placeholders": {"names": {"type": "String"}}
   },
   "heroWithLabel": "Looked after with {names}",
-  "@heroWithLabel": {"placeholders": {"names": {"type": "String"}}}
+  "@heroWithLabel": {"placeholders": {"names": {"type": "String"}}},
+  "groupLinkAudience": "Everyone in the household will see it.",
+  "@groupLinkAudience": {"description": "Group link sheet, on a household: who sees the link."},
+  "errGroupLink": "That isn't a WhatsApp or Telegram group invite link."
 }

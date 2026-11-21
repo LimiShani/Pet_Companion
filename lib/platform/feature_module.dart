@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
 import '../access/access_provider.dart';
 import 'feature_ui.dart';
@@ -57,9 +58,15 @@ class FeatureTab {
     required this.label,
     required this.routes,
     required this.area,
+    this.badge,
   });
   final String capability;
   final PetLoopGlyph glyph;
+
+  /// A count on the tab's icon (unread messages); 0 shows none. The bar
+  /// listens to it on the container, never paused, so the count stays
+  /// current while a full-screen page covers the bar.
+  final ProviderListenable<int>? badge;
 
   /// The tab's colour in the bottom bar (see [AppArea]).
   final AppArea area;

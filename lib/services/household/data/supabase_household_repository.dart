@@ -39,8 +39,36 @@ class SupabaseHouseholdRepository implements HouseholdRepository {
   @override
   Future<List<Household>> myHouseholds() => _guard(() async {
     final rows = await _client.rpc('my_households') as List;
-    return [for (final row in rows) householdFromRow(_row(row))];
+    final households = [for (final row in rows) householdFromRow(_row(row))];
+    if (households.isEmpty) return households;
+    // The group link is a plain column members may read (0042); before
+    // 0042 is applied there is none, and the households come without.
+    final links = <String, String>{};
+    try {
+      final found = await _client
+          .from('households')
+          .select('id, group_link')
+          .inFilter('id', [for (final h in households) h.id]);
+      for (final row in found) {
+        final link = row['group_link'];
+        if (link is String && link.isNotEmpty) links['${row['id']}'] = link;
+      }
+    } on sb.PostgrestException {
+      // No group_link column yet.
+    }
+    return [
+      for (final h in households)
+        links[h.id] == null ? h : h.withGroupLink(links[h.id]),
+    ];
   });
+
+  @override
+  Future<void> setGroupLink(String householdId, String? link) => _guard(
+    () => _client.rpc(
+      'household_set_group_link',
+      params: {'p_household': householdId, 'p_url': link ?? ''},
+    ),
+  );
 
   @override
   Future<NewInvite> createInvite(String householdId) => _guard(() async {

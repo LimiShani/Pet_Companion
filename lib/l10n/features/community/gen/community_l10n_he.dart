@@ -1386,4 +1386,113 @@ class CommunityL10nHe extends CommunityL10n {
 
   @override
   String get searchPostsHeading => 'פוסטים';
+
+  @override
+  String guideShareText(String title, String summary) {
+    return 'מדריך ב־PetLoop: \u2068$title\u2069. \u2068$summary\u2069';
+  }
+
+  @override
+  String unreadTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count הודעות חדשות',
+      two: 'שתי הודעות חדשות',
+      one: 'הודעה חדשה אחת',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unreadOpen => 'לשיחות';
+
+  @override
+  String get swapStart => 'להמשיך בוואטסאפ';
+
+  @override
+  String swapStartBody(String name) {
+    return 'אם \u2068$name\u2069 מסכימים, כל אחד מכם רואה את המספר של השני ואפשר להמשיך בוואטסאפ. עד אז אף אחד לא רואה כלום.';
+  }
+
+  @override
+  String get swapPhoneLabel => 'המספר שלך בוואטסאפ';
+
+  @override
+  String get swapPhoneBad => 'זה לא נראה כמו מספר טלפון. מחוץ לישראל מתחילים בקידומת המדינה, למשל \u2068+44\u2069.';
+
+  @override
+  String swapSend(String name) {
+    return 'לשאול את \u2068$name\u2069';
+  }
+
+  @override
+  String swapSent(String name) {
+    return 'נשלח. \u2068$name\u2069 יראו את זה בשיחה הזו.';
+  }
+
+  @override
+  String swapWaiting(String name) {
+    return 'מחכים שתהיה הסכמה מצד \u2068$name\u2069 להמשיך בוואטסאפ.';
+  }
+
+  @override
+  String get swapWithdraw => 'ביטול הבקשה';
+
+  @override
+  String swapAsked(String name) {
+    return '\u2068$name\u2069 רוצים להמשיך בוואטסאפ.';
+  }
+
+  @override
+  String get swapAskedBody => 'אם תסכימו, תחליפו מספרים. שום דבר לא משותף עד אז.';
+
+  @override
+  String get swapAgree => 'שיתוף המספר שלי';
+
+  @override
+  String get swapNotNow => 'לא עכשיו';
+
+  @override
+  String swapAgreeTitle(String name) {
+    return 'להחליף מספרים עם \u2068$name\u2069?';
+  }
+
+  @override
+  String swapAgreeBody(String name) {
+    return '\u2068$name\u2069 כבר נתנו את המספר שלהם, ויראו את שלך כשתשתפו.';
+  }
+
+  @override
+  String get swapAccepted => 'זהו. אפשר להמשיך בוואטסאפ.';
+
+  @override
+  String swapOpen(String name) {
+    return 'לוואטסאפ עם \u2068$name\u2069';
+  }
+
+  @override
+  String get swapStop => 'הפסקת שיתוף המספרים';
+
+  @override
+  String get swapStopped => 'המספרים כבר לא משותפים.';
+
+  @override
+  String swapDeclined(String name) {
+    return '\u2068$name\u2069 ענו שלא עכשיו.';
+  }
+
+  @override
+  String swapDeclinedRecently(String name) {
+    return '\u2068$name\u2069 ענו שלא עכשיו. אפשר לשאול שוב בעוד כמה שבועות.';
+  }
+
+  @override
+  String get swapRateLimited => 'היו מספיק בקשות להיום. אפשר לנסות שוב מחר.';
+
+  @override
+  String get swapFailed => 'זה לא הצליח. אפשר לנסות שוב בעוד רגע.';
+
+  @override
+  String get swapOpenFailed => 'לא הצלחנו לפתוח את וואטסאפ. האפליקציה מותקנת בטלפון?';
 }

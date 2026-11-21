@@ -4,10 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../l10n/l10n.dart';
+import '../../../platform/petloop_links.dart';
+import '../../../platform/share_targets.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../widgets/coral_header.dart';
+import '../../../widgets/share_sheet.dart';
 import '../community_words.dart';
 import '../../../services/community/data/guides_repository.dart';
 import '../feed/post_actions.dart' show showCommunitySnack;
@@ -33,6 +36,8 @@ class GuideReaderScreen extends ConsumerWidget {
 
   final String guideId;
 
+  static const shareKey = Key('guide-share');
+
   static final _paragraph = AppText.bodyLarge.copyWith(
     height: 1.55,
     fontWeight: FontWeight.w500,
@@ -56,7 +61,25 @@ class GuideReaderScreen extends ConsumerWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          CoralHeader(title: l10n.guideTitle, showBack: true),
+          CoralHeader(
+            title: l10n.guideTitle,
+            showBack: true,
+            actions: [
+              if (guide != null)
+                CoralHeaderAction(
+                  key: GuideReaderScreen.shareKey,
+                  icon: Icons.ios_share_rounded,
+                  tooltip: context.l10n.commonShare,
+                  onPressed: () => showShareSheet(
+                    context,
+                    ShareContent(
+                      l10n.guideShareText(guide.title, guide.summary),
+                      link: linkFor(context, LinkKind.guide, guide.id),
+                    ),
+                  ),
+                ),
+            ],
+          ),
           Expanded(
             child: guide == null
                 ? library.isLoading

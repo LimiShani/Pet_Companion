@@ -41,6 +41,20 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="petloop" android:host="auth" />
             </intent-filter>
+            <!-- PetLoop's shared links (https://<host>/p/<id>, /g/, /m/,
+                 /join/) open the app: App Links, verified against the
+                 host's /.well-known/assetlinks.json (web_links/). The host
+                 is the build's PETLOOP_LINK_HOST (build.gradle.kts). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="${petloopLinkHost}" />
+                <data android:pathPrefix="/p/" />
+                <data android:pathPrefix="/g/" />
+                <data android:pathPrefix="/m/" />
+                <data android:pathPrefix="/join/" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
@@ -82,6 +96,20 @@
         <intent>
             <action android:name="android.intent.action.VIEW"/>
             <data android:scheme="https"/>
+        </intent>
+        <!-- The share sheet (lib/platform/share_targets.dart) asks whether
+             WhatsApp, Telegram and Messenger are installed. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="whatsapp"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="tg"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="fb-messenger"/>
         </intent>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>

@@ -303,5 +303,9 @@
   "shareNext": "Next",
   "@shareNext": {"description": "Button at the end of step 1 of 'Share a deal': checks the fields and goes on to the details."},
   "addToStore": "Add to Store",
-  "@addToStore": {"description": "The Store tab's \"+\" button (for a screen reader) and the title of the sheet it opens."}
+  "@addToStore": {"description": "The Store tab's \"+\" button (for a screen reader) and the title of the sheet it opens."},
+  "dealShareText": "{title}, {price} at {seller}. Found on PetLoop.",
+  "@dealShareText": {"description": "What is shared outside the app for a deal; the shop's link follows on its own line.", "placeholders": {"title": {"type": "String"}, "price": {"type": "String"}, "seller": {"type": "String"}}},
+  "dealShareTextNoSeller": "{title}, {price}. Found on PetLoop.",
+  "@dealShareTextNoSeller": {"description": "As dealShareText, for a deal without a shop name.", "placeholders": {"title": {"type": "String"}, "price": {"type": "String"}}}
 }

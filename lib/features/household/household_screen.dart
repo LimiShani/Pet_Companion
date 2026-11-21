@@ -15,6 +15,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/app_tag.dart';
 import '../../widgets/coral_header.dart';
 import '../../widgets/empty_state.dart';
+import '../../widgets/group_link_sheet.dart';
 import '../../widgets/petloop_icon.dart';
 import '../../widgets/primary_button.dart';
 import 'household_routes.dart';
@@ -35,6 +36,8 @@ class HouseholdScreen extends ConsumerWidget {
   static const inviteKey = Key('household-invite');
   static const haveCodeKey = Key('household-have-code');
   static const renameKey = Key('household-rename');
+  static const groupLinkKey = Key('household-group-link');
+  static const groupOpenKey = Key('household-group-open');
   static Key memberKey(String userId) => Key('household-member-$userId');
   static Key inviteRowKey(String code) => Key('household-invite-$code');
 
@@ -250,6 +253,35 @@ class _HouseholdBody extends ConsumerWidget {
               title: l10n.inviteSomeone,
               onTap: invite,
             ),
+        ],
+        // The household's WhatsApp group: every member opens it, the owner
+        // sets it once there is someone to share it with.
+        if (household.groupLink case final link?) ...[
+          const SizedBox(height: 12),
+          GroupLinkButton(key: HouseholdScreen.groupOpenKey, link: link),
+        ],
+        if (household.amOwner && !household.isJustMe) ...[
+          const SizedBox(height: 4),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: HouseholdScreen.groupLinkKey,
+              onPressed: () => showGroupLinkSheet(
+                context,
+                current: household.groupLink,
+                audience: l10n.groupLinkAudience,
+                save: (link) => ref
+                    .read(householdsProvider.notifier)
+                    .setGroupLink(household.id, link),
+              ),
+              icon: const Icon(Icons.link_rounded),
+              label: Text(
+                household.groupLink == null
+                    ? context.l10n.groupLinkAdd
+                    : context.l10n.groupLinkChange,
+              ),
+            ),
+          ),
         ],
         PetsLabel(l10n.sectionPets),
         if (household.pets.isEmpty) PetsFinePrint(l10n.petsEmpty),

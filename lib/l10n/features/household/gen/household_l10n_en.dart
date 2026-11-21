@@ -261,4 +261,10 @@ class HouseholdL10nEn extends HouseholdL10n {
   String heroWithLabel(String names) {
     return 'Looked after with $names';
   }
+
+  @override
+  String get groupLinkAudience => 'Everyone in the household will see it.';
+
+  @override
+  String get errGroupLink => 'That isn\'t a WhatsApp or Telegram group invite link.';
 }

@@ -15,6 +15,7 @@ import 'community_screen.dart';
 import 'feed/feed_controller.dart';
 import 'guides/guide_reader_screen.dart';
 import 'members/community_push_card.dart';
+import 'chat/unread.dart';
 
 final communityModule = FeatureModule(
   id: 'community',
@@ -24,7 +25,18 @@ final communityModule = FeatureModule(
     label: (c) => c.l10n.navCommunity,
     routes: communityRoutes,
     area: AppArea.community,
+    // Unread messages in the member's private chats.
+    badge: unreadMessagesProvider,
   ),
+  // Home: "3 new messages" while private messages wait.
+  home: [
+    FeatureContribution(
+      id: 'unread-messages',
+      capability: 'community.chat.view',
+      order: -5,
+      builder: (_, _) => const UnreadMessagesCard(),
+    ),
+  ],
   // The Community tab's "+": a post of a chosen kind, or a new chat.
   add: {
     AddTab.community: [

@@ -107,6 +107,31 @@ without the function secrets the outbox fills and waits.
   console's iOS app). That needs an Apple developer account and an APNs
   key uploaded to Firebase: the steps are in [IOS.md](IOS.md), step 4.
 
+## Replying from the notification (not built yet)
+
+A Reply field in the notification itself would spare a trip into the app,
+but it does not fit how pushes work today, and it cannot be checked
+without phones:
+
+- **Android.** The pushes are FCM *notification* messages, drawn by the
+  system; the app's code does not run, so it cannot add actions. A Reply
+  needs *data* messages that the app draws with flutter_local_notifications
+  (an action with a text input), and a background handler that sends the
+  reply. That handler runs in a separate isolate: it must start Supabase
+  from the session saved on the phone, send, and update the notification,
+  all without the app open.
+- **iOS.** A notification category with a text input action works with the
+  current pushes (`aps.category`), but the answer arrives through the
+  system's notification delegate, which firebase_messaging and
+  flutter_local_notifications both claim; one of them must hand it on.
+
+Order of work when it is picked up: switch `community-push` to data
+messages for chat messages only (comments and alerts stay as they are),
+draw them in the app with a "Reply" action, queue a reply typed while the
+app is closed (like the reminders' "Done", `DoneQueue`) and send it at the
+next start if the background send fails, then the iOS category. Test on one
+Android and one iPhone before turning it on.
+
 ## Code
 
 | Part | Where |

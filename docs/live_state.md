@@ -68,6 +68,10 @@ SQL editor and deployment:
     whole permissions snapshot every minute (it works, at a higher cost).
 9b. Redeploy `find-vet`: it now gives each caller three live searches a day
     and reads the caller from `cf-connecting-ip`.
+9c. Run `0042_group_links.sql` (WhatsApp group links on meetup ads and
+    households). Until then the app shows no group buttons.
+9d. Run `0043_contact_swap.sql` ("Continue on WhatsApp" in chats of two,
+    numbers swapped only when both agree). Until then asking says it failed.
 
 Decisions only the owner can make:
 
@@ -82,6 +86,10 @@ Decisions only the owner can make:
     on one PC, and losing the keystore means a new app identity on Play.
 14. Seed two or three chat rooms and a few feed posts, so the community does not
     look abandoned on day one.
+15. Shared links that open the app: buy `getpetloop.com` at Cloudflare, host
+    `web_links/` on it, fill the Android signing keys, then add
+    `PETLOOP_LINK_HOST` to `env.json`; the Team ID once there is an Apple
+    licence (steps in `web_links/README.md`). Until then shares carry text only.
 
 ## AI access stays off for now
 

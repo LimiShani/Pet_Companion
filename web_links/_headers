@@ -1,0 +1,10 @@
+# Cloudflare Pages and Netlify read this file. Apple and Google fetch the
+# two association files as JSON; the shared pages stay out of search.
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+/.well-known/assetlinks.json
+  Content-Type: application/json
+/*
+  X-Robots-Tag: noindex
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff

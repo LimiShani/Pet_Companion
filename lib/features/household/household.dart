@@ -9,8 +9,7 @@ export '../../services/household/state/household_providers.dart';
 export 'household_routes.dart';
 export 'household_screen.dart';
 export 'household_words.dart';
-export 'invite_sheet.dart'
-    show InviteSheet, InviteCodeBox, householdShareProvider;
+export 'invite_sheet.dart' show InviteSheet, InviteCodeBox;
 export 'join_screen.dart';
 export 'module.dart';
 export 'widgets/household_slots.dart';

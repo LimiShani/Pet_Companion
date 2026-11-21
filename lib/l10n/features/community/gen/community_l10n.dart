@@ -2400,6 +2400,162 @@ abstract class CommunityL10n {
   /// In en, this message translates to:
   /// **'Posts'**
   String get searchPostsHeading;
+
+  /// What is shared outside the app when a member shares a guide.
+  ///
+  /// In en, this message translates to:
+  /// **'A PetLoop guide: {title}. {summary}'**
+  String guideShareText(String title, String summary);
+
+  /// Home card: unread messages in the member's private chats.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new message} other{{count} new messages}}'**
+  String unreadTitle(int count);
+
+  /// No description provided for @unreadOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open chats'**
+  String get unreadOpen;
+
+  /// Chat of two: ask the other person to swap numbers and talk in WhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue on WhatsApp'**
+  String get swapStart;
+
+  /// No description provided for @swapStartBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If {name} agrees, you both see each other\'s number and can carry on in WhatsApp. Until then nobody sees anything.'**
+  String swapStartBody(String name);
+
+  /// No description provided for @swapPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your WhatsApp number'**
+  String get swapPhoneLabel;
+
+  /// No description provided for @swapPhoneBad.
+  ///
+  /// In en, this message translates to:
+  /// **'That doesn\'t look like a phone number. Outside Israel, start with the country code (+44…).'**
+  String get swapPhoneBad;
+
+  /// No description provided for @swapSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name}'**
+  String swapSend(String name);
+
+  /// No description provided for @swapSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked. {name} sees it in this chat.'**
+  String swapSent(String name);
+
+  /// No description provided for @swapWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to agree to WhatsApp.'**
+  String swapWaiting(String name);
+
+  /// No description provided for @swapWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get swapWithdraw;
+
+  /// No description provided for @swapAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} would like to continue on WhatsApp.'**
+  String swapAsked(String name);
+
+  /// No description provided for @swapAskedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you agree, you swap numbers. Nothing is shared until you do.'**
+  String get swapAskedBody;
+
+  /// No description provided for @swapAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my number'**
+  String get swapAgree;
+
+  /// No description provided for @swapNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get swapNotNow;
+
+  /// No description provided for @swapAgreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap numbers with {name}?'**
+  String swapAgreeTitle(String name);
+
+  /// No description provided for @swapAgreeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} gave their number already and sees yours once you share it.'**
+  String swapAgreeBody(String name);
+
+  /// No description provided for @swapAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. You can carry on in WhatsApp.'**
+  String get swapAccepted;
+
+  /// No description provided for @swapOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open WhatsApp with {name}'**
+  String swapOpen(String name);
+
+  /// No description provided for @swapStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing numbers'**
+  String get swapStop;
+
+  /// No description provided for @swapStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers are no longer shared.'**
+  String get swapStopped;
+
+  /// No description provided for @swapDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} said not now.'**
+  String swapDeclined(String name);
+
+  /// No description provided for @swapDeclinedRecently.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} said not now. You can ask again in a few weeks.'**
+  String swapDeclinedRecently(String name);
+
+  /// No description provided for @swapRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s enough requests for today. Try again tomorrow.'**
+  String get swapRateLimited;
+
+  /// No description provided for @swapFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn\'t work. Try again in a moment.'**
+  String get swapFailed;
+
+  /// No description provided for @swapOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open WhatsApp. Is it on this phone?'**
+  String get swapOpenFailed;
 }
 
 class _CommunityL10nDelegate extends LocalizationsDelegate<CommunityL10n> {

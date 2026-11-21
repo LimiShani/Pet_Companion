@@ -557,4 +557,73 @@ class AppL10nHe extends AppL10n {
 
   @override
   String get homeNoHealthEvents => 'עדיין אין אירועי בריאות';
+
+  @override
+  String get shareSheetTitle => 'שיתוף עם חברים';
+
+  @override
+  String get shareCopy => 'העתקה';
+
+  @override
+  String get shareCopied => 'הועתק. אפשר להדביק בכל מקום.';
+
+  @override
+  String get shareMore => 'עוד';
+
+  @override
+  String get groupLinkTitle => 'קישור לקבוצה';
+
+  @override
+  String get groupLinkHelp => 'יצרתם קבוצה בוואטסאפ או בטלגרם? אפשר להדביק כאן את קישור ההזמנה שלה. בוואטסאפ: פותחים את הקבוצה, מקישים על השם שלה, ואז הזמנה לקבוצה באמצעות קישור › העתקת הקישור.';
+
+  @override
+  String get groupLinkLabel => 'קישור הזמנה';
+
+  @override
+  String get groupLinkPaste => 'הדבקה';
+
+  @override
+  String get groupLinkBad => 'זה לא קישור הזמנה לקבוצה בוואטסאפ או בטלגרם.';
+
+  @override
+  String get groupLinkSave => 'שמירה';
+
+  @override
+  String get groupLinkRemove => 'הסרת הקישור';
+
+  @override
+  String get groupLinkSaved => 'נשמר.';
+
+  @override
+  String get groupLinkRemoved => 'הקישור הוסר.';
+
+  @override
+  String get groupLinkFailed => 'זה לא הצליח. אפשר לנסות שוב בעוד רגע.';
+
+  @override
+  String get groupLinkAdd => 'הוספת קבוצת וואטסאפ';
+
+  @override
+  String get groupLinkChange => 'שינוי הקישור לקבוצה';
+
+  @override
+  String get groupOpenWhatsApp => 'לקבוצה בוואטסאפ';
+
+  @override
+  String get groupOpenTelegram => 'לקבוצה בטלגרם';
+
+  @override
+  String get groupOpenFailed => 'לא הצלחנו לפתוח את הקבוצה. האפליקציה מותקנת בטלפון?';
+
+  @override
+  String navNewCount(String label, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count הודעות חדשות',
+      two: 'שתי הודעות חדשות',
+      one: 'הודעה חדשה אחת',
+    );
+    return '\u2068$label\u2069, $_temp0';
+  }
 }

@@ -504,6 +504,18 @@ abstract class HouseholdL10n {
   /// In en, this message translates to:
   /// **'Looked after with {names}'**
   String heroWithLabel(String names);
+
+  /// Group link sheet, on a household: who sees the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the household will see it.'**
+  String get groupLinkAudience;
+
+  /// No description provided for @errGroupLink.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t a WhatsApp or Telegram group invite link.'**
+  String get errGroupLink;
 }
 
 class _HouseholdL10nDelegate extends LocalizationsDelegate<HouseholdL10n> {

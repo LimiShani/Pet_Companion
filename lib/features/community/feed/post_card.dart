@@ -269,7 +269,7 @@ class PostCard extends ConsumerWidget {
       return;
     }
     if (action == _PostAction.share) {
-      await sharePost(context, ref, post);
+      await sharePost(context, post);
       return;
     }
     final flow = switch (action) {

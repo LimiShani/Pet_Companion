@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -20,6 +21,22 @@ val hasReleaseKey = keyPropertiesFile.exists()
 val allowDebugSignedRelease =
     System.getenv("PETLOOP_ALLOW_DEBUG_SIGNED_RELEASE") == "true" ||
         (findProperty("petloop.allowDebugSignedRelease") as String?) == "true"
+
+// The host of PetLoop's shared links: the build's PETLOOP_LINK_HOST define
+// (env.json), the same value the Dart code reads. Flutter hands the defines
+// to Gradle as a comma-separated list of base64 "KEY=value" strings.
+// Without it the App Links filter names a host that cannot exist (.invalid
+// is reserved), so no web link opens the app.
+val dartDefines: Map<String, String> =
+    (findProperty("dart-defines") as String?)
+        ?.split(",")
+        ?.filter { it.isNotBlank() }
+        ?.mapNotNull { runCatching { String(Base64.getDecoder().decode(it)) }.getOrNull() }
+        ?.filter { it.contains("=") }
+        ?.associate { it.substringBefore("=") to it.substringAfter("=") }
+        ?: emptyMap()
+val petloopLinkHost: String =
+    dartDefines["PETLOOP_LINK_HOST"]?.takeIf { it.isNotBlank() } ?: "links.petloop.invalid"
 
 fun releaseKeyProperty(name: String): String =
     keyProperties.getProperty(name)?.takeIf { it.isNotBlank() }
@@ -47,6 +64,7 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["petloopLinkHost"] = petloopLinkHost
     }
 
     signingConfigs {

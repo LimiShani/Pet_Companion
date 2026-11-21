@@ -758,4 +758,14 @@ class StoreL10nHe extends StoreL10n {
 
   @override
   String get addToStore => 'הוספה לחנות';
+
+  @override
+  String dealShareText(String title, String price, String seller) {
+    return '\u2068$title\u2069, \u2068$price\u2069 ב־\u2068$seller\u2069. מצאתי ב־PetLoop.';
+  }
+
+  @override
+  String dealShareTextNoSeller(String title, String price) {
+    return '\u2068$title\u2069, \u2068$price\u2069. מצאתי ב־PetLoop.';
+  }
 }

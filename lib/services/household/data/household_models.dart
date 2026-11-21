@@ -85,6 +85,7 @@ class Household {
     required this.members,
     this.invites = const [],
     this.pets = const [],
+    this.groupLink,
   });
 
   final String id;
@@ -100,6 +101,10 @@ class Household {
   /// The invitations still open.
   final List<HouseholdInvite> invites;
   final List<HouseholdPet> pets;
+
+  /// The invite link of the household's WhatsApp or Telegram group, set
+  /// by the owner; every member sees it.
+  final String? groupLink;
 
   bool get amOwner => myRole == HouseholdRole.owner;
 
@@ -123,6 +128,18 @@ class Household {
   static const maxPeople = 10;
 
   int get placesLeft => maxPeople - members.length - invites.length;
+
+  /// This household with [link] as its group link.
+  Household withGroupLink(String? link) => Household(
+    id: id,
+    name: name,
+    ownerId: ownerId,
+    myRole: myRole,
+    members: members,
+    invites: invites,
+    pets: pets,
+    groupLink: link,
+  );
 }
 
 /// What an invitation code leads to.
@@ -187,9 +204,10 @@ enum HouseholdFailure {
   full,
   rateLimited,
   invalidName,
+  invalidGroupLink,
   offline;
 
-  /// The failure a refusal of 0030's functions names.
+  /// The failure a refusal of 0030's (and 0042's) functions names.
   static HouseholdFailure fromMessage(String message) {
     final text = message.toLowerCase();
     for (final (word, failure) in const [
@@ -204,6 +222,7 @@ enum HouseholdFailure {
       ('household_full', HouseholdFailure.full),
       ('rate_limited', HouseholdFailure.rateLimited),
       ('invalid_name', HouseholdFailure.invalidName),
+      ('invalid_group_link', HouseholdFailure.invalidGroupLink),
     ]) {
       if (text.contains(word)) return failure;
     }

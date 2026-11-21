@@ -1,38 +1,36 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../auth/auth_controller.dart';
 import '../../l10n/l10n.dart';
+import '../../platform/petloop_links.dart';
+import '../../platform/share_targets.dart';
 import '../../presentation/pets_widgets.dart';
 import '../../services/household/data/household_models.dart';
 import '../../services/household/state/household_providers.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/primary_button.dart';
+import '../../widgets/share_sheet.dart';
 import 'household_words.dart';
 import '../../widgets/app_loader.dart';
-
-/// Hands text to the phone's share sheet. Tests replace it.
-final householdShareProvider = Provider<Future<void> Function(String text)>(
-  (ref) => (text) async {
-    await SharePlus.instance.share(ShareParams(text: text));
-  },
-);
 
 /// Shares the invitation [code] to [household], usually over WhatsApp.
 Future<void> shareInvitation(
   BuildContext context,
-  WidgetRef ref,
   Household household,
   String code,
 ) {
   final l10n = context.householdL10n;
-  return ref.read(householdShareProvider)(
-    l10n.inviteShareText(
-      householdName(l10n, household),
-      formatInviteCode(code),
+  return showShareSheet(
+    context,
+    ShareContent(
+      l10n.inviteShareText(
+        householdName(l10n, household),
+        formatInviteCode(code),
+      ),
+      link: linkFor(context, LinkKind.join, code),
     ),
   );
 }
@@ -103,12 +101,8 @@ class _InviteSheetState extends ConsumerState<InviteSheet> {
               PrimaryButton(
                 key: InviteSheet.shareKey,
                 label: l10n.inviteShare,
-                onPressed: () => shareInvitation(
-                  context,
-                  ref,
-                  widget.household,
-                  invite.code,
-                ),
+                onPressed: () =>
+                    shareInvitation(context, widget.household, invite.code),
               ),
             ],
           ],

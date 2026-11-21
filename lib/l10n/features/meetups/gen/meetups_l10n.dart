@@ -1098,6 +1098,30 @@ abstract class MeetupsL10n {
   /// In en, this message translates to:
   /// **'That\'s three for today. You can post again tomorrow.'**
   String get errNowLimit;
+
+  /// What is shared outside the app for an ad: its kind (Walk, Play), the pet, when and where, one per line.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} with {pet} on PetLoop\n{when}\n{place}'**
+  String shareText(String kind, String pet, String when, String place);
+
+  /// As shareText, for an ad without a pet.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} on PetLoop\n{when}\n{place}'**
+  String shareTextNoPet(String kind, String when, String place);
+
+  /// Group link sheet, on an ad: who sees the link.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you and the people who answer this ad will see it.'**
+  String get groupLinkAudience;
+
+  /// No description provided for @errGroupLink.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t a WhatsApp or Telegram group invite link.'**
+  String get errGroupLink;
 }
 
 class _MeetupsL10nDelegate extends LocalizationsDelegate<MeetupsL10n> {

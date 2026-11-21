@@ -13,6 +13,7 @@ import 'package:pet_companion/features/store/state/store_providers.dart';
 import 'package:pet_companion/features/store/widgets/deal_card.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/models/pet.dart';
+import 'package:pet_companion/platform/share_targets.dart';
 import 'package:pet_companion/widgets/header_search.dart';
 
 import '../helpers.dart';
@@ -95,6 +96,7 @@ Future<FakeStoreRepository> pumpStore(
   List<Pet> extraPets = const [],
   AppLanguage? language,
   FakeAccessRepository? access,
+  RecordingShareLauncher? share,
 }) async {
   tester.view.physicalSize = size * 3;
   tester.view.devicePixelRatio = 3;
@@ -115,6 +117,7 @@ Future<FakeStoreRepository> pumpStore(
         linkOpenerProvider.overrideWithValue(opener ?? FakeLinkOpener()),
         settingsStoreProvider.overrideWithValue(MemorySettingsStore({languageSettingKey: ?language?.code})),
         if (access != null) accessRepositoryProvider.overrideWithValue(access),
+        if (share != null) shareLauncherProvider.overrideWithValue(share),
       ],
       child: const PetLoopApp(),
     ),

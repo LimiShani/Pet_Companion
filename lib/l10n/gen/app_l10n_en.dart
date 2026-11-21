@@ -557,4 +557,72 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get homeNoHealthEvents => 'No health events yet';
+
+  @override
+  String get shareSheetTitle => 'Share with friends';
+
+  @override
+  String get shareCopy => 'Copy';
+
+  @override
+  String get shareCopied => 'Copied. Paste it anywhere.';
+
+  @override
+  String get shareMore => 'More';
+
+  @override
+  String get groupLinkTitle => 'Group link';
+
+  @override
+  String get groupLinkHelp => 'Made a group in WhatsApp or Telegram? Paste its invite link here. In WhatsApp: open the group, tap its name, then Invite via link › Copy link.';
+
+  @override
+  String get groupLinkLabel => 'Invite link';
+
+  @override
+  String get groupLinkPaste => 'Paste';
+
+  @override
+  String get groupLinkBad => 'This isn\'t a WhatsApp or Telegram group invite link.';
+
+  @override
+  String get groupLinkSave => 'Save';
+
+  @override
+  String get groupLinkRemove => 'Remove the link';
+
+  @override
+  String get groupLinkSaved => 'Saved.';
+
+  @override
+  String get groupLinkRemoved => 'The link is removed.';
+
+  @override
+  String get groupLinkFailed => 'That didn\'t work. Try again in a moment.';
+
+  @override
+  String get groupLinkAdd => 'Add a WhatsApp group';
+
+  @override
+  String get groupLinkChange => 'Change the group link';
+
+  @override
+  String get groupOpenWhatsApp => 'Open the WhatsApp group';
+
+  @override
+  String get groupOpenTelegram => 'Open the Telegram group';
+
+  @override
+  String get groupOpenFailed => 'Couldn\'t open the group. Is the app on this phone?';
+
+  @override
+  String navNewCount(String label, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new messages',
+      one: '1 new message',
+    );
+    return '$label, $_temp0';
+  }
 }

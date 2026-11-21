@@ -96,6 +96,12 @@ class HouseholdsController extends AsyncNotifier<List<Household>> {
     await _reload();
   }
 
+  /// The owner sets (or with null removes) the household's group link.
+  Future<void> setGroupLink(String householdId, String? link) async {
+    await _repo.setGroupLink(householdId, link);
+    await _reload();
+  }
+
   /// Leaves [householdId]; its pets leave the app with it.
   Future<void> leave(String householdId) async {
     await _repo.leave(householdId);

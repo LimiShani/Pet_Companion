@@ -6,6 +6,7 @@ import 'package:pet_companion/features/community/data/fake_feed_repository.dart'
 import 'package:pet_companion/features/community/feed/post_card.dart';
 import 'package:pet_companion/features/community/widgets/post_photo_view.dart';
 import 'package:pet_companion/widgets/coral_header.dart';
+import 'package:pet_companion/widgets/share_sheet.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 
 import 'community_helpers.dart';
@@ -231,13 +232,29 @@ void main() {
       expect(find.text('Report'), findsOneWidget);
     });
 
+    testWidgets('with a link host a shared post carries its PetLoop link', (tester) async {
+      final h = await pumpCommunity(tester, harness: CommunityHarness(linkHost: 'petloop.example'));
+      await tester.tap(inCard('Maya', find.byTooltip('Post options')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Share'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(ShareTargetsRow.moreKey));
+      await tester.pumpAndSettle();
+      final lines = h.shared.single.split('\n');
+      expect(lines.first, 'Maya on PetLoop: $mayaPost');
+      expect(lines.last, matches(RegExp(r'^https://petloop\.example/p/[A-Za-z0-9_-]+$')));
+    });
+
     testWidgets('sharing a post and liking a photo with a double tap', (tester) async {
       final h = await pumpCommunity(tester);
       await tester.tap(inCard('Maya', find.byTooltip('Post options')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Share'));
       await tester.pumpAndSettle();
-      expect(h.shared.single, 'Maya on PetLoop: $mayaPost');
+      expect(find.text('Share with friends'), findsOneWidget);
+      await tester.tap(find.byKey(ShareTargetsRow.moreKey));
+      await tester.pumpAndSettle();
+      expect(h.shared.single, 'Maya on PetLoop: $mayaPost', reason: 'no link host, no link');
 
       final photo = find.descendant(of: find.widgetWithText(PostCard, jonasTip), matching: find.byType(PostPhotoView));
       await scrollTo(tester, photo);

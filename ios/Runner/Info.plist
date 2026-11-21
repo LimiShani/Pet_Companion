@@ -87,5 +87,11 @@
 	<string>PetLoop saves the pictures you choose to keep, such as a lost-pet card, to your photos.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>whatsapp</string>
+		<string>tg</string>
+		<string>fb-messenger</string>
+	</array>
 </dict>
 </plist>

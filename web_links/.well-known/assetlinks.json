@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.limi.pet_companion",
+      "sha256_cert_fingerprints": [
+        "CA:F9:90:68:A0:3B:79:BE:79:D2:13:FF:61:C4:1A:9E:4D:C3:A2:2D:55:9C:F0:07:79:F7:34:E5:1A:42:44:AA",
+        "A8:40:D3:2B:73:E4:6C:42:51:EC:CC:86:01:9D:EE:06:E9:F9:69:84:F9:71:93:C3:A1:93:3F:36:40:50:EE:10"
+      ]
+    }
+  }
+]

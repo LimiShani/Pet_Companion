@@ -44,6 +44,10 @@ abstract class MeetupsRepository {
 
   Future<void> report(String id, ReportReason reason);
 
+  /// Sets (or with null removes) the group link of the viewer's own ad
+  /// [id]: a link `groupInviteLink` accepts.
+  Future<void> setGroupLink(String id, String? link);
+
   /// The saved parks the member asked to hear about new ads at.
   Future<Set<String>> notifyParkIds();
 

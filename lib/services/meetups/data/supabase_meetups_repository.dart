@@ -38,10 +38,13 @@ class SupabaseMeetupsRepository implements MeetupsRepository {
     }
   }
 
-  /// The failure the server's refusal names (the functions of 0028 raise
-  /// these words).
+  /// The failure the server's refusal names (the functions of 0028 and
+  /// 0042 raise these words).
   static MeetupFailure failureOf(String message, String? code) {
     final text = message.toLowerCase();
+    if (text.contains('invalid_group_link')) {
+      return MeetupFailure.invalidGroupLink;
+    }
     if (text.contains('rate_limited')) return MeetupFailure.rateLimited;
     if (text.contains('too_many_open')) return MeetupFailure.tooManyOpen;
     if (text.contains('not_open')) return MeetupFailure.notOpen;
@@ -67,7 +70,37 @@ class SupabaseMeetupsRepository implements MeetupsRepository {
     final rows = await query
         .order('created_at', ascending: false)
         .limit(_limit);
-    return [for (final row in rows) meetupFromRow(row)];
+    return _withGroupLinks([for (final row in rows) meetupFromRow(row)]);
+  }
+
+  /// [ads] with the group links the reader may see (0042): only on their
+  /// own ads and on those they answered, so most lists need no second
+  /// query. Before 0042 is applied there is no such table, and the ads
+  /// come without.
+  Future<List<Meetup>> _withGroupLinks(List<Meetup> ads) async {
+    final me = _client.auth.currentUser?.id;
+    final ids = [
+      for (final ad in ads)
+        if (ad.answered || ad.authorId == me) ad.id,
+    ];
+    if (ids.isEmpty) return ads;
+    final links = <String, String>{};
+    try {
+      final rows = await _client
+          .from('community_meetup_group_links')
+          .select('meetup_id, url')
+          .inFilter('meetup_id', ids);
+      for (final row in rows) {
+        links['${row['meetup_id']}'] = '${row['url']}';
+      }
+    } on sb.PostgrestException {
+      return ads;
+    }
+    if (links.isEmpty) return ads;
+    return [
+      for (final ad in ads)
+        links[ad.id] == null ? ad : ad.copyWith(groupLink: () => links[ad.id]),
+    ];
   }
 
   @override
@@ -108,7 +141,8 @@ class SupabaseMeetupsRepository implements MeetupsRepository {
         .select()
         .eq('id', id)
         .maybeSingle();
-    return row == null ? null : meetupFromRow(row);
+    if (row == null) return null;
+    return (await _withGroupLinks([meetupFromRow(row)])).single;
   });
 
   @override
@@ -119,6 +153,14 @@ class SupabaseMeetupsRepository implements MeetupsRepository {
     );
     return '$result';
   });
+
+  @override
+  Future<void> setGroupLink(String id, String? link) => _guard(
+    () => _client.rpc(
+      'meetup_set_group_link',
+      params: {'p_id': id, 'p_url': link ?? ''},
+    ),
+  );
 
   @override
   Future<void> close(String id) =>

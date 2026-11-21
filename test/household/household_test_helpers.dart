@@ -4,6 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/household/household.dart';
 import 'package:pet_companion/features/settings/you_screen.dart';
 import 'package:pet_companion/l10n/l10n.dart';
+import 'package:pet_companion/platform/petloop_links.dart';
+import 'package:pet_companion/platform/share_targets.dart';
 
 import '../helpers.dart';
 
@@ -44,12 +46,15 @@ Future<void> settle(WidgetTester tester) async {
 }
 
 /// Signs in as the demo account on [repository] and lands on Home. What is
-/// shared through the phone's share sheet goes into [shared].
+/// shared through the phone's share sheet goes into [shared]; [linkHost]
+/// gives the shares a PetLoop link.
 Future<void> pumpHouseholdHome(
   WidgetTester tester, {
   AppLanguage? language,
   FakeHouseholdRepository? repository,
   List<String>? shared,
+  String linkHost = '',
+  RecordingShareLauncher? launcher,
   Size size = const Size(390, 844),
 }) async {
   final repo = repository ?? demoHouseholds();
@@ -59,9 +64,11 @@ Future<void> pumpHouseholdHome(
     overrides: [
       householdRepositoryProvider.overrideWithValue(repo),
       householdClockProvider.overrideWithValue(() => householdNow),
-      householdShareProvider.overrideWithValue(
-        (text) async => shared?.add(text),
+      shareLauncherProvider.overrideWithValue(
+        launcher ??
+            RecordingShareLauncher(onShare: (message) => shared?.add(message)),
       ),
+      linkHostProvider.overrideWithValue(linkHost),
     ],
   );
   await signInAsDemo(tester);

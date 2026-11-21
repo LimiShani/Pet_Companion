@@ -1272,6 +1272,18 @@ abstract class StoreL10n {
   /// In en, this message translates to:
   /// **'Add to Store'**
   String get addToStore;
+
+  /// What is shared outside the app for a deal; the shop's link follows on its own line.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {price} at {seller}. Found on PetLoop.'**
+  String dealShareText(String title, String price, String seller);
+
+  /// As dealShareText, for a deal without a shop name.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {price}. Found on PetLoop.'**
+  String dealShareTextNoSeller(String title, String price);
 }
 
 class _StoreL10nDelegate extends LocalizationsDelegate<StoreL10n> {
