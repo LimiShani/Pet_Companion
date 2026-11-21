@@ -47,8 +47,10 @@ not share links before the site answers, or friends get dead links.
    Because the domain is at Cloudflare, it connects by itself in minutes.
 3. **Check it answers** (see "Checking it" below): the fallback page at
    `https://getpetloop.com/p/test`, and both files under `/.well-known/`.
-4. **Android: the signing keys' SHA-256.** In `assetlinks.json`, replace the
-   two `REPLACE:...` values, then upload the folder again:
+4. **Android: the signing keys' SHA-256.** Done 21 November 2026:
+   `assetlinks.json` lists the upload key (alias `upload`, made 8 October
+   2026) and this computer's debug key. Add Play's *App signing key* once
+   the app is on Google Play, and drop the debug key before launch:
    - Play Console → the app → Test and release → App integrity → App
      signing: copy the *App signing key certificate* SHA-256 (Play signs
      what users install) and the *Upload key certificate* SHA-256.
