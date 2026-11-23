@@ -1,7 +1,7 @@
 name: pet_companion
 description: "PetLoop: a warm, friendly hub for pet owners. Pet profiles, feeding, activity, health log, reminders, community and store."
 publish_to: 'none'
-version: 2026.11.23+2
+version: 2026.11.23+3
 
 environment:
   sdk: ^3.14.0
