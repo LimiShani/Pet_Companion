@@ -190,7 +190,7 @@ void main() {
     expect(find.byKey(LegalLinks.termsKey), findsOneWidget);
     expect(find.byKey(LegalLinks.privacyKey), findsOneWidget);
     expect(find.text(l10n.legalOpensInBrowser), findsOneWidget);
-    expect(find.text(l10n.aboutVersion('1.2.3 (45)')), findsOneWidget);
+    expect(find.text(l10n.aboutVersion('1.2.3.45')), findsOneWidget);
     // About is no longer on the Settings page.
     await tester.tap(find.byTooltip(l10n.commonBack));
     await settle(tester);

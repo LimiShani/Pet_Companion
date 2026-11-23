@@ -73,6 +73,22 @@ flutter build apk --dart-define-from-file=env.json
 Sessions persist on the device, so a signed-in user stays signed in across
 restarts.
 
+### Version number
+
+The app shows its version on the sign-in screen, the splash, Settings and
+About as **[year].[month].[day].[build]**, for example `2026.11.23.2`. The
+build number counts every build handed out since development began and
+never resets. Before each build for a phone or a store, run
+
+```bash
+dart run tool/bump_version.dart
+```
+
+which sets `version:` in `pubspec.yaml` to today's date and the next build
+number (written `2026.11.23+2`: Apple allows three numbers in the version
+name, so the build is the separate build number, which is also Android's
+`versionCode`). `--check` prints the current version without changing it.
+
 ### Android release signing
 
 Release builds are signed with the upload key from `android/key.properties`

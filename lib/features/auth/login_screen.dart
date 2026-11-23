@@ -12,6 +12,7 @@ import '../../widgets/app_icon.dart';
 import '../../widgets/primary_button.dart';
 import '../../platform/feature_ui.dart';
 import '../../services/findvet/data/vet_models.dart';
+import '../../widgets/app_version_label.dart';
 import 'widgets/auth_scaffold.dart';
 import 'widgets/auth_text_field.dart';
 
@@ -182,6 +183,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   label: Text(context.findVetL10n.loginEmergencyLink),
                 ),
               ),
+              const SizedBox(height: 18),
+              const AppVersionLabel(),
             ],
           ),
         ),

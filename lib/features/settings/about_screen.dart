@@ -1,3 +1,4 @@
+import '../../platform/app_version.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -85,9 +86,7 @@ class _VersionState extends State<_Version> {
       builder: (context, snapshot) {
         final info = snapshot.data;
         if (info == null) return const SizedBox.shrink();
-        final version = info.buildNumber.isEmpty
-            ? info.version
-            : '${info.version} (${info.buildNumber})';
+        final version = versionText(info.version, info.buildNumber);
         return _Note(
           context.l10n.aboutVersion(version),
           key: AboutScreen.versionKey,

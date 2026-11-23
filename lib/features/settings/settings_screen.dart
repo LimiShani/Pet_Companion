@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../notifications/notifications.dart';
 import '../../notifications/widgets/notification_settings_card.dart';
+import '../../widgets/app_version_label.dart';
 import '../../widgets/petloop_icon.dart';
 import 'settings_routes.dart';
 import 'widgets/menu_card.dart';
@@ -73,6 +74,11 @@ class SettingsScreen extends ConsumerWidget {
           ],
         ),
         SettingsNote(l10n.settingsSavedNote),
+        // Which build is installed, for testers' reports.
+        const Padding(
+          padding: EdgeInsets.only(top: 20),
+          child: AppVersionLabel(),
+        ),
       ],
     );
   }
