@@ -186,6 +186,9 @@ the iOS app already has.
   only when the owner says so. Push only when the owner says so. If a build
   error needs a Dart change, describe it for the Windows session instead of
   making it on the Mac.
+- **Never raise the version on the Mac.** `tool/bump_version.dart` (one build
+  counter for Android and iPhone) runs on Windows and is pushed before the
+  Mac builds; on the Mac only `--check` it.
 - **Secrets stay out of git:** `env.json`, `GoogleService-Info.plist`, any
   `.p8` / `.p12` / `.mobileprovision`, App Store Connect API keys.
 - Use the Flutter version from `.github/workflows/ios.yml` on the branch

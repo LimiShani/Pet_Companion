@@ -166,28 +166,49 @@ flutter run -d <iphone id> --release --dart-define-from-file=env.json
 
 ## Part E: TestFlight (every release)
 
-1. Pull the branch you are releasing (normally `main`) and make sure the
-   tests pass:
+1. **Set the version on Windows, not on the Mac.** The app's version is
+   `[year].[month].[day].[build]` (for example `2026.11.29.4`), written in
+   `pubspec.yaml` as `version: 2026.11.29+4`. The build number is **one
+   counter for Android and iPhone** and never resets (see "Version number"
+   in the README). If the Mac and Windows both raised it, they could hand
+   out the same number twice. So on Windows:
+   ```powershell
+   dart run tool/bump_version.dart
+   git add pubspec.yaml
+   git commit -m "Set version 2026.11.29.4"   # the version it printed
+   git push
+   ```
+   An Android build made from the same commit gets the same version, so both
+   phones show the same version for one release.
+2. On the Mac, pull that commit, check the version and make sure the tests
+   pass:
    ```bash
    git checkout main && git pull
+   dart run tool/bump_version.dart --check   # only prints it, changes nothing
    flutter pub get
    flutter analyze && flutter test
    ```
-2. Build. Every upload needs a **build number higher than the last one**;
-   the date and time always is one:
+3. Build. `flutter build ipa` takes the version from `pubspec.yaml`: the date
+   becomes the version people see (`CFBundleShortVersionString`, at most
+   three numbers, which is why the build is kept apart) and the build becomes
+   `CFBundleVersion`:
    ```bash
-   flutter build ipa --release \
-     --build-name=0.1.0 \
-     --build-number=$(date +%y%m%d%H%M) \
-     --dart-define-from-file=env.json
+   flutter build ipa --release --dart-define-from-file=env.json
    ```
-   `--build-name` is the version people see. Raise it for each public App
-   Store release; TestFlight builds can share one.
-3. Upload `build/ios/ipa/PetLoop.ipa` (or the `.ipa` you find there) with
+   Apple accepts an upload only if its build number is **higher than every
+   earlier upload**. The counter only grows, so that holds as long as each
+   upload is preceded by step 1. Gaps (numbers used only by Android builds)
+   do not matter.
+
+   *Branch without `tool/bump_version.dart`* (it came with
+   `test/share-sheet-on-3.50`): set `version:` in `pubspec.yaml` by hand on
+   Windows to today's date and a build number higher than the last one
+   uploaded to either store, then continue as above.
+4. Upload `build/ios/ipa/PetLoop.ipa` (or the `.ipa` you find there) with
    Apple's **Transporter** app (free, Mac App Store): sign in, drag the
    file in, **Deliver**. Alternative: Xcode → Window → Organizer → the
    archive from `build/ios/archive/` → Distribute App.
-4. After 5–30 minutes the build appears in App Store Connect → TestFlight
+5. After 5–30 minutes the build appears in App Store Connect → TestFlight
    with status *Ready to Test* (the export compliance answer is already in
    `Info.plist`, so it does not stop there). Internal testers get it in the
    **TestFlight** app on the iPhone, with no Apple review.
@@ -224,7 +245,7 @@ reason, so fix it and resubmit.
 | *CocoaPods not installed* or pod errors | `brew install cocoapods`, then `cd ios && pod repo update && pod install`. |
 | *Developer Mode disabled* | A3 step 3. |
 | *Untrusted Developer* on the phone | Settings → General → VPN & Device Management → your account → Trust. |
-| Upload: *The bundle version must be higher than the previously uploaded version* | Build again; the date-based `--build-number` from E2 fixes it. |
+| Upload: *The bundle version must be higher than the previously uploaded version* | The version was not raised since the last upload: E1 on Windows (`bump_version.dart`, commit, push), then E2 and E3 again on the Mac. |
 | *Could not find a Flutter version …* or odd build errors after switching branch | Wrong Flutter version for that branch (A2 step 3), then `flutter clean && flutter pub get`. |
 
 ---
