@@ -32,6 +32,9 @@ until it is signed.
 
 ## When there is an iPhone and an Apple licence
 
+The order to do all of this on the Mac, with the commands, is in
+[MAC_RELEASE.md](MAC_RELEASE.md).
+
 1. **Apple Developer Program** (USD 99 a year, enrolled by the owner).
    Create the app id `com.limi.petCompanion` and an App Store Connect app.
 2. **Signing in the cloud build.** Add the signing certificate and the
