@@ -148,7 +148,8 @@ Copy is warm and plain: sentence case, no jargon.
   empty state, error state.
 - Do not run `flutter build`, `flutter run`, dev servers or any browser
   preview: those are shared resources the lead uses. Verify with the
-  analyzer and tests.
+  analyzer and tests. (The one exception is a session on the owner's Mac
+  doing iOS release work: see "Mac release machine" below.)
 - Another agent may be running a flutter command at the same moment; if you
   see "Waiting for another flutter command to release the startup lock",
   just wait.
@@ -161,6 +162,34 @@ Copy is warm and plain: sentence case, no jargon.
   logical step per commit. End every commit message with the
   `Co-Authored-By:` line given in your brief.
 - Never commit `env.json` or anything under `tools/agent_board/state/`.
+
+## Mac release machine (iOS builds)
+
+This section applies only to a session running on the owner's Mac whose job
+is building, signing or shipping the iPhone app. Feature agents ignore it.
+The step-by-step runbook is `docs/MAC_RELEASE.md`; `docs/IOS.md` lists what
+the iOS app already has.
+
+- **Allowed there:** `flutter pub get`, `flutter analyze`, `flutter test`,
+  `pod install`, `flutter run` on the connected iPhone or a simulator,
+  `flutter build ios` / `flutter build ipa`, `xcodebuild`, reading Xcode
+  and CocoaPods errors and fixing them.
+- **Owner only:** Apple ID sign-ins, passwords and 2FA codes, creating or
+  revoking certificates, keys and App IDs, App Store Connect settings,
+  uploading a build (Transporter / Organizer) and submitting for review.
+  Prepare these and say exactly what to click; do not do them.
+- **Never change** the bundle id, the Team, or signing from automatic to
+  manual unless the owner asks in so many words.
+- **Code changes go through Windows.** On the Mac, change only what can
+  only be done there (Xcode project settings such as `DEVELOPMENT_TEAM`,
+  localised `InfoPlist.strings`, `Podfile.lock`), on a branch, and commit
+  only when the owner says so. Push only when the owner says so. If a build
+  error needs a Dart change, describe it for the Windows session instead of
+  making it on the Mac.
+- **Secrets stay out of git:** `env.json`, `GoogleService-Info.plist`, any
+  `.p8` / `.p12` / `.mobileprovision`, App Store Connect API keys.
+- Use the Flutter version from `.github/workflows/ios.yml` on the branch
+  being built.
 
 ## Reporting to the control board
 
