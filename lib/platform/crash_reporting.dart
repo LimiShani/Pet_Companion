@@ -157,7 +157,7 @@ class DebugPrintCrashSink implements CrashSink {
     if (!kDebugMode) return;
     for (final report in reports) {
       debugPrint(
-        'PetLoop crash report (${report.kind}${report.fatal ? ', fatal' : ''}): '
+        'WeGotPets crash report (${report.kind}${report.fatal ? ', fatal' : ''}): '
         '${report.message}',
       );
     }

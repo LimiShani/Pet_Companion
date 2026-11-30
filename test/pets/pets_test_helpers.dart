@@ -139,7 +139,7 @@ Future<PetsHarness> pumpPetsApp(
 }) async {
   _phone(tester, size);
   final h = harness ?? PetsHarness();
-  await tester.pumpWidget(ProviderScope(overrides: h.overrides(), child: const PetLoopApp()));
+  await tester.pumpWidget(ProviderScope(overrides: h.overrides(), child: const WeGotPetsApp()));
   await tester.pumpAndSettle();
   await signIn(tester, as, wait: wait);
   return h;

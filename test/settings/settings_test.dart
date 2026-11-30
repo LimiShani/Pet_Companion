@@ -231,7 +231,7 @@ void main() {
             settingsStoreProvider.overrideWithValue(store),
             hebrewFollowsDeviceProvider.overrideWithValue(true),
           ],
-          child: const PetLoopApp(),
+          child: const WeGotPetsApp(),
         ),
       );
       await tester.pumpAndSettle();
@@ -489,7 +489,7 @@ void main() {
     }
   });
 
-  group('About PetLoop', () {
+  group('About WeGotPets', () {
     testWidgets('opens the Terms of Use and the Privacy Policy in the browser', (tester) async {
       final opener = RecordingLinkOpener();
       await pumpApp(tester, overrides: [linkOpenerProvider.overrideWithValue(opener)]);

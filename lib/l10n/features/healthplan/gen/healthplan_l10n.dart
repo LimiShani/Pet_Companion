@@ -304,7 +304,7 @@ abstract class HealthPlanL10n {
   /// Under "Add to my calendar".
   ///
   /// In en, this message translates to:
-  /// **'Shares a calendar file. PetLoop does not read your calendar.'**
+  /// **'Shares a calendar file. WeGotPets does not read your calendar.'**
   String get planCalendarNote;
 
   /// Closes the yearly plan sheet after the plan was added.

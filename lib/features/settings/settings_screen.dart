@@ -5,7 +5,7 @@ import '../../l10n/l10n.dart';
 import '../../notifications/notifications.dart';
 import '../../notifications/widgets/notification_settings_card.dart';
 import '../../widgets/app_version_label.dart';
-import '../../widgets/petloop_icon.dart';
+import '../../widgets/wegotpets_icon.dart';
 import 'settings_routes.dart';
 import 'widgets/menu_card.dart';
 import 'widgets/menu_entry.dart';
@@ -51,7 +51,7 @@ class SettingsScreen extends ConsumerWidget {
             MenuEntry(
               key: weekKey,
               subtitleMaxLines: 2,
-              icon: const PetLoopIcon(PetLoopGlyph.calendar),
+              icon: const WeGotPetsIcon(WeGotPetsGlyph.calendar),
               title: l10n.settingsWeek,
               subtitle: WeekChoice.summaryOf(
                 context,
@@ -62,7 +62,7 @@ class SettingsScreen extends ConsumerWidget {
             MenuEntry(
               key: notificationsKey,
               subtitleMaxLines: 2,
-              icon: const PetLoopIcon(PetLoopGlyph.reminder),
+              icon: const WeGotPetsIcon(WeGotPetsGlyph.reminder),
               title: notifications.sectionTitle,
               subtitle: NotificationSettingsCard.summaryOf(
                 notifications,

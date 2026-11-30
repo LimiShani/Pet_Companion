@@ -1,4 +1,4 @@
--- PetLoop: delete hazard reports 30 days after they expired, with pg_cron.
+-- WeGotPets: delete hazard reports 30 days after they expired, with pg_cron.
 -- Available on the Supabase free plan. No Edge Function and no secret: the
 -- job calls the database function directly.
 --

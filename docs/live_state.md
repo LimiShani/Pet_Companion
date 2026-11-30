@@ -91,7 +91,7 @@ Decisions only the owner can make:
     look abandoned on day one.
 15. Shared links that open the app: buy `getpetloop.com` at Cloudflare, host
     `web_links/` on it, fill the Android signing keys, then add
-    `PETLOOP_LINK_HOST` to `env.json`; the Team ID once there is an Apple
+    `WEGOTPETS_LINK_HOST` to `env.json`; the Team ID once there is an Apple
     licence (steps in `web_links/README.md`). Until then shares carry text only.
 
 ## AI access stays off for now

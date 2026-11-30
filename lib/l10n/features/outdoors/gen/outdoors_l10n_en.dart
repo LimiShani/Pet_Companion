@@ -51,7 +51,7 @@ class OutdoorsL10nEn extends OutdoorsL10n {
   String get problemDenied => 'Location access was not allowed. You can pick a city instead.';
 
   @override
-  String get problemDeniedForever => 'Location access is off for PetLoop. It can be turned on in the phone\'s settings, or you can pick a city.';
+  String get problemDeniedForever => 'Location access is off for WeGotPets. It can be turned on in the phone\'s settings, or you can pick a city.';
 
   @override
   String get problemServiceOff => 'Location is switched off on this phone. Turn it on, or pick a city.';
@@ -257,7 +257,7 @@ class OutdoorsL10nEn extends OutdoorsL10n {
   String get osmCredit => 'Map data © OpenStreetMap contributors';
 
   @override
-  String get memberPark => 'Added by PetLoop members';
+  String get memberPark => 'Added by WeGotPets members';
 
   @override
   String get parkGone => 'This park is no longer listed.';

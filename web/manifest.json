@@ -1,11 +1,11 @@
 {
-    "name": "PetLoop",
-    "short_name": "PetLoop",
+    "name": "WeGotPets",
+    "short_name": "WeGotPets",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFF7E9",
     "theme_color": "#F56F51",
-    "description": "PetLoop: a warm, friendly hub for pet owners.",
+    "description": "WeGotPets: a warm, friendly hub for pet owners.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

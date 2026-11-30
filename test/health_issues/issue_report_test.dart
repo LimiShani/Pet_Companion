@@ -52,7 +52,7 @@ void main() {
       ownerName: 'Alex',
     );
     expect(report.title, 'Kelly: Limping, right front leg');
-    expect(report.prepared, 'Prepared on 10.06.25 by Alex with PetLoop');
+    expect(report.prepared, 'Prepared on 10.06.25 by Alex with WeGotPets');
     expect(report.fileName, 'kelly-limping-right-front-leg.pdf');
     expect(report.facts, [
       ('Started on', '03.06.25'),
@@ -84,7 +84,7 @@ void main() {
     );
     expect(resolved.facts[1], ('Status', 'Resolved on 10.06.25'));
     expect(resolved.records.every((r) => r.photos.isEmpty), isTrue);
-    expect(resolved.prepared, 'Prepared on 10.06.25 with PetLoop');
+    expect(resolved.prepared, 'Prepared on 10.06.25 with WeGotPets');
   });
 
   test('a problem without entries has no table', () {

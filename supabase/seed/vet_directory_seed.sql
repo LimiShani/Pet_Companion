@@ -1,4 +1,4 @@
--- PetLoop: optional example data for "Find a vet" (needs 0012_vet_directory.sql).
+-- WeGotPets: optional example data for "Find a vet" (needs 0012_vet_directory.sql).
 -- Run in the Supabase SQL editor after the migration. Safe to run more than once.
 --
 -- Two Israeli facilities whose OWN websites advertise round-the-clock

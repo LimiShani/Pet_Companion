@@ -83,8 +83,8 @@ void main() {
     final kelly = phone.of('health:kelly');
     expect(kelly, isNotEmpty);
     expect(phone.of('health:soya').map((n) => n.body).toSet(), {'Garden time'});
-    expect(phone.of('health:soya').first.title, 'PetLoop · Soya');
-    expect(kelly.map((n) => n.title).toSet(), {'PetLoop · Kelly'});
+    expect(phone.of('health:soya').first.title, 'WeGotPets · Soya');
+    expect(kelly.map((n) => n.title).toSet(), {'WeGotPets · Kelly'});
     final bodies = kelly.map((n) => n.body).toSet();
     expect(bodies, containsAll(['Dinner · time to feed', 'Joint tablets · 1 tablet', 'Evening walk']));
     // The sample check two days after the sample day rings the evening before.
@@ -247,7 +247,7 @@ void main() {
       key: 'low:food',
       kind: NotificationKind.basket,
       at: DateTime(2025, 6, 11, 9),
-      title: 'PetLoop · Rex',
+      title: 'WeGotPets · Rex',
       body: 'Food is running low',
     );
     phone.scheduled[other.id] = other;

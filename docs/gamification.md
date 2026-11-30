@@ -101,7 +101,7 @@ never drops mid-year. Self-reports alone cannot reach the top tier.
 * A pet-birthday coupon and partner free-shipping codes when partners
   provide them.
 
-Tiers and coupons have no cash value and are not transferable. PetLoop is
+Tiers and coupons have no cash value and are not transferable. WeGotPets is
 not the seller; the partner's own terms apply to the purchase.
 
 ## Data model (all server-side, RLS on every table)
@@ -279,6 +279,6 @@ request carrying many rows in one insert bypassed the per-row rate limits.
 
 ### Not in Phase 0
 
-App screens and the Dart capability catalog (`packages/petloop_access`):
+App screens and the Dart capability catalog (`packages/wegotpets_access`):
 until Phase 1 the new capabilities are unknown to the app, so the
 permissions screen does not list them and the app treats them as off.

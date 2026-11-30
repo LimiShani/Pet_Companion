@@ -195,7 +195,7 @@ test('invitations name the inviter and the chat', () => {
   const invite: ClaimedPush = { ...privateMessage, kind: 'invite', preview: 'Morning walks', count: 1 };
   assert.deepEqual(wordsFor(invite, 'en'), {
     title: 'Dana invited you to Morning walks',
-    body: 'Open PetLoop to join or say no thanks',
+    body: 'Open WeGotPets to join or say no thanks',
   });
   assert.equal(wordsFor(invite, 'he').title, 'הזמנה מ־⁨Dana⁩ לשיחה ״⁨Morning walks⁩״');
   assert.deepEqual(wordsFor({ ...invite, direct: true, chat_name: '' }, 'en').title, 'Dana wants to chat with you');
@@ -257,7 +257,7 @@ test('a going-now ad says who is going where and in how long', () => {
   };
   assert.deepEqual(wordsFor(going, 'en', at), {
     title: 'Dana is going to Yarkon park in 25 min',
-    body: 'Open PetLoop to join',
+    body: 'Open WeGotPets to join',
   });
   assert.equal(wordsFor({ ...going, preview: 'Slow one' }, 'en', at).body, 'Slow one');
   assert.equal(wordsFor({ ...going, leaves_at: '2026-10-17T14:58:00Z' }, 'en', at).title, 'Dana is going to Yarkon park now');
@@ -269,7 +269,7 @@ test('an ended ad asks its author to renew it', () => {
   const renew: ClaimedPush = { ...meetup, kind: 'meetup_renew' };
   assert.deepEqual(wordsFor(renew, 'en'), {
     title: 'Your partner ad has ended',
-    body: 'Renew it in PetLoop to show it for 30 more days',
+    body: 'Renew it in WeGotPets to show it for 30 more days',
   });
   assert.equal(wordsFor(renew, 'he').title, 'מודעת השותפים שלך הסתיימה');
 });
@@ -292,13 +292,13 @@ test('a pet missing nearby: a calm title, the pet and the place, opening the pos
   const lost: ClaimedPush = { ...comment, kind: 'lost_nearby', target: 'post:p-lost', preview: 'Kelly · Ahuza park gate' };
   assert.deepEqual(wordsFor(lost, 'en'), {
     title: 'A pet is missing near you',
-    body: 'Kelly · Ahuza park gate. Seen it? Open PetLoop to help',
+    body: 'Kelly · Ahuza park gate. Seen it? Open WeGotPets to help',
   });
   assert.deepEqual(wordsFor(lost, 'he'), {
     title: 'חיה אבודה באזור שלך',
     body: '⁨Kelly · Ahuza park gate⁩. כל מראה עוזר: הפרטים באפליקציה',
   });
-  assert.equal(wordsFor({ ...lost, preview: ' ' }, 'en').body, 'Open PetLoop to see the alert and help look');
+  assert.equal(wordsFor({ ...lost, preview: ' ' }, 'en').body, 'Open WeGotPets to see the alert and help look');
   const { account } = await testAccount();
   const sent: Record<string, unknown>[] = [];
   const { fetcher } = backend([lost], (body) => {

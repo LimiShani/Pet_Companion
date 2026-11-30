@@ -6,7 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../theme/app_motion.dart';
 import 'brand.dart';
 
-/// The PetLoop mark as a loader: the loop breathes while the four toes hop
+/// The WeGotPets mark as a loader: the loop breathes while the four toes hop
 /// one after another, on a 1.6 s cycle. For a full-page wait (a tab's
 /// first load, a sheet fetching its data); a card that is loading shows a
 /// [CardSkeleton] instead. Under reduced motion it is the still mark.

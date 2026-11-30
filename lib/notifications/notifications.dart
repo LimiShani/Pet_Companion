@@ -77,7 +77,7 @@ final somethingToRemindProvider = NotifierProvider<SomethingToRemind, bool>(
   SomethingToRemind.new,
 );
 
-/// Whether the phone lets PetLoop show notifications and ring exactly;
+/// Whether the phone lets WeGotPets show notifications and ring exactly;
 /// `null` without a [NotificationPlatform]. Checked again with [refresh]
 /// whenever the app comes back to the screen (the owner may have changed
 /// it in the phone's settings).
@@ -107,7 +107,7 @@ class NotificationAccessController extends AsyncNotifier<NotificationAccess?> {
     await refresh();
   }
 
-  /// Opens Android's "Alarms & reminders" for PetLoop.
+  /// Opens Android's "Alarms & reminders" for WeGotPets.
   Future<void> allowExact() async {
     await ref.read(notificationPlatformProvider)?.requestExactAlarms();
     await refresh();
@@ -193,7 +193,7 @@ NotificationSink localNotificationSink(Ref ref) {
 
 void _nameChannels(NotificationPlatform platform, NotificationChrome chrome) {
   platform.nameChannels(chrome.channelNames).catchError((Object error) {
-    debugPrint('PetLoop: could not name the notification channels: $error');
+    debugPrint('WeGotPets: could not name the notification channels: $error');
   });
 }
 
@@ -420,7 +420,7 @@ class ReminderCoordinator {
       // reasons (a new day, the feeding portion or meal times changed).
       await _container.read(basketProvider.notifier).resyncReminders(petId);
     } catch (error) {
-      debugPrint('PetLoop: could not load the reminders of a pet: $error');
+      debugPrint('WeGotPets: could not load the reminders of a pet: $error');
     } finally {
       plan.close();
       records.close();

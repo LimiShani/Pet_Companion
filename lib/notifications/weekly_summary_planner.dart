@@ -99,7 +99,7 @@ PlannedNotification? planWeeklySummary({
     key: 'week@${dateOnly(at).toIso8601String().substring(0, 10)}',
     kind: NotificationKind.weekly,
     at: at,
-    title: name.isEmpty ? 'PetLoop' : l10n.weeklyTitle(name),
+    title: name.isEmpty ? 'WeGotPets' : l10n.weeklyTitle(name),
     body: body,
     payload: healthTarget(petId),
   );

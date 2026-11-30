@@ -244,7 +244,7 @@ void main() {
       final report = h.pdf.last;
       expect(report.title, 'Kelly: health summary');
       expect(report.subtitle, 'Dog · Mix · 13.6 years · 23 kg');
-      expect(report.prepared, 'Prepared on 10.06.25 by Alex with PetLoop');
+      expect(report.prepared, 'Prepared on 10.06.25 by Alex with WeGotPets');
       final facts = {for (final f in report.facts) f.$1: f.$2};
       expect(facts['Microchip'], '985 112 004 567 321');
       expect(facts['Allergies'], 'Chicken (skin reaction)');
@@ -314,7 +314,7 @@ void main() {
     const report = HealthReport(
       title: 'Kelly: health summary',
       subtitle: 'Dog · Mix · 13.6 years · 23 kg',
-      prepared: 'Prepared on 10.06.25 by Alex with PetLoop',
+      prepared: 'Prepared on 10.06.25 by Alex with WeGotPets',
       fileName: 'kelly-health-summary.pdf',
       facts: [('Allergies', 'Chicken (skin reaction)'), ('Regular vet', 'Dr. Levi · +972 3 555 0142')],
       recordsTitle: 'Recent records',
@@ -367,7 +367,7 @@ void main() {
       const hebrew = HealthReport(
         title: 'קלי: סיכום בריאות',
         subtitle: 'כלבה · מעורבת',
-        prepared: 'Prepared on 10.06.25 with PetLoop',
+        prepared: 'Prepared on 10.06.25 with WeGotPets',
         fileName: 'kelly-health-summary.pdf',
         facts: [('Regular vet', 'ד"ר לוי, מרפאת הפארק')],
         recordsTitle: 'Recent records',

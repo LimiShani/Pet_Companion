@@ -14,7 +14,7 @@ import 'package:pet_companion/features/settings/you_screen.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/widgets/app_bottom_nav.dart';
 import 'package:pet_companion/widgets/coral_header.dart';
-import 'package:pet_companion/widgets/petloop_icon.dart';
+import 'package:pet_companion/widgets/wegotpets_icon.dart';
 
 import '../helpers.dart';
 import 'settings_test_helpers.dart';
@@ -78,7 +78,7 @@ void main() {
     expect(y(YouScreen.signOutKey), lessThan(y(YouScreen.deleteKey)));
 
     // The sign-out arrow is mirrored in Hebrew only.
-    final arrow = find.byWidgetPredicate((w) => w is PetLoopIcon && w.glyph == PetLoopGlyph.logout);
+    final arrow = find.byWidgetPredicate((w) => w is WeGotPetsIcon && w.glyph == WeGotPetsGlyph.logout);
     expect(find.descendant(of: arrow, matching: find.byType(Transform)), hebrew ? findsOneWidget : findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -168,14 +168,14 @@ void main() {
     expect(youPage, findsNothing);
   });
 
-  testWidgetsInBothLanguages('"About PetLoop" opens the legal links, the credits and the version', (
+  testWidgetsInBothLanguages('"About WeGotPets" opens the legal links, the credits and the version', (
     tester,
     language,
   ) async {
     final l10n = stringsOf(language);
     PackageInfo.setMockInitialValues(
-      appName: 'PetLoop',
-      packageName: 'app.petloop',
+      appName: 'WeGotPets',
+      packageName: 'app.wegotpets',
       version: '1.2.3',
       buildNumber: '45',
       buildSignature: '',

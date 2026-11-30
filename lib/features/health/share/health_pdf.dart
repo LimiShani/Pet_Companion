@@ -229,7 +229,7 @@ class PdfHealthPdfBuilder implements HealthPdfBuilder {
     final rtl = report.rightToLeft;
     final doc = pw.Document(
       title: stripBidiMarks(report.title),
-      creator: 'PetLoop',
+      creator: 'WeGotPets',
       compress: compress,
       theme: pw.ThemeData.withFont(
         base: pw.Font.ttf(rtl ? fonts.fredoka : fonts.nunito),
@@ -490,7 +490,7 @@ class PdfHealthPdfBuilder implements HealthPdfBuilder {
 
     final doc = pw.Document(
       title: report.fileName,
-      creator: 'PetLoop',
+      creator: 'WeGotPets',
       compress: compress,
     );
     for (final page in pages) {

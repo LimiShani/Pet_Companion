@@ -90,7 +90,7 @@ void main() {
     expect(find.text('Before'), findsOneWidget);
     expect(find.text('After'), findsOneWidget);
     expect(find.textContaining('"enabled": false'), findsOneWidget);
-    expect(find.textContaining('demo@petloop.app'), findsWidgets);
+    expect(find.textContaining('demo@wegotpets.app'), findsWidgets);
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'missing@example.test');

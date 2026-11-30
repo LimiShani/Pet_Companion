@@ -9,7 +9,7 @@ class AppL10nHe extends AppL10n {
   AppL10nHe([String locale = 'he']) : super(locale);
 
   @override
-  String get appName => 'PetLoop';
+  String get appName => 'WeGotPets';
 
   @override
   String get navHome => 'בית';
@@ -415,7 +415,7 @@ class AppL10nHe extends AppL10n {
   String get usageKindAppOpened => 'פתיחות של האפליקציה';
 
   @override
-  String get aboutTitle => 'על PetLoop';
+  String get aboutTitle => 'על WeGotPets';
 
   @override
   String aboutVersion(String version) {

@@ -8,7 +8,7 @@ void main() {
     final entry = (await repository.history(
       const AccessAuditQuery(),
     )).entries.single;
-    expect(entry.actorEmail, 'demo@petloop.app');
+    expect(entry.actorEmail, 'demo@wegotpets.app');
     expect(entry.actorId, 'demo');
     expect(entry.action, 'feature_catalog:UPDATE');
     expect(entry.before?['enabled'], isTrue);
@@ -75,7 +75,7 @@ void main() {
         {
           'id': 2,
           'actor_id': 'demo',
-          'actor_email': 'demo@petloop.app',
+          'actor_email': 'demo@wegotpets.app',
           'action': 'access_groups:INSERT',
           'created_at': instant.add(const Duration(days: 1)).toIso8601String(),
         },

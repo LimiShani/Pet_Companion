@@ -14,7 +14,7 @@ void main() {
     GoogleFonts.config.allowRuntimeFetching = false;
   });
 
-  const title = 'PetLoop';
+  const title = 'WeGotPets';
   // The logo's two pieces: the paw-and-loop mark and the lettering.
   final titleText = find.byKey(HomeTopBar.brandWordmarkKey);
   final paw = find.byKey(HomeTopBar.brandMarkKey);
@@ -70,7 +70,7 @@ void main() {
       // padding, the gaps, the avatar and the pill) is just under what the
       // lettering needs at its smallest, so only the paw is drawn.
       await pumpTopBar(tester, width: 390);
-      final wordmarkWidth = const PetLoopWordmark(height: 22, tone: BrandTone.white).width;
+      final wordmarkWidth = const WeGotPetsWordmark(height: 22, tone: BrandTone.white).width;
       final narrowest =
           (2 * AppSpacing.screen + 4 + 8 + 40 + tester.getSize(emergencyPill).width + wordmarkWidth * 0.45 - 6)
               .floorToDouble();
@@ -98,7 +98,7 @@ void main() {
           expect(within(drawn, room), isTrue, reason: 'title fits at $width px');
           // Never drawn smaller than it can be read: below that the title
           // gives way to the paw.
-          final scale = drawn.width / tester.widget<PetLoopWordmark>(titleText).width;
+          final scale = drawn.width / tester.widget<WeGotPetsWordmark>(titleText).width;
           expect(scale, greaterThanOrEqualTo(0.449), reason: 'title scale at $width px');
         }
         steps[width] = showsTitle ? (showsPaw ? 2 : 1) : 0;

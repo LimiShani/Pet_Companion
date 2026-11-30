@@ -2,4 +2,4 @@
 <!-- Release builds shrink unused resources; the reminders' icon is only
      named from Dart, so keep it. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_stat_petloop" />
+    tools:keep="@drawable/ic_stat_wegotpets" />

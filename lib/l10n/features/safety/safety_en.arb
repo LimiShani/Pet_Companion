@@ -184,7 +184,7 @@
       }
     }
   },
-  "lostWhoHears": "People in {town} who use PetLoop get one notification. Sightings come as comments.",
+  "lostWhoHears": "People in {town} who use WeGotPets get one notification. Sightings come as comments.",
   "@lostWhoHears": {
     "placeholders": {
       "town": {

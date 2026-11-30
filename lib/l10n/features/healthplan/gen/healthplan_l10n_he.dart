@@ -177,7 +177,7 @@ class HealthPlanL10nHe extends HealthPlanL10n {
   String get planAddToCalendar => 'הוספה ליומן שלי';
 
   @override
-  String get planCalendarNote => 'משתף קובץ יומן. PetLoop לא קוראת את היומן שלך.';
+  String get planCalendarNote => 'משתף קובץ יומן. WeGotPets לא קוראת את היומן שלך.';
 
   @override
   String get planDone => 'סיום';

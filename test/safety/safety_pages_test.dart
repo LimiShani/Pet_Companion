@@ -22,7 +22,7 @@ import '../health/health_test_helpers.dart';
 // them: Is it urgent?, Can they eat this? (search, filters, a food's
 // sheet) and Lost mode (start, preview, the open alert, found, cancel).
 
-const _alex = AppUser(id: 'demo', email: 'demo@petloop.app', displayName: 'Alex');
+const _alex = AppUser(id: 'demo', email: 'demo@wegotpets.app', displayName: 'Alex');
 const _maya = AppUser(id: 'maya', email: 'maya@example.test', displayName: 'Maya');
 
 /// A harness whose Lost mode writes its posts into a fake feed, as the
@@ -209,7 +209,7 @@ void main() {
       expect(find.descendant(of: preview, matching: find.textContaining('Shy, do not chase')), findsOneWidget);
       expect(find.descendant(of: preview, matching: find.text('Lost and found')), findsOneWidget);
       expect(
-        find.text("People in Ra'anana who use PetLoop get one notification. Sightings come as comments."),
+        find.text("People in Ra'anana who use WeGotPets get one notification. Sightings come as comments."),
         findsOneWidget,
       );
       // Back keeps what was typed.

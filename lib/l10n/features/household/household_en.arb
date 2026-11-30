@@ -71,7 +71,7 @@
   "inviteShare": "Share the invitation",
   "copyCode": "Copy the code",
   "codeCopied": "Code copied.",
-  "inviteShareText": "Join {household} on PetLoop. In the app, open You › Household › I have an invitation code and enter {code}.",
+  "inviteShareText": "Join {household} on WeGotPets. In the app, open You › Household › I have an invitation code and enter {code}.",
   "@inviteShareText": {
     "description": "The message the inviter sends, usually over WhatsApp.",
     "placeholders": {"household": {"type": "String"}, "code": {"type": "String"}}
@@ -93,7 +93,7 @@
   "errNotAvailable": "Households aren't available for this account.",
   "errOwnerOnly": "Only the household's owner can do that.",
   "errName": "That name is too long.",
-  "errOffline": "We couldn't reach PetLoop. Try again.",
+  "errOffline": "We couldn't reach WeGotPets. Try again.",
   "loadFailed": "We couldn't load your household.",
   "heroWith": "with {names}",
   "@heroWith": {

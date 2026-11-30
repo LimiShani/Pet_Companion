@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
-import '../../platform/petloop_links.dart';
+import '../../platform/wegotpets_links.dart';
 import '../../platform/share_targets.dart';
 import '../../models/pet.dart';
 import '../../presentation/health_widgets.dart'

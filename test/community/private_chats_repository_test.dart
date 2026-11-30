@@ -10,7 +10,7 @@ void main() {
   final now = DateTime(2026, 5, 14, 9, 41);
   const alex = AppUser(
     id: 'demo',
-    email: 'demo@petloop.app',
+    email: 'demo@wegotpets.app',
     displayName: 'Alex',
   );
   const noa = AppUser(

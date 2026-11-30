@@ -150,7 +150,7 @@ List<VetResult> demoFacilities(GeoPoint center, DateTime now) {
   GeoPoint at(double northKm, double eastKm) =>
       GeoPoint(center.lat + northKm / 111.0, center.lng + eastKm / 94.0);
   VetResult place(VetResult r) => r.withDistanceFrom(center);
-  const demoSite = 'https://example.org/petloop-demo';
+  const demoSite = 'https://example.org/wegotpets-demo';
 
   return [
     place(

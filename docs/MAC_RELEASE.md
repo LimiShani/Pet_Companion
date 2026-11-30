@@ -1,4 +1,4 @@
-# Building and shipping PetLoop for iPhone from the Mac
+# Building and shipping WeGotPets for iPhone from the Mac
 
 The day-to-day work stays on Windows. The Mac is the **build-and-ship
 station**: it pulls the code from GitHub, signs it with the Apple Developer
@@ -20,7 +20,7 @@ All commands below go in the Mac's **Terminal** app.
 
 The project uses `com.limi.petCompanion`. Once a build is uploaded to App
 Store Connect, the bundle id of that app **can never change**. If you want a
-different one (for example `com.getpetloop.app`), change it on Windows
+different one (for example `com.getwegotpets.app`), change it on Windows
 first, in every place it appears:
 
 - `ios/Runner.xcodeproj/project.pbxproj` (`PRODUCT_BUNDLE_IDENTIFIER`, 3
@@ -81,8 +81,8 @@ Android's `applicationId` is separate and does not have to match.
    Without these two, signing fails, because `ios/Runner/Runner.entitlements`
    asks for both.
 2. **App Store Connect app**: appstoreconnect.apple.com → Apps → **+** →
-   New App → iOS, name PetLoop, primary language, the bundle id from step 1,
-   SKU `petloop`.
+   New App → iOS, name WeGotPets, primary language, the bundle id from step 1,
+   SKU `wegotpets`.
 3. **Internal testers**: App Store Connect → Users and Access: you are
    already a user. In the app → TestFlight → Internal Testing → **+** create a
    group and add yourself (and anyone else on the team).
@@ -204,7 +204,7 @@ flutter run -d <iphone id> --release --dart-define-from-file=env.json
    `test/share-sheet-on-3.50`): set `version:` in `pubspec.yaml` by hand on
    Windows to today's date and a build number higher than the last one
    uploaded to either store, then continue as above.
-4. Upload `build/ios/ipa/PetLoop.ipa` (or the `.ipa` you find there) with
+4. Upload `build/ios/ipa/WeGotPets.ipa` (or the `.ipa` you find there) with
    Apple's **Transporter** app (free, Mac App Store): sign in, drag the
    file in, **Deliver**. Alternative: Xcode → Window → Organizer → the
    archive from `build/ios/archive/` → Distribute App.

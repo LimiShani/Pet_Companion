@@ -168,7 +168,7 @@ final accessProvider = AsyncNotifierProvider<AccessController, AccessSnapshot>(
 final installedFeaturesProvider = Provider<Set<String>>(
   (ref) =>
       const String.fromEnvironment(
-            'PETLOOP_MODULES',
+            'WEGOTPETS_MODULES',
             defaultValue:
                 'pets,care,health,community,store,budget,basket,firstdays,findvet,household,today,safety,access',
           )

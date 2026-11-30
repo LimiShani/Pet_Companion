@@ -38,7 +38,7 @@ Finder headerTitle(String title) => find.descendant(of: find.byType(CoralHeader)
 
 const maya = AppUser(id: 'u-maya', email: 'maya@example.test', displayName: 'Maya');
 // The signed-in demo account.
-const alex = AppUser(id: 'demo', email: 'demo@petloop.app', displayName: 'Alex');
+const alex = AppUser(id: 'demo', email: 'demo@wegotpets.app', displayName: 'Alex');
 
 Future<void> chooseKind(WidgetTester tester, String name) async {
   // The row of kinds scrolls sideways on a phone.
@@ -232,8 +232,8 @@ void main() {
       expect(find.text('Report'), findsOneWidget);
     });
 
-    testWidgets('with a link host a shared post carries its PetLoop link', (tester) async {
-      final h = await pumpCommunity(tester, harness: CommunityHarness(linkHost: 'petloop.example'));
+    testWidgets('with a link host a shared post carries its WeGotPets link', (tester) async {
+      final h = await pumpCommunity(tester, harness: CommunityHarness(linkHost: 'wegotpets.example'));
       await tester.tap(inCard('Maya', find.byTooltip('Post options')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Share'));
@@ -241,8 +241,8 @@ void main() {
       await tester.tap(find.byKey(ShareTargetsRow.moreKey));
       await tester.pumpAndSettle();
       final lines = h.shared.single.split('\n');
-      expect(lines.first, 'Maya on PetLoop: $mayaPost');
-      expect(lines.last, matches(RegExp(r'^https://petloop\.example/p/[A-Za-z0-9_-]+$')));
+      expect(lines.first, 'Maya on WeGotPets: $mayaPost');
+      expect(lines.last, matches(RegExp(r'^https://wegotpets\.example/p/[A-Za-z0-9_-]+$')));
     });
 
     testWidgets('sharing a post and liking a photo with a double tap', (tester) async {
@@ -254,7 +254,7 @@ void main() {
       expect(find.text('Share with friends'), findsOneWidget);
       await tester.tap(find.byKey(ShareTargetsRow.moreKey));
       await tester.pumpAndSettle();
-      expect(h.shared.single, 'Maya on PetLoop: $mayaPost', reason: 'no link host, no link');
+      expect(h.shared.single, 'Maya on WeGotPets: $mayaPost', reason: 'no link host, no link');
 
       final photo = find.descendant(of: find.widgetWithText(PostCard, jonasTip), matching: find.byType(PostPhotoView));
       await scrollTo(tester, photo);

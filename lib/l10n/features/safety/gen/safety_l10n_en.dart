@@ -213,7 +213,7 @@ class SafetyL10nEn extends SafetyL10n {
 
   @override
   String lostWhoHears(String town) {
-    return 'People in $town who use PetLoop get one notification. Sightings come as comments.';
+    return 'People in $town who use WeGotPets get one notification. Sightings come as comments.';
   }
 
   @override

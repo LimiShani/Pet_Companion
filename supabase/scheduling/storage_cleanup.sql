@@ -1,4 +1,4 @@
--- PetLoop: wire the database to the Edge Function `storage-cleanup`.
+-- WeGotPets: wire the database to the Edge Function `storage-cleanup`.
 --
 -- This is what removes the files of deleted accounts, pets and records. The
 -- rows of `storage_cleanup_jobs` wait for it; without this schedule only the
@@ -31,11 +31,11 @@ do $$
 begin
   if not exists (select 1 from vault.secrets where name = 'cleanup_project_url') then
     perform vault.create_secret('https://<project-ref>.supabase.co', 'cleanup_project_url',
-                                'PetLoop: project URL for storage-cleanup');
+                                'WeGotPets: project URL for storage-cleanup');
   end if;
   if not exists (select 1 from vault.secrets where name = 'cleanup_job_secret') then
     perform vault.create_secret('<same as PETLOOP_CLEANUP_SECRET>', 'cleanup_job_secret',
-                                'PetLoop: bearer secret for storage-cleanup');
+                                'WeGotPets: bearer secret for storage-cleanup');
   end if;
 end;
 $$;

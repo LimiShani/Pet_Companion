@@ -114,7 +114,7 @@ class HealthL10nEn extends HealthL10n {
   }
 
   @override
-  String get safetyLine => 'PetLoop never contacts anyone on its own, and it does not replace veterinary advice.';
+  String get safetyLine => 'WeGotPets never contacts anyone on its own, and it does not replace veterinary advice.';
 
   @override
   String clearField(String label) {
@@ -591,7 +591,7 @@ class HealthL10nEn extends HealthL10n {
   String get editHealthProfile => 'Edit health profile';
 
   @override
-  String get emergencyCardFinePrint => 'You make the call or send the message yourself. PetLoop never contacts anyone on its own, and it does not replace veterinary advice.';
+  String get emergencyCardFinePrint => 'You make the call or send the message yourself. WeGotPets never contacts anyone on its own, and it does not replace veterinary advice.';
 
   @override
   String get emergencyKit => 'Emergency kit';
@@ -979,7 +979,7 @@ class HealthL10nEn extends HealthL10n {
   }
 
   @override
-  String get lostCardFooter => 'Made with PetLoop';
+  String get lostCardFooter => 'Made with WeGotPets';
 
   @override
   String lostCardAround(String date, String time) {
@@ -1993,12 +1993,12 @@ class HealthL10nEn extends HealthL10n {
 
   @override
   String reportPrepared(String date) {
-    return 'Prepared on $date with PetLoop';
+    return 'Prepared on $date with WeGotPets';
   }
 
   @override
   String reportPreparedBy(String date, String owner) {
-    return 'Prepared on $date by $owner with PetLoop';
+    return 'Prepared on $date by $owner with WeGotPets';
   }
 
   @override
@@ -2231,7 +2231,7 @@ class HealthL10nEn extends HealthL10n {
   String get reportColumnKind => 'Kind';
 
   @override
-  String get reportFooter => 'Written by the owner in PetLoop. It is a record of what was entered, not veterinary advice.';
+  String get reportFooter => 'Written by the owner in WeGotPets. It is a record of what was entered, not veterinary advice.';
 
   @override
   String get formMoreDetails => 'More details';

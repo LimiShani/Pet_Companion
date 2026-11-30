@@ -16,7 +16,7 @@ import '../../widgets/app_tag.dart';
 import '../../widgets/coral_header.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/group_link_sheet.dart';
-import '../../widgets/petloop_icon.dart';
+import '../../widgets/wegotpets_icon.dart';
 import '../../widgets/primary_button.dart';
 import 'household_routes.dart';
 import 'household_words.dart';
@@ -328,6 +328,6 @@ class _PetDisc extends StatelessWidget {
       shape: BoxShape.circle,
     ),
     alignment: Alignment.center,
-    child: const PetLoopIcon(PetLoopGlyph.pet, size: 22, color: AppColors.ink),
+    child: const WeGotPetsIcon(WeGotPetsGlyph.pet, size: 22, color: AppColors.ink),
   );
 }

@@ -1,4 +1,4 @@
-/// What an AI connection may do in PetLoop, on top of the account's own
+/// What an AI connection may do in WeGotPets, on top of the account's own
 /// permissions (`0039_ai_access.sql`). [dbValue] is the scope's name in
 /// `ai_connections.scopes`.
 enum AiScope {

@@ -29,7 +29,7 @@ void main() {
     final share = kit.share.shares.single;
     expect(share.target, ShareTarget.whatsApp);
     final lines = share.content.message.split('\n');
-    expect(lines.first, 'Play with Chico on PetLoop');
+    expect(lines.first, 'Play with Chico on WeGotPets');
     expect(lines, hasLength(3));
     expect(lines[1], contains('18:00'));
     expect(lines[2], contains('Meir Garden dog run'));
@@ -52,7 +52,7 @@ void main() {
     // Each part sits in a direction isolate, so a Latin name stays put.
     final open = String.fromCharCode(0x2068), close = String.fromCharCode(0x2069);
     expect(message, startsWith('$openמשחק$close עם ${open}Chico$close'));
-    expect(message, contains('PetLoop'));
+    expect(message, contains('WeGotPets'));
     expect(tester.takeException(), isNull);
   });
 }

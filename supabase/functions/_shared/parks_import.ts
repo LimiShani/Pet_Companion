@@ -14,7 +14,7 @@
 // Usage policy (https://wiki.openstreetmap.org/wiki/Overpass_API): one
 // query a month, an honest User-Agent, a server-side timeout, no retries in
 // a loop. Data (c) OpenStreetMap contributors, ODbL: the app credits it on
-// every park page and in Settings > About PetLoop.
+// every park page and in Settings > About WeGotPets.
 //
 // Idempotent: a month that already succeeded is not downloaded again
 // unless forced.
@@ -30,7 +30,7 @@ import { constantTimeEqual } from './weekly.ts';
 export const PARKS_JOB = 'parks-import';
 export const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
 export const USER_AGENT =
-  'PetLoopParksImport/1.0 (+https://github.com/LimiShani/Pet_Companion; monthly import of leisure=dog_park in Israel)';
+  'WeGotPetsParksImport/1.0 (+https://github.com/LimiShani/Pet_Companion; monthly import of leisure=dog_park in Israel)';
 /**
  * overpass-api.de answers 406 to a request without a User-Agent unless it
  * names a Referer, and the Edge Runtime may not pass our User-Agent on

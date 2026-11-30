@@ -30,7 +30,7 @@ final aiAccessRepositoryProvider = Provider<AiAccessRepository>(
 final aiServerUrlProvider = Provider<String>(
   (ref) => AppConfig.hasSupabase
       ? '${AppConfig.supabaseUrl}/functions/v1/mcp'
-      : 'https://demo.petloop.app/functions/v1/mcp',
+      : 'https://demo.wegotpets.app/functions/v1/mcp',
 );
 
 /// The connections and what they did, loaded together.

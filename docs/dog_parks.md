@@ -88,7 +88,7 @@ could not load the parks"); the rest of Community is unaffected.
 - **Licence:** OpenStreetMap data is © OpenStreetMap contributors, under the
   Open Database License (ODbL). The app says "Map data © OpenStreetMap
   contributors" at the end of the parks list, on every park page, and in
-  Settings > About PetLoop. Our `dog_parks` table is a derivative database:
+  Settings > About WeGotPets. Our `dog_parks` table is a derivative database:
   if we ever publish it as a whole (an export, an API), it must be offered
   under the ODbL too. Showing parks in the app is a "produced work" and
   needs only the credit.
@@ -97,7 +97,7 @@ could not load the parks"); the rest of Community is unaffected.
   when the context needs it ("Dog park · Ahuza, Ra'anana"). Google is never
   used.
 - **Usage policy:** one Overpass query a month, an honest User-Agent
-  (`PetLoopParksImport/1.0 (+https://github.com/LimiShani/Pet_Companion; ...)`),
+  (`WeGotPetsParksImport/1.0 (+https://github.com/LimiShani/Pet_Companion; ...)`),
   a server-side timeout (90 s) and a memory budget (64 MB), no retries in a
   loop.
 
@@ -227,7 +227,7 @@ SQL tests: `supabase/tests/dog_parks_test.sql`, run by
   details, *Show on the map*), detail changes ("Water tap: Not known → Yes",
   closed / open again), parks gone from OpenStreetMap (Keep, Mark closed,
   Remove). Approve / Reject. All decisions are checked on the server.
-- **Settings > About PetLoop:** "Dog parks: map data © OpenStreetMap
+- **Settings > About WeGotPets:** "Dog parks: map data © OpenStreetMap
   contributors, available under the Open Database License (ODbL)."
 - **Strings:** `lib/l10n/features/outdoors/` (`OutdoorsL10n`,
   `context.outdoorsL10n`), 121 strings, Hebrew gender-neutral per

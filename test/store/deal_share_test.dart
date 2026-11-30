@@ -27,7 +27,7 @@ void main() {
     final content = share.shares.single.content;
     expect(
       content.text,
-      'Grain-free salmon kibble, 12 kg, ₪179 at Happy Paws Market. Found on PetLoop.',
+      'Grain-free salmon kibble, 12 kg, ₪179 at Happy Paws Market. Found on WeGotPets.',
     );
     expect(
       content.link,

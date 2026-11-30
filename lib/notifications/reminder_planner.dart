@@ -72,7 +72,7 @@ List<PlannedNotification> planReminders(
   final shift = plan.today == null ? 0 : daysBetween(plan.today!, today);
   final petId = plan.petId;
   final petName = plan.petName.trim();
-  final title = petName.isEmpty ? 'PetLoop' : l10n.title(petName);
+  final title = petName.isEmpty ? 'WeGotPets' : l10n.title(petName);
   final result = <PlannedNotification>[];
 
   Medication? medicationOf(String? id) {

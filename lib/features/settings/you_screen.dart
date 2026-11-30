@@ -12,7 +12,7 @@ import '../../theme/app_area.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/coral_header.dart';
-import '../../widgets/petloop_icon.dart';
+import '../../widgets/wegotpets_icon.dart';
 import 'admin_tools_screen.dart';
 import 'settings_routes.dart';
 import 'widgets/delete_account_dialog.dart';
@@ -83,7 +83,7 @@ class YouScreen extends ConsumerWidget {
                       if (ref.watch(capabilityProvider('pets.view')))
                         MenuEntry(
                           key: myPetsKey,
-                          icon: const PetLoopIcon(PetLoopGlyph.pet),
+                          icon: const WeGotPetsIcon(WeGotPetsGlyph.pet),
                           area: AppArea.care,
                           title: l10n.menuMyPets,
                           subtitle: l10n.homePetCount(petCount),
@@ -116,7 +116,7 @@ class YouScreen extends ConsumerWidget {
                     children: [
                       MenuEntry(
                         key: settingsKey,
-                        icon: const PetLoopIcon(PetLoopGlyph.settings),
+                        icon: const WeGotPetsIcon(WeGotPetsGlyph.settings),
                         title: l10n.settingsTitle,
                         subtitle: l10n.settingsSummary,
                         subtitleMaxLines: 2,
@@ -171,8 +171,8 @@ class YouScreen extends ConsumerWidget {
                         ref.read(authControllerProvider.notifier).signOut(),
                     // The arrow leaves the door towards the end of the line,
                     // so it is mirrored on a right-to-left screen.
-                    icon: const PetLoopIcon(
-                      PetLoopGlyph.logout,
+                    icon: const WeGotPetsIcon(
+                      WeGotPetsGlyph.logout,
                       mirrorInRtl: true,
                     ),
                     label: Text(l10n.accountSignOut),

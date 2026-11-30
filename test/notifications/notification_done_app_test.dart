@@ -104,7 +104,7 @@ void main() {
       key: action.key,
       kind: NotificationKind.meal,
       at: pressed.add(const Duration(minutes: 15)),
-      title: 'PetLoop · Kelly',
+      title: 'WeGotPets · Kelly',
       body: 'Dinner',
       snoozed: true,
     );
@@ -218,7 +218,7 @@ void main() {
       key: press.key,
       kind: NotificationKind.meal,
       at: pressed,
-      title: 'PetLoop · Kelly',
+      title: 'WeGotPets · Kelly',
       body: 'Dinner',
       done: press.done,
       doneLabel: 'Done',

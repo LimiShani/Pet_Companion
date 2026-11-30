@@ -1,4 +1,4 @@
--- PetLoop: schedule the rewards rollup (milestones, care rhythm, community
+-- WeGotPets: schedule the rewards rollup (milestones, care rhythm, community
 -- standing, shopper tiers, partner checks) with pg_cron. Available on the
 -- Supabase free plan. No Edge Function and no secret: the job calls the
 -- database function directly.

@@ -106,7 +106,7 @@ class HomeTopBar extends StatelessWidget {
   }
 }
 
-/// The PetLoop logo, mark and lettering, shrinking to the room the
+/// The WeGotPets logo, mark and lettering, shrinking to the room the
 /// Emergency pill leaves: first the whole logo scales down, then the mark
 /// is dropped so the lettering stays readable, and on the narrowest screens
 /// only the mark remains.
@@ -114,7 +114,7 @@ class _Brand extends StatelessWidget {
   const _Brand();
 
   /// The app's name stays in Latin letters in every language.
-  static const _name = 'PetLoop';
+  static const _name = 'WeGotPets';
   static const _markSize = 28.0;
   static const _wordmarkHeight = 22.0;
   static const _gap = 6.0;
@@ -126,7 +126,7 @@ class _Brand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const wordmark = PetLoopWordmark(
+    const wordmark = WeGotPetsWordmark(
       key: HomeTopBar.brandWordmarkKey,
       height: _wordmarkHeight,
       tone: BrandTone.white,
@@ -151,7 +151,7 @@ class _Brand extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (showMark)
-                    const PetLoopMark(
+                    const WeGotPetsMark(
                       key: HomeTopBar.brandMarkKey,
                       size: _markSize,
                       tone: BrandTone.white,

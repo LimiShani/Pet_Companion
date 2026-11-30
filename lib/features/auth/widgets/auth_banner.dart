@@ -7,7 +7,7 @@ import '../../../theme/app_colors.dart';
 import '../../../widgets/brand.dart';
 
 /// The illustrated top of the sign-in screens: a dog, a cat, a bird and
-/// leaves on coral around the PetLoop logo, all vector drawings in
+/// leaves on coral around the WeGotPets logo, all vector drawings in
 /// assets/banner.
 ///
 /// Drawn on the design's 840 x 672 canvas, scaled evenly to the width (up
@@ -125,9 +125,9 @@ class AuthBanner extends StatelessWidget {
                     Positioned(
                       left: left(_wordmarkLeft, _wordmarkWidth),
                       top: _wordmarkTop * k,
-                      child: PetLoopWordmark(
+                      child: WeGotPetsWordmark(
                         height:
-                            _wordmarkWidth / PetLoopWordmark.aspectRatio * k,
+                            _wordmarkWidth / WeGotPetsWordmark.aspectRatio * k,
                         tone: BrandTone.white,
                       ),
                     ),

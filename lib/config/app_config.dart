@@ -5,12 +5,12 @@ import 'package:flutter/foundation.dart';
 /// the Supabase publishable key is meant to ship in the client, and row
 /// level security on the database is what protects the data.
 abstract final class AppConfig {
-  static const explicitDemo = bool.fromEnvironment('PETLOOP_DEMO');
+  static const explicitDemo = bool.fromEnvironment('WEGOTPETS_DEMO');
   static const isDemo = !hasSupabase && (kDebugMode || explicitDemo);
   static void validate() {
     if (!hasSupabase && !isDemo) {
       throw StateError(
-        'Release builds require Supabase settings or explicit PETLOOP_DEMO=true.',
+        'Release builds require Supabase settings or explicit WEGOTPETS_DEMO=true.',
       );
     }
     if ((supabaseUrl.isEmpty != supabasePublishableKey.isEmpty)) {
@@ -18,18 +18,18 @@ abstract final class AppConfig {
     }
     if (linkHost.isNotEmpty && !isLinkHost(linkHost)) {
       throw StateError(
-        'PETLOOP_LINK_HOST is a host name only, like petloop.co.il '
+        'WEGOTPETS_LINK_HOST is a host name only, like wegotpets.co.il '
         '(no https://, no slash).',
       );
     }
   }
 
-  /// The host PetLoop's shared links use (`petloop.co.il`), given at build
-  /// time with `PETLOOP_LINK_HOST`. The Android build reads the same
+  /// The host WeGotPets' shared links use (`wegotpets.co.il`), given at build
+  /// time with `WEGOTPETS_LINK_HOST`. The Android build reads the same
   /// define for its App Links; iOS lists it under Associated Domains. It
   /// must serve the files in `web_links/` (see its README). Empty: shares
-  /// carry no PetLoop link and no link opens the app.
-  static const linkHost = String.fromEnvironment('PETLOOP_LINK_HOST');
+  /// carry no WeGotPets link and no link opens the app.
+  static const linkHost = String.fromEnvironment('WEGOTPETS_LINK_HOST');
 
   /// Whether [value] is a bare host name: lower-case labels and dots.
   static bool isLinkHost(String value) =>
@@ -81,9 +81,9 @@ abstract final class AppConfig {
 
   /// Where the Terms of Use and the Privacy Policy are published: GitHub
   /// Pages serving `docs/legal` (see docs/legal_pages.md). Another host
-  /// is given at build time with `PETLOOP_LEGAL_URL` (no trailing slash).
+  /// is given at build time with `WEGOTPETS_LEGAL_URL` (no trailing slash).
   static const legalBaseUrl = String.fromEnvironment(
-    'PETLOOP_LEGAL_URL',
+    'WEGOTPETS_LEGAL_URL',
     defaultValue: 'https://limishani.github.io/Pet_Companion/legal',
   );
 

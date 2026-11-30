@@ -6,7 +6,7 @@ Home, the bottom navigation, contextual profile sections and cross-feature
 actions consume module registrations. Product UI lives in `lib/features/`;
 shared repository implementations and state live in `lib/services/`;
 shared presentation and translations survive removal of a product UI module.
-The pure policy contract is the local `packages/petloop_access` package.
+The pure policy contract is the local `packages/wegotpets_access` package.
 
 Records, schedules, emergency tools, observations, expenses and basket have
 independent repository interfaces and Riverpod providers. Override a service
@@ -95,7 +95,7 @@ serve as the procedure for a fresh project.
    with that secret as the bearer.
    Never put the service role key or worker secret in the app's `env.json`.
 4. Add `petloop://auth/reset-password` to the auth redirect URL allowlist.
-   Android and iOS register the `petloop` URL scheme. Test a real recovery email
+   Android and iOS register the `wegotpets` URL scheme. Test a real recovery email
    on a device before release.
 5. Build using `--dart-define-from-file=env.json`, sign in as the administrator,
    and open the menu entry. Verify a regular account has no administration entry.
@@ -118,12 +118,12 @@ or a longer outage, still closes access at once.
 ```powershell
 python tool/configure_features.py --modules pets,care,basket
 python tool/check_feature_boundaries.py
-flutter build apk --debug --dart-define=PETLOOP_DEMO=true
+flutter build apk --debug --dart-define=WEGOTPETS_DEMO=true
 ```
 
 Omitted modules do not register tabs, home cards, profile sections or actions.
 Optional actions resolve to no contribution. Shared pet identity/data contracts
-remain available to the selected modules. `PETLOOP_MODULES` can further restrict
+remain available to the selected modules. `WEGOTPETS_MODULES` can further restrict
 the installed set at build time; it cannot add an omitted implementation.
 
 Restore the full composition before the usual distribution build:
@@ -135,8 +135,8 @@ flutter build apk --dart-define-from-file=env.json
 ```
 
 Debug builds without backend settings use the clearly marked DEMO mode. A
-release without backend settings fails unless `PETLOOP_DEMO=true` is explicit.
-Demo credentials are `demo@petloop.app` / `kelly1234`; this sample account can
+release without backend settings fails unless `WEGOTPETS_DEMO=true` is explicit.
+Demo credentials are `demo@wegotpets.app` / `kelly1234`; this sample account can
 preview administration, and its changes remain in memory only.
 
 ## Verify locally
@@ -145,7 +145,7 @@ preview administration, and its changes remain in memory only.
 flutter analyze
 flutter test
 node --test "supabase/functions/_tests/*.test.ts"
-./tool/test_database.ps1 -ContainerName petloop-permission-tests-fresh
+./tool/test_database.ps1 -ContainerName wegotpets-permission-tests-fresh
 ```
 
 The database harness requires Docker, creates a named isolated test container

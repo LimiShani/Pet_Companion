@@ -4,7 +4,7 @@ import '../../../l10n/l10n.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_theme.dart';
 
-/// Settings > About PetLoop: the OpenStreetMap credit the ODbL asks for.
+/// Settings > About WeGotPets: the OpenStreetMap credit the ODbL asks for.
 class OsmAboutCredit extends StatelessWidget {
   const OsmAboutCredit({super.key});
 

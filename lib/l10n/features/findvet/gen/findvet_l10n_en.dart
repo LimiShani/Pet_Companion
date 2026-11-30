@@ -42,7 +42,7 @@ class FindVetL10nEn extends FindVetL10n {
   String get areaQuestion => 'Where should we look?';
 
   @override
-  String get locationWhy => 'To find vets near you, PetLoop asks the phone for your location once. It is used for this search only and is not saved.';
+  String get locationWhy => 'To find vets near you, WeGotPets asks the phone for your location once. It is used for this search only and is not saved.';
 
   @override
   String get useMyLocation => 'Use my location';
@@ -69,7 +69,7 @@ class FindVetL10nEn extends FindVetL10n {
   String get problemDenied => 'Location access was not allowed. You can type a place instead.';
 
   @override
-  String get problemDeniedForever => 'Location access is off for PetLoop. It can be turned on in the phone\'s settings, or you can type a place.';
+  String get problemDeniedForever => 'Location access is off for WeGotPets. It can be turned on in the phone\'s settings, or you can type a place.';
 
   @override
   String get problemServiceOff => 'Location is switched off on this phone. Turn it on, or type a place.';
@@ -123,7 +123,7 @@ class FindVetL10nEn extends FindVetL10n {
   String get evidenceListed => 'Listed nearby';
 
   @override
-  String get evidenceListedNote => 'Found in a map listing. Emergency care is not confirmed by PetLoop.';
+  String get evidenceListedNote => 'Found in a map listing. Emergency care is not confirmed by WeGotPets.';
 
   @override
   String get evidenceAdvertised => 'Emergency service advertised';
@@ -177,11 +177,11 @@ class FindVetL10nEn extends FindVetL10n {
 
   @override
   String staleNote(String date) {
-    return 'PetLoop last checked these details on $date.';
+    return 'WeGotPets last checked these details on $date.';
   }
 
   @override
-  String get staleNever => 'PetLoop has not checked these details yet.';
+  String get staleNever => 'WeGotPets has not checked these details yet.';
 
   @override
   String get closedTemporarily => 'Listed as temporarily closed';
@@ -321,20 +321,20 @@ class FindVetL10nEn extends FindVetL10n {
   }
 
   @override
-  String get noticeProviderDown => 'Live search is not working right now. These are emergency facilities from PetLoop\'s own directory, each with the date we last checked it.';
+  String get noticeProviderDown => 'Live search is not working right now. These are emergency facilities from WeGotPets\' own directory, each with the date we last checked it.';
 
   @override
-  String get noticeProviderDownLongTerm => 'Live search is not working right now. These practices come from PetLoop\'s own directory.';
+  String get noticeProviderDownLongTerm => 'Live search is not working right now. These practices come from WeGotPets\' own directory.';
 
   @override
-  String get noticeQuotaUsed => 'Today\'s live search allowance is used up. These are emergency facilities from PetLoop\'s own directory, each with the date we last checked it.';
+  String get noticeQuotaUsed => 'Today\'s live search allowance is used up. These are emergency facilities from WeGotPets\' own directory, each with the date we last checked it.';
 
   @override
-  String get noticeQuotaUsedLongTerm => 'Today\'s live search allowance is used up. These practices come from PetLoop\'s own directory; live search is back tomorrow.';
+  String get noticeQuotaUsedLongTerm => 'Today\'s live search allowance is used up. These practices come from WeGotPets\' own directory; live search is back tomorrow.';
 
   @override
   String noticeDirectoryCopy(String date) {
-    return 'No connection. This is the copy of PetLoop\'s directory saved on this phone on $date.';
+    return 'No connection. This is the copy of WeGotPets\' directory saved on this phone on $date.';
   }
 
   @override
@@ -389,7 +389,7 @@ class FindVetL10nEn extends FindVetL10n {
   String get legendListedBody => 'Found in a map listing near the area. That alone says nothing about emergency care, whatever the name says.';
 
   @override
-  String get legendAdvertisedBody => 'The facility\'s own website (or the facility itself) says it offers emergency care. PetLoop checks this every week and shows the date of the last check.';
+  String get legendAdvertisedBody => 'The facility\'s own website (or the facility itself) says it offers emergency care. WeGotPets checks this every week and shows the date of the last check.';
 
   @override
   String get legendOpenBody => 'Its published hours say it is open now. That does not mean a vet is free to see your pet.';
@@ -565,7 +565,7 @@ class FindVetL10nEn extends FindVetL10n {
   String get adminLinkTitle => 'Link this Google listing to…';
 
   @override
-  String get adminLinkNote => 'Pick the facility this listing belongs to. From then on they show as one place, with PetLoop\'s checked details.';
+  String get adminLinkNote => 'Pick the facility this listing belongs to. From then on they show as one place, with WeGotPets\' checked details.';
 
   @override
   String adminLinkConfirm(String listing, String facility) {

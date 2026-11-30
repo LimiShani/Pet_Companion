@@ -182,7 +182,7 @@ class LocalNotificationSink implements NotificationSink {
     _reconcileSoon();
   }
 
-  /// Whether Android lets PetLoop ring exactly ("Alarms & reminders").
+  /// Whether Android lets WeGotPets ring exactly ("Alarms & reminders").
   bool get exact => _exact;
 
   set exact(bool value) {
@@ -247,7 +247,7 @@ class LocalNotificationSink implements NotificationSink {
 
   Future<void> _run(Future<void> Function() task) {
     final next = _done.then((_) => task()).catchError((Object error) {
-      debugPrint('PetLoop: could not schedule the reminders: $error');
+      debugPrint('WeGotPets: could not schedule the reminders: $error');
     });
     _done = next;
     return next;

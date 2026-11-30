@@ -42,7 +42,7 @@ class FindVetL10nHe extends FindVetL10n {
   String get areaQuestion => 'איפה לחפש?';
 
   @override
-  String get locationWhy => 'כדי למצוא וטרינרים קרובים, PetLoop מבקשת מהטלפון את המיקום שלך פעם אחת. הוא משמש רק לחיפוש הזה ולא נשמר.';
+  String get locationWhy => 'כדי למצוא וטרינרים קרובים, WeGotPets מבקשת מהטלפון את המיקום שלך פעם אחת. הוא משמש רק לחיפוש הזה ולא נשמר.';
 
   @override
   String get useMyLocation => 'שימוש במיקום שלי';
@@ -69,7 +69,7 @@ class FindVetL10nHe extends FindVetL10n {
   String get problemDenied => 'לא ניתנה גישה למיקום. אפשר להקליד מקום במקום זה.';
 
   @override
-  String get problemDeniedForever => 'הגישה למיקום כבויה עבור PetLoop. אפשר להפעיל אותה בהגדרות הטלפון, או להקליד מקום.';
+  String get problemDeniedForever => 'הגישה למיקום כבויה עבור WeGotPets. אפשר להפעיל אותה בהגדרות הטלפון, או להקליד מקום.';
 
   @override
   String get problemServiceOff => 'שירותי המיקום כבויים בטלפון. אפשר להפעיל אותם, או להקליד מקום.';
@@ -123,7 +123,7 @@ class FindVetL10nHe extends FindVetL10n {
   String get evidenceListed => 'מופיע ברשימה באזור';
 
   @override
-  String get evidenceListedNote => 'נמצא ברשימת מקומות במפה. PetLoop לא אימתה שיש שם שירות חירום.';
+  String get evidenceListedNote => 'נמצא ברשימת מקומות במפה. WeGotPets לא אימתה שיש שם שירות חירום.';
 
   @override
   String get evidenceAdvertised => 'מפרסמים שירות חירום';
@@ -177,11 +177,11 @@ class FindVetL10nHe extends FindVetL10n {
 
   @override
   String staleNote(String date) {
-    return 'PetLoop בדקה את הפרטים האלה לאחרונה ב־\u2068$date\u2069.';
+    return 'WeGotPets בדקה את הפרטים האלה לאחרונה ב־\u2068$date\u2069.';
   }
 
   @override
-  String get staleNever => 'PetLoop עוד לא בדקה את הפרטים האלה.';
+  String get staleNever => 'WeGotPets עוד לא בדקה את הפרטים האלה.';
 
   @override
   String get closedTemporarily => 'מופיע כסגור זמנית';
@@ -321,20 +321,20 @@ class FindVetL10nHe extends FindVetL10n {
   }
 
   @override
-  String get noticeProviderDown => 'החיפוש החי לא זמין כרגע. אלה מקומות חירום מהמאגר של PetLoop, כל אחד עם תאריך הבדיקה האחרונה.';
+  String get noticeProviderDown => 'החיפוש החי לא זמין כרגע. אלה מקומות חירום מהמאגר של WeGotPets, כל אחד עם תאריך הבדיקה האחרונה.';
 
   @override
-  String get noticeProviderDownLongTerm => 'החיפוש החי לא זמין כרגע. המרפאות האלה מגיעות מהמאגר של PetLoop.';
+  String get noticeProviderDownLongTerm => 'החיפוש החי לא זמין כרגע. המרפאות האלה מגיעות מהמאגר של WeGotPets.';
 
   @override
-  String get noticeQuotaUsed => 'מכסת החיפוש החי להיום נוצלה. אלה מקומות חירום מהמאגר של PetLoop, כל אחד עם תאריך הבדיקה האחרונה.';
+  String get noticeQuotaUsed => 'מכסת החיפוש החי להיום נוצלה. אלה מקומות חירום מהמאגר של WeGotPets, כל אחד עם תאריך הבדיקה האחרונה.';
 
   @override
-  String get noticeQuotaUsedLongTerm => 'מכסת החיפוש החי להיום נוצלה. המרפאות האלה מגיעות מהמאגר של PetLoop; החיפוש החי יחזור מחר.';
+  String get noticeQuotaUsedLongTerm => 'מכסת החיפוש החי להיום נוצלה. המרפאות האלה מגיעות מהמאגר של WeGotPets; החיפוש החי יחזור מחר.';
 
   @override
   String noticeDirectoryCopy(String date) {
-    return 'אין חיבור. זה העותק של המאגר של PetLoop שנשמר בטלפון ב־\u2068$date\u2069.';
+    return 'אין חיבור. זה העותק של המאגר של WeGotPets שנשמר בטלפון ב־\u2068$date\u2069.';
   }
 
   @override
@@ -389,7 +389,7 @@ class FindVetL10nHe extends FindVetL10n {
   String get legendListedBody => 'נמצא ברשימת מקומות במפה באזור. זה לבד לא אומר כלום על שירות חירום, גם אם השם אומר.';
 
   @override
-  String get legendAdvertisedBody => 'האתר של המקום עצמו (או המקום עצמו) אומר שיש שם שירות חירום. PetLoop בודקת את זה כל שבוע ומראה את תאריך הבדיקה האחרונה.';
+  String get legendAdvertisedBody => 'האתר של המקום עצמו (או המקום עצמו) אומר שיש שם שירות חירום. WeGotPets בודקת את זה כל שבוע ומראה את תאריך הבדיקה האחרונה.';
 
   @override
   String get legendOpenBody => 'לפי השעות שפורסמו, המקום פתוח עכשיו. זה לא אומר שיש וטרינר פנוי לחיה שלך.';
@@ -565,7 +565,7 @@ class FindVetL10nHe extends FindVetL10n {
   String get adminLinkTitle => 'קישור הרישום הזה של Google אל…';
 
   @override
-  String get adminLinkNote => 'בחירת המקום שהרישום הזה שייך אליו. מעכשיו הם יופיעו כמקום אחד, עם הפרטים שנבדקו ב-PetLoop.';
+  String get adminLinkNote => 'בחירת המקום שהרישום הזה שייך אליו. מעכשיו הם יופיעו כמקום אחד, עם הפרטים שנבדקו ב-WeGotPets.';
 
   @override
   String adminLinkConfirm(String listing, String facility) {

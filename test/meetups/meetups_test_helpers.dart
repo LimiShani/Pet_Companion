@@ -15,7 +15,7 @@ import 'package:pet_companion/services/community/data/fake_feed_repository.dart'
 import 'package:pet_companion/services/community/data/members_repository.dart';
 import 'package:pet_companion/services/findvet/data/location_service.dart';
 import 'package:pet_companion/services/findvet/regions/regions.dart';
-import 'package:pet_companion/platform/petloop_links.dart';
+import 'package:pet_companion/platform/wegotpets_links.dart';
 import 'package:pet_companion/platform/share_targets.dart';
 import 'package:pet_companion/widgets/app_bottom_nav.dart';
 
@@ -81,7 +81,7 @@ class MeetupsKit {
   final chat = FakeChatRepository(latency: Duration.zero, now: clock);
   final FakeAccessRepository? access;
 
-  /// The host of PetLoop's shared links: none unless a test gives one.
+  /// The host of WeGotPets' shared links: none unless a test gives one.
   final String linkHost;
 
   /// The demo account's profile city ("Tel Aviv" in the sample data).

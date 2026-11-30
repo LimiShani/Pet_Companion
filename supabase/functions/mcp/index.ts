@@ -1,4 +1,4 @@
-// Edge Function `mcp`: PetLoop's MCP server for AI assistants (logic in
+// Edge Function `mcp`: WeGotPets' MCP server for AI assistants (logic in
 // ../_shared/mcp_handler.ts, tools in ../_shared/agent_tools.ts; design in
 // docs/ai_access.md).
 //

@@ -10,7 +10,7 @@ import 'notification_test_helpers.dart';
 final _now = DateTime(2026, 10, 3, 12);
 
 PlannedNotification _n(String key, NotificationKind kind, DateTime at) =>
-    PlannedNotification(key: key, kind: kind, at: at, title: 'PetLoop · Kelly', body: key, payload: 'feeding:kelly');
+    PlannedNotification(key: key, kind: kind, at: at, title: 'WeGotPets · Kelly', body: key, payload: 'feeding:kelly');
 
 DateTime _at(int day, int hour, [int minute = 0]) => DateTime(2026, 10, day, hour, minute);
 
@@ -136,7 +136,7 @@ void main() {
         key: 'item:dinner@2026-10-03',
         kind: NotificationKind.meal,
         at: _at(3, 19, 30),
-        title: 'PetLoop · Kelly',
+        title: 'WeGotPets · Kelly',
         body: 'Dinner · time to feed',
         target: 'feeding:kelly',
         exact: true,
@@ -263,7 +263,7 @@ void main() {
         key: 'food',
         kind: NotificationKind.basket,
         at: _at(8, 10),
-        title: 'PetLoop · Kelly',
+        title: 'WeGotPets · Kelly',
         body: 'Basket',
       );
       phone.scheduled[earlier.id] = earlier;

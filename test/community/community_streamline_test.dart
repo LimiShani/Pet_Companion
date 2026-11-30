@@ -296,7 +296,7 @@ void main() {
       await tapVisible(tester, find.text("Your cat's first week at home"));
 
       final byline = find.byKey(const Key('guide-byline'));
-      expect(reads('By PetLoop team · Updated 30.09.26 · Not reviewed by a veterinarian'), findsOneWidget);
+      expect(reads('By WeGotPets team · Updated 30.09.26 · Not reviewed by a veterinarian'), findsOneWidget);
       final title = find.descendant(of: find.byType(ListView), matching: find.text("Your cat's first week at home"));
       expect(tester.getTopLeft(byline).dy, greaterThan(tester.getBottomLeft(title).dy));
 

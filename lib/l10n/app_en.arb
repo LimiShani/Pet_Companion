@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
 
-  "appName": "PetLoop",
+  "appName": "WeGotPets",
   "@appName": {"description": "The app's name. It stays in Latin letters in every language."},
 
   "navHome": "Home",
@@ -165,7 +165,7 @@
   "usageKindFindVetOpened": "Find a vet opened",
   "usageKindHouseholdInviteSent": "Household invites",
   "usageKindAppOpened": "App opened",
-  "aboutTitle": "About PetLoop",
+  "aboutTitle": "About WeGotPets",
   "aboutVersion": "Version {version}",
   "@aboutVersion": {
     "placeholders": {"version": {"type": "String"}}

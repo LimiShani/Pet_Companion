@@ -1,8 +1,8 @@
-import 'package:petloop_access/petloop_access.dart';
+import 'package:wegotpets_access/wegotpets_access.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'access_audit.dart';
 
-export 'package:petloop_access/petloop_access.dart';
+export 'package:wegotpets_access/wegotpets_access.dart';
 export 'access_audit.dart';
 
 abstract interface class AccessRepository {
@@ -210,7 +210,7 @@ class FakeAccessRepository implements AccessRepository {
   Future<Map<String, dynamic>> administration() async => {
     'users': [
       for (final id in {'demo', ...users.keys, ...memberships.keys})
-        {'id': id, 'email': id == 'demo' ? 'demo@petloop.app' : id},
+        {'id': id, 'email': id == 'demo' ? 'demo@wegotpets.app' : id},
     ],
     'groups': [
       for (final id in groups.keys) {'id': id, 'name': names[id] ?? id},
@@ -308,7 +308,7 @@ class FakeAccessRepository implements AccessRepository {
     audit.add({
       'id': audit.isEmpty ? 1 : (audit.last['id'] as int) + 1,
       'actor_id': 'demo',
-      'actor_email': 'demo@petloop.app',
+      'actor_email': 'demo@wegotpets.app',
       'action':
           '$table:${after == null
               ? 'DELETE'

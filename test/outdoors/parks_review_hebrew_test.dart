@@ -182,7 +182,7 @@ void main() {
     });
   });
 
-  testWidgets('About PetLoop credits OpenStreetMap', (tester) async {
+  testWidgets('About WeGotPets credits OpenStreetMap', (tester) async {
     await pumpApp(tester, size: tall);
     await signInAsDemo(tester);
     final context = tester.element(find.byType(AppBottomNav));

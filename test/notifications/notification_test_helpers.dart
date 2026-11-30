@@ -176,7 +176,7 @@ Future<void> pumpAppWithNotifications(
         ...notificationOverrides(platform),
         if (doneQueue != null) notificationDoneQueueProvider.overrideWithValue(doneQueue),
       ],
-      child: const PetLoopApp(),
+      child: const WeGotPetsApp(),
     ),
   );
   await tester.pumpAndSettle();

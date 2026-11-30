@@ -7,7 +7,7 @@ import '../../../platform/link_opener.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_theme.dart';
 
-/// Settings' "About PetLoop" card: the Terms of Use and the Privacy
+/// Settings' "About WeGotPets" card: the Terms of Use and the Privacy
 /// Policy, opened in the browser in the app's language.
 class LegalLinks extends ConsumerWidget {
   const LegalLinks({super.key});

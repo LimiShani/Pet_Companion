@@ -26,7 +26,7 @@ final adviceLine = find.byType(AdviceNotice);
 Finder scopeChip(String label) =>
     find.descendant(of: find.byKey(ScopeMenuChip.chipKey), matching: find.text(label)).hitTestable();
 
-const attribution = 'By PetLoop team · Updated 30.09.26';
+const attribution = 'By WeGotPets team · Updated 30.09.26';
 const authorRole = 'App content team, writing with an AI assistant. Not veterinarians or trainers.';
 
 void main() {
@@ -185,7 +185,7 @@ void main() {
       Finder inAbout(String text) => find.descendant(of: about, matching: find.text(text));
       expect(inAbout('About this guide'), findsOneWidget);
       expect(inAbout('Written by'), findsOneWidget);
-      expect(inAbout('PetLoop team'), findsOneWidget);
+      expect(inAbout('WeGotPets team'), findsOneWidget);
       expect(inAbout(authorRole), findsOneWidget);
       expect(inAbout('Professional review'), findsOneWidget);
       expect(inAbout('Not reviewed by a veterinarian'), findsOneWidget);

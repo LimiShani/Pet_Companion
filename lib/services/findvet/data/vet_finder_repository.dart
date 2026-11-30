@@ -34,7 +34,7 @@ class VetFinderException implements Exception {
 ///
 /// The live search runs on the server (the places provider's key never
 /// reaches the phone). When it cannot be reached, implementations fall
-/// back to PetLoop's own directory and mark the result with
+/// back to WeGotPets' own directory and mark the result with
 /// [ProviderStatus.unreached] or the provider's failure, so the screen can
 /// say where the results come from.
 abstract class VetFinderRepository {

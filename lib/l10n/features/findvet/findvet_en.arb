@@ -14,7 +14,7 @@
   "modeEmergency": "Emergency",
   "modeLongTerm": "Long term",
   "areaQuestion": "Where should we look?",
-  "locationWhy": "To find vets near you, PetLoop asks the phone for your location once. It is used for this search only and is not saved.",
+  "locationWhy": "To find vets near you, WeGotPets asks the phone for your location once. It is used for this search only and is not saved.",
   "useMyLocation": "Use my location",
   "locating": "Finding your location…",
   "orTypePlace": "Or type a city, address or postcode",
@@ -23,7 +23,7 @@
   "placeNoMatch": "We could not find that place. Try the name of a city.",
   "placeLookupFailed": "Could not look that up right now. Try the name of a city.",
   "problemDenied": "Location access was not allowed. You can type a place instead.",
-  "problemDeniedForever": "Location access is off for PetLoop. It can be turned on in the phone's settings, or you can type a place.",
+  "problemDeniedForever": "Location access is off for WeGotPets. It can be turned on in the phone's settings, or you can type a place.",
   "problemServiceOff": "Location is switched off on this phone. Turn it on, or type a place.",
   "problemUnavailable": "We could not get your location. Type a place instead.",
   "problemOutsideRegion": "Find a vet works in Israel for now. Type a place in Israel.",
@@ -60,7 +60,7 @@
   "callFirstBody": "Opening hours and \"24/7\" do not tell us whether they can take your pet right now.",
   "callToConfirm": "Call to confirm they can receive your pet",
   "evidenceListed": "Listed nearby",
-  "evidenceListedNote": "Found in a map listing. Emergency care is not confirmed by PetLoop.",
+  "evidenceListedNote": "Found in a map listing. Emergency care is not confirmed by WeGotPets.",
   "evidenceAdvertised": "Emergency service advertised",
   "evidenceAdvertisedSchedule": "Emergency service advertised · {schedule}",
   "@evidenceAdvertisedSchedule": {
@@ -106,7 +106,7 @@
       }
     }
   },
-  "staleNote": "PetLoop last checked these details on {date}.",
+  "staleNote": "WeGotPets last checked these details on {date}.",
   "@staleNote": {
     "placeholders": {
       "date": {
@@ -114,7 +114,7 @@
       }
     }
   },
-  "staleNever": "PetLoop has not checked these details yet.",
+  "staleNever": "WeGotPets has not checked these details yet.",
   "closedTemporarily": "Listed as temporarily closed",
   "distanceKm": "{km} km",
   "@distanceKm": {
@@ -224,11 +224,11 @@
       }
     }
   },
-  "noticeProviderDown": "Live search is not working right now. These are emergency facilities from PetLoop's own directory, each with the date we last checked it.",
-  "noticeProviderDownLongTerm": "Live search is not working right now. These practices come from PetLoop's own directory.",
-  "noticeQuotaUsed": "Today's live search allowance is used up. These are emergency facilities from PetLoop's own directory, each with the date we last checked it.",
-  "noticeQuotaUsedLongTerm": "Today's live search allowance is used up. These practices come from PetLoop's own directory; live search is back tomorrow.",
-  "noticeDirectoryCopy": "No connection. This is the copy of PetLoop's directory saved on this phone on {date}.",
+  "noticeProviderDown": "Live search is not working right now. These are emergency facilities from WeGotPets' own directory, each with the date we last checked it.",
+  "noticeProviderDownLongTerm": "Live search is not working right now. These practices come from WeGotPets' own directory.",
+  "noticeQuotaUsed": "Today's live search allowance is used up. These are emergency facilities from WeGotPets' own directory, each with the date we last checked it.",
+  "noticeQuotaUsedLongTerm": "Today's live search allowance is used up. These practices come from WeGotPets' own directory; live search is back tomorrow.",
+  "noticeDirectoryCopy": "No connection. This is the copy of WeGotPets' directory saved on this phone on {date}.",
   "@noticeDirectoryCopy": {
     "placeholders": {
       "date": {
@@ -275,7 +275,7 @@
   },
   "legendLink": "What the labels mean",
   "legendListedBody": "Found in a map listing near the area. That alone says nothing about emergency care, whatever the name says.",
-  "legendAdvertisedBody": "The facility's own website (or the facility itself) says it offers emergency care. PetLoop checks this every week and shows the date of the last check.",
+  "legendAdvertisedBody": "The facility's own website (or the facility itself) says it offers emergency care. WeGotPets checks this every week and shows the date of the last check.",
   "legendOpenBody": "Its published hours say it is open now. That does not mean a vet is free to see your pet.",
   "legendAcceptingBody": "Shown only when the facility itself has reported that it is taking patients, and only until that report expires. Otherwise you will see \"Call to confirm\".",
   "legendCallBody": "Calling does not mark anything as confirmed. Only the facility can tell you whether it can take your pet now.",
@@ -340,7 +340,7 @@
   "adminNotAllowed": "This page is for directory reviewers.",
   "adminLinkAction": "Link to a directory facility",
   "adminLinkTitle": "Link this Google listing to…",
-  "adminLinkNote": "Pick the facility this listing belongs to. From then on they show as one place, with PetLoop's checked details.",
+  "adminLinkNote": "Pick the facility this listing belongs to. From then on they show as one place, with WeGotPets' checked details.",
   "adminLinkConfirm": "Link \"{listing}\" to {facility}?",
   "@adminLinkConfirm": {
     "placeholders": {

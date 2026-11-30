@@ -8,10 +8,10 @@ import 'package:pet_companion/theme/app_theme.dart';
 import 'package:pet_companion/widgets/share_sheet.dart';
 
 const _post = ShareContent(
-  'Maya on PetLoop: The shaded bench by the pond is free again.',
+  'Maya on WeGotPets: The shaded bench by the pond is free again.',
 );
 final _deal = ShareContent(
-  'Salmon kibble, ₪179 at Happy Paws Market. Found on PetLoop.',
+  'Salmon kibble, ₪179 at Happy Paws Market. Found on WeGotPets.',
   link: Uri.parse('https://example.com/deals/salmon-kibble-12kg'),
 );
 

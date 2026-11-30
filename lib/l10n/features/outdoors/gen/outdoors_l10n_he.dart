@@ -51,7 +51,7 @@ class OutdoorsL10nHe extends OutdoorsL10n {
   String get problemDenied => 'לא התקבלה גישה למיקום. אפשר לבחור עיר במקום.';
 
   @override
-  String get problemDeniedForever => 'הגישה למיקום כבויה עבור PetLoop. אפשר להפעיל אותה בהגדרות הטלפון, או לבחור עיר.';
+  String get problemDeniedForever => 'הגישה למיקום כבויה עבור WeGotPets. אפשר להפעיל אותה בהגדרות הטלפון, או לבחור עיר.';
 
   @override
   String get problemServiceOff => 'המיקום כבוי בטלפון. אפשר להפעיל אותו, או לבחור עיר.';
@@ -258,7 +258,7 @@ class OutdoorsL10nHe extends OutdoorsL10n {
   String get osmCredit => 'נתוני מפה © OpenStreetMap contributors';
 
   @override
-  String get memberPark => 'נוספה על ידי חברי PetLoop';
+  String get memberPark => 'נוספה על ידי חברי WeGotPets';
 
   @override
   String get parkGone => 'הגינה הזו כבר לא מופיעה ברשימה.';

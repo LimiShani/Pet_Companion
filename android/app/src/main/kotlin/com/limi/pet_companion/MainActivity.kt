@@ -10,8 +10,8 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // Settings > Notifications: "Open phone settings" when the owner
-        // turned PetLoop's notifications off.
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "petloop/system_settings")
+        // turned WeGotPets' notifications off.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "wegotpets/system_settings")
             .setMethodCallHandler { call, result ->
                 if (call.method == "openNotificationSettings") {
                     val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)

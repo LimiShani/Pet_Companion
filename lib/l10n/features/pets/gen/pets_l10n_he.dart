@@ -863,10 +863,10 @@ class PetsL10nHe extends PetsL10n {
   String get errOffline => 'אין חיבור לשרת. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.';
 
   @override
-  String get errCameraNotAllowed => 'אי אפשר לפתוח את המצלמה. כדאי לבדוק שיש ל־PetLoop הרשאה להשתמש בה.';
+  String get errCameraNotAllowed => 'אי אפשר לפתוח את המצלמה. כדאי לבדוק שיש ל־WeGotPets הרשאה להשתמש בה.';
 
   @override
-  String get errPhotosNotAllowed => 'אי אפשר לפתוח את התמונות שלך. כדאי לבדוק שיש ל־PetLoop הרשאה לראות אותן.';
+  String get errPhotosNotAllowed => 'אי אפשר לפתוח את התמונות שלך. כדאי לבדוק שיש ל־WeGotPets הרשאה לראות אותן.';
 
   @override
   String get errCamera => 'לא הצלחנו לפתוח את המצלמה.';

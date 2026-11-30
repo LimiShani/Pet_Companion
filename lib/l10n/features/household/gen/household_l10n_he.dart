@@ -196,7 +196,7 @@ class HouseholdL10nHe extends HouseholdL10n {
 
   @override
   String inviteShareText(String household, String code) {
-    return 'הזמנה להצטרפות: \u2068$household\u2069 ב־PetLoop. באפליקציה צריך לפתוח את החשבון שלי › הבית › יש לי קוד הזמנה, ולהזין את הקוד \u2068$code\u2069.';
+    return 'הזמנה להצטרפות: \u2068$household\u2069 ב־WeGotPets. באפליקציה צריך לפתוח את החשבון שלי › הבית › יש לי קוד הזמנה, ולהזין את הקוד \u2068$code\u2069.';
   }
 
   @override
@@ -250,7 +250,7 @@ class HouseholdL10nHe extends HouseholdL10n {
   String get errName => 'השם הזה ארוך מדי.';
 
   @override
-  String get errOffline => 'לא הצלחנו להתחבר ל־PetLoop. אפשר לנסות שוב.';
+  String get errOffline => 'לא הצלחנו להתחבר ל־WeGotPets. אפשר לנסות שוב.';
 
   @override
   String get loadFailed => 'לא הצלחנו לטעון את הבית.';

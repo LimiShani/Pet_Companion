@@ -24,7 +24,7 @@ This file is the design record and the contract between the app
 
 ## The rule everything else follows
 
-**Nothing in PetLoop says a facility is "available now" because a
+**Nothing in WeGotPets says a facility is "available now" because a
 directory, Google or its own website says it is open or works 24/7.**
 Opening hours do not establish staffing, species, equipment or intake
 capacity. Until a facility reports a live status itself, every emergency

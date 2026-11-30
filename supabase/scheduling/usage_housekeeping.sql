@@ -1,4 +1,4 @@
--- PetLoop: delete usage counts older than 400 days, with pg_cron. Available
+-- WeGotPets: delete usage counts older than 400 days, with pg_cron. Available
 -- on the Supabase free plan. No Edge Function and no secret: the job calls
 -- the database function directly.
 --

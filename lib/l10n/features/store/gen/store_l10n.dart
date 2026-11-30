@@ -664,7 +664,7 @@ abstract class StoreL10n {
   /// A deal curated by the app rather than shared by a member.
   ///
   /// In en, this message translates to:
-  /// **'PetLoop pick'**
+  /// **'WeGotPets pick'**
   String get pickOfTheApp;
 
   /// No description provided for @sharedByYou.
@@ -1276,13 +1276,13 @@ abstract class StoreL10n {
   /// What is shared outside the app for a deal; the shop's link follows on its own line.
   ///
   /// In en, this message translates to:
-  /// **'{title}, {price} at {seller}. Found on PetLoop.'**
+  /// **'{title}, {price} at {seller}. Found on WeGotPets.'**
   String dealShareText(String title, String price, String seller);
 
   /// As dealShareText, for a deal without a shop name.
   ///
   /// In en, this message translates to:
-  /// **'{title}, {price}. Found on PetLoop.'**
+  /// **'{title}, {price}. Found on WeGotPets.'**
   String dealShareTextNoSeller(String title, String price);
 }
 

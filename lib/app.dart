@@ -11,14 +11,14 @@ import 'notifications/notifications_host.dart';
 import 'theme/app_theme.dart';
 
 /// Root widget: wires the theme, the language and the router.
-class PetLoopApp extends ConsumerWidget {
-  const PetLoopApp({super.key});
+class WeGotPetsApp extends ConsumerWidget {
+  const WeGotPetsApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       // The app's name stays in Latin letters in every language.
-      title: 'PetLoop',
+      title: 'WeGotPets',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       // The owner's choice in the language switch, or the phone's language
@@ -32,7 +32,7 @@ class PetLoopApp extends ConsumerWidget {
       builder: (context, child) => StorageMaintenanceHost(
         child: SessionNavigationHost(
           child: NotificationsHost(
-            // A shared PetLoop link opens its page (inert in tests).
+            // A shared WeGotPets link opens its page (inert in tests).
             child: IncomingLinkHost(
               child: AppConfig.isDemo
                   ? Banner(

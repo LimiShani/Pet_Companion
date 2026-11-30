@@ -24,12 +24,12 @@ String planCalendar(
   final lines = <String>[
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//PetLoop//Yearly plan//EN',
+    'PRODID:-//WeGotPets//Yearly plan//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     for (final r in records) ...[
       'BEGIN:VEVENT',
-      'UID:${r.id.isEmpty ? '${r.planItem}-${_local(r.scheduledAt)}' : r.id}@petloop.app',
+      'UID:${r.id.isEmpty ? '${r.planItem}-${_local(r.scheduledAt)}' : r.id}@wegotpets.app',
       'DTSTAMP:${_utc(stamp)}',
       // Floating local times: the appointment is at 09:00 wherever the
       // phone is.

@@ -1,6 +1,6 @@
 # Usage counts
 
-PetLoop learns which actions people repeat without an analytics service:
+WeGotPets learns which actions people repeat without an analytics service:
 each phone counts a fixed list of actions per day and sends the day's
 numbers once a day to the project's own Supabase database (free plan).
 No device ids, no screens, no text, no pet, deal or post ids: only how many

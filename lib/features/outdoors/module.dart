@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../l10n/l10n.dart';
 import '../../platform/feature_module.dart';
 import '../../platform/feature_ui.dart';
-import '../../widgets/petloop_icon.dart';
+import '../../widgets/wegotpets_icon.dart';
 import 'outdoors.dart';
 
 /// The Outside tab: dog parks, and walk and play partners from the meetups
@@ -14,7 +14,7 @@ final outdoorsModule = FeatureModule(
   id: 'outdoors',
   tab: FeatureTab(
     capability: OutsideScreen.capability,
-    glyph: PetLoopGlyph.walk,
+    glyph: WeGotPetsGlyph.walk,
     area: AppArea.community,
     label: (c) => c.outdoorsL10n.sectionOutside,
     routes: [
@@ -49,7 +49,7 @@ final outdoorsModule = FeatureModule(
     ],
   },
   slots: {
-    // The OpenStreetMap credit in Settings > About PetLoop. Settings shows
+    // The OpenStreetMap credit in Settings > About WeGotPets. Settings shows
     // credits whatever the account may use (a licence notice).
     'about-credits': FeatureSlot(
       capability: ParkCapabilities.view,
