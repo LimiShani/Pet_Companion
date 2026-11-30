@@ -266,7 +266,7 @@ abstract class AiAccessL10n {
   /// No description provided for @disconnectConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'It will not be able to act in PetLoop any more. What it added stays.'**
+  /// **'It will not be able to act in WeGotPets any more. What it added stays.'**
   String get disconnectConfirmBody;
 
   /// No description provided for @disconnectAction.
@@ -290,7 +290,7 @@ abstract class AiAccessL10n {
   /// No description provided for @howToIntro.
   ///
   /// In en, this message translates to:
-  /// **'Give your assistant this address. It will ask you to sign in to PetLoop and choose what it may do.'**
+  /// **'Give your assistant this address. It will ask you to sign in to WeGotPets and choose what it may do.'**
   String get howToIntro;
 
   /// No description provided for @serverUrlLabel.
@@ -320,7 +320,7 @@ abstract class AiAccessL10n {
   /// No description provided for @stepClaudeCode.
   ///
   /// In en, this message translates to:
-  /// **'Claude Code: claude mcp add --transport http petloop <address>'**
+  /// **'Claude Code: claude mcp add --transport http wegotpets <address>'**
   String get stepClaudeCode;
 
   /// No description provided for @stepChatGpt.

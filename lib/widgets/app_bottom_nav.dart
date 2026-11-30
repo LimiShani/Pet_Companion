@@ -10,7 +10,7 @@ import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
-import 'petloop_icon.dart';
+import 'wegotpets_icon.dart';
 
 /// Bottom navigation: Home, Health, Community, Outside, Store. On a right-to-left
 /// screen the row mirrors by itself, so Home sits on the right.
@@ -40,10 +40,10 @@ class AppBottomNav extends ConsumerWidget {
   /// [AppArea]): the selected tab's icon sits on a pill of its area's fill,
   /// in ink; the others are stroked in the area's deep variant.
   static const _items = [
-    PetLoopGlyph.home,
-    PetLoopGlyph.health,
-    PetLoopGlyph.community,
-    PetLoopGlyph.shop,
+    WeGotPetsGlyph.home,
+    WeGotPetsGlyph.health,
+    WeGotPetsGlyph.community,
+    WeGotPetsGlyph.shop,
   ];
   static const _areas = [
     AppArea.care,
@@ -61,7 +61,7 @@ class AppBottomNav extends ConsumerWidget {
     final registered = tabs;
     final items = registered == null
         ? _items
-        : [PetLoopGlyph.home, for (final tab in registered) tab.glyph];
+        : [WeGotPetsGlyph.home, for (final tab in registered) tab.glyph];
     final areas = registered == null
         ? _areas
         : [homeArea, for (final tab in registered) tab.area];
@@ -194,7 +194,7 @@ class _NavItem extends StatelessWidget {
 
   /// Unread messages behind this tab; 0 shows no count.
   final int badge;
-  final PetLoopGlyph icon;
+  final WeGotPetsGlyph icon;
   final AppArea area;
   final bool selected;
   final VoidCallback onTap;
@@ -235,7 +235,7 @@ class _NavItem extends StatelessWidget {
                       play: selected,
                       child: _Badged(
                         count: badge,
-                        child: PetLoopIcon(
+                        child: WeGotPetsIcon(
                           icon,
                           size: 22,
                           color: selected ? AppColors.ink : area.deep,

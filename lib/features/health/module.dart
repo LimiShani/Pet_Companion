@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../../platform/feature_module.dart';
 import '../../platform/feature_ui.dart';
 import '../../l10n/l10n.dart';
-import '../../widgets/petloop_icon.dart';
+import '../../widgets/wegotpets_icon.dart';
 import '../../services/pet_records/data/health_models.dart';
 import 'health_routes.dart';
 import 'emergency/emergency.dart';
@@ -28,7 +28,7 @@ final healthModule = FeatureModule(
   tab: FeatureTab(
     capability:
         'health.records.view|health.schedule.view|health.emergency.view',
-    glyph: PetLoopGlyph.health,
+    glyph: WeGotPetsGlyph.health,
     label: (c) => c.l10n.navHealth,
     routes: healthRoutes,
     area: AppArea.health,

@@ -1,4 +1,4 @@
-# Working on PetLoop
+# Working on WeGotPets
 
 Read this before changing anything. It is the contract between the lead and
 the feature agents (Health, Community, Store), and it applies to humans too.
@@ -14,7 +14,7 @@ owned. Each product section registers its UI in `features/<name>/module.dart`;
 
 ## The app in one paragraph
 
-PetLoop is a Flutter app (Android + iOS; web only for previews) for
+WeGotPets is a Flutter app (Android + iOS; web only for previews) for
 pet owners. A signed-in user has pets; the four bottom tabs are **Home**
 (dashboard, done), **Health**, **Community** and **Store**. Backend is
 Supabase on the **free plan** (auth is live; tables are added per feature).

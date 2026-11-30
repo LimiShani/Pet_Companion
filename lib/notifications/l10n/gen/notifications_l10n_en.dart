@@ -10,7 +10,7 @@ class NotificationsL10nEn extends NotificationsL10n {
 
   @override
   String title(String pet) {
-    return 'PetLoop · $pet';
+    return 'WeGotPets · $pet';
   }
 
   @override
@@ -64,7 +64,7 @@ class NotificationsL10nEn extends NotificationsL10n {
   String get masterTitle => 'Reminders on this phone';
 
   @override
-  String get masterNote => 'PetLoop rings at the time of each reminder';
+  String get masterNote => 'WeGotPets rings at the time of each reminder';
 
   @override
   String get masterDoneNote => 'Meals, walks and medicines can be marked done right from the notification';
@@ -115,10 +115,10 @@ class NotificationsL10nEn extends NotificationsL10n {
   String get exactAllow => 'Allow';
 
   @override
-  String get blockedTitle => 'PetLoop may not show notifications';
+  String get blockedTitle => 'WeGotPets may not show notifications';
 
   @override
-  String get blockedNote => 'Notifications are off for PetLoop in the phone\'s settings, so no reminder can ring.';
+  String get blockedNote => 'Notifications are off for WeGotPets in the phone\'s settings, so no reminder can ring.';
 
   @override
   String get openPhoneSettings => 'Open phone settings';
@@ -139,7 +139,7 @@ class NotificationsL10nEn extends NotificationsL10n {
   String get askTitle => 'Reminders, right on time';
 
   @override
-  String get askIntro => 'PetLoop can ring when it is time for:';
+  String get askIntro => 'WeGotPets can ring when it is time for:';
 
   @override
   String get askMeals => 'Meals and walks';

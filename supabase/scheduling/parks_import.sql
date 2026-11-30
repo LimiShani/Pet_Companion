@@ -1,4 +1,4 @@
--- PetLoop: schedule the monthly dog parks import (Edge Function
+-- WeGotPets: schedule the monthly dog parks import (Edge Function
 -- `parks-import`) with pg_cron + pg_net. Both extensions are available on
 -- the Supabase free plan.
 --
@@ -25,11 +25,11 @@ do $$
 begin
   if not exists (select 1 from vault.secrets where name = 'parks_project_url') then
     perform vault.create_secret('https://<project-ref>.supabase.co', 'parks_project_url',
-                                'PetLoop: project URL for the parks-import cron job');
+                                'WeGotPets: project URL for the parks-import cron job');
   end if;
   if not exists (select 1 from vault.secrets where name = 'parks_job_secret') then
     perform vault.create_secret('<same as PARKS_JOB_SECRET>', 'parks_job_secret',
-                                'PetLoop: x-job-secret header for parks-import');
+                                'WeGotPets: x-job-secret header for parks-import');
   end if;
 end;
 $$;

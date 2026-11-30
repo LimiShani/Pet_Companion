@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// The palette of PetLoop.
+/// The palette of WeGotPets.
 ///
 /// [coral], [yellow], [sage], [brown] and [cream] are the five brand
-/// colours of the PetLoop asset pack, exactly. The others are shades the
+/// colours of the WeGotPets asset pack, exactly. The others are shades the
 /// pack does not define: [coralDark] for buttons and links (white text on
 /// it passes 4.5:1), [ink] for primary text (a deeper shade of [brown], so
 /// small text still reads on sage and peach) and [peach] for the Health

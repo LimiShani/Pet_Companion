@@ -365,7 +365,7 @@ class StoreL10nEn extends StoreL10n {
   }
 
   @override
-  String get pickOfTheApp => 'PetLoop pick';
+  String get pickOfTheApp => 'WeGotPets pick';
 
   @override
   String get sharedByYou => 'Shared by you';
@@ -751,11 +751,11 @@ class StoreL10nEn extends StoreL10n {
 
   @override
   String dealShareText(String title, String price, String seller) {
-    return '$title, $price at $seller. Found on PetLoop.';
+    return '$title, $price at $seller. Found on WeGotPets.';
   }
 
   @override
   String dealShareTextNoSeller(String title, String price) {
-    return '$title, $price. Found on PetLoop.';
+    return '$title, $price. Found on WeGotPets.';
   }
 }

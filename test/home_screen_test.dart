@@ -24,7 +24,7 @@ void main() {
 
     // The title is announced by name; how much of it is drawn depends on
     // the room the Emergency pill leaves (see test/home/).
-    expect(find.bySemanticsLabel('PetLoop'), findsOneWidget);
+    expect(find.bySemanticsLabel('WeGotPets'), findsOneWidget);
     expect(find.text('Kelly'), findsNWidgets(2)); // selector pill + hero name
     expect(find.text('Mix'), findsOneWidget);
     expect(find.text('23 kg'), findsOneWidget);

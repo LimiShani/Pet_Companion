@@ -198,7 +198,7 @@ void main() {
 
     Future<void> signIn(ProviderContainer c) async {
       await c.read(authControllerProvider.future);
-      await c.read(authControllerProvider.notifier).signIn(email: 'demo@petloop.app', password: 'kelly1234');
+      await c.read(authControllerProvider.notifier).signIn(email: 'demo@wegotpets.app', password: 'kelly1234');
     }
 
     test('starts, shows the open alert of the pet, and closes it', () async {

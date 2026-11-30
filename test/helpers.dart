@@ -64,7 +64,7 @@ Future<void> pumpApp(
         ],
         ...overrides,
       ],
-      child: const PetLoopApp(),
+      child: const WeGotPetsApp(),
     ),
   );
   await tester.pumpAndSettle();

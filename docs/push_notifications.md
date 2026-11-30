@@ -1,6 +1,6 @@
 # Push notifications (community)
 
-PetLoop tells a member's phones when someone comments on their post, likes
+WeGotPets tells a member's phones when someone comments on their post, likes
 it (if they switched that on), or answers their chat message. Firebase
 Cloud Messaging (FCM, free) carries the notifications; a Supabase Edge
 Function sends them.
@@ -25,7 +25,7 @@ pg_cron are on the Supabase free plan.
 2. **Android app.** Project settings → *Your apps* → Android. Package name
    `com.limi.pet_companion`. Download `google-services.json` and keep it
    outside the repository (for example in
-   `C:/Work/Flutter_projects/petloop_secrets/`). Copy four values from it
+   `C:/Work/Flutter_projects/wegotpets_secrets/`). Copy four values from it
    into `env.json` (not committed):
 
    | env.json key | google-services.json |

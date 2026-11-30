@@ -207,7 +207,7 @@ test('robots.txt disallow: claim skipped with an item, page never fetched', asyn
 });
 
 test('robots.txt parsing: our group beats *, Allow beats a shorter Disallow, 5xx = all disallowed', async () => {
-  const txt = 'User-agent: *\nDisallow: /\n\nUser-agent: PetLoopDirectoryCheck\nDisallow: /private\nAllow: /private/er$\n';
+  const txt = 'User-agent: *\nDisallow: /\n\nUser-agent: WeGotPetsDirectoryCheck\nDisallow: /private\nAllow: /private/er$\n';
   const rules = parseRobots(txt);
   assert.equal(robotsAllows(rules, '/emergency'), true);
   assert.equal(robotsAllows(rules, '/private/x'), false);

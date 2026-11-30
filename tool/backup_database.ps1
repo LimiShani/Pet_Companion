@@ -3,7 +3,7 @@
 #
 #   $env:PETLOOP_DB_URL = 'postgresql://postgres.<ref>:<password>@<pooler-host>:5432/postgres'
 #   ./tool/backup_database.ps1
-#   ./tool/backup_database.ps1 -OutDir 'D:\PetLoopBackups' -Keep 20
+#   ./tool/backup_database.ps1 -OutDir 'D:\WeGotPetsBackups' -Keep 20
 #
 # The URL is the session pooler's, from Dashboard > Connect. It stays in the
 # environment: this script never prints it and it is never saved.
@@ -23,7 +23,7 @@
 # Restore into an EMPTY project only:
 #   pg_restore --no-owner --no-privileges --dbname="$env:PETLOOP_DB_URL" <file>
 param(
-  [string]$OutDir = (Join-Path $HOME 'PetLoopBackups'),
+  [string]$OutDir = (Join-Path $HOME 'WeGotPetsBackups'),
   [ValidateRange(1, 365)][int]$Keep = 14
 )
 $ErrorActionPreference = 'Stop'
@@ -43,7 +43,7 @@ if ($target -eq $projectRoot -or $target.StartsWith($rootWithSlash, [System.Stri
 }
 New-Item -ItemType Directory -Force -Path $target | Out-Null
 
-$fileName = "petloop-$(Get-Date -Format 'yyyyMMdd-HHmmss').dump"
+$fileName = "wegotpets-$(Get-Date -Format 'yyyyMMdd-HHmmss').dump"
 $file = Join-Path $target $fileName
 $dumpArguments = '--format=custom --no-owner --no-privileges'
 
@@ -80,7 +80,7 @@ if (Test-DockerRunning) {
 if ((Get-Item -LiteralPath $file).Length -eq 0) { throw "The dump is empty: $file" }
 
 # Only this script's own files, oldest first, beyond the newest $Keep.
-Get-ChildItem -LiteralPath $target -Filter 'petloop-*.dump' |
+Get-ChildItem -LiteralPath $target -Filter 'wegotpets-*.dump' |
   Sort-Object Name -Descending |
   Select-Object -Skip $Keep |
   Remove-Item -Confirm:$false

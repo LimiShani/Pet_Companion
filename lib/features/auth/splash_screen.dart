@@ -14,7 +14,7 @@ class SplashScreen extends StatelessWidget {
       backgroundColor: AppColors.coral,
       body: Center(
         child: Semantics(
-          label: 'PetLoop',
+          label: 'WeGotPets',
           child: const AppLoader(size: 112, tone: BrandTone.white),
         ),
       ),

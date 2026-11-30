@@ -1,7 +1,7 @@
 import '../regions/region.dart';
 import 'vet_models.dart';
 
-/// Ranks PetLoop's own directory records around [center] without the
+/// Ranks WeGotPets' own directory records around [center] without the
 /// server, the same way the server does (docs/find_a_vet.md, "Ranking"):
 /// used when the live search cannot be reached, so the owner still sees
 /// the facilities we maintain, each with its own check date.

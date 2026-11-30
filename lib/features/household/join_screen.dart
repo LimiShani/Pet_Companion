@@ -8,7 +8,7 @@ import '../../services/household/data/household_models.dart';
 import '../../services/household/state/household_providers.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
-import '../../widgets/petloop_icon.dart';
+import '../../widgets/wegotpets_icon.dart';
 import '../../widgets/primary_button.dart';
 import 'household_routes.dart';
 import 'household_words.dart';
@@ -269,8 +269,8 @@ class _InvitationCard extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   alignment: Alignment.center,
-                  child: const PetLoopIcon(
-                    PetLoopGlyph.pet,
+                  child: const WeGotPetsIcon(
+                    WeGotPetsGlyph.pet,
                     size: 28,
                     color: AppColors.ink,
                   ),

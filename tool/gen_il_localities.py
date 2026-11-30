@@ -67,7 +67,7 @@ TS_OUT = ROOT / 'supabase' / 'functions' / '_shared' / 'regions' / 'il_localitie
 LEGACY_DART = ROOT / 'lib' / 'services' / 'findvet' / 'regions' / 'il.dart'
 
 OVERPASS_URL = 'https://overpass-api.de/api/interpreter'
-USER_AGENT = 'PetLoopLocalities/1.0 (+https://github.com/LimiShani/Pet_Companion; one-off list of Israeli towns)'
+USER_AGENT = 'WeGotPetsLocalities/1.0 (+https://github.com/LimiShani/Pet_Companion; one-off list of Israeli towns)'
 QUERY = (
     '[out:json][timeout:180];'
     'area["ISO3166-1"="IL"][admin_level=2]->.il;'

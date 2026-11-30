@@ -1,4 +1,4 @@
-# PetLoop: independent features and user/group access
+# WeGotPets: independent features and user/group access
 
 Proposal dated 5 October 2026. Requested scope: architecture and migration plan first; access controlled for individual users and groups. No refactor or live migration is included in this pass. Baseline findings and the current app map are in [code_review_2026-10-05.md](code_review_2026-10-05.md).
 
@@ -64,13 +64,13 @@ Identity and minimal pet identity remain foundational services in this pet-centr
 ```text
 app/                         Composition, shell, feature registration
 packages/
-  petloop_core/              Session, pet identity/context, clock, IDs,
+  wegotpets_core/              Session, pet identity/context, clock, IDs,
                              locale primitives, operation errors
-  petloop_design/            Theme and shared presentation primitives
-  petloop_access/            Access contract, snapshots and client guards
-  petloop_module_api/        Contributions, navigation intents, lifecycle
-  petloop_identity/          Authentication implementation and UI
-  petloop_schedule/          Shared scheduling/logging contracts and engine
+  wegotpets_design/            Theme and shared presentation primitives
+  wegotpets_access/            Access contract, snapshots and client guards
+  wegotpets_module_api/        Contributions, navigation intents, lifecycle
+  wegotpets_identity/          Authentication implementation and UI
+  wegotpets_schedule/          Shared scheduling/logging contracts and engine
   feature_pets/
   feature_health/
   feature_care/
@@ -79,7 +79,7 @@ packages/
   feature_budget/
   feature_firstdays/
   feature_findvet/
-  petloop_integrations/      Optional adapters between module contracts
+  wegotpets_integrations/      Optional adapters between module contracts
 ```
 
 This is a target directory layout, not an instruction to move every file in one change. Feature packages depend on core, design and contracts. Core must not import features. A feature must not import another feature's private controllers, screens or database adapter. Optional integrations are wired by the composition layer and depend on public contracts. Contract packages must be small enough that importing one does not transitively pull in a feature implementation.
@@ -91,7 +91,7 @@ Each package exports a narrow `lib/<module>.dart` facade and keeps internals und
 The API below is illustrative; these types are proposed, not implemented:
 
 ```dart
-abstract interface class PetLoopModule {
+abstract interface class WeGotPetsModule {
   String get id;                  // Stable: "health", "store", etc.
   ModuleRequirements get requirements;
   List<RouteContribution> get routes;

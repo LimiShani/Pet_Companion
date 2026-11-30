@@ -164,7 +164,7 @@ abstract class FindVetL10n {
   /// No description provided for @locationWhy.
   ///
   /// In en, this message translates to:
-  /// **'To find vets near you, PetLoop asks the phone for your location once. It is used for this search only and is not saved.'**
+  /// **'To find vets near you, WeGotPets asks the phone for your location once. It is used for this search only and is not saved.'**
   String get locationWhy;
 
   /// No description provided for @useMyLocation.
@@ -218,7 +218,7 @@ abstract class FindVetL10n {
   /// No description provided for @problemDeniedForever.
   ///
   /// In en, this message translates to:
-  /// **'Location access is off for PetLoop. It can be turned on in the phone\'s settings, or you can type a place.'**
+  /// **'Location access is off for WeGotPets. It can be turned on in the phone\'s settings, or you can type a place.'**
   String get problemDeniedForever;
 
   /// No description provided for @problemServiceOff.
@@ -314,7 +314,7 @@ abstract class FindVetL10n {
   /// No description provided for @evidenceListedNote.
   ///
   /// In en, this message translates to:
-  /// **'Found in a map listing. Emergency care is not confirmed by PetLoop.'**
+  /// **'Found in a map listing. Emergency care is not confirmed by WeGotPets.'**
   String get evidenceListedNote;
 
   /// No description provided for @evidenceAdvertised.
@@ -404,13 +404,13 @@ abstract class FindVetL10n {
   /// No description provided for @staleNote.
   ///
   /// In en, this message translates to:
-  /// **'PetLoop last checked these details on {date}.'**
+  /// **'WeGotPets last checked these details on {date}.'**
   String staleNote(String date);
 
   /// No description provided for @staleNever.
   ///
   /// In en, this message translates to:
-  /// **'PetLoop has not checked these details yet.'**
+  /// **'WeGotPets has not checked these details yet.'**
   String get staleNever;
 
   /// No description provided for @closedTemporarily.
@@ -650,31 +650,31 @@ abstract class FindVetL10n {
   /// No description provided for @noticeProviderDown.
   ///
   /// In en, this message translates to:
-  /// **'Live search is not working right now. These are emergency facilities from PetLoop\'s own directory, each with the date we last checked it.'**
+  /// **'Live search is not working right now. These are emergency facilities from WeGotPets\' own directory, each with the date we last checked it.'**
   String get noticeProviderDown;
 
   /// No description provided for @noticeProviderDownLongTerm.
   ///
   /// In en, this message translates to:
-  /// **'Live search is not working right now. These practices come from PetLoop\'s own directory.'**
+  /// **'Live search is not working right now. These practices come from WeGotPets\' own directory.'**
   String get noticeProviderDownLongTerm;
 
   /// No description provided for @noticeQuotaUsed.
   ///
   /// In en, this message translates to:
-  /// **'Today\'s live search allowance is used up. These are emergency facilities from PetLoop\'s own directory, each with the date we last checked it.'**
+  /// **'Today\'s live search allowance is used up. These are emergency facilities from WeGotPets\' own directory, each with the date we last checked it.'**
   String get noticeQuotaUsed;
 
   /// No description provided for @noticeQuotaUsedLongTerm.
   ///
   /// In en, this message translates to:
-  /// **'Today\'s live search allowance is used up. These practices come from PetLoop\'s own directory; live search is back tomorrow.'**
+  /// **'Today\'s live search allowance is used up. These practices come from WeGotPets\' own directory; live search is back tomorrow.'**
   String get noticeQuotaUsedLongTerm;
 
   /// No description provided for @noticeDirectoryCopy.
   ///
   /// In en, this message translates to:
-  /// **'No connection. This is the copy of PetLoop\'s directory saved on this phone on {date}.'**
+  /// **'No connection. This is the copy of WeGotPets\' directory saved on this phone on {date}.'**
   String noticeDirectoryCopy(String date);
 
   /// No description provided for @noResultsTitle.
@@ -770,7 +770,7 @@ abstract class FindVetL10n {
   /// No description provided for @legendAdvertisedBody.
   ///
   /// In en, this message translates to:
-  /// **'The facility\'s own website (or the facility itself) says it offers emergency care. PetLoop checks this every week and shows the date of the last check.'**
+  /// **'The facility\'s own website (or the facility itself) says it offers emergency care. WeGotPets checks this every week and shows the date of the last check.'**
   String get legendAdvertisedBody;
 
   /// No description provided for @legendOpenBody.
@@ -1118,7 +1118,7 @@ abstract class FindVetL10n {
   /// No description provided for @adminLinkNote.
   ///
   /// In en, this message translates to:
-  /// **'Pick the facility this listing belongs to. From then on they show as one place, with PetLoop\'s checked details.'**
+  /// **'Pick the facility this listing belongs to. From then on they show as one place, with WeGotPets\' checked details.'**
   String get adminLinkNote;
 
   /// No description provided for @adminLinkConfirm.

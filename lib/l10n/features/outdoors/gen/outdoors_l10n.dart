@@ -182,7 +182,7 @@ abstract class OutdoorsL10n {
   /// No description provided for @problemDeniedForever.
   ///
   /// In en, this message translates to:
-  /// **'Location access is off for PetLoop. It can be turned on in the phone\'s settings, or you can pick a city.'**
+  /// **'Location access is off for WeGotPets. It can be turned on in the phone\'s settings, or you can pick a city.'**
   String get problemDeniedForever;
 
   /// No description provided for @problemServiceOff.
@@ -542,7 +542,7 @@ abstract class OutdoorsL10n {
   /// No description provided for @memberPark.
   ///
   /// In en, this message translates to:
-  /// **'Added by PetLoop members'**
+  /// **'Added by WeGotPets members'**
   String get memberPark;
 
   /// No description provided for @parkGone.

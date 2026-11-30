@@ -121,7 +121,7 @@ class FirebasePushMessaging implements PushMessaging {
           );
       return FirebasePushMessaging._(FirebaseMessaging.instance);
     } catch (error) {
-      debugPrint('PetLoop: push notifications are off: $error');
+      debugPrint('WeGotPets: push notifications are off: $error');
       return null;
     }
   }
@@ -317,7 +317,7 @@ class PushRegistrar {
       try {
         await step();
       } catch (error) {
-        debugPrint('PetLoop: push registration step failed: $error');
+        debugPrint('WeGotPets: push registration step failed: $error');
       }
     });
   }

@@ -1,5 +1,5 @@
 /// Group invite links: a WhatsApp or Telegram group an ad's author or a
-/// household's owner made outside PetLoop, pasted so the people it is for
+/// household's owner made outside WeGotPets, pasted so the people it is for
 /// can join with one tap. The database accepts exactly what
 /// [groupInviteLink] returns (`community_private.valid_group_link`, 0042).
 library;

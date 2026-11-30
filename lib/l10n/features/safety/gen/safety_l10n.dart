@@ -458,7 +458,7 @@ abstract class SafetyL10n {
   /// No description provided for @lostWhoHears.
   ///
   /// In en, this message translates to:
-  /// **'People in {town} who use PetLoop get one notification. Sightings come as comments.'**
+  /// **'People in {town} who use WeGotPets get one notification. Sightings come as comments.'**
   String lostWhoHears(String town);
 
   /// No description provided for @lostCardNext.

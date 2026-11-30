@@ -19,7 +19,7 @@ class FakeAuthRepository implements AuthRepository {
     );
   }
 
-  static const demoEmail = 'demo@petloop.app';
+  static const demoEmail = 'demo@wegotpets.app';
   static const demoPassword = 'kelly1234';
 
   /// Simulated network delay so loading states are visible.

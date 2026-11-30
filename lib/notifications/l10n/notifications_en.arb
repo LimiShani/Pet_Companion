@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "title": "PetLoop · {pet}",
+  "title": "WeGotPets · {pet}",
   "@title": {
     "description": "Title of a reminder on the phone: the app and the pet's name.",
     "placeholders": {
@@ -107,7 +107,7 @@
     "description": "Section of the Settings page."
   },
   "masterTitle": "Reminders on this phone",
-  "masterNote": "PetLoop rings at the time of each reminder",
+  "masterNote": "WeGotPets rings at the time of each reminder",
   "masterDoneNote": "Meals, walks and medicines can be marked done right from the notification",
   "@masterDoneNote": {
     "description": "Under the master switch in Settings > Notifications: the reminder's Done button records it."
@@ -134,10 +134,10 @@
   "exactMissing": "Not allowed yet: a reminder can come late, by up to an hour.",
   "exactAllow": "Allow",
   "@exactAllow": {
-    "description": "Button that opens Android's Alarms & reminders screen for PetLoop."
+    "description": "Button that opens Android's Alarms & reminders screen for WeGotPets."
   },
-  "blockedTitle": "PetLoop may not show notifications",
-  "blockedNote": "Notifications are off for PetLoop in the phone's settings, so no reminder can ring.",
+  "blockedTitle": "WeGotPets may not show notifications",
+  "blockedNote": "Notifications are off for WeGotPets in the phone's settings, so no reminder can ring.",
   "openPhoneSettings": "Open phone settings",
   "summaryQuietOff": "Reminders on · quiet hours off",
   "@summaryQuietOff": {
@@ -150,13 +150,13 @@
   },
   "summaryBlocked": "Off on this phone",
   "@summaryBlocked": {
-    "description": "Under 'Notifications' on the Settings page: the phone's own settings block PetLoop's notifications."
+    "description": "Under 'Notifications' on the Settings page: the phone's own settings block WeGotPets' notifications."
   },
   "askTitle": "Reminders, right on time",
   "@askTitle": {
     "description": "Title of the sheet shown before the phone asks for permission to send notifications."
   },
-  "askIntro": "PetLoop can ring when it is time for:",
+  "askIntro": "WeGotPets can ring when it is time for:",
   "askMeals": "Meals and walks",
   "askMedicines": "Medicine doses",
   "askAppointments": "Vet appointments and vaccinations, the evening before and 2 hours before",

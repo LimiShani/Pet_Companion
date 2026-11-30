@@ -276,7 +276,7 @@ hour and a half.
   owner decision October 2026). The claim also carries `leaves_at`, and
   the function says "Dana is going to Yarkon park in 25 min" (rounded to
   5 minutes; "now" once left) / "Dana: יציאה ל־פארק הירקון בעוד 25
-  דקות", with the note, else "Open PetLoop to join".
+  דקות", with the note, else "Open WeGotPets to join".
 
 ## A WhatsApp group for an ad (0042)
 

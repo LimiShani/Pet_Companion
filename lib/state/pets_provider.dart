@@ -203,7 +203,7 @@ class PetsStore extends Notifier<PetsState> {
     }).then(
       (_) {},
       onError: (Object e) {
-        debugPrint('PetLoop: could not save ${pet.name}: $e');
+        debugPrint('WeGotPets: could not save ${pet.name}: $e');
         // Only if nothing newer replaced it meanwhile.
         if (!ticket.current ||
             ownerId != _ownerId ||

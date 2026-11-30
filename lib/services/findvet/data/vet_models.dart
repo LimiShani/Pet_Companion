@@ -23,7 +23,7 @@ enum EvidenceLevel {
   listedNearby,
 
   /// The facility's own current publication (or a direct submission),
-  /// held in PetLoop's directory with its source and check date. Never
+  /// held in WeGotPets' directory with its source and check date. Never
   /// from a business name or a directory listing.
   emergencyAdvertised,
 
@@ -36,7 +36,7 @@ enum EvidenceLevel {
   acceptingNow,
 }
 
-/// What PetLoop's directory holds about a facility's emergency service.
+/// What WeGotPets' directory holds about a facility's emergency service.
 enum EmergencyClaimState {
   /// Its own current publication says it offers emergency care.
   advertised,
@@ -292,7 +292,7 @@ class VetResult {
   /// Found through the places provider in this search.
   final bool fromProvider;
 
-  /// Held in PetLoop's own directory.
+  /// Held in WeGotPets' own directory.
   final bool fromCurated;
 
   /// 'operational', 'closed_temporarily', 'closed_permanently' or null.

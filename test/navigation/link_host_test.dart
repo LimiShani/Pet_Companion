@@ -10,7 +10,7 @@ import 'package:pet_companion/features/community/data/fake_feed_repository.dart'
 import 'package:pet_companion/features/auth/login_screen.dart';
 import 'package:pet_companion/features/household/join_screen.dart';
 import 'package:pet_companion/features/meetups/meetups.dart';
-import 'package:pet_companion/platform/petloop_links.dart';
+import 'package:pet_companion/platform/wegotpets_links.dart';
 import 'package:pet_companion/platform/share_targets.dart';
 import 'package:pet_companion/widgets/coral_header.dart';
 import 'package:pet_companion/widgets/share_sheet.dart';
@@ -18,7 +18,7 @@ import 'package:pet_companion/widgets/share_sheet.dart';
 import '../helpers.dart';
 import '../meetups/meetups_test_helpers.dart';
 
-const _host = 'petloop.example';
+const _host = 'wegotpets.example';
 
 /// Links the test hands the app, as the phone would.
 class _FakeLinks implements IncomingLinks {
@@ -45,90 +45,90 @@ void main() {
   group('the links', () {
     test('each page has a short link on the host', () {
       expect(
-        petLoopLink(_host, LinkKind.post, 'p4').toString(),
-        'https://petloop.example/p/p4',
+        weGotPetsLink(_host, LinkKind.post, 'p4').toString(),
+        'https://wegotpets.example/p/p4',
       );
       expect(
-        petLoopLink(_host, LinkKind.guide, 'first-week').toString(),
-        'https://petloop.example/g/first-week',
+        weGotPetsLink(_host, LinkKind.guide, 'first-week').toString(),
+        'https://wegotpets.example/g/first-week',
       );
       expect(
-        petLoopLink(_host, LinkKind.meetup, 'demo-meetup-priya').toString(),
-        'https://petloop.example/m/demo-meetup-priya',
+        weGotPetsLink(_host, LinkKind.meetup, 'demo-meetup-priya').toString(),
+        'https://wegotpets.example/m/demo-meetup-priya',
       );
       expect(
-        petLoopLink(_host, LinkKind.join, 'KELY7Q4M').toString(),
-        'https://petloop.example/join/KELY7Q4M',
+        weGotPetsLink(_host, LinkKind.join, 'KELY7Q4M').toString(),
+        'https://wegotpets.example/join/KELY7Q4M',
       );
     });
 
     test('no host or an id a link cannot carry gives no link', () {
-      expect(petLoopLink('', LinkKind.post, 'p4'), isNull);
-      expect(petLoopLink(_host, LinkKind.post, '../admin'), isNull);
-      expect(petLoopLink(_host, LinkKind.post, ''), isNull);
-      expect(petLoopLink(_host, LinkKind.post, 'a' * 65), isNull);
+      expect(weGotPetsLink('', LinkKind.post, 'p4'), isNull);
+      expect(weGotPetsLink(_host, LinkKind.post, '../admin'), isNull);
+      expect(weGotPetsLink(_host, LinkKind.post, ''), isNull);
+      expect(weGotPetsLink(_host, LinkKind.post, 'a' * 65), isNull);
     });
 
     test('a link reads back as the page it names', () {
       for (final kind in LinkKind.values) {
-        final uri = petLoopLink(_host, kind, 'abc-123')!;
+        final uri = weGotPetsLink(_host, kind, 'abc-123')!;
         expect(
-          parsePetLoopLink(uri, host: _host),
-          PetLoopLink(kind, 'abc-123'),
+          parseWeGotPetsLink(uri, host: _host),
+          WeGotPetsLink(kind, 'abc-123'),
         );
       }
-      PetLoopLink? read(String link) =>
-          parsePetLoopLink(Uri.parse(link), host: _host);
+      WeGotPetsLink? read(String link) =>
+          parseWeGotPetsLink(Uri.parse(link), host: _host);
       expect(
-        read('https://PetLoop.Example/p/p4/'),
-        const PetLoopLink(LinkKind.post, 'p4'),
+        read('https://WeGotPets.Example/p/p4/'),
+        const WeGotPetsLink(LinkKind.post, 'p4'),
       );
       expect(
-        read('https://petloop.example/m/x1?utm_source=whatsapp#top'),
-        const PetLoopLink(LinkKind.meetup, 'x1'),
+        read('https://wegotpets.example/m/x1?utm_source=whatsapp#top'),
+        const WeGotPetsLink(LinkKind.meetup, 'x1'),
         reason: 'tracking added by a messaging app is ignored',
       );
-      expect(const PetLoopLink(LinkKind.join, 'KELY7Q4M').values, {
+      expect(const WeGotPetsLink(LinkKind.join, 'KELY7Q4M').values, {
         'code': 'KELY7Q4M',
       });
-      expect(const PetLoopLink(LinkKind.guide, 'g1').values, {'guideId': 'g1'});
+      expect(const WeGotPetsLink(LinkKind.guide, 'g1').values, {'guideId': 'g1'});
     });
 
-    test('anything else is not a PetLoop link', () {
+    test('anything else is not a WeGotPets link', () {
       for (final link in [
-        'http://petloop.example/p/p4',
+        'http://wegotpets.example/p/p4',
         'https://evil.example/p/p4',
-        'https://www.petloop.example/p/p4',
-        'https://petloop.example.evil.example/p/p4',
-        'https://petloop.example:8443/p/p4',
-        'https://petloop.example/p',
-        'https://petloop.example/p/p4/edit',
-        'https://petloop.example/x/p4',
-        'https://petloop.example/p/p%2F4',
-        'https://petloop.example/',
+        'https://www.wegotpets.example/p/p4',
+        'https://wegotpets.example.evil.example/p/p4',
+        'https://wegotpets.example:8443/p/p4',
+        'https://wegotpets.example/p',
+        'https://wegotpets.example/p/p4/edit',
+        'https://wegotpets.example/x/p4',
+        'https://wegotpets.example/p/p%2F4',
+        'https://wegotpets.example/',
         'petloop://auth/reset-password?code=1',
       ]) {
         expect(
-          parsePetLoopLink(Uri.parse(link), host: _host),
+          parseWeGotPetsLink(Uri.parse(link), host: _host),
           isNull,
           reason: link,
         );
       }
       expect(
-        parsePetLoopLink(Uri.parse('https://petloop.example/p/p4'), host: ''),
+        parseWeGotPetsLink(Uri.parse('https://wegotpets.example/p/p4'), host: ''),
         isNull,
         reason: 'no host set, no link opens anything',
       );
     });
 
     test('the build setting takes a bare host name only', () {
-      expect(AppConfig.isLinkHost('petloop.co.il'), isTrue);
-      expect(AppConfig.isLinkHost('links.petloop.app'), isTrue);
-      expect(AppConfig.isLinkHost('https://petloop.co.il'), isFalse);
-      expect(AppConfig.isLinkHost('petloop.co.il/'), isFalse);
-      expect(AppConfig.isLinkHost('petloop'), isFalse);
-      expect(AppConfig.isLinkHost('PetLoop.com'), isFalse);
-      expect(AppConfig.isLinkHost('-petloop.com'), isFalse);
+      expect(AppConfig.isLinkHost('wegotpets.co.il'), isTrue);
+      expect(AppConfig.isLinkHost('links.wegotpets.app'), isTrue);
+      expect(AppConfig.isLinkHost('https://wegotpets.co.il'), isFalse);
+      expect(AppConfig.isLinkHost('wegotpets.co.il/'), isFalse);
+      expect(AppConfig.isLinkHost('wegotpets'), isFalse);
+      expect(AppConfig.isLinkHost('WeGotPets.com'), isFalse);
+      expect(AppConfig.isLinkHost('-wegotpets.com'), isFalse);
     });
   });
 
@@ -156,7 +156,7 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester, overrides: [...overrides()]);
-      links.open('https://petloop.example/p/p4');
+      links.open('https://wegotpets.example/p/p4');
       await _settle(tester);
       expect(find.byType(LoginScreen), findsOneWidget, reason: 'it waits for sign-in');
 
@@ -173,7 +173,7 @@ void main() {
       await pumpApp(tester, overrides: [...overrides()]);
       await signInAsDemo(tester);
       await _settle(tester);
-      links.open('https://petloop.example/join/KELY7Q4M');
+      links.open('https://wegotpets.example/join/KELY7Q4M');
       await _settle(tester);
       final join = tester.widget<JoinHouseholdScreen>(
         find.byType(JoinHouseholdScreen),
@@ -189,8 +189,8 @@ void main() {
         await _settle(tester);
         links
           ..open('https://evil.example/p/p4')
-          ..open('https://petloop.example/p/p4/edit')
-          ..open('https://petloop.example/about');
+          ..open('https://wegotpets.example/p/p4/edit')
+          ..open('https://wegotpets.example/about');
         await _settle(tester);
         expect(_header('Post'), findsNothing);
         expect(find.byType(JoinHouseholdScreen), findsNothing);
@@ -209,7 +209,7 @@ void main() {
       );
       await signInAsDemo(tester);
       await _settle(tester);
-      links.open('https://petloop.example/m/demo-meetup-priya');
+      links.open('https://wegotpets.example/m/demo-meetup-priya');
       await _settle(tester);
       final page = tester.widget<MeetupScreen>(find.byType(MeetupScreen));
       expect(page.meetupId, 'demo-meetup-priya');
@@ -233,11 +233,11 @@ void main() {
       final content = kit.share.shares.single.content;
       expect(
         content.link,
-        Uri.parse('https://petloop.example/m/demo-meetup-priya'),
+        Uri.parse('https://wegotpets.example/m/demo-meetup-priya'),
       );
       expect(
         content.message.split('\n').last,
-        'https://petloop.example/m/demo-meetup-priya',
+        'https://wegotpets.example/m/demo-meetup-priya',
       );
     });
   });

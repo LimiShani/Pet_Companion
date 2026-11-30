@@ -1,4 +1,4 @@
-# PetLoop
+# WeGotPets
 
 A warm, friendly hub for pet owners: pet profiles, feeding and activity tracking,
 health log, reminders, community and a bargain store. Flutter, Android + iOS
@@ -39,7 +39,7 @@ flutter test
 
 Accounts and data live in a Supabase project. The app is built with the
 project's URL and publishable key. Debug builds without settings use a marked
-in-memory demo. Releases require both settings or explicit `PETLOOP_DEMO=true`.
+in-memory demo. Releases require both settings or explicit `WEGOTPETS_DEMO=true`.
 
 ### One-time setup
 
@@ -88,8 +88,8 @@ keyPassword=...
 `storeFile` is relative to `android/`. Without this file a release build
 stops with an error instead of shipping with the debug key. For a local
 `flutter run --release` that is never distributed, set
-`PETLOOP_ALLOW_DEBUG_SIGNED_RELEASE=true` (or pass
-`'-Ppetloop.allowDebugSignedRelease=true'` to Gradle).
+`WEGOTPETS_ALLOW_DEBUG_SIGNED_RELEASE=true` (or pass
+`'-Pwegotpets.allowDebugSignedRelease=true'` to Gradle).
 
 ### Free plan notes
 
@@ -112,7 +112,7 @@ modules. It needs migration `0012_vet_directory.sql`, two Edge Functions
 (`find-vet`, `vet-directory-weekly`), an optional Google Places key and a
 weekly schedule: see [docs/find_a_vet.md](docs/find_a_vet.md), section
 "Backend setup". Without them the app shows sample data in the demo, and
-only PetLoop's own directory against Supabase. Backend tests:
+only WeGotPets' own directory against Supabase. Backend tests:
 
 ```bash
 node --test "supabase/functions/_tests/*.test.ts"

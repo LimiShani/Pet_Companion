@@ -1,4 +1,4 @@
--- PetLoop: wire the database to the Edge Function `community-push`.
+-- WeGotPets: wire the database to the Edge Function `community-push`.
 --
 -- Run in the Supabase SQL editor AFTER:
 --   1. 0023_community_push.sql is applied,
@@ -23,11 +23,11 @@ do $$
 begin
   if not exists (select 1 from vault.secrets where name = 'push_project_url') then
     perform vault.create_secret('https://<project-ref>.supabase.co', 'push_project_url',
-                                'PetLoop: project URL for community-push');
+                                'WeGotPets: project URL for community-push');
   end if;
   if not exists (select 1 from vault.secrets where name = 'push_job_secret') then
     perform vault.create_secret('<same as PUSH_JOB_SECRET>', 'push_job_secret',
-                                'PetLoop: x-job-secret header for community-push');
+                                'WeGotPets: x-job-secret header for community-push');
   end if;
 end;
 $$;

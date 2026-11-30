@@ -1,11 +1,11 @@
-param([string]$ContainerName = 'petloop-permission-tests')
+param([string]$ContainerName = 'wegotpets-permission-tests')
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-if ($ContainerName -notmatch '^petloop-permission-tests[-a-z0-9]*$') { throw 'Only a PetLoop test container is allowed.' }
+if ($ContainerName -notmatch '^wegotpets-permission-tests[-a-z0-9]*$') { throw 'Only a WeGotPets test container is allowed.' }
 $existing = docker ps -a --filter "name=^/$ContainerName$" --format '{{.Names}}'
 if ($existing) { throw "Test container already exists: $ContainerName. Use a fresh test name." }
 $schemaPath = Join-Path $projectRoot 'supabase'
-docker run --detach --name $ContainerName --label petloop.purpose=permission-tests --env POSTGRES_PASSWORD=local-test-only --mount "type=bind,source=$schemaPath,target=/tests,readonly" postgres:17-alpine
+docker run --detach --name $ContainerName --label wegotpets.purpose=permission-tests --env POSTGRES_PASSWORD=local-test-only --mount "type=bind,source=$schemaPath,target=/tests,readonly" postgres:17-alpine
 if ($LASTEXITCODE -ne 0) { throw 'Could not create isolated PostgreSQL container.' }
 for ($attempt = 0; $attempt -lt 30; $attempt++) {
   docker exec $ContainerName pg_isready --username postgres | Out-Null

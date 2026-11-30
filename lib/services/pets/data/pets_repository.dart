@@ -29,10 +29,10 @@ enum PetsFailure {
   photoGone('That photo is no longer available.'),
   offline('Cannot reach the server. Check your connection and try again.'),
   cameraNotAllowed(
-    'Cannot open the camera. Check that PetLoop is allowed to use it.',
+    'Cannot open the camera. Check that WeGotPets is allowed to use it.',
   ),
   photosNotAllowed(
-    'Cannot open your photos. Check that PetLoop is allowed to see them.',
+    'Cannot open your photos. Check that WeGotPets is allowed to see them.',
   ),
   camera('Could not open the camera.'),
   photos('Could not open your photos.'),

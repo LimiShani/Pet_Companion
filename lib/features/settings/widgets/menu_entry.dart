@@ -21,7 +21,7 @@ class MenuEntry extends StatelessWidget {
     this.area = AppArea.you,
   });
 
-  /// An [Icon] or a [PetLoopIcon]; drawn 22 px in ink on a disc of [area].
+  /// An [Icon] or a [WeGotPetsIcon]; drawn 22 px in ink on a disc of [area].
   final Widget icon;
 
   /// The part of the app the row leads to: the account by default.

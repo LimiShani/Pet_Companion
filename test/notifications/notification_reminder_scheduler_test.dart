@@ -55,7 +55,7 @@ void main() {
   test('a pet\'s plan becomes the group health:<petId>', () async {
     await scheduler.sync(ReminderPlan(petId: 'kelly', petName: 'Kelly', items: const [_dinner], upcoming: [_check]));
     expect(keys(), containsAll(['item:dinner@2026-10-03', 'record:check@eve', 'record:check@2h']));
-    expect(sink.groups['health:kelly']!.first.title, 'PetLoop · Kelly');
+    expect(sink.groups['health:kelly']!.first.title, 'WeGotPets · Kelly');
   });
 
   test('a plan without its records keeps the appointments, and the other way round', () async {

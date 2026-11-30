@@ -380,7 +380,7 @@ abstract class HouseholdL10n {
   /// The message the inviter sends, usually over WhatsApp.
   ///
   /// In en, this message translates to:
-  /// **'Join {household} on PetLoop. In the app, open You › Household › I have an invitation code and enter {code}.'**
+  /// **'Join {household} on WeGotPets. In the app, open You › Household › I have an invitation code and enter {code}.'**
   String inviteShareText(String household, String code);
 
   /// No description provided for @joinTitle.
@@ -482,7 +482,7 @@ abstract class HouseholdL10n {
   /// No description provided for @errOffline.
   ///
   /// In en, this message translates to:
-  /// **'We couldn\'t reach PetLoop. Try again.'**
+  /// **'We couldn\'t reach WeGotPets. Try again.'**
   String get errOffline;
 
   /// No description provided for @loadFailed.

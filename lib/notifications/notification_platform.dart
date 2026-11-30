@@ -161,7 +161,7 @@ int notificationIdOf(String group, String key, {bool snoozed = false}) {
   return id == 0 ? 1 : id;
 }
 
-/// Whether the phone lets PetLoop show notifications, and ring exactly.
+/// Whether the phone lets WeGotPets show notifications, and ring exactly.
 @immutable
 class NotificationAccess {
   const NotificationAccess({required this.allowed, this.exact});
@@ -207,10 +207,10 @@ abstract class NotificationPlatform {
   /// Shows the phone's own permission prompt; true when allowed afterwards.
   Future<bool> requestPermission();
 
-  /// Opens Android's "Alarms & reminders" screen for PetLoop.
+  /// Opens Android's "Alarms & reminders" screen for WeGotPets.
   Future<void> requestExactAlarms();
 
-  /// Opens PetLoop's notification settings in the phone's settings.
+  /// Opens WeGotPets' notification settings in the phone's settings.
   Future<void> openSettings();
 
   /// Called with the [ScheduledNotification.target] of a notification the
@@ -243,10 +243,10 @@ const snoozeDelay = Duration(minutes: 15);
 /// "Done" and "In 15 min" for the care reminders.
 const _iosCategory = 'petloop_reminder';
 const _iosCareCategory = 'petloop_care';
-const _smallIcon = 'ic_stat_petloop';
-const _settingsChannel = MethodChannel('petloop/system_settings');
+const _smallIcon = 'ic_stat_wegotpets';
+const _settingsChannel = MethodChannel('wegotpets/system_settings');
 
-String _channelId(NotificationKind kind) => 'petloop_${kind.name}';
+String _channelId(NotificationKind kind) => 'wegotpets_${kind.name}';
 
 NotificationDetails _details(ScheduledNotification n) => NotificationDetails(
   android: AndroidNotificationDetails(
@@ -351,7 +351,7 @@ Future<void> notificationResponseInBackground(
   try {
     await _snooze(FlutterLocalNotificationsPlugin(), response.payload);
   } catch (error) {
-    debugPrint('PetLoop: could not snooze a reminder: $error');
+    debugPrint('WeGotPets: could not snooze a reminder: $error');
   }
 }
 
@@ -371,7 +371,7 @@ Future<void> queueDoneInBackground(
     if (store == null) DartPluginRegistrant.ensureInitialized();
     await DoneQueue(store ?? const SharedPrefsDoneQueueStore()).add(action);
   } catch (error) {
-    debugPrint('PetLoop: could not keep a "Done": $error');
+    debugPrint('WeGotPets: could not keep a "Done": $error');
   }
   IsolateNameServer.lookupPortByName(donePortName)?.send(action.encode());
 }
@@ -450,7 +450,7 @@ class FlutterNotificationPlatform implements NotificationPlatform {
         platform._onResponse(response);
       }
     } catch (error) {
-      debugPrint('PetLoop: notifications are not available: $error');
+      debugPrint('WeGotPets: notifications are not available: $error');
       return null;
     }
     platform._listenForDone();
@@ -485,7 +485,7 @@ class FlutterNotificationPlatform implements NotificationPlatform {
   void _onResponse(NotificationResponse response) {
     if (response.actionId == snoozeActionId) {
       _snooze(_plugin, response.payload).catchError((Object error) {
-        debugPrint('PetLoop: could not snooze a reminder: $error');
+        debugPrint('WeGotPets: could not snooze a reminder: $error');
       });
       return;
     }

@@ -119,7 +119,7 @@ class HealthL10nHe extends HealthL10n {
   }
 
   @override
-  String get safetyLine => 'PetLoop אף פעם לא יוצרת קשר עם אף אחד בעצמה, ואינה תחליף לייעוץ וטרינרי.';
+  String get safetyLine => 'WeGotPets אף פעם לא יוצרת קשר עם אף אחד בעצמה, ואינה תחליף לייעוץ וטרינרי.';
 
   @override
   String clearField(String label) {
@@ -596,7 +596,7 @@ class HealthL10nHe extends HealthL10n {
   String get editHealthProfile => 'עריכת פרופיל הבריאות';
 
   @override
-  String get emergencyCardFinePrint => 'האפליקציה רק פותחת את החייגן או את ההודעות. החיוג והשליחה בידיים שלך. PetLoop אף פעם לא יוצרת קשר עם אף אחד בעצמה, ואינה תחליף לייעוץ וטרינרי.';
+  String get emergencyCardFinePrint => 'האפליקציה רק פותחת את החייגן או את ההודעות. החיוג והשליחה בידיים שלך. WeGotPets אף פעם לא יוצרת קשר עם אף אחד בעצמה, ואינה תחליף לייעוץ וטרינרי.';
 
   @override
   String get emergencyKit => 'ערכת חירום';
@@ -985,7 +985,7 @@ class HealthL10nHe extends HealthL10n {
   }
 
   @override
-  String get lostCardFooter => 'הוכן באפליקציית PetLoop';
+  String get lostCardFooter => 'הוכן באפליקציית WeGotPets';
 
   @override
   String lostCardAround(String date, String time) {
@@ -2003,12 +2003,12 @@ class HealthL10nHe extends HealthL10n {
 
   @override
   String reportPrepared(String date) {
-    return 'הוכן בתאריך \u2068$date\u2069 באפליקציית PetLoop';
+    return 'הוכן בתאריך \u2068$date\u2069 באפליקציית WeGotPets';
   }
 
   @override
   String reportPreparedBy(String date, String owner) {
-    return 'הוכן בתאריך \u2068$date\u2069 על ידי \u2068$owner\u2069 באפליקציית PetLoop';
+    return 'הוכן בתאריך \u2068$date\u2069 על ידי \u2068$owner\u2069 באפליקציית WeGotPets';
   }
 
   @override
@@ -2245,7 +2245,7 @@ class HealthL10nHe extends HealthL10n {
   String get reportColumnKind => 'סוג';
 
   @override
-  String get reportFooter => 'נכתב על ידי הבעלים באפליקציית PetLoop. זהו תיעוד של מה שהוזן, ולא ייעוץ וטרינרי.';
+  String get reportFooter => 'נכתב על ידי הבעלים באפליקציית WeGotPets. זהו תיעוד של מה שהוזן, ולא ייעוץ וטרינרי.';
 
   @override
   String get formMoreDetails => 'פרטים נוספים';

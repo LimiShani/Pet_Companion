@@ -1,5 +1,5 @@
 name: pet_companion
-description: "PetLoop: a warm, friendly hub for pet owners. Pet profiles, feeding, activity, health log, reminders, community and store."
+description: "WeGotPets: a warm, friendly hub for pet owners. Pet profiles, feeding, activity, health log, reminders, community and store."
 publish_to: 'none'
 version: 0.1.0
 
@@ -7,8 +7,8 @@ environment:
   sdk: ^3.9.2
 
 dependencies:
-  petloop_access:
-    path: packages/petloop_access
+  wegotpets_access:
+    path: packages/wegotpets_access
   cached_network_image: ^3.4.1
   crop_your_image: ^2.0.1
   file_picker: ^11.0.3
@@ -54,7 +54,7 @@ flutter:
   generate: true
   assets:
     - assets/images/
-    # The PetLoop brand pack: logo pieces and line icons.
+    # The WeGotPets brand pack: logo pieces and line icons.
     - assets/brand/
     - assets/icons/
     # The illustrated banner of the sign-in screens.

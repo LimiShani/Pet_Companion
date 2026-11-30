@@ -26,7 +26,7 @@
   "cityHint": "City or town",
   "noCityMatch": "No city by that name. Try another spelling.",
   "problemDenied": "Location access was not allowed. You can pick a city instead.",
-  "problemDeniedForever": "Location access is off for PetLoop. It can be turned on in the phone's settings, or you can pick a city.",
+  "problemDeniedForever": "Location access is off for WeGotPets. It can be turned on in the phone's settings, or you can pick a city.",
   "problemServiceOff": "Location is switched off on this phone. Turn it on, or pick a city.",
   "problemUnavailable": "We could not get your location. Pick a city instead.",
   "problemOutsideRegion": "Dog parks are listed in Israel for now. Pick a city in Israel.",
@@ -185,7 +185,7 @@
   "@osmCredit": {
     "description": "The licence credit; \"OpenStreetMap contributors\" stays in English."
   },
-  "memberPark": "Added by PetLoop members",
+  "memberPark": "Added by WeGotPets members",
   "parkGone": "This park is no longer listed.",
   "updateTitle": "Update details",
   "updateIntro": "What did you see at the park? A reviewer checks it before it is shown to everyone.",

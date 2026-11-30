@@ -134,7 +134,7 @@ test('initialize answers with the protocol version, server info and instructions
     }),
   )).json();
   assert.equal(body.result.protocolVersion, '2025-06-18');
-  assert.deepEqual(body.result.serverInfo, { name: 'petloop', title: 'PetLoop', version: '1.2.3' });
+  assert.deepEqual(body.result.serverInfo, { name: 'wegotpets', title: 'WeGotPets', version: '1.2.3' });
   assert.deepEqual(body.result.capabilities, { tools: { listChanged: false } });
   assert.match(body.result.instructions, /never a diagnosis/);
   // An older client keeps its version; an unknown one gets the latest.
@@ -358,7 +358,7 @@ test('no token, or a token PostgREST refuses, gets the 401 challenge', async () 
   assert.equal(response.status, 401);
   assert.equal(
     response.headers.get('WWW-Authenticate'),
-    `Bearer realm="PetLoop", resource_metadata="${PUBLIC}${METADATA_PATH}"`,
+    `Bearer realm="WeGotPets", resource_metadata="${PUBLIC}${METADATA_PATH}"`,
   );
   assert.equal(calls.length, 0);
   assert.equal(
@@ -382,7 +382,7 @@ test('the protected resource metadata names Supabase Auth and needs no token', a
     authorization_servers: ['https://abc.supabase.co/auth/v1'],
     bearer_methods_supported: ['header'],
     scopes_supported: [],
-    resource_name: 'PetLoop',
+    resource_name: 'WeGotPets',
   });
   assert.equal((await h(new Request(`${PUBLIC}${METADATA_PATH}`, { method: 'POST' }))).status, 405);
   // Supabase may serve the function at a different prefix than the public URL.

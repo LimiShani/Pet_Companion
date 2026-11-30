@@ -582,12 +582,12 @@ class MeetupsL10nEn extends MeetupsL10n {
 
   @override
   String shareText(String kind, String pet, String when, String place) {
-    return '$kind with $pet on PetLoop\n$when\n$place';
+    return '$kind with $pet on WeGotPets\n$when\n$place';
   }
 
   @override
   String shareTextNoPet(String kind, String when, String place) {
-    return '$kind on PetLoop\n$when\n$place';
+    return '$kind on WeGotPets\n$when\n$place';
   }
 
   @override

@@ -10,7 +10,7 @@ plugins {
 
 // The upload key lives in android/key.properties (gitignored). Without it a
 // release build fails rather than quietly shipping with the debug key; set
-// PETLOOP_ALLOW_DEBUG_SIGNED_RELEASE=true (or -Ppetloop.allowDebugSignedRelease=true)
+// WEGOTPETS_ALLOW_DEBUG_SIGNED_RELEASE=true (or -Pwegotpets.allowDebugSignedRelease=true)
 // for a local `flutter run --release` that is never distributed.
 val keyPropertiesFile = rootProject.file("key.properties")
 val keyProperties = Properties().apply {
@@ -18,10 +18,10 @@ val keyProperties = Properties().apply {
 }
 val hasReleaseKey = keyPropertiesFile.exists()
 val allowDebugSignedRelease =
-    System.getenv("PETLOOP_ALLOW_DEBUG_SIGNED_RELEASE") == "true" ||
-        (findProperty("petloop.allowDebugSignedRelease") as String?) == "true"
+    System.getenv("WEGOTPETS_ALLOW_DEBUG_SIGNED_RELEASE") == "true" ||
+        (findProperty("wegotpets.allowDebugSignedRelease") as String?) == "true"
 
-// The host of PetLoop's shared links: the build's PETLOOP_LINK_HOST define
+// The host of WeGotPets' shared links: the build's WEGOTPETS_LINK_HOST define
 // (env.json), the same value the Dart code reads. Flutter hands the defines
 // to Gradle as a comma-separated list of base64 "KEY=value" strings.
 // Without it the App Links filter names a host that cannot exist (.invalid
@@ -34,8 +34,8 @@ val dartDefines: Map<String, String> =
         ?.filter { it.contains("=") }
         ?.associate { it.substringBefore("=") to it.substringAfter("=") }
         ?: emptyMap()
-val petloopLinkHost: String =
-    dartDefines["PETLOOP_LINK_HOST"]?.takeIf { it.isNotBlank() } ?: "links.petloop.invalid"
+val wegotpetsLinkHost: String =
+    dartDefines["WEGOTPETS_LINK_HOST"]?.takeIf { it.isNotBlank() } ?: "links.wegotpets.invalid"
 
 fun releaseKeyProperty(name: String): String =
     keyProperties.getProperty(name)?.takeIf { it.isNotBlank() }
@@ -67,7 +67,7 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        manifestPlaceholders["petloopLinkHost"] = petloopLinkHost
+        manifestPlaceholders["wegotpetsLinkHost"] = wegotpetsLinkHost
     }
 
     signingConfigs {
@@ -102,7 +102,7 @@ tasks.matching { it.name == "preReleaseBuild" }.configureEach {
                     "(storeFile, storePassword, keyAlias, keyPassword); see " +
                     "https://docs.flutter.dev/deployment/android#configure-signing-in-gradle. " +
                     "For a local, never-distributed release run set " +
-                    "PETLOOP_ALLOW_DEBUG_SIGNED_RELEASE=true.",
+                    "WEGOTPETS_ALLOW_DEBUG_SIGNED_RELEASE=true.",
             )
         }
         if (!hasReleaseKey) {

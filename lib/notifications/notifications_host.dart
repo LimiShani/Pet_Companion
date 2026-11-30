@@ -297,7 +297,7 @@ class _NotificationsHostState extends ConsumerState<NotificationsHost>
         await ref.read(notificationAccessProvider.notifier).refresh();
       }
     } catch (error) {
-      debugPrint('PetLoop: could not ask for notifications: $error');
+      debugPrint('WeGotPets: could not ask for notifications: $error');
     } finally {
       _asking = false;
     }

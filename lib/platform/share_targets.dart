@@ -9,7 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 enum ShareTarget { whatsApp, telegram, messenger }
 
 /// What a Share button hands out: words, and the page they are about when
-/// there is one (a deal's shop page today; PetLoop's own pages once the
+/// there is one (a deal's shop page today; WeGotPets' own pages once the
 /// app has a link domain).
 class ShareContent {
   const ShareContent(this.text, {this.link});

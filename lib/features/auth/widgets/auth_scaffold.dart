@@ -7,7 +7,7 @@ import '../../../widgets/app_icon.dart';
 import 'auth_banner.dart';
 import 'language_pill.dart';
 
-/// Shared frame of the auth screens: the illustrated PetLoop banner on top
+/// Shared frame of the auth screens: the illustrated WeGotPets banner on top
 /// ([AuthBanner]), then the form on the cream background. Scrolls when the
 /// keyboard is open.
 ///

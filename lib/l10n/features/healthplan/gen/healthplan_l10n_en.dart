@@ -176,7 +176,7 @@ class HealthPlanL10nEn extends HealthPlanL10n {
   String get planAddToCalendar => 'Add to my calendar';
 
   @override
-  String get planCalendarNote => 'Shares a calendar file. PetLoop does not read your calendar.';
+  String get planCalendarNote => 'Shares a calendar file. WeGotPets does not read your calendar.';
 
   @override
   String get planDone => 'Done';

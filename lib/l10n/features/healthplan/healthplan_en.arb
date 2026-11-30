@@ -238,7 +238,7 @@
   "@planAddToCalendar": {
     "description": "Shares the planned dates as a calendar (.ics) file."
   },
-  "planCalendarNote": "Shares a calendar file. PetLoop does not read your calendar.",
+  "planCalendarNote": "Shares a calendar file. WeGotPets does not read your calendar.",
   "@planCalendarNote": {
     "description": "Under \"Add to my calendar\"."
   },

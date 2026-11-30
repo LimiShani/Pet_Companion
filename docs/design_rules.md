@@ -1,4 +1,4 @@
-# PetLoop design rules
+# WeGotPets design rules
 
 The rules the October 2026 streamline applied to every screen (design
 review of 11 Oct 2026, phases 0 to 6). Follow them for any new screen or

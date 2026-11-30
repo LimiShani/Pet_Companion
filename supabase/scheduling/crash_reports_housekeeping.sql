@@ -1,4 +1,4 @@
--- PetLoop: clear old crash reports with pg_cron. Available on the Supabase
+-- WeGotPets: clear old crash reports with pg_cron. Available on the Supabase
 -- free plan. No Edge Function and no secret: the job calls the database
 -- function directly.
 --

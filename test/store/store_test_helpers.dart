@@ -119,7 +119,7 @@ Future<FakeStoreRepository> pumpStore(
         if (access != null) accessRepositoryProvider.overrideWithValue(access),
         if (share != null) shareLauncherProvider.overrideWithValue(share),
       ],
-      child: const PetLoopApp(),
+      child: const WeGotPetsApp(),
     ),
   );
   await tester.pumpAndSettle();

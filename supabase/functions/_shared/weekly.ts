@@ -30,8 +30,8 @@ import type { RegionConfig } from './regions/types.ts';
 import type { DirectoryStore, ReviewItemInput, SourceKind, WeeklyClaim, WeeklyFacility } from './store.ts';
 
 export const WEEKLY_JOB = 'vet-directory-weekly';
-export const ROBOTS_TOKEN = 'PetLoopDirectoryCheck';
-export const USER_AGENT = `${ROBOTS_TOKEN}/1.0 (PetLoop weekly check of published veterinary emergency information)`;
+export const ROBOTS_TOKEN = 'WeGotPetsDirectoryCheck';
+export const USER_AGENT = `${ROBOTS_TOKEN}/1.0 (WeGotPets weekly check of published veterinary emergency information)`;
 export const FETCH_TIMEOUT_MS = 10_000;
 /** An emergency claim with no successful check for this long is downgraded when its page is unreachable. */
 export const UNREACHABLE_GRACE_DAYS = 14;

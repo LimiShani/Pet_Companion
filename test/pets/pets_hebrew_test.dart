@@ -67,7 +67,7 @@ void main() {
       expect(find.text('הוספת החיה הראשונה שלי'), findsOneWidget);
       expect(find.text(he.welcomeWhyVet), findsOneWidget);
       expect(find.text(appHe.accountSignOut), findsOneWidget);
-      expect(find.byType(PetLoopWordmark), findsOneWidget); // the name stays in Latin letters
+      expect(find.byType(WeGotPetsWordmark), findsOneWidget); // the name stays in Latin letters
       expect(find.text('Add my first pet'), findsNothing);
       expect(directionOf(tester, find.text(he.welcomeAddFirst)), TextDirection.rtl);
 

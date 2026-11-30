@@ -1,4 +1,4 @@
-# PetLoop code review and project map
+# WeGotPets code review and project map
 
 Reviewed 5 October 2026, main checkout at `418800d`. This review concerns the current integrated application in `pet_companion`, not the older feature worktrees.
 
@@ -101,7 +101,7 @@ Fix: make demo mode an explicit build flavor/configuration, visibly identify it,
 
 ## Project map: how the application works
 
-`main.dart` initializes Supabase when configured, loads device settings, starts notification support, and installs Riverpod overrides. `PetLoopApp` wires theme, locale, the router, and `NotificationsHost`.
+`main.dart` initializes Supabase when configured, loads device settings, starts notification support, and installs Riverpod overrides. `WeGotPetsApp` wires theme, locale, the router, and `NotificationsHost`.
 
 `AuthController` restores the session and observes auth events. `PetsStore` loads the current user's pets; synchronous pet providers supply selected-pet context. The router waits for auth and pets, sends users without a pet to onboarding, and then opens a state-preserving four-tab shell. Many subsidiary pages use root `MaterialPageRoute` pushes rather than registered URLs.
 

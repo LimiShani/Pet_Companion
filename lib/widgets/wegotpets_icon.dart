@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-/// The line icons of the PetLoop brand pack (assets/icons).
-enum PetLoopGlyph {
+/// The line icons of the WeGotPets brand pack (assets/icons).
+enum WeGotPetsGlyph {
   activity,
   add,
   calendar,
@@ -41,8 +41,8 @@ enum PetLoopGlyph {
 
 /// A brand-pack icon drawn like an [Icon]: size and colour default to the
 /// surrounding [IconTheme], so it drops in where an [Icon] was.
-class PetLoopIcon extends StatelessWidget {
-  const PetLoopIcon(
+class WeGotPetsIcon extends StatelessWidget {
+  const WeGotPetsIcon(
     this.glyph, {
     super.key,
     this.size,
@@ -51,7 +51,7 @@ class PetLoopIcon extends StatelessWidget {
     this.mirrorInRtl = false,
   });
 
-  final PetLoopGlyph glyph;
+  final WeGotPetsGlyph glyph;
   final double? size;
   final Color? color;
   final String? semanticLabel;

@@ -1,16 +1,16 @@
-# PetLoop on iPhone
+# WeGotPets on iPhone
 
 The app is one Flutter code base for Android and iPhone. Windows cannot
 build for iPhone, so a Mac in the cloud does it: `.github/workflows/ios.yml`
 builds on every push to `main` (or with "Run workflow" on GitHub's Actions
-tab) and keeps an **unsigned** build as the artifact `PetLoop-ios-unsigned`
+tab) and keeps an **unsigned** build as the artifact `WeGotPets-ios-unsigned`
 for 14 days. That proves the iPhone app compiles. It cannot go on a phone
 until it is signed.
 
 ## Ready today
 
-- Bundle id `com.limi.petCompanion`, display name PetLoop, iOS 13 or later,
-  app icon from the PetLoop pack, English and Hebrew (`CFBundleLocalizations`).
+- Bundle id `com.limi.petCompanion`, display name WeGotPets, iOS 13 or later,
+  app icon from the WeGotPets pack, English and Hebrew (`CFBundleLocalizations`).
 - Permission texts in `ios/Runner/Info.plist`: photo library, camera, saving
   to photos (the share sheet's "Save Image" needs it), and the export
   compliance answer (no special encryption) so TestFlight does not ask.

@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../platform/feature_module.dart';
 import '../../platform/feature_ui.dart';
 import '../../l10n/l10n.dart';
-import '../../widgets/petloop_icon.dart';
+import '../../widgets/wegotpets_icon.dart';
 import '../../services/store/data/deal.dart';
 import '../../services/store/state/store_providers.dart';
 import 'share_deal_screen.dart';
@@ -14,7 +14,7 @@ final storeModule = FeatureModule(
   id: 'store',
   tab: FeatureTab(
     capability: 'store.deals.view',
-    glyph: PetLoopGlyph.shop,
+    glyph: WeGotPetsGlyph.shop,
     label: (c) => c.l10n.navStore,
     routes: storeRoutes,
     area: AppArea.store,

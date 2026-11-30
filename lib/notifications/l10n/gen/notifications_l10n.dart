@@ -98,7 +98,7 @@ abstract class NotificationsL10n {
   /// Title of a reminder on the phone: the app and the pet's name.
   ///
   /// In en, this message translates to:
-  /// **'PetLoop · {pet}'**
+  /// **'WeGotPets · {pet}'**
   String title(String pet);
 
   /// Text of a meal reminder. {meal} is the routine's name, e.g. Dinner.
@@ -176,7 +176,7 @@ abstract class NotificationsL10n {
   /// No description provided for @masterNote.
   ///
   /// In en, this message translates to:
-  /// **'PetLoop rings at the time of each reminder'**
+  /// **'WeGotPets rings at the time of each reminder'**
   String get masterNote;
 
   /// Under the master switch in Settings > Notifications: the reminder's Done button records it.
@@ -269,7 +269,7 @@ abstract class NotificationsL10n {
   /// **'Not allowed yet: a reminder can come late, by up to an hour.'**
   String get exactMissing;
 
-  /// Button that opens Android's Alarms & reminders screen for PetLoop.
+  /// Button that opens Android's Alarms & reminders screen for WeGotPets.
   ///
   /// In en, this message translates to:
   /// **'Allow'**
@@ -278,13 +278,13 @@ abstract class NotificationsL10n {
   /// No description provided for @blockedTitle.
   ///
   /// In en, this message translates to:
-  /// **'PetLoop may not show notifications'**
+  /// **'WeGotPets may not show notifications'**
   String get blockedTitle;
 
   /// No description provided for @blockedNote.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are off for PetLoop in the phone\'s settings, so no reminder can ring.'**
+  /// **'Notifications are off for WeGotPets in the phone\'s settings, so no reminder can ring.'**
   String get blockedNote;
 
   /// No description provided for @openPhoneSettings.
@@ -311,7 +311,7 @@ abstract class NotificationsL10n {
   /// **'Reminders off'**
   String get summaryOff;
 
-  /// Under 'Notifications' on the Settings page: the phone's own settings block PetLoop's notifications.
+  /// Under 'Notifications' on the Settings page: the phone's own settings block WeGotPets' notifications.
   ///
   /// In en, this message translates to:
   /// **'Off on this phone'**
@@ -326,7 +326,7 @@ abstract class NotificationsL10n {
   /// No description provided for @askIntro.
   ///
   /// In en, this message translates to:
-  /// **'PetLoop can ring when it is time for:'**
+  /// **'WeGotPets can ring when it is time for:'**
   String get askIntro;
 
   /// No description provided for @askMeals.

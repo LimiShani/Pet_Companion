@@ -19,12 +19,12 @@ Validation for this follow-up:
   passed, including reading beyond 100 entries, actor snapshots, append-only
   protection, non-admin denial and saved data after database restart.
 * Feature boundaries: passed, **335** local Dart files reachable.
-* Final Android debug APK rebuilt with `PETLOOP_DEMO=true`.
+* Final Android debug APK rebuilt with `WEGOTPETS_DEMO=true`.
 * Installed and launched on Pixel_8. A demo feature change and reversal appeared
   automatically in Audit; entry details showed the actor, timestamp and both
   states. The app was left on the Audit tab. Screenshots are
-  `build/screenshots/petloop-admin-audit.png` and
-  `build/screenshots/petloop-admin-audit-detail.png`.
+  `build/screenshots/wegotpets-admin-audit.png` and
+  `build/screenshots/wegotpets-admin-audit-detail.png`.
 
 The owner subsequently reported successful live checks for migrations 0014–0017
 and the administrator bootstrap. Remaining integration work is listed below.
@@ -70,7 +70,7 @@ reachable import graph. It does not create separately deployed microservices.
 | Pets + Care + Basket composition | Boundary check passed; debug APK built |
 | Restored full composition | Debug APK built and installed on Pixel_8 / emulator-5554 |
 
-The full APK was built with `PETLOOP_DEMO=true`. The marked demo account was
+The full APK was built with `WEGOTPETS_DEMO=true`. The marked demo account was
 signed in, the menu entry opened, and all four administration tabs reached.
 Daily care was disabled and restored; both events appeared in Audit. The
 temporary local database containers were removed after successful validation.
@@ -78,9 +78,9 @@ temporary local database containers were removed after successful validation.
 Local artifacts (ignored build outputs):
 
 * Full APK: `build/app/outputs/flutter-apk/app-debug.apk`
-* Reduced-module APK: `build/artifacts/petloop-pets-care-basket.apk`
-* Feature switches screenshot: `build/screenshots/petloop-admin-features.png`
-* User permission screenshot: `build/screenshots/petloop-admin-users.png`
+* Reduced-module APK: `build/artifacts/wegotpets-pets-care-basket.apk`
+* Feature switches screenshot: `build/screenshots/wegotpets-admin-features.png`
+* User permission screenshot: `build/screenshots/wegotpets-admin-users.png`
 
 The APK source is the validated full composition. The only source change after
 its build added braces in a translation test; application code was unchanged.

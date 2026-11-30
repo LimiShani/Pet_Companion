@@ -85,7 +85,7 @@ class NotificationDoneRecorder {
     try {
       await _queue.add(action);
     } catch (error) {
-      debugPrint('PetLoop: could not keep a "Done": $error');
+      debugPrint('WeGotPets: could not keep a "Done": $error');
     }
     return flush();
   }
@@ -99,7 +99,7 @@ class NotificationDoneRecorder {
 
   Future<void> _run(Future<void> Function() task) {
     final next = _done.then((_) => task()).catchError((Object error) {
-      debugPrint('PetLoop: could not record a "Done": $error');
+      debugPrint('WeGotPets: could not record a "Done": $error');
     });
     _done = next;
     return next;
@@ -207,7 +207,7 @@ class NotificationDoneRecorder {
           );
       return DoneOutcome.recorded;
     } catch (error) {
-      debugPrint('PetLoop: could not record a "Done": $error');
+      debugPrint('WeGotPets: could not record a "Done": $error');
       return DoneOutcome.failed;
     } finally {
       plan.close();
@@ -226,7 +226,7 @@ class NotificationDoneRecorder {
         notificationIdOf(action.group, action.key, snoozed: true),
       );
     } catch (error) {
-      debugPrint('PetLoop: could not cancel a reminder: $error');
+      debugPrint('WeGotPets: could not cancel a reminder: $error');
     }
   }
 }

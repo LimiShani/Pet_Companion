@@ -7,7 +7,7 @@ import '../../widgets/primary_button.dart';
 import '../notification_platform.dart';
 import '../../theme/app_motion.dart';
 
-/// Explains what PetLoop reminds about, then shows the phone's own
+/// Explains what WeGotPets reminds about, then shows the phone's own
 /// permission prompt. On Android, when notifications are allowed but
 /// "Alarms & reminders" is not, a second step offers that too.
 ///

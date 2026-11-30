@@ -380,7 +380,7 @@ class _Added extends ConsumerWidget {
         .read(fileSharerProvider)
         .share(
           SharedFile(
-            name: 'petloop-yearly-plan.ics',
+            name: 'wegotpets-yearly-plan.ics',
             mimeType: 'text/calendar',
             bytes: utf8.encode(text),
             subject: stripBidiMarks(l10n.planTitle(pet.name)),

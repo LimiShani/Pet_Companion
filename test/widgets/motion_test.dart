@@ -8,7 +8,7 @@ import 'package:pet_companion/theme/app_theme.dart';
 import 'package:pet_companion/widgets/app_bottom_nav.dart';
 import 'package:pet_companion/widgets/app_toast.dart';
 import 'package:pet_companion/widgets/coral_segmented_control.dart';
-import 'package:pet_companion/widgets/petloop_icon.dart';
+import 'package:pet_companion/widgets/wegotpets_icon.dart';
 import 'package:pet_companion/widgets/primary_button.dart';
 
 import '../helpers.dart';
@@ -120,16 +120,16 @@ void main() {
         return (box.decoration! as ShapeDecoration).color;
       }
 
-      Finder icon(PetLoopGlyph glyph) => find.descendant(
+      Finder icon(WeGotPetsGlyph glyph) => find.descendant(
         of: nav,
         matching: find.byWidgetPredicate(
-          (w) => w is PetLoopIcon && w.glyph == glyph,
+          (w) => w is WeGotPetsIcon && w.glyph == glyph,
         ),
       );
       expect(find.byKey(AppBottomNav.selectedPillKey), findsOneWidget);
       expect(
         navPill().center.dx,
-        closeTo(tester.getCenter(icon(PetLoopGlyph.home)).dx, 0.5),
+        closeTo(tester.getCenter(icon(WeGotPetsGlyph.home)).dx, 0.5),
       );
 
       await tester.tap(find.descendant(of: nav, matching: find.text('Health')));
@@ -138,17 +138,17 @@ void main() {
       final midway = navPill().center.dx;
       expect(
         midway,
-        greaterThan(tester.getCenter(icon(PetLoopGlyph.home)).dx + 10),
+        greaterThan(tester.getCenter(icon(WeGotPetsGlyph.home)).dx + 10),
       );
       expect(
         midway,
-        lessThan(tester.getCenter(icon(PetLoopGlyph.health)).dx - 10),
+        lessThan(tester.getCenter(icon(WeGotPetsGlyph.health)).dx - 10),
       );
 
       await tester.pumpAndSettle();
       expect(
         navPill().center.dx,
-        closeTo(tester.getCenter(icon(PetLoopGlyph.health)).dx, 0.5),
+        closeTo(tester.getCenter(icon(WeGotPetsGlyph.health)).dx, 0.5),
       );
       expect(navPillColour(), AppColors.peach);
       expect(find.byKey(AppBottomNav.selectedPillKey), findsOneWidget);

@@ -60,7 +60,7 @@ Future<void> pumpBudgetApp(
         ),
         notificationSinkProvider.overrideWithValue(sink),
       ],
-      child: const PetLoopApp(),
+      child: const WeGotPetsApp(),
     ),
   );
   await tester.pumpAndSettle();

@@ -23,7 +23,7 @@ import 'package:pet_companion/features/community/data/photo_picker.dart';
 import 'package:pet_companion/services/community/data/safety_repository.dart';
 import 'package:pet_companion/services/community/data/members_repository.dart';
 import 'package:pet_companion/platform/contact_launcher.dart';
-import 'package:pet_companion/platform/petloop_links.dart';
+import 'package:pet_companion/platform/wegotpets_links.dart';
 import 'package:pet_companion/services/community/data/contact_swap_repository.dart';
 import 'package:pet_companion/platform/share_targets.dart';
 import 'package:pet_companion/features/community/guides/guide_reader_screen.dart';
@@ -139,7 +139,7 @@ class CommunityHarness {
   /// Every text handed to the share sheet.
   final shared = <String>[];
 
-  /// The host of PetLoop's shared links: none unless a test gives one.
+  /// The host of WeGotPets' shared links: none unless a test gives one.
   final String linkHost;
 
   /// "Continue on WhatsApp" in the demo's chat with Maya ([FakeChatRepository.mayaChatId]).
@@ -239,7 +239,7 @@ Future<CommunityHarness> pumpCommunity(
   await tester.pumpWidget(
     ProviderScope(
       overrides: h._overrides,
-      child: const PetLoopApp(),
+      child: const WeGotPetsApp(),
     ),
   );
   await tester.pumpAndSettle();

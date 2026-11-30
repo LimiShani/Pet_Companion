@@ -586,12 +586,12 @@ class MeetupsL10nHe extends MeetupsL10n {
 
   @override
   String shareText(String kind, String pet, String when, String place) {
-    return '\u2068$kind\u2069 עם \u2068$pet\u2069 ב־PetLoop\n\u2068$when\u2069\n\u2068$place\u2069';
+    return '\u2068$kind\u2069 עם \u2068$pet\u2069 ב־WeGotPets\n\u2068$when\u2069\n\u2068$place\u2069';
   }
 
   @override
   String shareTextNoPet(String kind, String when, String place) {
-    return '\u2068$kind\u2069 ב־PetLoop\n\u2068$when\u2069\n\u2068$place\u2069';
+    return '\u2068$kind\u2069 ב־WeGotPets\n\u2068$when\u2069\n\u2068$place\u2069';
   }
 
   @override

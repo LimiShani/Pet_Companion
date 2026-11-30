@@ -1,4 +1,4 @@
--- PetLoop: schedule the weekly directory check (Edge Function
+-- WeGotPets: schedule the weekly directory check (Edge Function
 -- `vet-directory-weekly`) with pg_cron + pg_net. Both extensions are
 -- available on the Supabase free plan.
 --
@@ -26,11 +26,11 @@ do $$
 begin
   if not exists (select 1 from vault.secrets where name = 'vet_project_url') then
     perform vault.create_secret('https://<project-ref>.supabase.co', 'vet_project_url',
-                                'PetLoop: project URL for the vet-directory-weekly cron job');
+                                'WeGotPets: project URL for the vet-directory-weekly cron job');
   end if;
   if not exists (select 1 from vault.secrets where name = 'vet_job_secret') then
     perform vault.create_secret('<same as VET_JOB_SECRET>', 'vet_job_secret',
-                                'PetLoop: x-job-secret header for vet-directory-weekly');
+                                'WeGotPets: x-job-secret header for vet-directory-weekly');
   end if;
 end;
 $$;

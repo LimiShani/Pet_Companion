@@ -532,10 +532,10 @@ class CommunityL10nHe extends CommunityL10n {
   String get errPhotoUpload => 'לא הצלחנו להעלות את התמונה. אפשר לנסות שוב.';
 
   @override
-  String get errCameraNotAllowed => 'אי אפשר לפתוח את המצלמה. כדאי לבדוק שיש ל־PetLoop הרשאה להשתמש בה.';
+  String get errCameraNotAllowed => 'אי אפשר לפתוח את המצלמה. כדאי לבדוק שיש ל־WeGotPets הרשאה להשתמש בה.';
 
   @override
-  String get errPhotosNotAllowed => 'אי אפשר לפתוח את התמונות שלך. כדאי לבדוק שיש ל־PetLoop הרשאה לראות אותן.';
+  String get errPhotosNotAllowed => 'אי אפשר לפתוח את התמונות שלך. כדאי לבדוק שיש ל־WeGotPets הרשאה לראות אותן.';
 
   @override
   String get errSlowDown => 'רגע, זה היה מהר. כדאי לחכות דקה לפני שליחה נוספת.';
@@ -709,7 +709,7 @@ class CommunityL10nHe extends CommunityL10n {
   String get rulesTitle => 'כללי הקהילה';
 
   @override
-  String get rulesIntro => 'PetLoop הוא מקום ידידותי לבעלי חיות. לפני השיתוף הראשון:';
+  String get rulesIntro => 'WeGotPets הוא מקום ידידותי לבעלי חיות. לפני השיתוף הראשון:';
 
   @override
   String get rule1 => 'שומרים על אדיבות. מתווכחים עם רעיונות, לא עם אנשים.';
@@ -887,7 +887,7 @@ class CommunityL10nHe extends CommunityL10n {
 
   @override
   String shareText(String name, String text) {
-    return '\u2068$name\u2069 ב־PetLoop: \u2068$text\u2069';
+    return '\u2068$name\u2069 ב־WeGotPets: \u2068$text\u2069';
   }
 
   @override
@@ -1389,7 +1389,7 @@ class CommunityL10nHe extends CommunityL10n {
 
   @override
   String guideShareText(String title, String summary) {
-    return 'מדריך ב־PetLoop: \u2068$title\u2069. \u2068$summary\u2069';
+    return 'מדריך ב־WeGotPets: \u2068$title\u2069. \u2068$summary\u2069';
   }
 
   @override

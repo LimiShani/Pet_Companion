@@ -525,10 +525,10 @@ class CommunityL10nEn extends CommunityL10n {
   String get errPhotoUpload => 'The photo could not be uploaded. Please try again.';
 
   @override
-  String get errCameraNotAllowed => 'Cannot open the camera. Check that PetLoop is allowed to use it.';
+  String get errCameraNotAllowed => 'Cannot open the camera. Check that WeGotPets is allowed to use it.';
 
   @override
-  String get errPhotosNotAllowed => 'Cannot open your photos. Check that PetLoop is allowed to see them.';
+  String get errPhotosNotAllowed => 'Cannot open your photos. Check that WeGotPets is allowed to see them.';
 
   @override
   String get errSlowDown => 'That was quick! Please wait a minute before sending more.';
@@ -700,7 +700,7 @@ class CommunityL10nEn extends CommunityL10n {
   String get rulesTitle => 'Community rules';
 
   @override
-  String get rulesIntro => 'PetLoop is a friendly place for pet owners. Before you share for the first time:';
+  String get rulesIntro => 'WeGotPets is a friendly place for pet owners. Before you share for the first time:';
 
   @override
   String get rule1 => 'Be kind. Disagree with ideas, not with people.';
@@ -876,7 +876,7 @@ class CommunityL10nEn extends CommunityL10n {
 
   @override
   String shareText(String name, String text) {
-    return '$name on PetLoop: $text';
+    return '$name on WeGotPets: $text';
   }
 
   @override
@@ -1013,7 +1013,7 @@ class CommunityL10nEn extends CommunityL10n {
   String get pushLikesNote => 'At most one a post every hour.';
 
   @override
-  String get pushNote => 'Sent to this phone even when PetLoop is closed. Members you blocked never notify you.';
+  String get pushNote => 'Sent to this phone even when WeGotPets is closed. Members you blocked never notify you.';
 
   @override
   String get pushLoadFailed => 'Cannot load your notification choices';
@@ -1382,7 +1382,7 @@ class CommunityL10nEn extends CommunityL10n {
 
   @override
   String guideShareText(String title, String summary) {
-    return 'A PetLoop guide: $title. $summary';
+    return 'A WeGotPets guide: $title. $summary';
   }
 
   @override

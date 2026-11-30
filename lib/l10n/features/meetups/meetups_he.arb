@@ -167,8 +167,8 @@
   "goingPosted": "פורסם ל־90 הדקות הקרובות",
   "goingPickPark": "צריך לבחור גינה",
   "errNowLimit": "זה כבר שלוש היום. אפשר לפרסם שוב מחר.",
-  "shareText": "\u2068{kind}\u2069 עם \u2068{pet}\u2069 ב־PetLoop\n\u2068{when}\u2069\n\u2068{place}\u2069",
-  "shareTextNoPet": "\u2068{kind}\u2069 ב־PetLoop\n\u2068{when}\u2069\n\u2068{place}\u2069",
+  "shareText": "\u2068{kind}\u2069 עם \u2068{pet}\u2069 ב־WeGotPets\n\u2068{when}\u2069\n\u2068{place}\u2069",
+  "shareTextNoPet": "\u2068{kind}\u2069 ב־WeGotPets\n\u2068{when}\u2069\n\u2068{place}\u2069",
   "groupLinkAudience": "הקישור יוצג רק לך ולמי שעונה למודעה.",
   "errGroupLink": "זה לא קישור הזמנה לקבוצה בוואטסאפ או בטלגרם."
 }

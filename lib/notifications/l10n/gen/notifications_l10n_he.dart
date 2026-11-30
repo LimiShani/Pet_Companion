@@ -10,7 +10,7 @@ class NotificationsL10nHe extends NotificationsL10n {
 
   @override
   String title(String pet) {
-    return 'PetLoop · \u2068$pet\u2069';
+    return 'WeGotPets · \u2068$pet\u2069';
   }
 
   @override
@@ -64,7 +64,7 @@ class NotificationsL10nHe extends NotificationsL10n {
   String get masterTitle => 'תזכורות בטלפון הזה';
 
   @override
-  String get masterNote => 'PetLoop מצלצלת בזמן של כל תזכורת';
+  String get masterNote => 'WeGotPets מצלצלת בזמן של כל תזכורת';
 
   @override
   String get masterDoneNote => 'אפשר לסמן ארוחות, טיולים ותרופות כבוצעו ישירות מההתראה';
@@ -118,7 +118,7 @@ class NotificationsL10nHe extends NotificationsL10n {
   String get blockedTitle => 'אין הרשאה להציג התראות';
 
   @override
-  String get blockedNote => 'ההתראות של PetLoop כבויות בהגדרות הטלפון, ולכן אף תזכורת לא תצלצל.';
+  String get blockedNote => 'ההתראות של WeGotPets כבויות בהגדרות הטלפון, ולכן אף תזכורת לא תצלצל.';
 
   @override
   String get openPhoneSettings => 'פתיחת הגדרות הטלפון';
@@ -139,7 +139,7 @@ class NotificationsL10nHe extends NotificationsL10n {
   String get askTitle => 'תזכורות בזמן';
 
   @override
-  String get askIntro => 'PetLoop יכולה לצלצל כשמגיע הזמן של:';
+  String get askIntro => 'WeGotPets יכולה לצלצל כשמגיע הזמן של:';
 
   @override
   String get askMeals => 'ארוחות וטיולים';

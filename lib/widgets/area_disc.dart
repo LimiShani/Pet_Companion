@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_area.dart';
 import '../theme/app_colors.dart';
 import 'app_icon.dart';
-import 'petloop_icon.dart';
+import 'wegotpets_icon.dart';
 
 /// A line icon in ink on a circle of its [area]'s colour: the mark that
 /// tells which part of the app a row belongs to (an Add sheet row, a
@@ -20,7 +20,7 @@ class AreaDisc extends StatelessWidget {
   }) : glyph = null;
 
   const AreaDisc.glyph(
-    PetLoopGlyph this.glyph, {
+    WeGotPetsGlyph this.glyph, {
     super.key,
     required this.area,
     this.size = defaultSize,
@@ -29,7 +29,7 @@ class AreaDisc extends StatelessWidget {
   static const defaultSize = 34.0;
 
   final IconData? icon;
-  final PetLoopGlyph? glyph;
+  final WeGotPetsGlyph? glyph;
   final AppArea area;
   final double size;
 
@@ -42,7 +42,7 @@ class AreaDisc extends StatelessWidget {
       decoration: BoxDecoration(color: area.disc, shape: BoxShape.circle),
       alignment: Alignment.center,
       child: glyph != null
-          ? PetLoopIcon(glyph!, size: iconSize, color: AppColors.ink)
+          ? WeGotPetsIcon(glyph!, size: iconSize, color: AppColors.ink)
           : AppIcon(icon, size: iconSize, color: AppColors.ink),
     );
   }

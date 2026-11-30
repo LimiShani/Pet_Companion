@@ -14,7 +14,7 @@ import 'vet_models.dart';
 ///
 /// - The live search is the `find-vet` Edge Function (it holds the places
 ///   provider's key and does the matching and ranking).
-/// - When the function cannot be reached, the app reads PetLoop's own
+/// - When the function cannot be reached, the app reads WeGotPets' own
 ///   directory (`vet_directory_public`, readable without signing in) and
 ///   ranks it itself; with no connection at all it uses the copy of that
 ///   directory kept on the phone. Only our own maintained records are

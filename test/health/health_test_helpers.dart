@@ -280,7 +280,7 @@ Future<HealthHarness> pumpHealth(
   addTearDown(tester.view.reset);
 
   final h = harness ?? HealthHarness();
-  await tester.pumpWidget(ProviderScope(overrides: h._overrides(), child: const PetLoopApp()));
+  await tester.pumpWidget(ProviderScope(overrides: h._overrides(), child: const WeGotPetsApp()));
   await tester.pumpAndSettle();
   await signInAsDemo(tester);
   tester.view.physicalSize = size * 3;

@@ -112,7 +112,7 @@ void main() {
 
   testWidgets('with a link host the invitation carries a link that opens the join page', (tester) async {
     final shared = <String>[];
-    await pumpHouseholdHome(tester, shared: shared, linkHost: 'petloop.example');
+    await pumpHouseholdHome(tester, shared: shared, linkHost: 'wegotpets.example');
     await openHouseholdPage(tester, AppLanguage.english);
     await tester.tap(find.byKey(HouseholdScreen.inviteKey));
     await settle(tester);
@@ -121,7 +121,7 @@ void main() {
     await tester.tap(find.byKey(ShareTargetsRow.moreKey));
     await settle(tester);
     final lines = shared.single.split('\n');
-    expect(lines.last, 'https://petloop.example/join/KELY7Q4M');
+    expect(lines.last, 'https://wegotpets.example/join/KELY7Q4M');
     expect(lines.first, contains('KELY-7Q4M'), reason: 'the code still works after installing');
   });
 

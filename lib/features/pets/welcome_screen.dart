@@ -135,9 +135,9 @@ class _Hello extends StatelessWidget {
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        PetLoopMark(size: 28, tone: BrandTone.white),
+                        WeGotPetsMark(size: 28, tone: BrandTone.white),
                         SizedBox(width: 8),
-                        PetLoopWordmark(height: 24, tone: BrandTone.white),
+                        WeGotPetsWordmark(height: 24, tone: BrandTone.white),
                       ],
                     ),
                   ),

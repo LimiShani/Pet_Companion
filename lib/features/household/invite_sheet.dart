@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../auth/auth_controller.dart';
 import '../../l10n/l10n.dart';
-import '../../platform/petloop_links.dart';
+import '../../platform/wegotpets_links.dart';
 import '../../platform/share_targets.dart';
 import '../../presentation/pets_widgets.dart';
 import '../../services/household/data/household_models.dart';

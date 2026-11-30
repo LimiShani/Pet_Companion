@@ -1,4 +1,4 @@
-/// PetLoop's own web links: `https://<host>/p/<id>` and the like, which
+/// WeGotPets' own web links: `https://<host>/p/<id>` and the like, which
 /// open the page inside the app on a phone that has it (Android App Links,
 /// iOS Universal Links) and a small page in the browser otherwise. The
 /// host and the files it serves are described in `web_links/README.md`.
@@ -12,8 +12,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/app_config.dart';
 
-/// The host shared links use (`petloop.co.il`: no scheme, no slash), or
-/// '' while there is none, and shares then carry no PetLoop link. Tests
+/// The host shared links use (`wegotpets.co.il`: no scheme, no slash), or
+/// '' while there is none, and shares then carry no WeGotPets link. Tests
 /// override it.
 final linkHostProvider = Provider<String>((ref) => AppConfig.linkHost);
 
@@ -41,8 +41,8 @@ enum LinkKind {
 
 /// One page a link names.
 @immutable
-class PetLoopLink {
-  const PetLoopLink(this.kind, this.id);
+class WeGotPetsLink {
+  const WeGotPetsLink(this.kind, this.id);
 
   final LinkKind kind;
   final String id;
@@ -52,13 +52,13 @@ class PetLoopLink {
 
   @override
   bool operator ==(Object other) =>
-      other is PetLoopLink && other.kind == kind && other.id == id;
+      other is WeGotPetsLink && other.kind == kind && other.id == id;
 
   @override
   int get hashCode => Object.hash(kind, id);
 
   @override
-  String toString() => 'PetLoopLink(${kind.name}, $id)';
+  String toString() => 'WeGotPetsLink(${kind.name}, $id)';
 }
 
 /// The ids a link may carry: what the database and the sample data use
@@ -68,7 +68,7 @@ final _idPattern = RegExp(r'^[A-Za-z0-9_-]{1,64}$');
 
 /// The link to [kind] [id] on [host], or null without a host or for an id
 /// a link cannot carry.
-Uri? petLoopLink(String host, LinkKind kind, String id) {
+Uri? weGotPetsLink(String host, LinkKind kind, String id) {
   if (host.isEmpty || !_idPattern.hasMatch(id)) return null;
   return Uri(scheme: 'https', host: host, pathSegments: [kind.segment, id]);
 }
@@ -76,21 +76,21 @@ Uri? petLoopLink(String host, LinkKind kind, String id) {
 /// The page [uri] names, or null for anything else: another host, plain
 /// http, a path of other parts, an id with other characters. The query and
 /// the fragment are ignored (messaging apps sometimes add tracking).
-PetLoopLink? parsePetLoopLink(Uri uri, {required String host}) {
+WeGotPetsLink? parseWeGotPetsLink(Uri uri, {required String host}) {
   if (host.isEmpty || uri.scheme != 'https') return null;
   if (uri.host.toLowerCase() != host.toLowerCase()) return null;
   if (uri.hasPort && uri.port != 443) return null;
   final parts = uri.pathSegments.where((part) => part.isNotEmpty).toList();
   if (parts.length != 2 || !_idPattern.hasMatch(parts[1])) return null;
   for (final kind in LinkKind.values) {
-    if (kind.segment == parts[0]) return PetLoopLink(kind, parts[1]);
+    if (kind.segment == parts[0]) return WeGotPetsLink(kind, parts[1]);
   }
   return null;
 }
 
 /// The link to [kind] [id] from inside a widget, or null while the app
 /// has no link host.
-Uri? linkFor(BuildContext context, LinkKind kind, String id) => petLoopLink(
+Uri? linkFor(BuildContext context, LinkKind kind, String id) => weGotPetsLink(
   ProviderScope.containerOf(context, listen: false).read(linkHostProvider),
   kind,
   id,

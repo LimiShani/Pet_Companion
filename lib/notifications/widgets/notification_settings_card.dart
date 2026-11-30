@@ -30,7 +30,7 @@ class NotificationSettingsCard extends ConsumerWidget {
 
   /// One line on what rings, for the Notifications row of the Settings
   /// page: "Reminders on · quiet hours off", "Reminders off", or "Off on
-  /// this phone" when the phone blocks PetLoop's notifications.
+  /// this phone" when the phone blocks WeGotPets' notifications.
   static String summaryOf(
     NotificationsL10n l10n,
     NotificationSettings settings,
@@ -284,7 +284,7 @@ class _Switch extends StatelessWidget {
   }
 }
 
-/// The phone does not let PetLoop show notifications.
+/// The phone does not let WeGotPets show notifications.
 class _Blocked extends StatelessWidget {
   const _Blocked({required this.onOpen});
 

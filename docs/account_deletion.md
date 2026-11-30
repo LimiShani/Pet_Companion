@@ -1,7 +1,7 @@
 # Account deletion
 
 Google Play and the App Store both require that a user can delete their
-account from inside the app. PetLoop does it from the account sheet (the
+account from inside the app. WeGotPets does it from the account sheet (the
 initial at the top of Home): *Delete account* → a dialog that explains what
 goes and asks for the confirmation word (`DELETE`, `מחיקה` in Hebrew) →
 the account is deleted and the app returns to the login screen with

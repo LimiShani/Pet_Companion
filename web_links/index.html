@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>PetLoop</title>
+<title>WeGotPets</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
   :root {
@@ -66,46 +66,46 @@
 <body>
 <main>
   <img class="logo" src="/favicon.svg" alt="">
-  <h1 id="title">Shared from PetLoop</h1>
-  <p id="lead">If PetLoop is on this phone, this link opens in the app.</p>
+  <h1 id="title">Shared from WeGotPets</h1>
+  <p id="lead">If WeGotPets is on this phone, this link opens in the app.</p>
 
   <div class="card" id="code-card" hidden>
     <p id="code-help">Your invitation code:</p>
     <span class="code" id="code"></span>
   </div>
 
-  <a class="button" id="open" href="#" hidden>Open in PetLoop</a>
-  <a class="button quiet" id="play" href="#" hidden>Get PetLoop on Google Play</a>
-  <a class="button quiet" id="appstore" href="#" hidden>Get PetLoop on the App Store</a>
-  <p id="testing" hidden>PetLoop is being tried by a small group of friends right now. Ask the person who sent you this link to invite you.</p>
+  <a class="button" id="open" href="#" hidden>Open in WeGotPets</a>
+  <a class="button quiet" id="play" href="#" hidden>Get WeGotPets on Google Play</a>
+  <a class="button quiet" id="appstore" href="#" hidden>Get WeGotPets on the App Store</a>
+  <p id="testing" hidden>WeGotPets is being tried by a small group of friends right now. Ask the person who sent you this link to invite you.</p>
 </main>
 <script>
   // Fill these once the app is in the stores; until then the page says
-  // PetLoop is in testing.
+  // WeGotPets is in testing.
   const PLAY_URL = '';
   const APP_STORE_URL = '';
   const ANDROID_PACKAGE = 'com.limi.pet_companion';
 
   const text = {
     en: {
-      title: { p: 'A post from PetLoop', g: 'A guide from PetLoop', m: 'A walk or a play date on PetLoop', join: 'An invitation to share a pet’s care on PetLoop' },
-      fallback: 'Shared from PetLoop',
-      lead: 'If PetLoop is on this phone, this link opens in the app.',
-      codeHelp: 'Your invitation code. Once PetLoop is installed, open You › Household › I have an invitation code and enter it.',
-      open: 'Open in PetLoop',
-      play: 'Get PetLoop on Google Play',
-      appstore: 'Get PetLoop on the App Store',
-      testing: 'PetLoop is being tried by a small group of friends right now. Ask the person who sent you this link to invite you.'
+      title: { p: 'A post from WeGotPets', g: 'A guide from WeGotPets', m: 'A walk or a play date on WeGotPets', join: 'An invitation to share a pet’s care on WeGotPets' },
+      fallback: 'Shared from WeGotPets',
+      lead: 'If WeGotPets is on this phone, this link opens in the app.',
+      codeHelp: 'Your invitation code. Once WeGotPets is installed, open You › Household › I have an invitation code and enter it.',
+      open: 'Open in WeGotPets',
+      play: 'Get WeGotPets on Google Play',
+      appstore: 'Get WeGotPets on the App Store',
+      testing: 'WeGotPets is being tried by a small group of friends right now. Ask the person who sent you this link to invite you.'
     },
     he: {
-      title: { p: 'פוסט מ־PetLoop', g: 'מדריך מ־PetLoop', m: 'טיול או מפגש משחק ב־PetLoop', join: 'הזמנה לטפל יחד בחיה ב־PetLoop' },
-      fallback: 'שותף מ־PetLoop',
-      lead: 'אם PetLoop מותקנת בטלפון, הקישור נפתח באפליקציה.',
-      codeHelp: 'קוד ההזמנה שלך. אחרי שמתקינים את PetLoop פותחים את החשבון שלי › הבית › יש לי קוד הזמנה, ומזינים אותו.',
-      open: 'פתיחה ב־PetLoop',
+      title: { p: 'פוסט מ־WeGotPets', g: 'מדריך מ־WeGotPets', m: 'טיול או מפגש משחק ב־WeGotPets', join: 'הזמנה לטפל יחד בחיה ב־WeGotPets' },
+      fallback: 'שותף מ־WeGotPets',
+      lead: 'אם WeGotPets מותקנת בטלפון, הקישור נפתח באפליקציה.',
+      codeHelp: 'קוד ההזמנה שלך. אחרי שמתקינים את WeGotPets פותחים את החשבון שלי › הבית › יש לי קוד הזמנה, ומזינים אותו.',
+      open: 'פתיחה ב־WeGotPets',
       play: 'הורדה מ־Google Play',
       appstore: 'הורדה מ־App Store',
-      testing: 'כרגע קבוצה קטנה של חברים מנסה את PetLoop. אפשר לבקש הזמנה ממי ששלח את הקישור.'
+      testing: 'כרגע קבוצה קטנה של חברים מנסה את WeGotPets. אפשר לבקש הזמנה ממי ששלח את הקישור.'
     }
   };
 
@@ -121,7 +121,7 @@
 
   const set = (id, value) => { document.getElementById(id).textContent = value; };
   set('title', kind ? t.title[kind] : t.fallback);
-  document.title = kind ? t.title[kind] : 'PetLoop';
+  document.title = kind ? t.title[kind] : 'WeGotPets';
   set('lead', t.lead);
   set('code-help', t.codeHelp);
   set('open', t.open);
@@ -137,7 +137,7 @@
 
   const android = /Android/i.test(navigator.userAgent);
   const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-  // A browser inside another app may not hand the link to PetLoop; on
+  // A browser inside another app may not hand the link to WeGotPets; on
   // Android an intent link asks the phone to, and falls back to this page.
   if (valid && android) {
     const open = document.getElementById('open');

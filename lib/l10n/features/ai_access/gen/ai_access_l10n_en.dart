@@ -109,7 +109,7 @@ class AiAccessL10nEn extends AiAccessL10n {
   }
 
   @override
-  String get disconnectConfirmBody => 'It will not be able to act in PetLoop any more. What it added stays.';
+  String get disconnectConfirmBody => 'It will not be able to act in WeGotPets any more. What it added stays.';
 
   @override
   String get disconnectAction => 'Disconnect';
@@ -123,7 +123,7 @@ class AiAccessL10nEn extends AiAccessL10n {
   String get howToTitle => 'How to connect';
 
   @override
-  String get howToIntro => 'Give your assistant this address. It will ask you to sign in to PetLoop and choose what it may do.';
+  String get howToIntro => 'Give your assistant this address. It will ask you to sign in to WeGotPets and choose what it may do.';
 
   @override
   String get serverUrlLabel => 'Server address';
@@ -138,7 +138,7 @@ class AiAccessL10nEn extends AiAccessL10n {
   String get stepClaudeAi => 'Claude.ai: Settings, Connectors, Add custom connector, paste the address.';
 
   @override
-  String get stepClaudeCode => 'Claude Code: claude mcp add --transport http petloop <address>';
+  String get stepClaudeCode => 'Claude Code: claude mcp add --transport http wegotpets <address>';
 
   @override
   String get stepChatGpt => 'ChatGPT: Settings, Connectors, Add, paste the address.';

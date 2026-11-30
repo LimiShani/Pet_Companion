@@ -1,10 +1,10 @@
 // Partner postbacks (rewards, gamification Phase 3): a partner tells us a
-// PetLoop coupon code was redeemed. The request is open to the internet
+// WeGotPets coupon code was redeemed. The request is open to the internet
 // (verify_jwt = false), so it is trusted only when it carries a valid
 // HMAC-SHA256 signature made with that partner's own secret:
 //
-//   X-PetLoop-Timestamp: <unix seconds>
-//   X-PetLoop-Signature: <hex of HMAC-SHA256(secret, "<timestamp>.<raw body>")>
+//   X-WeGotPets-Timestamp: <unix seconds>
+//   X-WeGotPets-Signature: <hex of HMAC-SHA256(secret, "<timestamp>.<raw body>")>
 //
 // Checks run cheapest first and before anything is parsed: a missing or
 // short secret fails closed, the body is read up to a size limit (a larger

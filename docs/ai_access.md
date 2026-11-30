@@ -1,4 +1,4 @@
-# AI access: letting an assistant act in PetLoop (MCP + API)
+# AI access: letting an assistant act in WeGotPets (MCP + API)
 
 Proposal dated 26 October 2026, built on 27 October 2026 (see Status).
 Follows the shape of [household.md](household.md) and the rules in
@@ -53,7 +53,7 @@ test files were run with `psql` from a drive letter mapped so that
 5. Try it from Claude Code, which registers itself and opens the consent
    page in the browser:
    ```bash
-   claude mcp add --transport http petloop https://rogmiiusncgmxjqpwgsn.supabase.co/functions/v1/mcp
+   claude mcp add --transport http wegotpets https://rogmiiusncgmxjqpwgsn.supabase.co/functions/v1/mcp
    ```
    Then ask it to list the pets. In the SQL editor, compare
    `select client_id from public.ai_connections` with the client id of the
@@ -90,7 +90,7 @@ building:
 ## The idea in one paragraph
 
 An owner connects an AI assistant (Claude, ChatGPT, a home-automation agent,
-later PetLoop's own assistant) to their PetLoop account, the way they connect
+later WeGotPets' own assistant) to their WeGotPets account, the way they connect
 Google Drive or a calendar. The assistant can then do a small set of things
 **as that owner, with that owner's permissions**: read the pets and what is
 due today, set a reminder or an appointment, record a health problem or an
@@ -98,7 +98,7 @@ entry about one, and send a message in a chat. Everything it does is marked
 "with AI", logged, visible in the app, and can be undone. The owner can see
 and revoke every connection.
 
-PetLoop exposes this as a **remote MCP server** (what Claude, ChatGPT and
+WeGotPets exposes this as a **remote MCP server** (what Claude, ChatGPT and
 most agent frameworks speak) and, underneath it, as a **plain HTTPS API**
 (the same operations as Postgres functions, callable through Supabase's REST
 endpoint with an OAuth token). One tool layer, two doors.
@@ -113,7 +113,7 @@ endpoint with an OAuth token). One tool layer, two doors.
   third party to obtain a token with consent**, and **disclosure and audit**.
 - **Supabase Auth is an OAuth 2.1 server** (with dynamic client
   registration, PKCE, and a `client_id` claim in the access token). This is
-  exactly what the MCP authorization spec requires, so PetLoop needs no
+  exactly what the MCP authorization spec requires, so WeGotPets needs no
   authorization server of its own. Supabase's docs describe the setup for
   MCP ([docs](https://supabase.com/docs/guides/auth/oauth-server/mcp-authentication)):
   an Edge Function helper publishes the protected-resource metadata, and a
@@ -134,7 +134,7 @@ endpoint with an OAuth token). One tool layer, two doors.
   errors, CORS, body limits), `_shared/quota.ts` (hashed rate-limit keys),
   `partner_auth.ts` (constant-time signatures), Deno tests under
   `_tests/`, and `deno.json` tasks.
-- **"Tasks" in PetLoop today** are two things: recurring reminders
+- **"Tasks" in WeGotPets today** are two things: recurring reminders
   (`care_plan_items`: feeding, walk, medicine, grooming) and dated health
   events (`health_events`: check-up, vaccination, medicine, other). A
   free-form one-off chore ("buy Rimadyl") is the `household_tasks` table of
@@ -171,7 +171,7 @@ Why this split:
   bypasses RLS; the service role key is never used on this path.
 - **The Edge Function is replaceable.** It only translates MCP to RPC calls.
   If the MCP layer later moves (Cloudflare Workers, a Deno Deploy app, or
-  PetLoop's own in-app assistant), the Postgres functions stay.
+  WeGotPets' own in-app assistant), the Postgres functions stay.
 - **The plain API costs nothing extra.** `POST /rest/v1/rpc/agent_create_reminder`
   with the OAuth bearer token is the API. No second server, no second auth.
 
@@ -180,10 +180,10 @@ Why this split:
 - **Always a user, never a robot account.** An AI connection is the user's
   own OAuth grant. `auth.uid()` is the owner; `auth.jwt() ->> 'client_id'`
   tells the database the request came through an AI client. There is no
-  service account, no shared key, no "PetLoop bot" user.
+  service account, no shared key, no "WeGotPets bot" user.
 - **Consent, then scopes.** On first connection the user signs in on a
-  PetLoop consent page and approves. Supabase's OAuth scopes are only
-  identity scopes (`openid`, `email`...), so PetLoop keeps its own scopes
+  WeGotPets consent page and approves. Supabase's OAuth scopes are only
+  identity scopes (`openid`, `email`...), so WeGotPets keeps its own scopes
   per connection in `ai_connections` (see Database): `read`, `care.write`,
   `health.write`, `chat.write`. The consent page shows them as switches
   (default: read + care + health on, chat off). A tool whose scope is off
@@ -206,7 +206,7 @@ Why this split:
 
 ## Tools (phase 1)
 
-Names are verbs in PetLoop's words; descriptions are the only thing the
+Names are verbs in WeGotPets' words; descriptions are the only thing the
 model reads, so they carry the rules. Every write takes an `idempotency_key`
 (the client's, or the MCP request id) so a retried call does not create a
 second row. Every tool returns the row it made plus `undo_until` and the
@@ -291,7 +291,7 @@ Screens (all `CoralHeader`, cream page, rounded cards):
 2. **Consent page**: this one runs **in the browser**, not in the app,
    because the OAuth redirect lands there from the AI client. It is a small
    Flutter web build of one route (`/oauth/consent`) hosted for free
-   (Cloudflare Pages or GitHub Pages) under the PetLoop domain: sign in
+   (Cloudflare Pages or GitHub Pages) under the WeGotPets domain: sign in
    (email + password, same Supabase Auth), then "Claude wants to: read your
    pets and today's plan; add reminders; add health notes; [ ] send chat
    messages", Allow / Deny. It calls the Supabase consent API with the
@@ -419,10 +419,10 @@ free tiers) with only the URL changing; the Postgres contract is untouched.
 
 | Client | How the owner connects | Milestone |
 |---|---|---|
-| Claude Code / Claude Desktop (dev and early testers) | `claude mcp add --transport http petloop <url> --header "Authorization: Bearer <token>"`; the token comes from a developer sign-in during the spike | A1 |
-| Claude.ai custom connector | Settings → Connectors → Add custom connector → URL. Claude registers itself (DCR), the browser opens PetLoop's consent page, Allow | A3 |
+| Claude Code / Claude Desktop (dev and early testers) | `claude mcp add --transport http wegotpets <url> --header "Authorization: Bearer <token>"`; the token comes from a developer sign-in during the spike | A1 |
+| Claude.ai custom connector | Settings → Connectors → Add custom connector → URL. Claude registers itself (DCR), the browser opens WeGotPets' consent page, Allow | A3 |
 | ChatGPT (apps / connectors) | Same OAuth flow; verify ChatGPT's connector rules once A3 works | A5 |
-| PetLoop's own assistant (later) | An in-app chat that calls Claude with these same tools through the Messages API and an Edge Function; no OAuth needed, the app's own token is used | later proposal |
+| WeGotPets' own assistant (later) | An in-app chat that calls Claude with these same tools through the Messages API and an Edge Function; no OAuth needed, the app's own token is used | later proposal |
 
 ## Tests
 
@@ -468,7 +468,7 @@ small: the only shared touches are the You page row, the badge widget in
   domain for the consent page is a free static host, not Supabase's paid
   custom-domain add-on.
 - **Claude.ai plan.** Custom connectors need a paid Claude plan for most
-  users (Free is limited); that is the user's side, not PetLoop's.
+  users (Free is limited); that is the user's side, not WeGotPets'.
 - **Prompt injection.** Chat messages and health notes written by other
   people are data the AI may read through `search_chats` / `get_today`.
   Phase 1 returns only the user's own and household rows and short

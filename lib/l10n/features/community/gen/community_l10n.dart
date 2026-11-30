@@ -986,13 +986,13 @@ abstract class CommunityL10n {
   /// No description provided for @errCameraNotAllowed.
   ///
   /// In en, this message translates to:
-  /// **'Cannot open the camera. Check that PetLoop is allowed to use it.'**
+  /// **'Cannot open the camera. Check that WeGotPets is allowed to use it.'**
   String get errCameraNotAllowed;
 
   /// No description provided for @errPhotosNotAllowed.
   ///
   /// In en, this message translates to:
-  /// **'Cannot open your photos. Check that PetLoop is allowed to see them.'**
+  /// **'Cannot open your photos. Check that WeGotPets is allowed to see them.'**
   String get errPhotosNotAllowed;
 
   /// No description provided for @errSlowDown.
@@ -1268,7 +1268,7 @@ abstract class CommunityL10n {
   /// No description provided for @rulesIntro.
   ///
   /// In en, this message translates to:
-  /// **'PetLoop is a friendly place for pet owners. Before you share for the first time:'**
+  /// **'WeGotPets is a friendly place for pet owners. Before you share for the first time:'**
   String get rulesIntro;
 
   /// No description provided for @rule1.
@@ -1580,7 +1580,7 @@ abstract class CommunityL10n {
   /// What is shared outside the app when a member shares a post.
   ///
   /// In en, this message translates to:
-  /// **'{name} on PetLoop: {text}'**
+  /// **'{name} on WeGotPets: {text}'**
   String shareText(String name, String text);
 
   /// No description provided for @answeredTag.
@@ -1814,7 +1814,7 @@ abstract class CommunityL10n {
   /// No description provided for @pushNote.
   ///
   /// In en, this message translates to:
-  /// **'Sent to this phone even when PetLoop is closed. Members you blocked never notify you.'**
+  /// **'Sent to this phone even when WeGotPets is closed. Members you blocked never notify you.'**
   String get pushNote;
 
   /// No description provided for @pushLoadFailed.
@@ -2402,7 +2402,7 @@ abstract class CommunityL10n {
   /// What is shared outside the app when a member shares a guide.
   ///
   /// In en, this message translates to:
-  /// **'A PetLoop guide: {title}. {summary}'**
+  /// **'A WeGotPets guide: {title}. {summary}'**
   String guideShareText(String title, String summary);
 
   /// Home card: unread messages in the member's private chats.

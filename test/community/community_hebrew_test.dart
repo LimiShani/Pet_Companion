@@ -371,7 +371,7 @@ void main() {
         await scrollTo(tester, find.text('Setting up the litter box'));
         expect(screenDirection(tester, find.text('Setting up the litter box')), TextDirection.ltr);
         expect(tag('באנגלית בלבד'), findsWidgets);
-        expect(reads('מאת PetLoop team · עודכן בתאריך 30.09.26'), findsWidgets);
+        expect(reads('מאת WeGotPets team · עודכן בתאריך 30.09.26'), findsWidgets);
         expect(find.textContaining('min read'), findsNothing);
         expect(find.textContaining('Updated'), findsNothing);
         await scrollTo(tester, find.text(hebrewFixture.title));
@@ -458,7 +458,7 @@ void main() {
         await tester.scrollUntilVisible(intro, 200);
         expect(screenDirection(tester, intro), TextDirection.ltr);
         await scrollOnTop(tester, inAbout('לא נבדק על ידי וטרינר'));
-        expect(tester.widget<Text>(inAbout('PetLoop team')).textDirection, TextDirection.ltr);
+        expect(tester.widget<Text>(inAbout('WeGotPets team')).textDirection, TextDirection.ltr);
         await scrollOnTop(tester, find.text('המדריך נותן מידע כללי ואינו תחליף לייעוץ של וטרינר.'));
         expect(tester.takeException(), isNull);
       });
@@ -748,7 +748,7 @@ void main() {
       expect(headerTitle('Guide'), findsOneWidget);
       expect(find.text('How many litter boxes do you need?'), findsOneWidget);
       expect(find.text(hebrewFixture.title), findsNothing);
-      expect(reads('By PetLoop team · Updated 30.09.26 · Not reviewed by a veterinarian'), findsOneWidget);
+      expect(reads('By WeGotPets team · Updated 30.09.26 · Not reviewed by a veterinarian'), findsOneWidget);
       expect(screenDirection(tester, find.textContaining('The usual guideline is simple')), TextDirection.ltr);
 
       await goBack(tester);

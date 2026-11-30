@@ -98,7 +98,7 @@ abstract class AppL10n {
   /// The app's name. It stays in Latin letters in every language.
   ///
   /// In en, this message translates to:
-  /// **'PetLoop'**
+  /// **'WeGotPets'**
   String get appName;
 
   /// No description provided for @navHome.
@@ -878,7 +878,7 @@ abstract class AppL10n {
   /// No description provided for @aboutTitle.
   ///
   /// In en, this message translates to:
-  /// **'About PetLoop'**
+  /// **'About WeGotPets'**
   String get aboutTitle;
 
   /// No description provided for @aboutVersion.

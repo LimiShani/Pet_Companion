@@ -1,4 +1,4 @@
-# Supabase CLI settings for PetLoop's Edge Functions. Minimal on purpose:
+# Supabase CLI settings for WeGotPets' Edge Functions. Minimal on purpose:
 # only what the deploy needs.
 #
 # These functions are called without a user JWT (the find-vet search works
@@ -9,7 +9,7 @@
 
 # A local name only (used by the CLI for local containers); it is not the
 # remote project ref, which `supabase link --project-ref <ref>` stores.
-project_id = "petloop"
+project_id = "wegotpets"
 
 [functions.find-vet]
 verify_jwt = false

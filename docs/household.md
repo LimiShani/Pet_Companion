@@ -56,7 +56,7 @@ later migrations (0031 on).
 
 ## The problem
 
-A pet is looked after by several people. Today PetLoop knows exactly one:
+A pet is looked after by several people. Today WeGotPets knows exactly one:
 `pets.owner_id`, and every one of the 38 row policies says "the signed-in
 user sees and edits their own rows, for a pet that belongs to them". A
 wife, a daughter or a dog walker cannot see Kelly at all, cannot log the
@@ -565,7 +565,7 @@ links are accepted (the same rule as for meetup ads, see `docs/meetups.md`).
 - **Children.** The terms draft needs an age line; a child under 13 should
   use a parent's account or the parent decides. The feature does not
   verify age.
-- **Links.** Once the build has a link host (`PETLOOP_LINK_HOST`, see
+- **Links.** Once the build has a link host (`WEGOTPETS_LINK_HOST`, see
   `web_links/README.md`), the share carries `https://<host>/join/<code>`
   under the text, which opens the join page with the code filled in; the
   text keeps the code for whoever installs the app first. Without a host

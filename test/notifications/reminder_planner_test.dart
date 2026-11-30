@@ -106,7 +106,7 @@ void main() {
       final list = planReminders(_plan(), now: _now, l10n: _en);
 
       final dinner = _find(list, 'item:dinner@2026-10-03')!;
-      expect(dinner.title, 'PetLoop · Kelly');
+      expect(dinner.title, 'WeGotPets · Kelly');
       expect(dinner.body, 'Dinner · time to feed');
       expect(dinner.at, DateTime(2026, 10, 3, 19, 30));
       expect(dinner.kind, NotificationKind.meal);
@@ -185,7 +185,7 @@ void main() {
     test('in Hebrew, with the names kept apart from the sentence', () {
       final list = planReminders(_plan(), now: _now, l10n: _he);
       final dinner = _find(list, 'item:dinner@2026-10-03')!;
-      expect(dinner.title, 'PetLoop · \u2068Kelly\u2069');
+      expect(dinner.title, 'WeGotPets · \u2068Kelly\u2069');
       expect(dinner.body, '\u2068Dinner\u2069 · זמן להאכיל');
       expect(_find(list, 'item:joint-am@2026-10-04')!.body, '\u2068Joint tablets\u2069 · \u20681 tablet\u2069');
     });
@@ -196,7 +196,7 @@ void main() {
         now: _now,
         l10n: _en,
       );
-      expect(list.first.title, 'PetLoop');
+      expect(list.first.title, 'WeGotPets');
     });
 
     test('the keys are stable: the same plan gives the same notifications', () {

@@ -8,7 +8,7 @@ import 'package:pet_companion/theme/app_colors.dart';
 import 'package:pet_companion/widgets/app_bottom_nav.dart';
 import 'package:pet_companion/widgets/app_tag.dart';
 import 'package:pet_companion/widgets/area_disc.dart';
-import 'package:pet_companion/widgets/petloop_icon.dart';
+import 'package:pet_companion/widgets/wegotpets_icon.dart';
 
 import '../helpers.dart';
 
@@ -105,22 +105,22 @@ void main() {
       return (pill.decoration! as ShapeDecoration).color;
     }
 
-    Color? iconColour(PetLoopGlyph glyph) => tester
-        .widget<PetLoopIcon>(
+    Color? iconColour(WeGotPetsGlyph glyph) => tester
+        .widget<WeGotPetsIcon>(
           find.descendant(
             of: find.byType(AppBottomNav),
-            matching: find.byWidgetPredicate((w) => w is PetLoopIcon && w.glyph == glyph),
+            matching: find.byWidgetPredicate((w) => w is WeGotPetsIcon && w.glyph == glyph),
           ),
         )
         .color;
 
     // Home: care's tint, the rest stroked in their deep colours.
     expect(pillColour(), AppColors.coralTint);
-    expect(iconColour(PetLoopGlyph.home), AppColors.ink);
-    expect(iconColour(PetLoopGlyph.health), AppColors.peachDeep);
-    expect(iconColour(PetLoopGlyph.community), AppColors.sageDeep);
-    expect(iconColour(PetLoopGlyph.walk), AppColors.sageDeep);
-    expect(iconColour(PetLoopGlyph.shop), AppColors.yellowDeep);
+    expect(iconColour(WeGotPetsGlyph.home), AppColors.ink);
+    expect(iconColour(WeGotPetsGlyph.health), AppColors.peachDeep);
+    expect(iconColour(WeGotPetsGlyph.community), AppColors.sageDeep);
+    expect(iconColour(WeGotPetsGlyph.walk), AppColors.sageDeep);
+    expect(iconColour(WeGotPetsGlyph.shop), AppColors.yellowDeep);
 
     // The selected label is ink and bold; the others brown.
     final home = tester.widget<Text>(
@@ -134,16 +134,16 @@ void main() {
     expect(store.style!.color, AppColors.brown);
 
     for (final (label, glyph, fill) in [
-      ('Health', PetLoopGlyph.health, AppColors.peach),
-      ('Community', PetLoopGlyph.community, AppColors.sage),
-      ('Outside', PetLoopGlyph.walk, AppColors.sage),
-      ('Store', PetLoopGlyph.shop, AppColors.yellow),
+      ('Health', WeGotPetsGlyph.health, AppColors.peach),
+      ('Community', WeGotPetsGlyph.community, AppColors.sage),
+      ('Outside', WeGotPetsGlyph.walk, AppColors.sage),
+      ('Store', WeGotPetsGlyph.shop, AppColors.yellow),
     ]) {
       await tester.tap(find.descendant(of: find.byType(AppBottomNav), matching: find.text(label)));
       await tester.pumpAndSettle();
       expect(pillColour(), fill, reason: label);
       expect(iconColour(glyph), AppColors.ink, reason: label);
-      expect(iconColour(PetLoopGlyph.home), AppColors.coralDeep, reason: label);
+      expect(iconColour(WeGotPetsGlyph.home), AppColors.coralDeep, reason: label);
     }
   });
 }

@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../platform/feature_module.dart';
 import '../../platform/feature_ui.dart';
 import '../../l10n/l10n.dart';
-import '../../widgets/petloop_icon.dart';
+import '../../widgets/wegotpets_icon.dart';
 import '../../services/community/data/community_models.dart' show PostKind;
 import 'chat/new_chat_screen.dart';
 import 'chat/private_chat_providers.dart' show privateChatCapability;
@@ -21,7 +21,7 @@ final communityModule = FeatureModule(
   id: 'community',
   tab: FeatureTab(
     capability: 'community.feed.view|community.chat.view|community.guides.view',
-    glyph: PetLoopGlyph.community,
+    glyph: WeGotPetsGlyph.community,
     label: (c) => c.l10n.navCommunity,
     routes: communityRoutes,
     area: AppArea.community,

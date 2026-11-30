@@ -214,7 +214,7 @@ class SafetyL10nHe extends SafetyL10n {
 
   @override
   String lostWhoHears(String town) {
-    return 'אנשים באזור \u2068$town\u2069 שמשתמשים ב־PetLoop יקבלו הודעה אחת. דיווחים מגיעים כתגובות.';
+    return 'אנשים באזור \u2068$town\u2069 שמשתמשים ב־WeGotPets יקבלו הודעה אחת. דיווחים מגיעים כתגובות.';
   }
 
   @override

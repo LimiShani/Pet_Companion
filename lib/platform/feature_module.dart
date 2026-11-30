@@ -7,7 +7,7 @@ import 'feature_ui.dart';
 import '../composition/modules.g.dart';
 import 'package:go_router/go_router.dart';
 import '../theme/app_area.dart';
-import '../widgets/petloop_icon.dart';
+import '../widgets/wegotpets_icon.dart';
 
 export '../theme/app_area.dart' show AppArea;
 
@@ -61,7 +61,7 @@ class FeatureTab {
     this.badge,
   });
   final String capability;
-  final PetLoopGlyph glyph;
+  final WeGotPetsGlyph glyph;
 
   /// A count on the tab's icon (unread messages); 0 shows none. The bar
   /// listens to it on the container, never paused, so the count stays

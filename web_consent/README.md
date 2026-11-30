@@ -1,14 +1,14 @@
 # The consent page
 
-The page an AI client sends the owner to when it connects to PetLoop
+The page an AI client sends the owner to when it connects to WeGotPets
 (design and contract: [docs/ai_access.md](../docs/ai_access.md)). It is
 one static file: `index.html` with supabase-js from a CDN, plus
 `config.js` with the project's URL and publishable key.
 
 What it does: reads `authorization_id` from the URL, signs the owner in
-(email and password of their PetLoop account), shows the client's name and
+(email and password of their WeGotPets account), shows the client's name and
 the four permissions as switches (reading, care, health on; chat off), and
-on **Allow** records the connection in PetLoop (`agent_connect`, with the
+on **Allow** records the connection in WeGotPets (`agent_connect`, with the
 chosen scopes) and approves the authorization; **Not now** denies it. Both
 end by sending the owner back to the client.
 

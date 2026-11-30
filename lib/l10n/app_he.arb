@@ -1,7 +1,7 @@
 {
   "@@locale": "he",
 
-  "appName": "PetLoop",
+  "appName": "WeGotPets",
 
   "navHome": "בית",
   "navHealth": "בריאות",
@@ -140,7 +140,7 @@
   "usageKindFindVetOpened": "פתיחות של חיפוש וטרינר",
   "usageKindHouseholdInviteSent": "הזמנות לבית",
   "usageKindAppOpened": "פתיחות של האפליקציה",
-  "aboutTitle": "על PetLoop",
+  "aboutTitle": "על WeGotPets",
   "aboutVersion": "גרסה \u2068{version}\u2069",
   "menuMyPets": "החיות שלי",
   "settingsTitle": "הגדרות",

@@ -160,7 +160,7 @@ void main() {
     );
     expect(ics, startsWith('BEGIN:VCALENDAR\r\n'));
     expect(ics, endsWith('END:VCALENDAR\r\n'));
-    expect(ics, contains('UID:r1@petloop.app'));
+    expect(ics, contains('UID:r1@wegotpets.app'));
     expect(ics, contains('DTSTAMP:20260101T120000Z'));
     expect(ics, contains(r'Rabies vaccine\, Kelly\; a long'));
     for (final line in ics.split('\r\n')) {

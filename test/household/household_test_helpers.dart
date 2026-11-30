@@ -4,7 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/household/household.dart';
 import 'package:pet_companion/features/settings/you_screen.dart';
 import 'package:pet_companion/l10n/l10n.dart';
-import 'package:pet_companion/platform/petloop_links.dart';
+import 'package:pet_companion/platform/wegotpets_links.dart';
 import 'package:pet_companion/platform/share_targets.dart';
 
 import '../helpers.dart';
@@ -47,7 +47,7 @@ Future<void> settle(WidgetTester tester) async {
 
 /// Signs in as the demo account on [repository] and lands on Home. What is
 /// shared through the phone's share sheet goes into [shared]; [linkHost]
-/// gives the shares a PetLoop link.
+/// gives the shares a WeGotPets link.
 Future<void> pumpHouseholdHome(
   WidgetTester tester, {
   AppLanguage? language,

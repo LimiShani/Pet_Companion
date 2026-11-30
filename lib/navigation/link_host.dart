@@ -6,12 +6,12 @@ import 'package:go_router/go_router.dart';
 
 import '../auth/auth_controller.dart';
 import '../platform/feature_ui.dart';
-import '../platform/petloop_links.dart';
+import '../platform/wegotpets_links.dart';
 import '../state/pets_provider.dart';
 import 'app_router.dart';
 
-/// Opens the page a PetLoop link names (`https://<host>/p/<id>`, see
-/// [parsePetLoopLink]) when the phone hands one to the app.
+/// Opens the page a WeGotPets link names (`https://<host>/p/<id>`, see
+/// [parseWeGotPetsLink]) when the phone hands one to the app.
 ///
 /// A link that comes before the tabs are on screen (signed out, the
 /// session still loading, the first pet not added yet) waits, and opens
@@ -33,7 +33,7 @@ class IncomingLinkHost extends ConsumerStatefulWidget {
 class _IncomingLinkHostState extends ConsumerState<IncomingLinkHost> {
   StreamSubscription<Uri>? _subscription;
   GoRouter? _router;
-  PetLoopLink? _waiting;
+  WeGotPetsLink? _waiting;
 
   @override
   void initState() {
@@ -59,7 +59,7 @@ class _IncomingLinkHostState extends ConsumerState<IncomingLinkHost> {
   }
 
   void _arrived(Uri uri) {
-    final link = parsePetLoopLink(uri, host: ref.read(linkHostProvider));
+    final link = parseWeGotPetsLink(uri, host: ref.read(linkHostProvider));
     if (link == null) return;
     _waiting = link;
     _openWaiting();
@@ -94,7 +94,7 @@ class _IncomingLinkHostState extends ConsumerState<IncomingLinkHost> {
       ..scheduleFrame();
   }
 
-  Future<void> _open(PetLoopLink link) async {
+  Future<void> _open(WeGotPetsLink link) async {
     final router = ref.read(routerProvider);
     // Close what is open over the pages (a sheet, a dialog, a pushed page).
     router.routerDelegate.navigatorKey.currentState?.popUntil(
