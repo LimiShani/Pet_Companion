@@ -75,10 +75,27 @@ abstract class PushMessaging {
 final pushMessagingProvider = Provider<PushMessaging?>((ref) => null);
 
 /// [PushMessaging] backed by Firebase Cloud Messaging (Android and iPhone).
+///
+/// The phone's address is its Firebase Installation ID: `register()` makes
+/// Firebase report it through `onRegistered`, again on every call and
+/// whenever it changes. (Before firebase_messaging 17 it was an FCM
+/// registration token. The switch that picks the ID is
+/// `firebase_messaging_installation_id_enabled` in AndroidManifest.xml and
+/// `FirebaseMessagingInstallationIdEnabled` in Info.plist; with it on, the
+/// token calls no longer work.)
 class FirebasePushMessaging implements PushMessaging {
-  FirebasePushMessaging._(this._messaging);
+  FirebasePushMessaging._(this._messaging) {
+    _messaging.onRegistered.listen(
+      (installationId) => _installationId = installationId,
+      onError: (_) {},
+    );
+  }
 
   final FirebaseMessaging _messaging;
+
+  /// The latest installation ID Firebase reported, or null before the
+  /// first and after [deleteToken].
+  String? _installationId;
 
   /// Starts Firebase with the build's settings and creates the phone's
   /// "Community" channel (Android). `null` without the platform's
@@ -131,9 +148,9 @@ class FirebasePushMessaging implements PushMessaging {
 
   @override
   Future<String?> token() async {
-    // On the iPhone, Firebase has no token until Apple has given the phone
-    // its own address, a moment after permission. If it is still missing,
-    // the token arrives later through [tokenRefreshes].
+    // On the iPhone, Firebase cannot register until Apple has given the
+    // phone its own address, a moment after permission. If it is still
+    // missing, the ID arrives later through [tokenRefreshes].
     if (Platform.isIOS) {
       var apns = await _messaging.getAPNSToken();
       for (var tries = 0; apns == null && tries < 5; tries++) {
@@ -142,11 +159,19 @@ class FirebasePushMessaging implements PushMessaging {
       }
       if (apns == null) return null;
     }
-    return _messaging.getToken();
+    final known = _installationId;
+    if (known != null) return known;
+    // Listen before asking, so the answer cannot slip past.
+    final reported = _messaging.onRegistered.first.then<String?>((id) => id);
+    await _messaging.register();
+    return reported.timeout(
+      const Duration(seconds: 30),
+      onTimeout: () => null,
+    );
   }
 
   @override
-  Stream<String> get tokenRefreshes => _messaging.onTokenRefresh;
+  Stream<String> get tokenRefreshes => _messaging.onRegistered;
 
   @override
   Stream<PushArrival> get arrivals =>
@@ -165,7 +190,10 @@ class FirebasePushMessaging implements PushMessaging {
   }
 
   @override
-  Future<void> deleteToken() => _messaging.deleteToken();
+  Future<void> deleteToken() {
+    _installationId = null;
+    return _messaging.unregister();
+  }
 
   static PushArrival _arrivalOf(RemoteMessage message) => PushArrival(
     kind: message.data['kind'] as String? ?? '',

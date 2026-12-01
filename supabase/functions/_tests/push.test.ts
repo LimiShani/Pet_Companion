@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseServiceAccount, type ServiceAccount, signedAssertion } from '../_shared/fcm.ts';
+import { isInstallationId, parseServiceAccount, type ServiceAccount, signedAssertion, targetOf } from '../_shared/fcm.ts';
 import { type ClaimedPush, createPushHandler, wordsFor } from '../_shared/push_handler.ts';
 
 const NOW = new Date('2026-10-07T09:00:00Z');
@@ -91,6 +91,35 @@ test('a comment is sent in the phone\'s language, then marked sent', async () =>
   assert.match(fcmCall.url, /projects\/petloop-test\/messages:send$/);
   const finish = calls.find((c) => c.url.endsWith('/rpc/push_finish'))!;
   assert.deepEqual(JSON.parse(finish.body!), { p_sent: [1], p_dead_tokens: [] });
+});
+
+// What firebase_messaging 17 registers: a Firebase Installation ID.
+const INSTALLATION_ID = 'cK3mP9xQ2rT7vW1yZ4aB6d';
+// What older app versions registered: an FCM registration token.
+const OLD_TOKEN = 'eX1aMple:APA91bH' + 'x'.repeat(126);
+
+test('installation IDs and older tokens are told apart', () => {
+  assert.equal(INSTALLATION_ID.length, 22);
+  assert.equal(isInstallationId(INSTALLATION_ID), true);
+  assert.equal(isInstallationId(OLD_TOKEN), false);
+  assert.equal(isInstallationId('token-he'), false);
+  assert.deepEqual(targetOf(INSTALLATION_ID), { fid: INSTALLATION_ID });
+  assert.deepEqual(targetOf(OLD_TOKEN), { token: OLD_TOKEN });
+});
+
+test('a phone registered by installation ID is sent to through fid', async () => {
+  const { account } = await testAccount();
+  const sent: Record<string, unknown>[] = [];
+  const claimed = { ...comment, devices: [{ token: INSTALLATION_ID, platform: 'android', language: 'he' }] };
+  const { fetcher } = backend([claimed], (body) => {
+    sent.push(body);
+    return Response.json({ name: 'projects/x/messages/1' });
+  });
+  const handler = createPushHandler({ url: 'https://db.test', serviceKey: 'service', jobSecret: 'job-secret', account, fetcher, now: () => NOW });
+  assert.deepEqual(await (await handler(request())).json(), { sent: 1, dead: 0 });
+  const message = sent[0].message as Record<string, unknown>;
+  assert.equal(message.fid, INSTALLATION_ID);
+  assert.equal('token' in message, false);
 });
 
 test('a token FCM no longer knows is forgotten and the row closed', async () => {

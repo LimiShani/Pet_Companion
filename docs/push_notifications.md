@@ -96,9 +96,19 @@ without the function secrets the outbox fills and waits.
   room replaces the older one on the phone.
 - **While the app is open** the phone shows nothing; the Activity bell and
   the room list refresh instead.
+- **The phone's address** (from firebase_messaging 17, Dec 2026) is its
+  Firebase Installation ID: 22 characters, no colon, from `register()` /
+  `onRegistered`, switched on by `firebase_messaging_installation_id_enabled`
+  in the Android manifest and `FirebaseMessagingInstallationIdEnabled` in
+  Info.plist. Older app versions registered an FCM token (with a colon).
+  Both live in `push_devices.token`; the sender sends an ID through FCM's
+  `fid` field and a token through `token` (`_shared/fcm.ts`). With the ID
+  switched on the app can no longer delete its old token, so registering an
+  ID removes the same account's older tokens on that platform (0045);
+  otherwise the phone would get everything twice.
 - **Signing out** removes the phone from the account first. A session that
-  ended elsewhere forgets the phone's token; the server's next send to it
-  fails and the server removes it.
+  ended elsewhere unregisters the phone from FCM; the server's next send to
+  it fails and the server removes it.
 - **Privacy.** The notification text (who, and up to 140 characters of the
   comment or message) passes through Google's FCM. The legal document lists
   it.
@@ -136,11 +146,11 @@ Android and one iPhone before turning it on.
 
 | Part | Where |
 |---|---|
-| Tables, triggers, claim/finish | `supabase/migrations/0023_community_push.sql`; private chat kinds in `0026_private_chats.sql`; meetup kinds (`meetup`, `meetup_renew`) and the meetups housekeeping in `push_claim` in `0028_meetups.sql` ([meetups.md](meetups.md)) |
+| Tables, triggers, claim/finish | `supabase/migrations/0023_community_push.sql`; installation IDs replacing older tokens in `0045_push_installation_ids.sql`; private chat kinds in `0026_private_chats.sql`; meetup kinds (`meetup`, `meetup_renew`) and the meetups housekeeping in `push_claim` in `0028_meetups.sql` ([meetups.md](meetups.md)) |
 | Vault secrets and the 5-minute schedule | `supabase/scheduling/community_push.sql` |
 | Edge Function | `supabase/functions/community-push/`, `_shared/push_handler.ts`, `_shared/fcm.ts` |
 | Phone side | `lib/notifications/push.dart` (`FirebasePushMessaging`, `PushRegistrar`), `notifications_host.dart` (taps, arrivals) |
 | Sign-out hook | `beforeSignOutProvider` in `lib/auth/auth_controller.dart` |
 | Settings card, preferences | `lib/features/community/members/community_push_card.dart`, `lib/services/community/data/push_preferences_repository.dart` |
 | Opening a post or room | community module actions `post` and `room` |
-| Tests | `supabase/tests/community_push_test.sql`, `supabase/functions/_tests/push.test.ts`, `test/notifications/push_test.dart` |
+| Tests | `supabase/tests/community_push_test.sql`, `supabase/tests/push_installation_ids_test.sql`, `supabase/functions/_tests/push.test.ts`, `test/notifications/push_test.dart` |

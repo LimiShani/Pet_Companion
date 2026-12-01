@@ -94,6 +94,7 @@ export async function accessToken(
 }
 
 export interface PushMessage {
+  /** The phone's address: a Firebase Installation ID or an older FCM token. */
   token: string;
   title: string;
   body: string;
@@ -102,10 +103,28 @@ export interface PushMessage {
   kind: string;
 }
 
+/**
+ * Whether [address] is a Firebase Installation ID (what firebase_messaging
+ * 17's register() gives the app: 22 characters, no colon) rather than an
+ * older FCM registration token (about 150 characters, with a colon).
+ */
+export function isInstallationId(address: string): boolean {
+  return /^[A-Za-z0-9_-]{22}$/.test(address);
+}
+
+/**
+ * The message's target: FCM's `fid` field for an installation ID, `token`
+ * for an older token. `token` also accepts an ID while FCM moves over, so a
+ * wrong guess still arrives; `fid` is where FCM is going.
+ */
+export function targetOf(address: string): { fid: string } | { token: string } {
+  return isInstallationId(address) ? { fid: address } : { token: address };
+}
+
 /** What FCM said about one message. */
 export type SendOutcome = 'sent' | 'dead_token' | 'failed';
 
-/** Sends one message. A token FCM no longer knows comes back as `dead_token`. */
+/** Sends one message. An address FCM no longer knows comes back as `dead_token`. */
 export async function sendMessage(
   account: ServiceAccount,
   token: string,
@@ -119,7 +138,7 @@ export async function sendMessage(
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         message: {
-          token: message.token,
+          ...targetOf(message.token),
           notification: { title: message.title, body: message.body },
           data: { target: message.target, kind: message.kind },
           android: {
