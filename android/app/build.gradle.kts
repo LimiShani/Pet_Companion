@@ -44,7 +44,10 @@ fun releaseKeyProperty(name: String): String =
 
 android {
     namespace = "com.limi.pet_companion"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 builds against Android 37 and needs the
+    // app to as well (Flutter 3.50 defaults to 36). This only changes which
+    // APIs the code can see: the app still targets targetSdk below.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
