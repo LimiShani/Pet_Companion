@@ -139,6 +139,16 @@ class CommunityPushCard extends ConsumerWidget {
                       : (on) => change(value.copyWith(comments: on)),
                 ),
                 SwitchListTile(
+                  key: const ValueKey('push-lost-nearby'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.pushLostNearby),
+                  subtitle: Text(l10n.pushLostNearbyNote),
+                  value: value?.lostNearby ?? true,
+                  onChanged: value == null
+                      ? null
+                      : (on) => change(value.copyWith(lostNearby: on)),
+                ),
+                SwitchListTile(
                   key: const ValueKey('push-likes'),
                   contentPadding: EdgeInsets.zero,
                   title: Text(l10n.pushLikes),

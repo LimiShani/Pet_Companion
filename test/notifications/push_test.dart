@@ -292,6 +292,27 @@ void main() {
       expect(preferences.saved['demo']!.likes, isTrue);
       expect(preferences.saved['demo']!.replies, isTrue);
     });
+
+    testWidgets('the Lost mode push is on by default and can be switched off', (tester) async {
+      await pumpApp(tester, now: DateTime(2025, 6, 10, 9), overrides: [...overrides()]);
+      await signInAsDemo(tester);
+      await tester.pumpAndSettle();
+      final container = ProviderScope.containerOf(tester.element(find.byType(Navigator).first));
+      container.read(routerProvider).push('/settings/notifications');
+      await tester.pumpAndSettle();
+
+      final lost = find.byKey(const ValueKey('push-lost-nearby'));
+      await tester.scrollUntilVisible(lost, 200, scrollable: find.byType(Scrollable).first);
+      await tester.pumpAndSettle();
+      expect(find.text('A pet missing near me'), findsOneWidget);
+      expect(tester.widget<SwitchListTile>(lost).value, isTrue);
+
+      await tester.tap(lost);
+      await tester.pumpAndSettle();
+      expect(tester.widget<SwitchListTile>(lost).value, isFalse);
+      expect(preferences.saved['demo']!.lostNearby, isFalse);
+      expect(preferences.saved['demo']!.comments, isTrue);
+    });
   });
 
   testWidgets('without push the Notifications page has no community switches', (tester) async {

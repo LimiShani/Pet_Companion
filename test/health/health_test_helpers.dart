@@ -298,7 +298,7 @@ Future<void> openHealthTab(WidgetTester tester, {String label = 'Health'}) async
 
 /// Scrolls [finder] into view and taps it.
 /// Opens the Health tab's "+" and taps the Add sheet's row [id]
-/// ('quick-log', 'record', 'appointment', 'medicine', 'routine').
+/// ('quick-log', 'follow-problem', 'record', 'medicine', 'routine').
 Future<void> openAddRow(WidgetTester tester, String id) async {
   await tester.tap(find.byKey(AddFab.fabKey));
   await tester.pumpAndSettle();

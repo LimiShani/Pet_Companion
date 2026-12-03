@@ -1783,18 +1783,6 @@ abstract class HealthL10n {
   /// **'Add to the schedule'**
   String get addToSchedule;
 
-  /// No description provided for @addAppointment.
-  ///
-  /// In en, this message translates to:
-  /// **'Appointment or due date'**
-  String get addAppointment;
-
-  /// No description provided for @addAppointmentNote.
-  ///
-  /// In en, this message translates to:
-  /// **'A visit, a vaccine, a treatment'**
-  String get addAppointmentNote;
-
   /// No description provided for @medicine.
   ///
   /// In en, this message translates to:
@@ -3856,7 +3844,7 @@ abstract class HealthL10n {
   /// Add sheet: the line under "Record".
   ///
   /// In en, this message translates to:
-  /// **'A visit, a vaccine or a document'**
+  /// **'A visit or vaccine, done or ahead'**
   String get addSheetRecordNote;
 
   /// Add sheet row: a routine of daily care (meals, walks, grooming).

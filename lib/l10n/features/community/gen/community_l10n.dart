@@ -1801,6 +1801,18 @@ abstract class CommunityL10n {
   /// **'Comments on my posts'**
   String get pushComments;
 
+  /// No description provided for @pushLostNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'A pet missing near me'**
+  String get pushLostNearby;
+
+  /// Under the Settings switch for Lost mode pushes; the server sends them only to members active in the town (0034).
+  ///
+  /// In en, this message translates to:
+  /// **'Lost mode alerts in towns where I saved a park, have a partner ad or posted lately.'**
+  String get pushLostNearbyNote;
+
   /// No description provided for @pushLikes.
   ///
   /// In en, this message translates to:

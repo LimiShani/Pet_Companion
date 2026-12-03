@@ -43,7 +43,7 @@ void main() {
     expect(find.byKey(AddFab.fabKey), findsNothing, reason: 'Home has no plus');
 
     for (final (tab, title, rows) in [
-      ('Health', 'Add to Health', ['quick-log', 'follow-problem', 'record', 'appointment', 'medicine', 'routine', 'yearly-plan']),
+      ('Health', 'Add to Health', ['quick-log', 'follow-problem', 'record', 'medicine', 'routine', 'yearly-plan']),
       (
         'Community',
         'Add to Community',
@@ -61,6 +61,8 @@ void main() {
       await _openSheet(tester);
       expect(find.descendant(of: find.byKey(AddSheet.sheetKey), matching: find.text(title)), findsOneWidget);
       expect(_rows(tester), rows, reason: tab);
+      // docs/design_rules.md: 3 to 6 rows, with every capability.
+      expect(rows.length, inInclusiveRange(3, 6), reason: tab);
       // Each row leads with an area disc.
       expect(
         find.descendant(of: find.byKey(AddSheet.sheetKey), matching: find.byType(AreaDisc)),

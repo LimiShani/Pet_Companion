@@ -73,8 +73,9 @@ kind or animal, edits, helpful answers, profiles and activity need it.
   text, "Near Petah Tikva ▾" (the member's city) or "Everywhere ▾", with
   a menu: the member's city, another city (a search of the localities
   list), everywhere. New posts only; an edit keeps it. Posts written
-  before 0036, and posts written by other functions (lost and found,
-  0034), have none.
+  before 0036 have none. A Lost mode post (`lost_start()`, 0034) gets
+  its alert's city when 0036 has run, so it shows under "Near me"
+  for members around that city.
 - **A recommendation's place** (`Post.placeName`, 80 characters): the
   composer's "Place (optional)" field, "Clinic, shop, trainer: the name
   people search for", for recommendations only; the card shows it as a

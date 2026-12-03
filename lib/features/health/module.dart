@@ -68,21 +68,6 @@ final healthModule = FeatureModule(
         open: (c, r) => openRecordForm(c, requestPet(c, r)),
       ),
       AddEntry(
-        id: 'appointment',
-        capability: 'health.records.edit',
-        area: AppArea.health,
-        icon: Icons.event_rounded,
-        label: (c) => c.healthL10n.addAppointment,
-        subtitle: (c) => c.healthL10n.addAppointmentNote,
-        order: 20,
-        open: (c, r) => openRecordForm(
-          c,
-          requestPet(c, r),
-          kind: RecordKind.checkup,
-          planned: true,
-        ),
-      ),
-      AddEntry(
         id: 'medicine',
         capability: 'health.schedule.edit',
         area: AppArea.health,

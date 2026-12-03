@@ -1030,12 +1030,6 @@ class HealthL10nEn extends HealthL10n {
   String get addToSchedule => 'Add to the schedule';
 
   @override
-  String get addAppointment => 'Appointment or due date';
-
-  @override
-  String get addAppointmentNote => 'A visit, a vaccine, a treatment';
-
-  @override
   String get medicine => 'Medicine';
 
   @override
@@ -2249,7 +2243,7 @@ class HealthL10nEn extends HealthL10n {
   String get addSheetRecord => 'Record';
 
   @override
-  String get addSheetRecordNote => 'A visit, a vaccine or a document';
+  String get addSheetRecordNote => 'A visit or vaccine, done or ahead';
 
   @override
   String get addSheetRoutine => 'Care routine';

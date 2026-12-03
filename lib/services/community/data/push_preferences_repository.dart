@@ -7,7 +7,8 @@ import 'supabase_community_support.dart';
 
 /// What a member wants to hear about on their phones. The server decides
 /// what to send from these (`push_preferences`, 0023_community_push.sql;
-/// private chats from 0026_private_chats.sql).
+/// private chats from 0026_private_chats.sql; Lost mode from
+/// 0034_lost_alerts.sql).
 @immutable
 class PushPreferences {
   const PushPreferences({
@@ -16,6 +17,7 @@ class PushPreferences {
     this.likes = false,
     this.privateMessages = true,
     this.chatInvites = true,
+    this.lostNearby = true,
   });
 
   /// Answers to the member's chat messages.
@@ -35,18 +37,24 @@ class PushPreferences {
   /// Invitations to a private chat.
   final bool chatInvites;
 
+  /// A pet missing (Lost mode) in a town where the member saved a park,
+  /// has an open partner ad or posted lately.
+  final bool lostNearby;
+
   PushPreferences copyWith({
     bool? replies,
     bool? comments,
     bool? likes,
     bool? privateMessages,
     bool? chatInvites,
+    bool? lostNearby,
   }) => PushPreferences(
     replies: replies ?? this.replies,
     comments: comments ?? this.comments,
     likes: likes ?? this.likes,
     privateMessages: privateMessages ?? this.privateMessages,
     chatInvites: chatInvites ?? this.chatInvites,
+    lostNearby: lostNearby ?? this.lostNearby,
   );
 
   @override
@@ -56,11 +64,18 @@ class PushPreferences {
       other.comments == comments &&
       other.likes == likes &&
       other.privateMessages == privateMessages &&
-      other.chatInvites == chatInvites;
+      other.chatInvites == chatInvites &&
+      other.lostNearby == lostNearby;
 
   @override
-  int get hashCode =>
-      Object.hash(replies, comments, likes, privateMessages, chatInvites);
+  int get hashCode => Object.hash(
+    replies,
+    comments,
+    likes,
+    privateMessages,
+    chatInvites,
+    lostNearby,
+  );
 }
 
 /// Failures surface as `CommunityException`.
@@ -108,7 +123,8 @@ class SupabasePushPreferencesRepository implements PushPreferencesRepository {
   @override
   Future<PushPreferences> fetch({required AppUser viewer}) =>
       guardCommunity(() async {
-        // All columns: the private chat ones arrive with 0026.
+        // All columns: the private chat ones arrive with 0026, Lost mode's
+        // with 0034.
         final row = await _client
             .from('push_preferences')
             .select()
@@ -121,6 +137,7 @@ class SupabasePushPreferencesRepository implements PushPreferencesRepository {
           likes: row['likes'] as bool? ?? false,
           privateMessages: row['private_messages'] as bool? ?? true,
           chatInvites: row['chat_invites'] as bool? ?? true,
+          lostNearby: row['lost_nearby'] as bool? ?? true,
         );
       });
 
@@ -142,10 +159,12 @@ class SupabasePushPreferencesRepository implements PushPreferencesRepository {
         ...row,
         'private_messages': preferences.privateMessages,
         'chat_invites': preferences.chatInvites,
+        'lost_nearby': preferences.lostNearby,
       }, onConflict: 'user_id');
     } on sb.PostgrestException catch (e) {
-      // Before 0026_private_chats.sql the private chat columns are not
-      // there: the other choices are still saved.
+      // Before 0026_private_chats.sql (private chats) or
+      // 0034_lost_alerts.sql (Lost mode) those columns are not there: the
+      // other choices are still saved.
       if (e.code != 'PGRST204') rethrow;
       await table.upsert(row, onConflict: 'user_id');
     }
