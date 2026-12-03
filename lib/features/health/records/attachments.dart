@@ -14,6 +14,7 @@ import '../../../presentation/health_format.dart';
 import '../../../presentation/health_strings.dart';
 import '../../../services/pet_records/state/health_providers.dart';
 import '../../../presentation/health_widgets.dart';
+import '../../../presentation/decode_width.dart';
 import '../../../widgets/app_loader.dart';
 
 enum _AttachmentSource { camera, gallery, pdf }
@@ -164,8 +165,8 @@ class AttachmentRow extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: Container(
-              width: 52,
-              height: 52,
+              width: _tileSize,
+              height: _tileSize,
               color: AppColors.yellow,
               child: isPdf || source == null
                   ? AppIcon(
@@ -222,6 +223,9 @@ class AttachmentRow extends StatelessWidget {
   }
 }
 
+/// The side of an attachment's preview tile.
+const _tileSize = 52.0;
+
 class _Preview extends StatelessWidget {
   const _Preview({required this.bytes});
 
@@ -239,6 +243,9 @@ class _Preview extends StatelessWidget {
         return Image.memory(
           data,
           fit: BoxFit.cover,
+          // A 52 px tile, not the photo's 2000 px. Twice the tile, so a
+          // landscape photo still covers it once cropped.
+          cacheWidth: decodeWidth(context, 2 * _tileSize),
           gaplessPlayback: true,
           excludeFromSemantics: true,
           errorBuilder: (_, _, _) =>

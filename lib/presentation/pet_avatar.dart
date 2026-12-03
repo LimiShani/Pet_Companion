@@ -135,6 +135,9 @@ class PetPictureCircle extends StatelessWidget {
         fit: BoxFit.cover,
         width: inner,
         height: inner,
+        // The photo is a square crop: decode it at the avatar's size, as the
+        // network branch below does.
+        cacheWidth: decodeWidth(context, inner),
         gaplessPlayback: true,
         excludeFromSemantics: true,
         errorBuilder: (_, _, _) => drawn,

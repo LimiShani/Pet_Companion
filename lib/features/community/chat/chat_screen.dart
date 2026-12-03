@@ -33,6 +33,7 @@ import 'chat_providers.dart';
 import 'private_chat_providers.dart';
 import 'private_chat_widgets.dart';
 import '../../../theme/app_motion.dart';
+import '../../../presentation/decode_width.dart';
 import '../../../widgets/app_loader.dart';
 import 'contact_swap.dart';
 
@@ -1158,6 +1159,8 @@ class _ComposerExtras extends StatelessWidget {
                       width: 56,
                       height: 56,
                       fit: BoxFit.cover,
+                      // Twice the tile, so a landscape photo still covers it.
+                      cacheWidth: decodeWidth(context, 2 * 56),
                       excludeFromSemantics: true,
                       errorBuilder: (context, error, stack) =>
                           const SizedBox(width: 56, height: 56),

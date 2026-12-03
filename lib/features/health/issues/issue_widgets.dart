@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../l10n/l10n.dart';
+import '../../../presentation/decode_width.dart';
 import '../../../presentation/health_format.dart';
 import '../../../presentation/health_strings.dart';
 import '../../../presentation/health_widgets.dart';
@@ -220,6 +221,9 @@ class _EntryPhotoThumbState extends ConsumerState<EntryPhotoThumb> {
             width: size,
             height: size,
             fit: BoxFit.cover,
+            // Decoded near the tile's size (twice, so a landscape photo
+            // still covers it), not at the photo's 2000 px.
+            cacheWidth: decodeWidth(context, 2 * size),
             gaplessPlayback: true,
             errorBuilder: (_, _, _) => placeholder,
           );
