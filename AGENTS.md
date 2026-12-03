@@ -5,9 +5,11 @@ the feature agents (Health, Community, Store), and it applies to humans too.
 
 Architecture update (5 October 2026): canonical repositories and feature state
 are under `lib/services/`; shared presentation is under `lib/presentation/`;
-feature translations are under `lib/l10n/features/`. Old data/state/translation
-paths under feature folders are compatibility exports. Edit the canonical
-implementation, not an export shim. Shared services and composition are LEAD
+feature translations are under `lib/l10n/features/`. The old one-line
+compatibility exports under feature folders were removed in December 2026:
+import the canonical file, and do not add new re-export shims. A feature's
+barrel (`features/<name>/<name>.dart`) stays its one public import. Shared
+services and composition are LEAD
 owned. Each product section registers its UI in `features/<name>/module.dart`;
 `tool/configure_features.py` generates the selected composition and
 `tool/check_feature_boundaries.py` verifies omissions and platform boundaries.
@@ -126,8 +128,13 @@ Copy is warm and plain: sentence case, no jargon.
   type is not exported: build override lists with type inference.
   `AsyncValue.copyWithPrevious` is internal: just set
   `state = const AsyncLoading()`; the previous value is kept automatically.
-- **google_fonts in tests.** Every test file's `setUpAll` sets
-  `GoogleFonts.config.allowRuntimeFetching = false;`.
+- **Fonts are bundled.** Nunito and Fredoka ship in `assets/fonts/`
+  (see `lib/theme/app_fonts.dart`); the app does not use `google_fonts`, so
+  tests need no font setup.
+- **Pictures from bytes.** An `Image.memory` shown smaller than the photo
+  passes `cacheWidth: decodeWidth(context, ...)`
+  (`lib/presentation/decode_width.dart`), as `CachedNetworkImage` passes
+  `memCacheWidth`: a 2000 px photo in a 52 px tile otherwise holds ~16 MB.
 - **No network and no real backend in tests.** Tests run only on fakes.
 - **Images.** Remote images go through `CachedNetworkImage` with a
   placeholder and an error widget; in tests and fakes use the bundled
