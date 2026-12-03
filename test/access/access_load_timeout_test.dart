@@ -3,7 +3,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
 import 'package:pet_companion/widgets/primary_button.dart';
@@ -42,8 +41,6 @@ class _SlowAccessRepository implements AccessRepository {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   testWidgets(
     'a permissions load that never answers ends on "Could not load" with Retry, not on the loading screen',
     (tester) async {

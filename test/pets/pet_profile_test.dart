@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/pets/pets.dart';
 import 'package:pet_companion/features/pets/profile/name_and_kind_sheet.dart';
 import 'package:pet_companion/features/pets/profile/pet_profile_screen.dart';
@@ -55,10 +54,6 @@ Future<void> pressBack(WidgetTester tester) async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('the pet profile', () {
     testWidgets('a long press on a pet pill opens an overview: rows, no form, nothing to save', (tester) async {
       await pumpPetsApp(tester);

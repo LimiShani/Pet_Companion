@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/store/deal_detail_screen.dart';
 import 'package:pet_companion/features/store/saved_deals_screen.dart';
 import 'package:pet_companion/features/store/share_deal_screen.dart';
@@ -11,10 +10,6 @@ import '../helpers.dart';
 import 'store_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgets('the Store tab works in the app as shipped: sample deals after a short load', (tester) async {
     // No Store overrides: the default in-memory catalogue with its latency.
     await pumpApp(tester);

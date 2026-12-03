@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pet_companion/features/care/data/care_models.dart';
+import 'package:pet_companion/services/care/data/care_models.dart';
 import 'package:pet_companion/features/firstdays/firstdays.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
-import 'package:pet_companion/features/health/state/health_providers.dart';
-import 'package:pet_companion/features/health/state/schedule_logic.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/state/health_providers.dart';
+import 'package:pet_companion/services/pet_records/state/schedule_logic.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/models/pet.dart';
 

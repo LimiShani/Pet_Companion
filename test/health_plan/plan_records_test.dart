@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/models/pet.dart';
 import 'package:pet_companion/services/pet_records/data/health_models.dart';
@@ -21,10 +20,6 @@ Future<List<HealthRecord>> recordsOf(ProviderContainer c, String petId) =>
 void main() {
   // The app's language follows the phone's, which needs the binding.
   TestWidgetsFlutterBinding.ensureInitialized();
-
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
 
   test('the plan_item column travels only when it is set', () {
     final byHand = HealthRecord(

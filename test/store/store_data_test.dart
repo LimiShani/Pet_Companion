@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pet_companion/features/store/data/deal.dart';
-import 'package:pet_companion/features/store/data/deal_filters.dart';
-import 'package:pet_companion/features/store/data/fake_store_repository.dart';
-import 'package:pet_companion/features/store/data/sample_deals.dart';
-import 'package:pet_companion/features/store/data/store_repository.dart';
+import 'package:pet_companion/services/store/data/deal.dart';
+import 'package:pet_companion/services/store/data/deal_filters.dart';
+import 'package:pet_companion/services/store/data/fake_store_repository.dart';
+import 'package:pet_companion/services/store/data/sample_deals.dart';
+import 'package:pet_companion/services/store/data/store_repository.dart';
 import 'package:pet_companion/features/store/store_format.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 

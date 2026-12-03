@@ -4,10 +4,9 @@ import 'dart:typed_data';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/health/data/fake_health_repository.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
-import 'package:pet_companion/features/health/data/health_rows.dart' show lostCardFromRow, lostCardToRow;
+import 'package:pet_companion/services/pet_records/data/fake_health_repository.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/data/health_rows.dart' show lostCardFromRow, lostCardToRow;
 import 'package:pet_companion/features/health/emergency/emergency.dart';
 import 'package:pet_companion/features/health/emergency/lost_card_view.dart';
 import 'package:pet_companion/features/health/share/lost_card_renderer.dart';
@@ -17,10 +16,6 @@ import 'package:pet_companion/models/pet.dart';
 import 'health_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   const kelly = 'kelly';
   const soya = 'soya';
   const phone = '050-555-0117';

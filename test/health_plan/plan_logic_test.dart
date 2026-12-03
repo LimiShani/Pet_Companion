@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/models/pet.dart';
 import 'package:pet_companion/services/pet_records/data/health_models.dart';
 import 'package:pet_companion/services/pet_records/plans/plan_logic.dart';
@@ -53,10 +52,6 @@ PlanProposal itemOf(List<PlanProposal> plan, String key) =>
     plan.firstWhere((p) => p.item.key == key);
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('the templates', () {
     test('dogs and cats have their items; other animals none', () {
       expect(planTemplatesFor(PetSpecies.dog).map((i) => i.key), [

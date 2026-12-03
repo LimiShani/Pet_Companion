@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/community/data/community_language.dart';
+import 'package:pet_companion/services/community/data/community_language.dart';
 import 'package:pet_companion/features/community/feed/post_card.dart';
 import 'package:pet_companion/features/community/widgets/advice_notice.dart';
 import 'package:pet_companion/l10n/l10n.dart';
@@ -25,10 +24,6 @@ const mayaPost = 'First full night without a toilet trip! Four months old and we
     'Taking him out right before bed made all the difference.';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('advice is not a diagnosis', () {
     testWidgets('only the health room carries the line, and it opens the pet\'s emergency and vet sheet', (tester) async {
       await pumpCommunity(tester);

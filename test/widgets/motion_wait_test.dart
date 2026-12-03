@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/care/care.dart';
 import 'package:pet_companion/features/today/all_done_moment.dart';
 import 'package:pet_companion/features/today/today_card.dart';
@@ -17,8 +16,6 @@ import '../helpers.dart';
 /// walk's pulse and the all-done moment behind its flag, and that all of
 /// it collapses under reduced motion.
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   /// Asks for reduced motion for the rest of the test.
   void reduceMotion(WidgetTester tester) {
     tester.platformDispatcher.accessibilityFeaturesTestValue =

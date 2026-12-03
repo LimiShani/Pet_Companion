@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/auth/auth_controller.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
 import 'package:pet_companion/access/access_provider.dart';
@@ -40,10 +39,6 @@ Future<Object?> _refusal(Future<Object?> Function() call) async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('the fake keeps the server\'s rules', () {
     test('start, read, sightings, found', () async {
       final repo = _fake();

@@ -1,18 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/care/care.dart';
 import 'package:pet_companion/features/home/home_screen.dart';
-import 'package:pet_companion/features/home/widgets/activity_card.dart';
-import 'package:pet_companion/features/home/widgets/feeding_card.dart';
+import 'package:pet_companion/features/care/widgets/activity_card.dart';
+import 'package:pet_companion/features/care/widgets/feeding_card.dart';
 import 'package:pet_companion/features/today/today_card.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 
 import '../helpers.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   // The sample day, in the afternoon (see test/home_screen_test.dart).
   final afternoon = DateTime(2025, 6, 10, 15);
 

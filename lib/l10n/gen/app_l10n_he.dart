@@ -78,11 +78,6 @@ class AppL10nHe extends AppL10n {
   String get petSelectorAdd => 'הוספת חיה';
 
   @override
-  String placeholderComingSoon(String title) {
-    return '\u2068$title\u2069: בקרוב';
-  }
-
-  @override
   String get authWelcomeBack => 'טוב לראות אותך שוב';
 
   @override

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/health/state/health_providers.dart';
+import 'package:pet_companion/services/pet_records/state/health_providers.dart';
 import 'package:pet_companion/widgets/coral_segmented_control.dart';
 
 import 'health_test_helpers.dart';
@@ -10,10 +9,6 @@ import 'health_test_helpers.dart';
 // when History and Insights became Records, and the Overview's rows.
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   /// The labels of the chips in Records' one chip row, in order.
   List<String> chipKeys(WidgetTester tester) {
     final row = find.byKey(const Key('records-chips'));

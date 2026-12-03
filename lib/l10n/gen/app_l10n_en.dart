@@ -78,11 +78,6 @@ class AppL10nEn extends AppL10n {
   String get petSelectorAdd => 'Add a pet';
 
   @override
-  String placeholderComingSoon(String title) {
-    return '$title coming soon';
-  }
-
-  @override
   String get authWelcomeBack => 'Welcome back';
 
   @override

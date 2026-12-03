@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/community/feed/post_card.dart';
 import 'package:pet_companion/features/health/sections/overview_section.dart';
 import 'package:pet_companion/features/health/sections/records_section.dart';
@@ -16,8 +15,6 @@ import '../store/store_test_helpers.dart' show pumpStore;
 /// The "+" of Health, Community and Store never sits on top of the last
 /// row once the list is scrolled to its end.
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   /// Scrolls the vertical list [inside] (the list or something in it) to
   /// its very end, and checks that there was something to scroll.
   Future<void> scrollToEnd(WidgetTester tester, Finder inside) async {

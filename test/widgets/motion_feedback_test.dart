@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/community/feed/post_card.dart';
 import 'package:pet_companion/features/home/widgets/pet_hero.dart';
 import 'package:pet_companion/features/home/widgets/pet_hero_switcher.dart';
@@ -21,8 +20,6 @@ import '../store/store_test_helpers.dart';
 /// bar settling, the hero crossfading to the next pet and the fold of a
 /// long form, and that all of it collapses under reduced motion.
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   /// Asks for reduced motion for the rest of the test.
   void reduceMotion(WidgetTester tester) {
     tester.platformDispatcher.accessibilityFeaturesTestValue =

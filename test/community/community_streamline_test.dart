@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/community/community_routes.dart';
 import 'package:pet_companion/features/community/community_screen.dart';
-import 'package:pet_companion/features/community/data/audience.dart';
+import 'package:pet_companion/services/community/data/audience.dart';
 import 'package:pet_companion/features/community/feed/feed_controller.dart';
 import 'package:pet_companion/features/community/feed/post_card.dart';
 import 'package:pet_companion/features/community/guides/guides_providers.dart';
@@ -65,10 +64,6 @@ void expectRoundedFrame(WidgetTester tester, Finder photo) {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('one filter row', () {
     testWidgets('the feed: the animal menu, a divider, the kinds; no caption, no search field', (tester) async {
       await pumpCommunity(tester);

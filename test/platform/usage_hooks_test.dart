@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/store/state/store_providers.dart';
+import 'package:pet_companion/services/store/state/store_providers.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/platform/usage.dart';
 
@@ -11,8 +10,6 @@ import 'usage_test.dart' show RecordingUsageSink;
 /// The counter wired into the real app: signing in counts the day's
 /// opening and sends it; a hook adds its kind to the tally.
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   testWidgets('signing in sends the opening; opening a deal is counted', (tester) async {
     final sink = RecordingUsageSink();
     final now = DateTime(2026, 9, 30, 12);

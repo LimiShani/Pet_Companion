@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pet_companion/features/findvet/data/local_ranking.dart';
-import 'package:pet_companion/features/findvet/data/supabase_vet_finder_repository.dart' show directoryRecord;
+import 'package:pet_companion/services/findvet/data/local_ranking.dart';
+import 'package:pet_companion/services/findvet/data/supabase_vet_finder_repository.dart' show directoryRecord;
 import 'package:pet_companion/features/findvet/findvet.dart';
 
 // The rules of docs/find_a_vet.md, without widgets: evidence levels, the

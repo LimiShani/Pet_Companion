@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
-import 'package:pet_companion/features/health/state/health_providers.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/state/health_providers.dart';
 import 'package:pet_companion/services/care/state/care_providers.dart';
 
 import 'health_test_helpers.dart';

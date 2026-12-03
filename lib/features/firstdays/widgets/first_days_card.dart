@@ -8,7 +8,7 @@ import '../../../theme/app_theme.dart';
 import '../../../presentation/care_widgets.dart';
 import '../../../presentation/dashboard_card.dart';
 import '../first_days_screen.dart';
-import '../first_days_words.dart';
+import '../../../presentation/first_days_words.dart';
 import '../../../services/firstdays/state/first_days_logic.dart';
 import '../../../services/firstdays/state/first_days_providers.dart';
 import 'first_days_keeper.dart';

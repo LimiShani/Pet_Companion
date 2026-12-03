@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/platform/share_targets.dart';
 import 'package:pet_companion/theme/app_theme.dart';
@@ -82,8 +81,6 @@ List<String> _tiles(WidgetTester tester) {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   testWidgets(
     'shows what goes out; a phone without the apps gets Copy and More',
     (tester) async {

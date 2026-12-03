@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/pets/add_pet/add_pet_screen.dart';
 import 'package:pet_companion/features/pets/profile/pet_profile_screen.dart';
 import 'package:pet_companion/features/pets/widgets/pet_reminder_card.dart';
@@ -62,8 +61,6 @@ Future<void> _openSheet(WidgetTester tester) async {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   testWidgets('the chip shows the selected pet; the sheet lists the pets, the selected one checked', (tester) async {
     await _pumpHealth(tester);
 

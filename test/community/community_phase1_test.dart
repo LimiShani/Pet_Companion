@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/community/data/audience.dart';
-import 'package:pet_companion/features/community/data/community_language.dart';
+import 'package:pet_companion/services/community/data/audience.dart';
+import 'package:pet_companion/services/community/data/community_language.dart';
 import 'package:pet_companion/features/community/widgets/advice_notice.dart';
 import 'package:pet_companion/features/community/widgets/scope_menu_chip.dart';
 import 'package:pet_companion/widgets/app_tag.dart';
@@ -30,10 +29,6 @@ const attribution = 'By WeGotPets team · Updated 30.09.26';
 const authorRole = 'App content team, writing with an AI assistant. Not veterinarians or trainers.';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('cats as first-class', () {
     testWidgets('a cat owner starts on the cat rooms and the shared ones', (tester) async {
       await pumpCommunity(tester, harness: CommunityHarness(pets: catFirst));

@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' show ClientException;
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/features/settings/you_screen.dart';
@@ -41,8 +40,6 @@ Future<ProviderContainer> _loaded(
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   group('a failed background refresh', () {
     for (final (name, error) in [
       ('offline', ClientException('Connection failed')),

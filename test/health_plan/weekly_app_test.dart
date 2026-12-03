@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/settings/settings_pages.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/notifications/notifications.dart';
@@ -56,10 +55,6 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgets('after sign-in each pet has its week waiting on the phone, on '
       'the first day of the week at 9:00', (tester) async {
     final phone = FakeNotificationPlatform();

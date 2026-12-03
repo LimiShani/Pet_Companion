@@ -2,10 +2,9 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:image/image.dart' as img;
 import 'package:pet_companion/features/pets/data/photo_services.dart';
-import 'package:pet_companion/features/pets/icons/pet_icon_bank.dart';
+import 'package:pet_companion/presentation/pet_icon_bank.dart';
 import 'package:pet_companion/features/pets/pets.dart';
 import 'package:pet_companion/features/pets/picture/crop_photo_screen.dart';
 import 'package:pet_companion/features/pets/widgets/pet_basics_fields.dart';
@@ -15,10 +14,6 @@ import 'package:pet_companion/state/pets_provider.dart';
 import 'pets_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('step 1: name and kind', () {
     testWidgets('the welcome leads into the flow', (tester) async {
       await openFlowFromWelcome(tester);

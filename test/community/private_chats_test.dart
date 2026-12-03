@@ -3,13 +3,12 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/features/community/chat/private_chat_providers.dart';
 import 'package:pet_companion/features/community/community_routes.dart';
-import 'package:pet_companion/features/community/data/community_providers.dart';
-import 'package:pet_companion/features/community/data/fake_chat_repository.dart';
-import 'package:pet_companion/features/community/data/fake_feed_repository.dart';
+import 'package:pet_companion/services/community/data/community_providers.dart';
+import 'package:pet_companion/services/community/data/fake_chat_repository.dart';
+import 'package:pet_companion/services/community/data/fake_feed_repository.dart';
 import 'package:pet_companion/features/community/members/member_screen.dart';
 import 'package:pet_companion/features/community/members/members_providers.dart';
 import 'package:pet_companion/features/community/widgets/post_photo_view.dart';
@@ -75,10 +74,6 @@ class _Devices implements PushDeviceRepository {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('My chats', () {
     testWidgets('the invitation comes first, then my chats, then the topic rooms', (tester) async {
       await pumpCommunity(tester, harness: withChats());

@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/community/widgets/advice_notice.dart';
 import 'package:pet_companion/features/community/widgets/scope_menu_chip.dart';
 import 'package:pet_companion/l10n/l10n.dart';
@@ -42,7 +41,6 @@ void expectWhole(WidgetTester tester, Finder finder, String what) {
 
 void main() {
   setUpAll(() async {
-    GoogleFonts.config.allowRuntimeFetching = false;
     await _loadAppFonts();
   });
 

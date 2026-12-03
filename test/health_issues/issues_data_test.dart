@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/services/pet_records/data/fake_health_repository.dart';
 import 'package:pet_companion/services/pet_records/data/health_models.dart';
 import 'package:pet_companion/services/pet_records/data/health_rows.dart';
@@ -24,10 +23,6 @@ PickedFile photo([String mime = 'image/png', int size = 10]) =>
     PickedFile(name: 'paw.png', mimeType: mime, bytes: Uint8List(size)..[0] = 1);
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('the sample problem', () {
     test('Kelly follows one open problem with four entries and two photos', () async {
       final repo = withIssue();

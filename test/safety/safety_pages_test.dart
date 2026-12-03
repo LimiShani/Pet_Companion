@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/auth/app_user.dart';
 import 'package:pet_companion/features/health/emergency/emergency.dart';
 import 'package:pet_companion/features/safety/food_check_screen.dart';
@@ -47,10 +46,6 @@ const _maya = AppUser(id: 'maya', email: 'maya@example.test', displayName: 'Maya
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   Widget button(String petId) => Row(children: [EmergencyButton(petId: petId, onCoral: false)]);
 
   Future<HealthHarness> openSheet(WidgetTester tester, String petId, {HealthHarness? harness}) async {

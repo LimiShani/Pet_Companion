@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
-import 'package:pet_companion/features/health/data/reminder_scheduler.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/data/reminder_scheduler.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/notifications/notifications.dart';
 

@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 
 import 'helpers.dart';
@@ -7,7 +6,6 @@ import 'helpers.dart';
 void main() {
   setUpAll(() {
     // No network in tests: fall back to the platform font quietly.
-    GoogleFonts.config.allowRuntimeFetching = false;
   });
 
   // The sample day, in the afternoon: breakfast and a morning walk are

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:pet_companion/access/access_admin_screen.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
@@ -23,10 +22,6 @@ import 'settings_test_helpers.dart';
 // tabs' coral headers), in English and in Hebrew.
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgetsInBothLanguages('the avatar on Home opens it: the account, the rows, and Sign out at the bottom', (
     tester,
     language,

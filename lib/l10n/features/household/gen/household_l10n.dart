@@ -493,12 +493,6 @@ abstract class HouseholdL10n {
   /// **'We couldn\'t load your household.'**
   String get loadFailed;
 
-  /// Under a shared pet's name on Home: the other people who look after it, e.g. 'with Dana, Noa'.
-  ///
-  /// In en, this message translates to:
-  /// **'with {names}'**
-  String heroWith(String names);
-
   /// No description provided for @heroWithLabel.
   ///
   /// In en, this message translates to:

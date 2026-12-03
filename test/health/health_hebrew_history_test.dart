@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
-import 'package:pet_companion/features/health/health_format.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
+import 'package:pet_companion/presentation/health_format.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 
 import 'health_test_helpers.dart';
@@ -26,10 +25,6 @@ Future<HealthHarness> openHistory(WidgetTester tester, {HealthHarness? harness, 
 String count(WidgetTester tester) => tester.widget<Text>(find.byKey(const Key('history-count'))).data!;
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   for (final size in [widePhone, smallPhone]) {
     final width = size.width.toInt();
 

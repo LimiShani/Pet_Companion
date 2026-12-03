@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/findvet/findvet.dart';
 import 'package:pet_companion/features/settings/admin_tools_screen.dart';
 
@@ -12,10 +11,6 @@ import 'findvet_test_helpers.dart';
 // or from a "possible listing match" review item.
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   /// Signs in as the demo user and opens the emergency results near Rehovot.
   Future<void> openEmergencyResults(WidgetTester tester, FindVetKit kit) async {
     await pumpApp(tester, overrides: kit.overrides, size: tallPhone);

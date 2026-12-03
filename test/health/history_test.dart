@@ -1,17 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/health/data/fake_health_repository.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/data/fake_health_repository.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
 
 import 'health_test_helpers.dart';
 import 'more_details_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   const kelly = 'kelly';
 
   Future<HealthHarness> openHistory(WidgetTester tester, {HealthHarness? harness}) async {

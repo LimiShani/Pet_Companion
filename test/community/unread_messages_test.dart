@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/community/chat/chat_section.dart';
 import 'package:pet_companion/features/community/chat/unread.dart';
-import 'package:pet_companion/features/community/data/fake_chat_repository.dart';
+import 'package:pet_companion/services/community/data/fake_chat_repository.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/widgets/app_bottom_nav.dart';
 
@@ -48,7 +47,6 @@ Future<void> _comeBack(WidgetTester tester) async {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
   final en = lookupCommunityL10n(englishLocale);
   final app = lookupAppL10n(englishLocale);
 

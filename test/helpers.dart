@@ -6,11 +6,11 @@ import 'package:pet_companion/app.dart';
 import 'package:pet_companion/auth/auth_controller.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
 import 'package:pet_companion/features/budget/budget.dart';
-import 'package:pet_companion/features/care/data/care_repository.dart';
-import 'package:pet_companion/features/care/state/care_providers.dart';
+import 'package:pet_companion/services/care/data/care_repository.dart';
+import 'package:pet_companion/services/care/state/care_providers.dart';
 import 'package:pet_companion/features/firstdays/firstdays.dart';
-import 'package:pet_companion/features/health/data/fake_health_repository.dart';
-import 'package:pet_companion/features/health/state/health_providers.dart';
+import 'package:pet_companion/services/pet_records/data/fake_health_repository.dart';
+import 'package:pet_companion/services/pet_records/state/health_providers.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/widgets/primary_button.dart';
 

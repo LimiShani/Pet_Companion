@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/services/insights/insight_providers.dart';
 import 'package:pet_companion/services/insights/insight_rules.dart';
 import 'package:pet_companion/services/pet_records/data/health_models.dart';
@@ -50,10 +49,6 @@ List<CareLog> walks(int from, int minutes) => [
 ];
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('walks', () {
     test('more than 20% fewer minutes than the 4 weeks before', () {
       final insight = run(logs: [...walks(55, 40), ...walks(27, 30)]);

@@ -4,7 +4,6 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/pets/data/photo_services.dart';
 import 'package:pet_companion/features/pets/pets.dart';
 import 'package:pet_companion/features/pets/picture/crop_photo_screen.dart';
@@ -52,10 +51,6 @@ class _Offline extends FakePetsRepository {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   for (final size in [wide, small]) {
     final width = size.width.toInt();
 

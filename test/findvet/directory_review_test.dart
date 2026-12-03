@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/findvet/findvet.dart';
 import 'package:pet_companion/features/settings/admin_tools_screen.dart';
 
@@ -8,10 +7,6 @@ import '../helpers.dart';
 import 'findvet_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   Future<void> openAdminTools(WidgetTester tester, FindVetKit kit) async {
     await pumpApp(tester, overrides: kit.overrides, size: tallPhone);
     await signInAsDemo(tester);

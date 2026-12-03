@@ -5,8 +5,7 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
 import 'package:pet_companion/features/health/emergency/lost_card_view.dart';
 import 'package:pet_companion/features/health/share/health_pdf.dart';
 import 'package:pet_companion/features/health/share/health_report.dart';
@@ -157,10 +156,6 @@ Future<(T, List<String>)> printed<T>(Future<T> Function() body) async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('the summary PDF in Hebrew', () {
     testWidgets('is made from the Hebrew screen, in Hebrew', (tester) async {
       final h = await pumpHealth(tester, harness: hebrewHealth());

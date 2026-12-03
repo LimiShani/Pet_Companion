@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/store/data/deal.dart';
+import 'package:pet_companion/services/store/data/deal.dart';
 import 'package:pet_companion/features/store/deal_detail_screen.dart';
 import 'package:pet_companion/features/store/saved_deals_screen.dart';
 import 'package:pet_companion/features/store/share_deal_screen.dart';
-import 'package:pet_companion/features/store/store_strings.dart';
+import 'package:pet_companion/presentation/store_strings.dart';
 import 'package:pet_companion/features/store/widgets/deal_badge.dart';
 import 'package:pet_companion/features/store/widgets/deal_card.dart';
 import 'package:pet_companion/features/store/widgets/save_deal_button.dart';
@@ -69,10 +68,6 @@ Future<void> _pickCategory(WidgetTester tester, String label) async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('the Store tab in Hebrew', () {
     testWidgets('reads in Hebrew, right to left', (tester) async {
       await _pumpHebrewStore(tester);

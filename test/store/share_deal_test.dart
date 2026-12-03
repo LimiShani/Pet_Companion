@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/store/data/deal.dart';
+import 'package:pet_companion/services/store/data/deal.dart';
 import 'package:pet_companion/features/store/deal_detail_screen.dart';
 import 'package:pet_companion/features/store/share_deal_screen.dart';
 import 'package:pet_companion/l10n/l10n.dart';
@@ -12,10 +11,6 @@ import 'store_test_helpers.dart';
 final _valid = DealValidators(lookupStoreL10n(englishLocale));
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   Future<void> openForm(WidgetTester tester) async {
     await tester.tap(find.byKey(const Key('add-fab')));
     await tester.pumpAndSettle();

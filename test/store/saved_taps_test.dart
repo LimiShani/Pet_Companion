@@ -2,9 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pet_companion/auth/auth_controller.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
-import 'package:pet_companion/features/store/data/fake_store_repository.dart';
-import 'package:pet_companion/features/store/data/store_repository.dart';
-import 'package:pet_companion/features/store/state/store_providers.dart';
+import 'package:pet_companion/services/store/data/fake_store_repository.dart';
+import 'package:pet_companion/services/store/data/store_repository.dart';
+import 'package:pet_companion/services/store/state/store_providers.dart';
 
 const _deal = 'deal-1';
 

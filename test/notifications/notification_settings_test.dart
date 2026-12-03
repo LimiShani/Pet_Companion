@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/features/settings/settings_pages.dart';
 import 'package:pet_companion/features/settings/settings_screen.dart';
@@ -66,10 +65,6 @@ void main() {
     await _pumpSettings(tester, insights: false);
     expect(find.byKey(NotificationSettingsCard.kindKey(NotificationKind.walk)), findsOneWidget);
     expect(find.byKey(NotificationSettingsCard.kindKey(NotificationKind.weekly)), findsNothing);
-  });
-
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
   });
 
   testWidgetsInBothLanguages('the page lists every switch, all on and quiet hours off', (tester, language) async {

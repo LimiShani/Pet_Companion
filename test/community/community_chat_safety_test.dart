@@ -1,13 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/community/chat/chat_message_tile.dart';
 import 'package:pet_companion/features/community/chat/chat_providers.dart';
 import 'package:pet_companion/features/community/data/photo_picker.dart';
 import 'package:pet_companion/features/community/feed/post_card.dart';
-import 'package:pet_companion/features/community/data/community_models.dart';
-import 'package:pet_companion/features/community/data/fake_chat_repository.dart';
+import 'package:pet_companion/services/community/data/community_models.dart';
+import 'package:pet_companion/services/community/data/fake_chat_repository.dart';
 import 'package:pet_companion/features/community/widgets/advice_notice.dart';
 import 'package:pet_companion/features/community/widgets/post_photo_view.dart';
 import 'package:pet_companion/l10n/l10n.dart';
@@ -48,10 +47,6 @@ const luna = 'Luna barks at it from behind the sofa. Very brave.';
 const lunaPhoto = 'Here she is, guarding the living room.';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('room list', () {
     testWidgets('shows the latest message and an unread badge that opening the room clears', (tester) async {
       final h = await pumpCommunity(tester);

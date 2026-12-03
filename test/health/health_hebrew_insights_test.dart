@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
-import 'package:pet_companion/features/health/data/species_settings.dart';
-import 'package:pet_companion/features/health/health_format.dart';
-import 'package:pet_companion/features/health/health_strings.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/data/species_settings.dart';
+import 'package:pet_companion/presentation/health_format.dart';
+import 'package:pet_companion/presentation/health_strings.dart';
 import 'package:pet_companion/features/health/insights/quick_log_sheet.dart';
 import 'package:pet_companion/features/health/widgets/weight_trend.dart';
 import 'package:pet_companion/l10n/l10n.dart';
@@ -41,10 +40,6 @@ Future<HealthHarness> openInsights(
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   for (final size in [widePhone, smallPhone]) {
     final width = size.width.toInt();
 

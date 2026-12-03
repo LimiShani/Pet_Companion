@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
 import 'package:pet_companion/features/auth/widgets/language_pill.dart';
 import 'package:pet_companion/features/health/emergency/emergency.dart';
@@ -41,10 +40,6 @@ Future<void> _openYou(WidgetTester tester) async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('sign-in in Hebrew', () {
     testWidgets('reads in Hebrew, right to left', (tester) async {
       await pumpApp(tester, language: AppLanguage.hebrew);

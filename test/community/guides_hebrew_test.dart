@@ -1,13 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/community/data/audience.dart';
-import 'package:pet_companion/features/community/data/community_language.dart';
-import 'package:pet_companion/features/community/data/guides/guide_catalog.dart';
-import 'package:pet_companion/features/community/data/guides/guide_credits.dart';
-import 'package:pet_companion/features/community/data/guides/guides_en.dart';
-import 'package:pet_companion/features/community/data/guides/guides_he.dart';
-import 'package:pet_companion/features/community/data/guides_repository.dart';
+import 'package:pet_companion/services/community/data/audience.dart';
+import 'package:pet_companion/services/community/data/community_language.dart';
+import 'package:pet_companion/services/community/data/guides/guide_catalog.dart';
+import 'package:pet_companion/services/community/data/guides/guide_credits.dart';
+import 'package:pet_companion/services/community/data/guides/guides_en.dart';
+import 'package:pet_companion/services/community/data/guides/guides_he.dart';
+import 'package:pet_companion/services/community/data/guides_repository.dart';
 import 'package:pet_companion/widgets/app_tag.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/widgets/coral_header.dart';
@@ -78,10 +77,6 @@ Future<void> readDownTo(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('the Hebrew text of the guides', () {
     test('every guide has Hebrew text, with the title the owner was given to read', () {
       expect(guidesHe.keys.toSet(), {for (final record in guideRecords) record.id});

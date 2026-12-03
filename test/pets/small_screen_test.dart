@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/pets/pets.dart';
 import 'package:pet_companion/features/pets/profile/name_and_kind_sheet.dart';
 import 'package:pet_companion/features/pets/profile/pet_profile_screen.dart';
@@ -12,10 +11,6 @@ import 'pets_test_helpers.dart';
 const small = Size(320, 568);
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgets('the whole add-a-pet flow fits a small phone', (tester) async {
     await pumpPetsApp(tester, as: SignedIn.newAccount, size: small);
     expect(find.text('Welcome, Limor'), findsOneWidget);

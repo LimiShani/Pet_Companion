@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/household/household.dart';
 import 'package:pet_companion/features/settings/you_screen.dart';
 import 'package:pet_companion/l10n/l10n.dart';
@@ -24,9 +23,6 @@ FakeHouseholdRepository demoHouseholds({bool shared = true}) =>
     );
 
 void setUpHouseholdTests() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
 }
 
 HouseholdL10n householdStrings(AppLanguage language) => lookupHouseholdL10n(

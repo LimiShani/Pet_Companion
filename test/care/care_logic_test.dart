@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pet_companion/features/care/care.dart';
-import 'package:pet_companion/features/care/data/supabase_care_repository.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
-import 'package:pet_companion/features/health/data/health_rows.dart';
-import 'package:pet_companion/features/health/state/schedule_logic.dart';
+import 'package:pet_companion/services/care/data/supabase_care_repository.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/data/health_rows.dart';
+import 'package:pet_companion/services/pet_records/state/schedule_logic.dart';
 import 'package:pet_companion/models/pet.dart';
 
 void main() {

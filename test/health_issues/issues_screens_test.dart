@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/services/pet_records/data/fake_health_repository.dart';
 import 'package:pet_companion/services/pet_records/data/health_models.dart';
@@ -29,10 +28,6 @@ Future<void> openLimp(WidgetTester tester) async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgets('the Overview has a row for the open problem, which opens its page', (tester) async {
     await pumpIssues(tester);
     final row = find.byKey(const ValueKey('overview-issue-i-limp'));

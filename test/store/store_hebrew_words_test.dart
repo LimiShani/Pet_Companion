@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pet_companion/features/store/data/deal.dart';
-import 'package:pet_companion/features/store/data/deal_filters.dart';
-import 'package:pet_companion/features/store/data/store_repository.dart';
+import 'package:pet_companion/services/store/data/deal.dart';
+import 'package:pet_companion/services/store/data/deal_filters.dart';
+import 'package:pet_companion/services/store/data/store_repository.dart';
 import 'package:pet_companion/features/store/store_format.dart';
-import 'package:pet_companion/features/store/store_strings.dart';
+import 'package:pet_companion/presentation/store_strings.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/models/pet.dart';
 

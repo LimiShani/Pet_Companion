@@ -1,18 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/health/data/health_models.dart' show KitCheck;
-import 'package:pet_companion/features/health/data/health_rows.dart' show kitCheckFromRow, kitCheckToRow;
+import 'package:pet_companion/services/pet_records/data/health_models.dart' show KitCheck;
+import 'package:pet_companion/services/pet_records/data/health_rows.dart' show kitCheckFromRow, kitCheckToRow;
 import 'package:pet_companion/features/health/emergency/emergency.dart';
 import 'package:pet_companion/models/pet.dart';
 
 import 'health_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   const kelly = 'kelly';
   const soya = 'soya';
 

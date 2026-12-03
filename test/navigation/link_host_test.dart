@@ -1,12 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/config/app_config.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:pet_companion/features/community/data/community_providers.dart';
-import 'package:pet_companion/features/community/data/fake_chat_repository.dart';
-import 'package:pet_companion/features/community/data/fake_feed_repository.dart';
+import 'package:pet_companion/services/community/data/community_providers.dart';
+import 'package:pet_companion/services/community/data/fake_chat_repository.dart';
+import 'package:pet_companion/services/community/data/fake_feed_repository.dart';
 import 'package:pet_companion/features/auth/login_screen.dart';
 import 'package:pet_companion/features/household/join_screen.dart';
 import 'package:pet_companion/features/meetups/meetups.dart';
@@ -40,8 +39,6 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   group('the links', () {
     test('each page has a short link on the host', () {
       expect(

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/health/data/fake_health_repository.dart';
+import 'package:pet_companion/services/pet_records/data/fake_health_repository.dart';
 import 'package:pet_companion/features/today/today_card.dart';
 import 'package:pet_companion/features/health/health_screen.dart';
 import 'package:pet_companion/models/pet.dart';
@@ -22,10 +21,6 @@ Future<void> back(WidgetTester tester) async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   // Every screen of the tab on a small phone, in both directions. The test
   // font is wide, so anything that would overflow fails here.
   for (final direction in TextDirection.values) {

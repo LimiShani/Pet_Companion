@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/models/pet.dart';
 import 'package:pet_companion/services/safety/data/food_safety.dart';
 import 'package:pet_companion/services/safety/data/safety_text.dart';
@@ -16,10 +15,6 @@ final _amount = RegExp(
 );
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('urgent signs', () {
     test('every sign has English and Hebrew, and a stable id', () {
       final ids = <String>{};

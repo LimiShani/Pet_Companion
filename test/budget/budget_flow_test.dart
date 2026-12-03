@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/budget/basket/basket_item_form_screen.dart';
-import 'package:pet_companion/features/budget/basket/bought_again_dialog.dart';
+import 'package:pet_companion/features/basket/basket_item_form_screen.dart';
+import 'package:pet_companion/features/basket/bought_again_dialog.dart';
 import 'package:pet_companion/features/budget/budget.dart';
 import 'package:pet_companion/features/budget/budget_screen.dart' show BudgetEntryTile;
 import 'package:pet_companion/features/budget/expense_form_screen.dart';
-import 'package:pet_companion/features/budget/widgets/budget_widgets.dart';
+import 'package:pet_companion/presentation/budget_widgets.dart';
 import 'package:pet_companion/features/today/today_card.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 
@@ -40,8 +39,6 @@ Future<void> pickScope(WidgetTester tester, String label) async {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   group('Home cards', () {
     testWidgets("show this month's spending and what runs low, and open their pages", (tester) async {
       await pumpBudgetApp(tester);

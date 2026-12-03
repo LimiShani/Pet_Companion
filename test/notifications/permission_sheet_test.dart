@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/notifications/notifications.dart';
 import 'package:pet_companion/notifications/widgets/permission_sheet.dart';
@@ -51,10 +50,6 @@ Future<void> _pumpSheet(
 final _sheet = find.byKey(NotificationPermissionSheet.sheetKey);
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgets('in Hebrew it explains what rings, then asks', (tester) async {
     final he = lookupNotificationsL10n(hebrewLocale);
     final phone = FakeNotificationPlatform(grantNotifications: false);

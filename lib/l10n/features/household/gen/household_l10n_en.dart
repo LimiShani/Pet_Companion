@@ -253,11 +253,6 @@ class HouseholdL10nEn extends HouseholdL10n {
   String get loadFailed => 'We couldn\'t load your household.';
 
   @override
-  String heroWith(String names) {
-    return 'with $names';
-  }
-
-  @override
   String heroWithLabel(String names) {
     return 'Looked after with $names';
   }

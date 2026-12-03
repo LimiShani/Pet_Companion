@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
-import 'package:pet_companion/features/health/data/fake_health_repository.dart';
+import 'package:pet_companion/services/pet_records/data/fake_health_repository.dart';
 import 'package:pet_companion/features/health/insights/insight_line.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/services/insights/insight_providers.dart';
@@ -31,10 +30,6 @@ Future<FakeHealthRepository> lessAppetite(WidgetTester tester, {bool seeded = tr
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   final line = find.byKey(HealthInsightLine.lineKey);
 
   testWidgets('the Overview opens with one calm line and its link', (tester) async {

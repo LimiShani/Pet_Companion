@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
-import 'package:pet_companion/features/health/health_format.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
+import 'package:pet_companion/presentation/health_format.dart';
 import 'package:pet_companion/features/health/health_screen.dart';
-import 'package:pet_companion/features/health/health_strings.dart';
+import 'package:pet_companion/presentation/health_strings.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 
 import '../helpers.dart';
@@ -50,10 +49,6 @@ List<int> chipsInReadingOrder(WidgetTester tester, {required bool rtl}) {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   for (final size in [widePhone, smallPhone]) {
     final width = size.width.toInt();
 

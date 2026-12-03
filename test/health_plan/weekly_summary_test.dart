@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/notifications/notifications.dart';
 import 'package:pet_companion/services/insights/weekly_summary.dart';
@@ -75,10 +74,6 @@ class RecordingSink implements NotificationSink {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   test('weeks start on the chosen first day', () {
     final wednesday = DateTime(2026, 10, 21);
     expect(weekStartOf(wednesday, DateTime.sunday), sunday);

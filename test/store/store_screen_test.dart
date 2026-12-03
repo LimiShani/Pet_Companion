@@ -1,17 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/store/data/deal.dart';
+import 'package:pet_companion/services/store/data/deal.dart';
 import 'package:pet_companion/features/store/widgets/deal_card.dart';
 import 'package:pet_companion/features/store/widgets/deal_grid.dart';
 
 import 'store_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   /// Four deals whose order differs under every sort rule, one of them over.
   List<Deal> sortSeed() => [
         testDeal('cheap', price: 10, originalPrice: 12, posted: const Duration(days: 3), endsIn: const Duration(days: 9)),

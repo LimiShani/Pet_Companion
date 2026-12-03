@@ -1,13 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/auth/auth_controller.dart';
 import 'package:pet_companion/features/care/care.dart';
-import 'package:pet_companion/features/health/data/fake_health_repository.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/data/fake_health_repository.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
 import 'package:pet_companion/features/health/health_screen.dart';
-import 'package:pet_companion/features/health/state/health_providers.dart';
+import 'package:pet_companion/services/pet_records/state/health_providers.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/notifications/notifications.dart';
 import 'package:pet_companion/notifications/widgets/permission_sheet.dart';
@@ -54,10 +53,6 @@ Future<void> _notNow(WidgetTester tester) async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgets('after sign-in every pet\'s reminders wait on the phone', (tester) async {
     final phone = FakeNotificationPlatform();
     final health = FakeHealthRepository(latency: Duration.zero, now: () => DateTime(2025, 6, 10, 12));

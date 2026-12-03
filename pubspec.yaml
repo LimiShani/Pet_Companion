@@ -24,7 +24,6 @@ dependencies:
   # repositories' tests also fake the network with it.
   http: ^1.6.0
   go_router: 18.1.4
-  google_fonts: 9.0.0
   image: ^4.13.1
   image_picker: ^1.2.4
   # flutter_localizations pins intl to one exact version (^0.20.3 on Flutter 3.50).

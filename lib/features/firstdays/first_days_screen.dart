@@ -14,7 +14,7 @@ import '../../presentation/pets_widgets.dart';
 import '../../services/firstdays/data/first_days_models.dart';
 import '../../services/firstdays/data/first_days_tasks.dart';
 import 'first_days_actions.dart';
-import 'first_days_words.dart';
+import '../../presentation/first_days_words.dart';
 import '../../services/firstdays/state/first_days_logic.dart';
 import '../../services/firstdays/state/first_days_providers.dart';
 import 'widgets/first_days_keeper.dart';

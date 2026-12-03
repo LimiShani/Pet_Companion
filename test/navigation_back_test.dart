@@ -1,13 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'helpers.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   /// The phone's back button, as the system delivers it.
   Future<bool> pressBack(WidgetTester tester) async {
     final handled = await tester.binding.handlePopRoute();

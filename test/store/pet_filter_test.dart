@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/store/saved_deals_screen.dart';
 import 'package:pet_companion/features/store/widgets/deal_card.dart';
 import 'package:pet_companion/models/pet.dart';
@@ -10,10 +9,6 @@ import 'package:pet_companion/state/pets_provider.dart';
 import 'store_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   const mitzi = Pet(id: 'mitzi', name: 'Mitzi', species: PetSpecies.cat);
   const tweety = Pet(id: 'tweety', name: 'Tweety', species: PetSpecies.bird);
 

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/home/widgets/home_header.dart';
 import 'package:pet_companion/features/home/widgets/pet_hero.dart';
 import 'package:pet_companion/theme/app_colors.dart';
@@ -10,10 +9,6 @@ import 'package:pet_companion/widgets/brand.dart';
 import 'home_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   const title = 'WeGotPets';
   // The logo's two pieces: the paw-and-loop mark and the lettering.
   final titleText = find.byKey(HomeTopBar.brandWordmarkKey);

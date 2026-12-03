@@ -4,13 +4,12 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/auth/auth_controller.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
-import 'package:pet_companion/features/pets/data/fake_pets_repository.dart';
-import 'package:pet_companion/features/pets/data/pets_repository.dart';
-import 'package:pet_companion/features/pets/data/supabase_pets_repository.dart';
-import 'package:pet_companion/features/pets/widgets/pet_avatar.dart';
+import 'package:pet_companion/services/pets/data/fake_pets_repository.dart';
+import 'package:pet_companion/services/pets/data/pets_repository.dart';
+import 'package:pet_companion/services/pets/data/supabase_pets_repository.dart';
+import 'package:pet_companion/presentation/pet_avatar.dart';
 import 'package:pet_companion/models/pet.dart';
 import 'package:pet_companion/state/pets_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
@@ -29,10 +28,6 @@ Future<void> _signUp(ProviderContainer container) => container
 Future<void> _settle() => Future<void>.delayed(const Duration(milliseconds: 5));
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('Pet', () {
     final today = DateTime(2025, 6, 10);
 

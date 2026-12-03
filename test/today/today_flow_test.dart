@@ -2,12 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/basket/basket_view.dart';
 import 'package:pet_companion/features/care/care.dart';
 import 'package:pet_companion/features/firstdays/first_days_screen.dart';
-import 'package:pet_companion/features/home/widgets/activity_card.dart';
-import 'package:pet_companion/features/home/widgets/feeding_card.dart';
+import 'package:pet_companion/features/care/widgets/activity_card.dart';
+import 'package:pet_companion/features/care/widgets/feeding_card.dart';
 import 'package:pet_companion/features/pets/pets.dart' show PetReminderCard;
 import 'package:pet_companion/features/today/today_card.dart';
 import 'package:pet_companion/l10n/l10n.dart';
@@ -19,8 +18,6 @@ import 'package:pet_companion/services/today/today_providers.dart';
 import '../helpers.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   // The sample day, in the afternoon: Kelly's breakfast and morning dose
   // are logged, the evening walk, dinner and evening dose are still to do.
   final afternoon = DateTime(2025, 6, 10, 15);

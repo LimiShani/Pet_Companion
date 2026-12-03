@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/access/access_admin_screen.dart';
 import 'package:pet_companion/auth/auth_controller.dart';
@@ -13,8 +12,6 @@ import 'package:pet_companion/features/settings/you_screen.dart';
 import '../helpers.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   testWidgets(
     'recovery opens the password form and saves a usable new password',
     (tester) async {

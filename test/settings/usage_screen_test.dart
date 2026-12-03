@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/features/settings/admin_tools_screen.dart';
 import 'package:pet_companion/features/settings/usage_screen.dart';
@@ -58,8 +57,6 @@ Future<void> pumpScreen(
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   final l10n = stringsOf(AppLanguage.english);
 
   testWidgets('an administrator finds Usage in Admin tools and opens it', (tester) async {

@@ -1,16 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/store/data/link_opener.dart';
+import 'package:pet_companion/services/store/data/link_opener.dart';
 import 'package:pet_companion/features/store/deal_detail_screen.dart';
 
 import 'store_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgets('opening a deal shows its prices, saving, seller and dates', (tester) async {
     await pumpStore(tester);
     await openDeal(tester, 'd-salmon-kibble-12kg');

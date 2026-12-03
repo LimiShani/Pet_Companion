@@ -3,12 +3,11 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/auth/auth_controller.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
-import 'package:pet_companion/features/community/data/community_providers.dart';
-import 'package:pet_companion/features/community/data/fake_chat_repository.dart';
-import 'package:pet_companion/features/community/data/fake_feed_repository.dart';
+import 'package:pet_companion/services/community/data/community_providers.dart';
+import 'package:pet_companion/services/community/data/fake_chat_repository.dart';
+import 'package:pet_companion/services/community/data/fake_feed_repository.dart';
 import 'package:pet_companion/features/settings/settings_pages.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/navigation/app_router.dart';
@@ -76,10 +75,6 @@ class FakePushDevices implements PushDeviceRepository {
 Finder headerTitle(String title) => find.descendant(of: find.byType(CoralHeader), matching: find.text(title));
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('registrar', () {
     late FakePushMessaging messaging;
     late FakePushDevices devices;

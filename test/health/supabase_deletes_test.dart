@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
-import 'package:pet_companion/features/health/data/supabase_health_repository.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/data/supabase_health_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 /// What the backend is asked, in order, and how it answers: deletes must

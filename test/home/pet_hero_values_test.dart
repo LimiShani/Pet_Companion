@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/auth/auth_controller.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
 import 'package:pet_companion/features/home/widgets/pet_hero.dart';
@@ -32,10 +31,6 @@ Future<void> _pump(WidgetTester tester, Pet pet, {Locale locale = englishLocale}
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgets('a young pet\'s age is in months, not a fraction of a year', (tester) async {
     await _pump(tester, Pet(id: 'p', name: 'Pip', birthDate: DateTime(2026, 6, 20), weightKg: 4));
     expect(find.text('4 months'), findsOneWidget);

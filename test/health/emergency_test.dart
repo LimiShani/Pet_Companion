@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/health/emergency/emergency.dart';
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/presentation/health_widgets.dart';
@@ -15,10 +14,6 @@ import 'package:pet_companion/widgets/area_disc.dart';
 import 'health_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   const kelly = 'kelly';
   const soya = 'soya';
   const parkPhone = '+972 3 555 0142';

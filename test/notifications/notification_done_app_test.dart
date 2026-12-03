@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/notifications/notifications.dart';
 import 'package:pet_companion/services/pet_records/data/fake_health_repository.dart';
 import 'package:pet_companion/services/pet_records/data/health_models.dart';
@@ -76,10 +75,6 @@ Future<List<CareLog>> _logsOf(WidgetTester tester, _Health health, String itemId
         .toList();
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgets('Done while the app runs records the meal with the usual portion and takes the reminder off', (
     tester,
   ) async {

@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pet_companion/auth/app_user.dart';
 import 'package:pet_companion/auth/auth_controller.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
-import 'package:pet_companion/features/community/data/community_models.dart';
-import 'package:pet_companion/features/community/data/community_providers.dart';
-import 'package:pet_companion/features/community/data/fake_feed_repository.dart';
+import 'package:pet_companion/services/community/data/community_models.dart';
+import 'package:pet_companion/services/community/data/community_providers.dart';
+import 'package:pet_companion/services/community/data/fake_feed_repository.dart';
 import 'package:pet_companion/features/community/feed/feed_controller.dart';
 
 /// A backend where the first like request is slow, and can fail.

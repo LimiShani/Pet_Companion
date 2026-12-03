@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
-import 'package:pet_companion/features/health/data/health_rows.dart';
-import 'package:pet_companion/features/health/data/species_settings.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/data/health_rows.dart';
+import 'package:pet_companion/services/pet_records/data/species_settings.dart';
 import 'package:pet_companion/models/pet.dart';
 
 import 'health_test_helpers.dart';
@@ -16,10 +15,6 @@ const gil = Pet(id: 'gil', name: 'Gil', species: PetSpecies.reptile);
 HealthHarness harnessFor(Pet pet) => HealthHarness(repository: fakeHealth(seeded: false), pets: [pet]);
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   List<String> labels(PetSpecies species, QuickLogGroup group) =>
       SpeciesSettings.of(species).quickLogIn(group).map((c) => c.label).toList();
 

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/community/feed/feed_controller.dart';
 import 'package:pet_companion/features/community/feed/near_me.dart';
 import 'package:pet_companion/l10n/l10n.dart';
@@ -15,8 +14,6 @@ ProviderContainer containerOf(WidgetTester tester) =>
     ProviderScope.containerOf(tester.element(find.byType(AppBottomNav)));
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   group('posts near me', () {
     test('a query near some localities keeps only their posts', () {
       final here = Post(

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/today/today_card.dart';
 import 'package:pet_companion/features/health/emergency/emergency.dart';
 import 'package:pet_companion/features/home/widgets/home_header.dart';
@@ -10,10 +9,6 @@ import 'package:pet_companion/widgets/pet_selector.dart';
 import 'home_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   /// Closes the open bottom sheet by tapping the dimmed page above it.
   Future<void> closeSheet(WidgetTester tester) async {
     await tester.tapAt(const Offset(10, 10));

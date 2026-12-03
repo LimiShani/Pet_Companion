@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/pets/pets.dart';
 import 'package:pet_companion/features/pets/profile/pet_profile_screen.dart';
-import 'package:pet_companion/features/pets/state/pet_completeness.dart' show kReminderSnooze;
+import 'package:pet_companion/services/pets/state/pet_completeness.dart' show kReminderSnooze;
 import 'package:pet_companion/models/pet.dart';
 import 'package:pet_companion/state/pets_provider.dart';
 
@@ -39,10 +38,6 @@ Future<PetsHarness> kellyWithoutWeight() async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('the reminder card', () {
     testWidgets('a complete pet costs no space at all, margin included', (tester) async {
       await pumpPetsHost(tester, reminder(kelly));

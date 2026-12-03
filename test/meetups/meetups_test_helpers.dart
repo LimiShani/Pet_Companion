@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/auth/app_user.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
@@ -38,7 +37,6 @@ DateTime clock() => monday;
 const raananaSpot = GeoPoint(32.1850, 34.8715);
 
 void setUpMeetupsTests() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 }
 
 /// The fakes behind the partners board, answering at once.

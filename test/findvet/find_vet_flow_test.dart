@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/findvet/findvet.dart';
 import 'package:pet_companion/features/health/emergency/emergency.dart';
 import 'package:pet_companion/features/health/emergency/emergency_sheet.dart' show EmergencySheet;
@@ -11,10 +10,6 @@ import '../helpers.dart';
 import 'findvet_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('location', () {
     testWidgets('is asked for only on the tap; a "no" falls back to typing a place', (tester) async {
       final kit = FindVetKit();

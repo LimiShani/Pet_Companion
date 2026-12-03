@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/auth/app_user.dart';
 import 'package:pet_companion/features/community/feed/feed_controller.dart';
 import 'package:pet_companion/features/community/feed/places_group.dart';
@@ -48,8 +47,6 @@ Future<CommunityHarness> withRecommendations(WidgetTester tester, {AppLanguage? 
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   group('places people recommend', () {
     test('grouped by place and city, the most recommended first', () {
       final places = recommendedPlaces([

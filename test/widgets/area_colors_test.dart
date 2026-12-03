@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/theme/app_area.dart';
 import 'package:pet_companion/theme/app_colors.dart';
 import 'package:pet_companion/widgets/app_bottom_nav.dart';
@@ -28,8 +27,6 @@ double _contrast(Color a, Color b) {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   group('area colours', () {
     test('every deep variant passes 3:1 on white (an icon in the bottom bar)', () {
       for (final area in AppArea.values) {

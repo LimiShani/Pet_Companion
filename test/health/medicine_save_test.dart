@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pet_companion/features/health/data/fake_health_repository.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
-import 'package:pet_companion/features/health/state/health_providers.dart';
-import 'package:pet_companion/features/health/state/schedule_logic.dart';
+import 'package:pet_companion/services/pet_records/data/fake_health_repository.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/state/health_providers.dart';
+import 'package:pet_companion/services/pet_records/state/schedule_logic.dart';
 
 import 'health_test_helpers.dart';
 

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
 import 'package:pet_companion/config/app_config.dart';
 import 'package:pet_companion/features/auth/widgets/delete_account_dialog.dart';
@@ -12,10 +11,6 @@ import 'package:pet_companion/widgets/legal_notice.dart';
 import 'helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgets('starts signed out on the login screen', (tester) async {
     await pumpApp(tester);
 

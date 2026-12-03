@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/access/access_admin_screen.dart';
 import 'package:pet_companion/l10n/l10n.dart';
@@ -42,8 +41,6 @@ Future<void> openHistory(WidgetTester tester) async {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   testWidgets(
     'open history details are hidden when administration is revoked',
     (tester) async {

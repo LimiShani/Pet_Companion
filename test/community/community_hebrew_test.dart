@@ -2,13 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/community/community_routes.dart';
 import 'package:pet_companion/features/community/community_screen.dart';
-import 'package:pet_companion/features/community/data/community_models.dart';
-import 'package:pet_companion/features/community/data/fake_chat_repository.dart';
-import 'package:pet_companion/features/community/data/fake_feed_repository.dart';
-import 'package:pet_companion/features/community/data/guides_repository.dart';
+import 'package:pet_companion/services/community/data/community_models.dart';
+import 'package:pet_companion/services/community/data/fake_chat_repository.dart';
+import 'package:pet_companion/services/community/data/fake_feed_repository.dart';
+import 'package:pet_companion/services/community/data/guides_repository.dart';
 import 'package:pet_companion/features/community/feed/post_card.dart';
 import 'package:pet_companion/features/community/widgets/advice_notice.dart';
 import 'package:pet_companion/features/community/widgets/message_bar.dart';
@@ -114,10 +113,6 @@ class _QuietRoom extends FakeChatRepository {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   for (final size in [wide, small]) {
     final width = size.width.toInt();
 

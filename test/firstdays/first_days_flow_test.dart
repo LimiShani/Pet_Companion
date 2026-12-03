@@ -1,19 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/care/care.dart';
-import 'package:pet_companion/features/care/data/care_repository.dart';
+import 'package:pet_companion/services/care/data/care_repository.dart';
 import 'package:pet_companion/features/community/community_screen.dart';
 import 'package:pet_companion/features/community/guides/guide_reader_screen.dart';
 import 'package:pet_companion/features/community/guides/guides_section.dart';
 import 'package:pet_companion/features/firstdays/firstdays.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
 import 'package:pet_companion/features/health/emergency/emergency.dart';
 import 'package:pet_companion/features/health/health_screen.dart';
 import 'package:pet_companion/features/health/records/record_form_screen.dart';
-import 'package:pet_companion/features/health/state/health_providers.dart';
-import 'package:pet_companion/features/store/state/store_providers.dart';
+import 'package:pet_companion/services/pet_records/state/health_providers.dart';
+import 'package:pet_companion/services/store/state/store_providers.dart';
 import 'package:pet_companion/features/store/store_screen.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/models/pet.dart';
@@ -73,8 +72,6 @@ Future<void> goBack(WidgetTester tester) async {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   group('Home card', () {
     testWidgets('shows for Soya on day 10 with her progress and next task, not for Kelly', (tester) async {
       await pumpApp(tester, now: afternoon);

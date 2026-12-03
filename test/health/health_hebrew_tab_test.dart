@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/health/emergency/emergency.dart';
-import 'package:pet_companion/features/health/health_format.dart';
+import 'package:pet_companion/presentation/health_format.dart';
 import 'package:pet_companion/features/health/widgets/weight_trend.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/widgets/pet_switcher.dart';
@@ -21,10 +20,6 @@ final en = lookupHealthL10n(englishLocale);
 final appHe = lookupAppL10n(hebrewLocale);
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   for (final size in [widePhone, smallPhone]) {
     final width = size.width.toInt();
 

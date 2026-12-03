@@ -20,7 +20,7 @@ export '../../services/firstdays/data/first_days_models.dart';
 export '../../services/firstdays/data/first_days_repository.dart';
 export '../../services/firstdays/data/first_days_tasks.dart';
 export 'first_days_screen.dart' show FirstDaysScreen, openFirstDays;
-export 'first_days_words.dart';
+export '../../presentation/first_days_words.dart';
 export '../../services/firstdays/state/first_days_logic.dart';
 export '../../services/firstdays/state/first_days_providers.dart';
 export 'widgets/arrival_question.dart'

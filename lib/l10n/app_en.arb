@@ -31,8 +31,6 @@
 
   "petSelectorAdd": "Add a pet",
   "@petSelectorAdd": {"description": "Screen-reader label of the round + button after the pet pills."},
-  "placeholderComingSoon": "{title} coming soon",
-  "@placeholderComingSoon": {"placeholders": {"title": {"type": "String"}}},
 
   "authWelcomeBack": "Welcome back",
   "authSignInSubtitle": "Sign in to see how your pets are doing today.",

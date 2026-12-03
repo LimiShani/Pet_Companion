@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart' show TimeOfDay;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pet_companion/features/budget/budget.dart';
-import 'package:pet_companion/features/budget/state/basket_logic.dart';
-import 'package:pet_companion/features/budget/state/budget_logic.dart';
+import 'package:pet_companion/services/budget/state/basket_logic.dart';
+import 'package:pet_companion/services/budget/state/budget_logic.dart';
 import 'package:pet_companion/features/care/care.dart';
-import 'package:pet_companion/features/health/costs.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
-import 'package:pet_companion/features/health/state/schedule_logic.dart';
+import 'package:pet_companion/services/pet_records/costs.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/state/schedule_logic.dart';
 import 'package:pet_companion/notifications/notification_sink.dart';
 
 Expense _expense(

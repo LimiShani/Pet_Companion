@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/home/widgets/pet_hero.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/widgets/app_bottom_nav.dart';
@@ -16,8 +15,6 @@ import '../helpers.dart';
 /// points (so mirrored in Hebrew), going round at either end, and never
 /// from a page open inside a tab.
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   group('SwipeSwitcher', () {
     Future<(List<String>, Finder)> pump(
       WidgetTester tester, {

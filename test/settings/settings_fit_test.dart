@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/settings/settings_screen.dart';
 import 'package:pet_companion/features/settings/widgets/week_choice.dart';
 import 'package:pet_companion/l10n/l10n.dart';
@@ -52,7 +51,6 @@ void _expectOnScreen(WidgetTester tester, Finder finder, String what) {
 
 void main() {
   setUpAll(() async {
-    GoogleFonts.config.allowRuntimeFetching = false;
     await _loadAppFonts();
   });
 

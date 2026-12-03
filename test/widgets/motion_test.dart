@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/presentation/dashboard_card.dart';
 import 'package:pet_companion/theme/app_colors.dart';
 import 'package:pet_companion/theme/app_motion.dart';
@@ -16,8 +15,6 @@ import '../helpers.dart';
 /// The motion of batch 1: the two gliding pills, the press feel and the
 /// toasts, and that all of it collapses under reduced motion.
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   /// Asks for reduced motion for the rest of the test.
   void reduceMotion(WidgetTester tester) {
     tester.platformDispatcher.accessibilityFeaturesTestValue =

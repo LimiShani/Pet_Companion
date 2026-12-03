@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/health/emergency/emergency.dart';
 import 'package:pet_companion/features/health/health_screen.dart';
 import 'package:pet_companion/features/health/widgets/weight_trend.dart';
@@ -9,10 +8,6 @@ import 'package:pet_companion/models/pet.dart';
 import 'health_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('Overview', () {
     testWidgets('shows what needs attention for Kelly', (tester) async {
       await pumpHealth(tester);

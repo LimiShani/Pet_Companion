@@ -4,8 +4,7 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:pet_companion/features/health/data/health_models.dart';
+import 'package:pet_companion/services/pet_records/data/health_models.dart';
 import 'package:pet_companion/features/health/share/health_pdf.dart';
 import 'package:pet_companion/features/health/share/health_report.dart';
 import 'package:pet_companion/features/health/widgets/weight_trend.dart';
@@ -15,10 +14,6 @@ import 'package:pet_companion/state/pets_provider.dart';
 import 'health_test_helpers.dart';
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   const kelly = 'kelly';
 
   /// Opens Records on the journal (or on [chip]).

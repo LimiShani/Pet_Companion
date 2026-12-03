@@ -3,7 +3,6 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/health/share/health_pdf.dart';
 import 'package:pet_companion/features/health/share/issue_report.dart';
 import 'package:pet_companion/l10n/l10n.dart';
@@ -37,10 +36,6 @@ Future<(IssueDigest, Map<String, Uint8List>)> sample() async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   test('the English report: the problem, its state and every entry with its photos', () async {
     final (digest, photos) = await sample();
     final report = buildIssueReport(

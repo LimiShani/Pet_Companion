@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/store/deal_detail_screen.dart';
 import 'package:pet_companion/platform/share_targets.dart';
 import 'package:pet_companion/widgets/share_sheet.dart';
@@ -7,8 +6,6 @@ import 'package:pet_companion/widgets/share_sheet.dart';
 import 'store_test_helpers.dart';
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   testWidgets('a deal shares its title, price, shop and the shop\'s page', (
     tester,
   ) async {

@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
-import 'package:pet_companion/features/community/data/community_models.dart';
-import 'package:pet_companion/features/community/data/fake_chat_repository.dart';
-import 'package:pet_companion/features/community/data/fake_feed_repository.dart';
+import 'package:pet_companion/services/community/data/community_models.dart';
+import 'package:pet_companion/services/community/data/fake_chat_repository.dart';
+import 'package:pet_companion/services/community/data/fake_feed_repository.dart';
 import 'package:pet_companion/features/community/data/photo_picker.dart';
 import 'package:pet_companion/features/community/feed/post_card.dart';
 import 'package:pet_companion/features/community/widgets/post_photo_view.dart';
@@ -27,7 +26,6 @@ Finder headerTitle(String title) => find.descendant(of: find.byType(CoralHeader)
 void main() {
   setUpAll(() {
     // No network in tests: fall back to the platform font quietly.
-    GoogleFonts.config.allowRuntimeFetching = false;
   });
 
   group('tab shell', () {

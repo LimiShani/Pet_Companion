@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/features/meetups/meetups.dart';
 import 'package:pet_companion/features/outdoors/outdoors.dart';
@@ -22,7 +21,6 @@ final communityEn = lookupCommunityL10n(englishLocale);
 const raananaSpot = GeoPoint(32.1850, 34.8715);
 
 void setUpOutdoorsTests() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 }
 
 /// The parks feature's fakes, ready for [pumpApp].

@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/auth/app_user.dart';
-import 'package:pet_companion/features/community/data/fake_feed_repository.dart';
+import 'package:pet_companion/services/community/data/fake_feed_repository.dart';
 import 'package:pet_companion/features/community/feed/post_card.dart';
 import 'package:pet_companion/features/community/widgets/post_photo_view.dart';
 import 'package:pet_companion/widgets/coral_header.dart';
@@ -65,10 +64,6 @@ Future<void> writePost(WidgetTester tester, String text, {String? kind}) async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   group('feed filters', () {
     testWidgets('kinds of post: questions, tips, back to all', (tester) async {
       await pumpCommunity(tester, size: const Size(390, 1400));

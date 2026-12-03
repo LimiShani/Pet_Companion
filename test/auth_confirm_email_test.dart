@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
 import 'package:pet_companion/features/auth/check_inbox_screen.dart';
 import 'package:pet_companion/features/auth/login_screen.dart';
@@ -46,10 +45,6 @@ Future<void> _signUp(WidgetTester tester, {AppL10n? l10n}) async {
 }
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgets('signing up ends at the inbox, naming the address', (tester) async {
     await _pump(tester);
     await _signUp(tester);

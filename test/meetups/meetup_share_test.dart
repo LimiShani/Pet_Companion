@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/meetups/meetups.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 import 'package:pet_companion/platform/share_targets.dart';
@@ -11,8 +10,6 @@ import 'meetups_test_helpers.dart';
 const _tall = Size(390, 3200);
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   testWidgets('an ad shares what, with which pet, when and where', (
     tester,
   ) async {

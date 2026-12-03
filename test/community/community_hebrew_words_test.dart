@@ -5,12 +5,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pet_companion/features/community/community_words.dart';
-import 'package:pet_companion/features/community/data/audience.dart';
-import 'package:pet_companion/features/community/data/community_language.dart';
-import 'package:pet_companion/features/community/data/community_models.dart';
-import 'package:pet_companion/features/community/data/fake_chat_repository.dart';
-import 'package:pet_companion/features/community/data/guides/guide_catalog.dart';
-import 'package:pet_companion/features/community/data/guides_repository.dart';
+import 'package:pet_companion/services/community/data/audience.dart';
+import 'package:pet_companion/services/community/data/community_language.dart';
+import 'package:pet_companion/services/community/data/community_models.dart';
+import 'package:pet_companion/services/community/data/fake_chat_repository.dart';
+import 'package:pet_companion/services/community/data/guides/guide_catalog.dart';
+import 'package:pet_companion/services/community/data/guides_repository.dart';
 import 'package:pet_companion/l10n/l10n.dart';
 
 import 'community_helpers.dart';

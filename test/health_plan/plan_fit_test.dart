@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/health/insights/insight_line.dart';
 import 'package:pet_companion/features/health/plans/plan_invite.dart';
 import 'package:pet_companion/features/health/plans/yearly_plan_sheet.dart';
@@ -71,7 +70,6 @@ Future<void> _fits(WidgetTester tester, Finder root, String what) async {
 
 void main() {
   setUpAll(() async {
-    GoogleFonts.config.allowRuntimeFetching = false;
     await _loadAppFonts();
   });
 

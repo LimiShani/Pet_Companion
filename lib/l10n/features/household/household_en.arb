@@ -95,11 +95,6 @@
   "errName": "That name is too long.",
   "errOffline": "We couldn't reach WeGotPets. Try again.",
   "loadFailed": "We couldn't load your household.",
-  "heroWith": "with {names}",
-  "@heroWith": {
-    "description": "Under a shared pet's name on Home: the other people who look after it, e.g. 'with Dana, Noa'.",
-    "placeholders": {"names": {"type": "String"}}
-  },
   "heroWithLabel": "Looked after with {names}",
   "@heroWithLabel": {"placeholders": {"names": {"type": "String"}}},
   "groupLinkAudience": "Everyone in the household will see it.",

@@ -1,16 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/auth/app_user.dart';
 import 'package:pet_companion/auth/auth_controller.dart';
 import 'package:pet_companion/auth/fake_auth_repository.dart';
 import 'package:pet_companion/features/pets/pets.dart';
-import 'package:pet_companion/features/store/data/deal.dart';
-import 'package:pet_companion/features/store/data/link_opener.dart';
+import 'package:pet_companion/services/store/data/deal.dart';
+import 'package:pet_companion/services/store/data/link_opener.dart';
 import 'package:pet_companion/features/store/deal_detail_screen.dart';
 import 'package:pet_companion/features/store/share_deal_screen.dart';
-import 'package:pet_companion/features/store/state/store_providers.dart';
+import 'package:pet_companion/services/store/state/store_providers.dart';
 import 'package:pet_companion/features/store/store_screen.dart';
 import 'package:pet_companion/features/store/widgets/deal_badge.dart';
 import 'package:pet_companion/features/store/widgets/deal_card.dart';
@@ -28,10 +27,6 @@ class _SignedIn extends AuthController {
 /// overflows (an overflow fails a test), and what sits at the start of a
 /// line in English sits at the right here. The texts are still English.
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   Future<void> pumpRightToLeft(WidgetTester tester, Widget screen, {List<Deal>? seed}) async {
     tester.view.physicalSize = const Size(390 * 3, 844 * 3);
     tester.view.devicePixelRatio = 3;

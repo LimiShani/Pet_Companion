@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/pets/profile/name_and_kind_sheet.dart';
 import 'package:pet_companion/features/care/care.dart';
 import 'package:pet_companion/features/health/emergency/emergency_button.dart';
@@ -9,7 +8,7 @@ import 'package:pet_companion/features/health/emergency/lost_pet_card_screen.dar
 import 'package:pet_companion/features/health/emergency/vet_form_screen.dart';
 import 'package:pet_companion/features/health/records/record_form_screen.dart';
 import 'package:pet_companion/features/health/schedule/medicine_form_screen.dart';
-import 'package:pet_companion/features/health/schedule/routine_form_screen.dart';
+import 'package:pet_companion/presentation/schedule/routine_form_screen.dart';
 import 'package:pet_companion/features/pets/profile/pet_profile_screen.dart';
 import 'package:pet_companion/features/store/share_deal_screen.dart';
 
@@ -22,8 +21,6 @@ import '../store/store_test_helpers.dart' show pumpStore;
 /// nothing changed leaves at once, going back with a change asks "Discard
 /// changes?", and saving never asks.
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   final dialog = find.text('Discard changes?');
 
   /// The phone's back button.

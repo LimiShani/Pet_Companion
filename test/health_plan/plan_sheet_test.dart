@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/features/health/plans/plan_invite.dart';
 import 'package:pet_companion/features/health/plans/yearly_plan_sheet.dart';
@@ -27,10 +26,6 @@ final sheet = find.byKey(YearlyPlanSheet.sheetKey);
 Future<void> openPlanRow(WidgetTester tester) => openAddRow(tester, 'yearly-plan');
 
 void main() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgets('the "+" row opens the plan; an item already planned is shown '
       'and never planned twice', (tester) async {
     final h = await pumpHealth(tester);

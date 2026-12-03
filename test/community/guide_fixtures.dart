@@ -1,7 +1,7 @@
-import 'package:pet_companion/features/community/data/audience.dart';
-import 'package:pet_companion/features/community/data/community_language.dart';
-import 'package:pet_companion/features/community/data/guides/guides_en.dart';
-import 'package:pet_companion/features/community/data/guides_repository.dart';
+import 'package:pet_companion/services/community/data/audience.dart';
+import 'package:pet_companion/services/community/data/community_language.dart';
+import 'package:pet_companion/services/community/data/guides/guides_en.dart';
+import 'package:pet_companion/services/community/data/guides_repository.dart';
 
 // Guides that exist only in the tests, to exercise what no bundled guide
 // uses yet: a Hebrew text, a recorded review and cited sources. Every name

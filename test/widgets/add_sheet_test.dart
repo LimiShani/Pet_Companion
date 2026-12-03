@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/access/access_provider.dart';
 import 'package:pet_companion/widgets/add_sheet.dart';
 import 'package:pet_companion/widgets/app_bottom_nav.dart';
@@ -38,8 +37,6 @@ Future<void> _closeSheet(WidgetTester tester) async {
 }
 
 void main() {
-  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
-
   testWidgets('Home has no "+"; every other tab has one, with its own rows', (tester) async {
     await pumpApp(tester);
     await signInAsDemo(tester);

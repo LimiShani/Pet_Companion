@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:pet_companion/features/ai_access/ai_access.dart';
 import 'package:pet_companion/features/settings/you_screen.dart';
 import 'package:pet_companion/l10n/l10n.dart';
@@ -19,9 +18,6 @@ FakeAiAccessRepository demoAiAccess({bool seeded = true}) =>
     );
 
 void setUpAiAccessTests() {
-  setUpAll(() {
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
 }
 
 AiAccessL10n aiStrings(AppLanguage language) => lookupAiAccessL10n(

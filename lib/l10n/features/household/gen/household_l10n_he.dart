@@ -256,11 +256,6 @@ class HouseholdL10nHe extends HouseholdL10n {
   String get loadFailed => 'לא הצלחנו לטעון את הבית.';
 
   @override
-  String heroWith(String names) {
-    return 'יחד עם \u2068$names\u2069';
-  }
-
-  @override
   String heroWithLabel(String names) {
     return 'טיפול משותף עם \u2068$names\u2069';
   }

@@ -235,12 +235,6 @@ abstract class AppL10n {
   /// **'Add a pet'**
   String get petSelectorAdd;
 
-  /// No description provided for @placeholderComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'{title} coming soon'**
-  String placeholderComingSoon(String title);
-
   /// No description provided for @authWelcomeBack.
   ///
   /// In en, this message translates to:
