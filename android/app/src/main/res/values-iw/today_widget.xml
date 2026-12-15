@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today_widget_title">היום</string>
+    <string name="today_widget_open">אפשר לפתוח את WeGotPets כדי לראות את היום</string>
+    <string name="today_widget_description">הארוחות, הטיולים והתרופות של היום, עם כפתור האכלה</string>
+</resources>

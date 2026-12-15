@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home screen widget "Today" (TodayWidgetProvider.kt). Its texts
+     come from the app, worded in the app's language; these are only what
+     it shows before the app has run once, and the widget picker's line. -->
+<resources>
+    <color name="today_widget_cream">#FFF7E9</color>
+    <color name="today_widget_ink">#4A3829</color>
+    <color name="today_widget_brown">#5B4636</color>
+    <color name="today_widget_yellow">#FFD27A</color>
+    <color name="today_widget_yellow_deep">#A27613</color>
+    <color name="today_widget_sage">#A7B882</color>
+    <color name="today_widget_sage_deep">#6E8248</color>
+    <color name="today_widget_coral_dark">#C4502F</color>
+    <color name="today_widget_neutral">#EADFCB</color>
+    <color name="today_widget_neutral_deep">#8A7A63</color>
+
+    <string name="today_widget_title">Today</string>
+    <string name="today_widget_open">Open WeGotPets to see today</string>
+    <string name="today_widget_description">Today\'s meals, walks and medicines, with a Fed button</string>
+</resources>
