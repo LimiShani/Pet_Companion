@@ -99,4 +99,10 @@ class TodayL10nHe extends TodayL10n {
 
   @override
   String get loadFailed => 'לא הצלחנו לטעון את הרשימה של היום. אפשר להקיש כדי לנסות שוב.';
+
+  @override
+  String get widgetSignedOut => 'אפשר להתחבר ל-WeGotPets כדי לראות את היום של חיות המחמד';
+
+  @override
+  String get widgetOpenApp => 'אפשר לפתוח את WeGotPets כדי לראות את היום';
 }

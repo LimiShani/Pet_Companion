@@ -18,6 +18,7 @@ import 'services/pet_records/data/reminder_scheduler.dart';
 import 'l10n/l10n.dart';
 import 'notifications/notifications.dart';
 import 'platform/crash_reporting.dart';
+import 'platform/home_widget/today_widget.dart';
 import 'platform/wegotpets_links.dart';
 import 'platform/timeout_client.dart';
 
@@ -90,6 +91,11 @@ Future<void> main() async {
   unawaited(crashes.flush());
   final notifications = await notificationsStart;
   final push = await pushStart;
+  // The home screen widget "Today" (Android only for now).
+  final todayWidget =
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+      ? await HomeWidgetTodayBridge.start()
+      : null;
 
   runApp(
     ProviderScope(
@@ -102,6 +108,8 @@ Future<void> main() async {
           ),
         if (supabaseAuth != null)
           authRepositoryProvider.overrideWithValue(supabaseAuth),
+        if (todayWidget != null)
+          todayWidgetBridgeProvider.overrideWithValue(todayWidget),
         if (settings != null) settingsStoreProvider.overrideWithValue(settings),
         // Shared WeGotPets links open their page (Android and iOS, once the
         // build has a link host).

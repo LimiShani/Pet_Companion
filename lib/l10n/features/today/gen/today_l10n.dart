@@ -216,6 +216,18 @@ abstract class TodayL10n {
   /// In en, this message translates to:
   /// **'Could not load today\'s list. Tap to try again.'**
   String get loadFailed;
+
+  /// The Android home screen widget "Today" while nobody is signed in to the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to WeGotPets to see your pets’ day'**
+  String get widgetSignedOut;
+
+  /// The Android home screen widget "Today" when its list is from an earlier day (the app has not run since midnight).
+  ///
+  /// In en, this message translates to:
+  /// **'Open WeGotPets to see today'**
+  String get widgetOpenApp;
 }
 
 class _TodayL10nDelegate extends LocalizationsDelegate<TodayL10n> {

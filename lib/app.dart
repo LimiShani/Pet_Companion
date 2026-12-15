@@ -1,5 +1,6 @@
 import 'config/app_config.dart';
 import 'platform/storage_cleanup.dart';
+import 'platform/home_widget/today_widget.dart';
 import 'platform/session_navigation_host.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,15 +33,19 @@ class WeGotPetsApp extends ConsumerWidget {
       builder: (context, child) => StorageMaintenanceHost(
         child: SessionNavigationHost(
           child: NotificationsHost(
-            // A shared WeGotPets link opens its page (inert in tests).
-            child: IncomingLinkHost(
-              child: AppConfig.isDemo
-                  ? Banner(
-                      message: 'DEMO',
-                      location: BannerLocation.topEnd,
-                      child: child ?? const SizedBox.shrink(),
-                    )
-                  : child ?? const SizedBox.shrink(),
+            // The Android home screen widget follows the Today list
+            // (inert in tests, on the web and on iOS).
+            child: TodayWidgetHost(
+              // A shared WeGotPets link opens its page (inert in tests).
+              child: IncomingLinkHost(
+                child: AppConfig.isDemo
+                    ? Banner(
+                        message: 'DEMO',
+                        location: BannerLocation.topEnd,
+                        child: child ?? const SizedBox.shrink(),
+                      )
+                    : child ?? const SizedBox.shrink(),
+              ),
             ),
           ),
         ),

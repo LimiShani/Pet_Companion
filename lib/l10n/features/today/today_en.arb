@@ -157,5 +157,13 @@
   "loadFailed": "Could not load today's list. Tap to try again.",
   "@loadFailed": {
     "description": "The Today card when its data could not be loaded."
+  },
+  "widgetSignedOut": "Sign in to WeGotPets to see your pets’ day",
+  "@widgetSignedOut": {
+    "description": "The Android home screen widget \"Today\" while nobody is signed in to the app."
+  },
+  "widgetOpenApp": "Open WeGotPets to see today",
+  "@widgetOpenApp": {
+    "description": "The Android home screen widget \"Today\" when its list is from an earlier day (the app has not run since midnight)."
   }
 }
