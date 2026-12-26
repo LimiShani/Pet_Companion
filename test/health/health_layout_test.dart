@@ -4,6 +4,7 @@ import 'package:pet_companion/services/pet_records/data/fake_health_repository.d
 import 'package:pet_companion/features/today/today_card.dart';
 import 'package:pet_companion/features/health/health_screen.dart';
 import 'package:pet_companion/models/pet.dart';
+import 'package:pet_companion/services/today/today_logic.dart';
 
 import '../helpers.dart';
 import 'health_test_helpers.dart';
@@ -377,6 +378,7 @@ void main() {
       // Soya misses her essentials: Home's Today list has her row.
       await tester.tap(find.text('Soya'));
       await tester.pumpAndSettle();
+      await openTodayFold(tester, TodayFold.notices);
       expect(find.byKey(TodayCard.rowKey('essentials:soya')), findsOneWidget);
 
       await openHealthTab(tester);

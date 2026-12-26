@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pet_companion/features/today/today_card.dart';
 import 'package:pet_companion/l10n/l10n.dart';
+import 'package:pet_companion/services/today/today_logic.dart';
 import 'package:pet_companion/theme/app_fonts.dart';
 
 import '../helpers.dart';
@@ -45,6 +46,17 @@ void main() {
 
       final card = find.byKey(TodayCard.cardKey);
       expect(card, findsOneWidget);
+      // The lines that fold rows away, before they are opened: every text
+      // whole, a comfortable tap target.
+      for (final fold in [TodayFold.notices, TodayFold.done]) {
+        final line = find.byKey(TodayCard.foldKey(fold));
+        expect(tester.getSize(line).height, greaterThanOrEqualTo(48));
+        for (final text in find.descendant(of: line, matching: find.byType(RichText)).evaluate()) {
+          final paragraph = text.renderObject! as RenderParagraph;
+          expect(paragraph.didExceedMaxLines, isFalse, reason: paragraph.text.toPlainText());
+        }
+        await openTodayFold(tester, fold);
+      }
       // Every text whole, every row inside the screen and at least 48 px.
       final rows = find.descendant(of: card, matching: find.byType(TodayRow));
       expect(rows.evaluate().length, greaterThanOrEqualTo(8));

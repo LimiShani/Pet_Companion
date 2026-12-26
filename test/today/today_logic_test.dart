@@ -202,7 +202,7 @@ void main() {
     });
   });
 
-  group('undo and fold', () {
+  group('undo', () {
     test('a done row can be taken back within the hour, and only by whoever logged it', () {
       final row = _row('meal', time: _at(8), done: true);
       expect(row.canUndo(_at(8, 30)), isTrue);
@@ -219,10 +219,96 @@ void main() {
       expect(theirs.canUndo(_at(8, 30)), isFalse);
       expect(_row('open', time: _at(8)).canUndo(_at(8, 30)), isFalse);
     });
+  });
 
-    test('more than five done rows fold into one', () {
-      expect(todayFoldsDone(5), isFalse);
-      expect(todayFoldsDone(6), isTrue);
+  group('todayLayout', () {
+    TodayItem dose(String id, int hour, [int minute = 0]) =>
+        _row(id, time: _at(hour, minute), kind: TodayKind.dose);
+    List<String> fold(TodayLayout layout, TodayFold fold) => _ids(layout.folds[fold]!);
+
+    test('four rows to do or fewer all stay in view', () {
+      final layout = todayLayout([
+        for (final hour in [7, 12, 18, 21]) _row('$hour', time: _at(hour)),
+      ], _at(15));
+      expect(_ids(layout.open), ['7', '12', '18', '21']);
+      expect(fold(layout, TodayFold.earlier), isEmpty);
+      expect(fold(layout, TodayFold.later), isEmpty);
+    });
+
+    test('a busy day keeps the four rows nearest to now, and folds the others by side', () {
+      final layout = todayLayout([
+        for (final hour in [6, 7, 8, 13, 14, 16, 17, 20, 21, 22]) _row('$hour', time: _at(hour)),
+      ], _at(15));
+      expect(_ids(layout.open), ['13', '14', '16', '17']);
+      expect(fold(layout, TodayFold.earlier), ['6', '7', '8']);
+      expect(fold(layout, TodayFold.later), ['20', '21', '22']);
+    });
+
+    test('a dose that is due or nearly due is never folded, even past four', () {
+      final layout = todayLayout(
+        orderToday([
+          for (final hour in [6, 7, 8, 9, 10]) dose('dose-$hour', hour),
+          dose('soon', 16),
+          dose('evening', 20),
+          _row('walk', time: _at(15)),
+          _row('dinner', time: _at(19)),
+        ]),
+        _at(15),
+      );
+      expect(_ids(layout.open), ['dose-6', 'dose-7', 'dose-8', 'dose-9', 'dose-10', 'soon']);
+      expect(fold(layout, TodayFold.later), ['walk', 'dinner', 'evening']);
+      // The folded evening dose is the one its line names.
+      expect(todayFoldPreview(TodayFold.later, layout.folds[TodayFold.later]!).id, 'evening');
+    });
+
+    test('a line is never drawn for a single row', () {
+      final layout = todayLayout([
+        for (final hour in [6, 13, 14, 16, 17]) _row('$hour', time: _at(hour)),
+      ], _at(15));
+      expect(_ids(layout.open), ['6', '13', '14', '16', '17']);
+      expect(fold(layout, TodayFold.earlier), isEmpty);
+    });
+
+    test('notices and what is done have their own lines; the row just answered stays out', () {
+      final items = orderToday([
+        _row('walk', time: _at(18)),
+        _row('runs-out', kind: TodayKind.runsOut),
+        _row('essentials', kind: TodayKind.essentials),
+        _row('early', time: _at(7), done: true),
+        _row('late', time: _at(12), done: true),
+        _row('now', time: _at(14), done: true),
+      ]);
+      final layout = todayLayout(items, _at(15), justDone: 'now');
+      expect(_ids(layout.open), ['walk']);
+      expect(fold(layout, TodayFold.notices), ['runs-out', 'essentials']);
+      expect(fold(layout, TodayFold.done), ['early', 'late']);
+      expect(layout.justDone?.id, 'now');
+      expect(todayFoldPreview(TodayFold.done, layout.folds[TodayFold.done]!).id, 'late');
+      // Taken back, it is open again and nothing else changes.
+      final undone = todayLayout([
+        for (final item in items)
+          if (item.id != 'now') item,
+        _row('now', time: _at(14)),
+      ], _at(15), justDone: 'now');
+      expect(undone.justDone, isNull);
+      expect(_ids(undone.open), containsAll(['walk', 'now']));
+    });
+
+    test('every row of the day is somewhere, once', () {
+      final items = orderToday([
+        for (var hour = 5; hour < 23; hour++)
+          _row('r$hour', time: _at(hour), done: hour % 5 == 0, kind: hour.isEven ? TodayKind.dose : TodayKind.meal),
+        _row('runs-out', kind: TodayKind.runsOut),
+      ]);
+      for (var hour = 0; hour < 24; hour++) {
+        final layout = todayLayout(items, _at(hour), justDone: 'r10');
+        final placed = [
+          ..._ids(layout.open),
+          for (final rows in layout.folds.values) ..._ids(rows),
+          ?layout.justDone?.id,
+        ];
+        expect(placed..sort(), _ids(items)..sort(), reason: 'at $hour');
+      }
     });
   });
 }

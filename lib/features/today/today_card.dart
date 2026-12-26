@@ -31,13 +31,16 @@ import 'all_done_moment.dart';
 /// Home's "Today" card, right under the hero: the day of every pet in one
 /// list (meals, walks, routines, doses; the basket products running low,
 /// the first 30 days' next step and a profile to finish), with a tick to
-/// do or a chevron to open. See `docs/improvement_plan.md` (1a · Today).
+/// do or a chevron to open. A long day folds: see [todayLayout].
+/// See `docs/improvement_plan.md` (1a · Today).
 class TodayCard extends ConsumerWidget {
   const TodayCard({super.key});
 
   static const cardKey = Key('today-card');
   static const setUpKey = Key('today-set-up-feeding');
-  static const foldKey = Key('today-fold');
+
+  /// The line that [fold]'s rows are folded into.
+  static Key foldKey(TodayFold fold) => ValueKey('today-fold-${fold.name}');
 
   /// The tick of the row with [id] ([TodayItem.id]).
   static Key tickKey(String id) => ValueKey('today-tick-$id');
@@ -169,8 +172,8 @@ class _TodayKeeperState extends State<_TodayKeeper> {
   Widget build(BuildContext context) => widget.child;
 }
 
-/// The rows: what is to do, then the undated ones, then what is done
-/// (folded into one "N done" row when there are many).
+/// The rows: up to four that are still to do, then one line for each group
+/// that is folded away ([TodayFold]), then the row that was just answered.
 class _TodayList extends StatefulWidget {
   const _TodayList({required this.day});
 
@@ -181,93 +184,239 @@ class _TodayList extends StatefulWidget {
 }
 
 class _TodayListState extends State<_TodayList> {
-  bool _showDone = false;
+  final _unfolded = <TodayFold>{};
+
+  /// The id of the row answered last while the list was on screen.
+  String? _justDone;
+
+  @override
+  void didUpdateWidget(_TodayList old) {
+    super.didUpdateWidget(old);
+    final wasOpen = {
+      for (final item in old.day.items)
+        if (!item.isDone) item.id,
+    };
+    for (final item in widget.day.items) {
+      if (item.isDone && wasOpen.contains(item.id)) _justDone = item.id;
+    }
+  }
+
+  void _toggle(TodayFold fold) => setState(
+    () =>
+        _unfolded.contains(fold) ? _unfolded.remove(fold) : _unfolded.add(fold),
+  );
 
   @override
   Widget build(BuildContext context) {
     final day = widget.day;
-    final open = [
-      for (final item in day.items)
-        if (!item.isDone) item,
-    ];
-    final done = [
-      for (final item in day.items)
-        if (item.isDone) item,
-    ];
-    final folds = todayFoldsDone(done.length);
+    final namePet = day.petCount > 1;
+    final layout = todayLayout(day.items, day.now, justDone: _justDone);
     Widget row(TodayItem item) => TodayRow(
       key: TodayCard.rowKey(item.id),
       item: item,
       now: day.now,
-      namePet: day.petCount > 1,
+      namePet: namePet,
     );
+    final justDone = layout.justDone;
+    // One flat list of keyed rows: a row that moves from one group to
+    // another keeps its state, and with it the tick that is filling.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final item in open) row(item),
-        if (folds)
-          _FoldRow(
-            count: done.length,
-            open: _showDone,
-            onTap: () => setState(() => _showDone = !_showDone),
-          ),
-        if (!folds || _showDone)
-          for (final item in done) row(item),
+        for (final item in layout.open) row(item),
+        for (final fold in TodayFold.values)
+          if (layout.folds[fold] case final items? when items.isNotEmpty) ...[
+            if (items.length > 1)
+              _FoldRow(
+                key: TodayCard.foldKey(fold),
+                fold: fold,
+                items: items,
+                namePet: namePet,
+                open: _unfolded.contains(fold),
+                onTap: () => _toggle(fold),
+              ),
+            if (items.length == 1 || _unfolded.contains(fold))
+              for (final item in items) row(item),
+          ],
+        if (justDone != null) row(justDone),
       ],
     );
   }
 }
 
-class _FoldRow extends StatelessWidget {
+/// One line in place of several rows: how many there are, and the one worth
+/// knowing about without opening it ([todayFoldPreview]).
+class _FoldRow extends ConsumerWidget {
   const _FoldRow({
-    required this.count,
+    super.key,
+    required this.fold,
+    required this.items,
+    required this.namePet,
     required this.open,
     required this.onTap,
   });
 
-  final int count;
+  final TodayFold fold;
+  final List<TodayItem> items;
+  final bool namePet;
   final bool open;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.todayL10n;
+    final count = items.length;
+    final (icon, label) = switch (fold) {
+      TodayFold.earlier => (Icons.history_rounded, l10n.foldEarlier(count)),
+      TodayFold.later => (Icons.schedule_rounded, l10n.foldLater(count)),
+      TodayFold.notices => (Icons.lightbulb_rounded, l10n.foldNotices(count)),
+      TodayFold.done => (Icons.done_all_rounded, l10n.foldDone(count)),
+    };
+    final preview = todayFoldPreview(fold, items);
+    final petName = ref.watch(
+      petsProvider.select((pets) => _petOf(pets, preview.petId)?.name),
+    );
+    final title = _titleOf(context, preview, petName, namePet: namePet);
+    // A notice's second line would only repeat how far along it is.
+    final when = fold == TodayFold.notices
+        ? null
+        : _subtitleOf(context, preview);
     return Semantics(
       button: true,
       expanded: open,
-      onTapHint: open ? l10n.hideDone : l10n.showDone,
+      onTapHint: open ? l10n.hideFold : l10n.showFold,
       child: InkWell(
-        key: TodayCard.foldKey,
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppSpacing.fieldRadius),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
-          child: Row(
-            children: [
-              const AreaDisc(Icons.done_all_rounded, area: AppArea.care),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  l10n.foldDone(count),
-                  style: AppText.cardTitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 2),
+            child: Row(
+              children: [
+                AreaDisc(icon, area: AppArea.you),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        label,
+                        style: AppText.cardTitle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (!open)
+                        Text(
+                          when == null ? title : _join(title, when),
+                          style: AppText.secondary.copyWith(
+                            color: AppColors.brown,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              SizedBox(
-                width: 44,
-                child: AppIcon(
-                  open ? Icons.expand_less_rounded : Icons.expand_more_rounded,
-                  color: AppColors.brown,
+                const SizedBox(width: 4),
+                SizedBox(
+                  width: 44,
+                  child: AppIcon(
+                    open
+                        ? Icons.expand_less_rounded
+                        : Icons.expand_more_rounded,
+                    color: AppColors.brown,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+/// "Dinner · Kelly · 19:30": a fold line's preview. Each part keeps its own
+/// direction, but the whole is not isolated again: in Hebrew a wrapper
+/// around a title that is already made of isolated parts reads as left to
+/// right, and would turn the pet and the title around.
+String _join(String title, String when) {
+  String part(String s) => s.contains('\u2068') ? s : isolate(s);
+  return '${part(title)} · ${part(when)}';
+}
+
+Pet? _petOf(List<Pet> pets, String id) {
+  for (final pet in pets) {
+    if (pet.id == id) return pet;
+  }
+  return null;
+}
+
+/// What a row says: the item's name, with the pet's when [namePet].
+String _titleOf(
+  BuildContext context,
+  TodayItem item,
+  String? petName, {
+  required bool namePet,
+}) {
+  final l10n = context.todayL10n;
+  final String base;
+  switch (item.kind) {
+    case TodayKind.essentials:
+      // Already names the pet: "Finish Soya's profile".
+      return context.petsL10n.finishProfile(petName ?? '');
+    case TodayKind.runsOut:
+      final days = item.line?.daysLeft ?? 0;
+      base = days < 0
+          ? l10n.ranOut(item.title)
+          : l10n.runsOutIn(days, item.title);
+    case TodayKind.firstDays:
+      final next = item.firstDays?.next;
+      base = next == null
+          ? ''
+          : firstDaysTaskText(context.firstDaysL10n, next.task.id);
+    default:
+      base = item.title;
+  }
+  return namePet && petName != null && petName.isNotEmpty
+      ? l10n.withPet(base, petName)
+      : base;
+}
+
+/// Under a row's title: when it is due, or when it was done and by whom.
+String? _subtitleOf(BuildContext context, TodayItem item) {
+  final l10n = context.todayL10n;
+  final format = AppFormat.of(context);
+  switch (item.kind) {
+    case TodayKind.runsOut:
+      return null;
+    case TodayKind.firstDays:
+      final view = item.firstDays;
+      return view == null
+          ? null
+          : l10n.firstDaysLine(format.integer(view.shownDay));
+    case TodayKind.essentials:
+      final info = item.essentials;
+      return info == null
+          ? null
+          : context.petsL10n.essentialsStillToAdd(
+              info.missing.length,
+              info.total,
+            );
+    default:
+      break;
+  }
+  final at = item.isDone ? item.doneAt : item.time;
+  if (at == null) return null;
+  final time = format.time(at);
+  if (!item.isDone) return time;
+  final who = item.doneByMe ? l10n.you : (item.doneBy ?? '');
+  if (item.isSkipped) {
+    return who.isEmpty ? l10n.notDoneAt(time) : l10n.notDoneBy(time, who);
+  }
+  return who.isEmpty ? time : l10n.doneBy(time, who);
 }
 
 /// "Nothing planned today." and, for a pet without meal times, "Set up
@@ -351,12 +500,7 @@ class _TodayRowState extends ConsumerState<TodayRow> {
 
   TodayItem get _item => widget.item;
 
-  Pet? _pet() {
-    for (final pet in ref.read(petsProvider)) {
-      if (pet.id == _item.petId) return pet;
-    }
-    return null;
-  }
+  Pet? _pet() => _petOf(ref.read(petsProvider), _item.petId);
 
   /// What a tick needs: the meal or walk the care pages log, else the
   /// Schedule's.
@@ -448,66 +592,6 @@ class _TodayRowState extends ConsumerState<TodayRow> {
     }
   }
 
-  String _title(BuildContext context, String? petName) {
-    final l10n = context.todayL10n;
-    final item = _item;
-    final String base;
-    switch (item.kind) {
-      case TodayKind.essentials:
-        // Already names the pet: "Finish Soya's profile".
-        return context.petsL10n.finishProfile(petName ?? '');
-      case TodayKind.runsOut:
-        final days = item.line?.daysLeft ?? 0;
-        base = days < 0
-            ? l10n.ranOut(item.title)
-            : l10n.runsOutIn(days, item.title);
-      case TodayKind.firstDays:
-        final next = item.firstDays?.next;
-        base = next == null
-            ? ''
-            : firstDaysTaskText(context.firstDaysL10n, next.task.id);
-      default:
-        base = item.title;
-    }
-    return widget.namePet && petName != null && petName.isNotEmpty
-        ? l10n.withPet(base, petName)
-        : base;
-  }
-
-  String? _subtitle(BuildContext context, String? petName) {
-    final l10n = context.todayL10n;
-    final format = AppFormat.of(context);
-    final item = _item;
-    switch (item.kind) {
-      case TodayKind.runsOut:
-        return null;
-      case TodayKind.firstDays:
-        final view = item.firstDays;
-        return view == null
-            ? null
-            : l10n.firstDaysLine(format.integer(view.shownDay));
-      case TodayKind.essentials:
-        final info = item.essentials;
-        return info == null
-            ? null
-            : context.petsL10n.essentialsStillToAdd(
-                info.missing.length,
-                info.total,
-              );
-      default:
-        break;
-    }
-    final at = item.isDone ? item.doneAt : item.time;
-    if (at == null) return null;
-    final time = format.time(at);
-    if (!item.isDone) return time;
-    final who = item.doneByMe ? l10n.you : (item.doneBy ?? '');
-    if (item.isSkipped) {
-      return who.isEmpty ? l10n.notDoneAt(time) : l10n.notDoneBy(time, who);
-    }
-    return who.isEmpty ? time : l10n.doneBy(time, who);
-  }
-
   (IconData, AppArea) _disc(Pet? pet) => switch (_item.kind) {
     TodayKind.meal => (Icons.restaurant_rounded, AppArea.care),
     TodayKind.walk =>
@@ -526,15 +610,10 @@ class _TodayRowState extends ConsumerState<TodayRow> {
     final item = _item;
     final l10n = context.todayL10n;
     final pet = ref.watch(
-      petsProvider.select((pets) {
-        for (final p in pets) {
-          if (p.id == item.petId) return p;
-        }
-        return null;
-      }),
+      petsProvider.select((pets) => _petOf(pets, item.petId)),
     );
-    final title = _title(context, pet?.name);
-    final subtitle = _subtitle(context, pet?.name);
+    final title = _titleOf(context, item, pet?.name, namePet: widget.namePet);
+    final subtitle = _subtitleOf(context, item);
     final done = item.isDone;
     final canEdit =
         item.isTickable && ref.watch(capabilityProvider(_editCapability));

@@ -169,17 +169,35 @@ abstract class TodayL10n {
   /// **'{count} done'**
   String foldDone(int count);
 
-  /// Screen reader hint of the folded done row.
+  /// The row that open items from earlier today fold into (always two or more).
   ///
   /// In en, this message translates to:
-  /// **'Show what is done'**
-  String get showDone;
+  /// **'{count} more from earlier'**
+  String foldEarlier(int count);
 
-  /// Screen reader hint of the open done row.
+  /// The row that open items of later today fold into (always two or more).
   ///
   /// In en, this message translates to:
-  /// **'Hide what is done'**
-  String get hideDone;
+  /// **'{count} more later today'**
+  String foldLater(int count);
+
+  /// The row that things without a time fold into: food running low, a profile to finish, the first 30 days (always two or more).
+  ///
+  /// In en, this message translates to:
+  /// **'{count} for when you have time'**
+  String foldNotices(int count);
+
+  /// Screen reader hint of a folded row.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the list'**
+  String get showFold;
+
+  /// Screen reader hint of a folded row that is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the list'**
+  String get hideFold;
 
   /// Screen reader label of a row's tick.
   ///

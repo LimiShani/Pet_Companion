@@ -71,10 +71,25 @@ class TodayL10nHe extends TodayL10n {
   }
 
   @override
-  String get showDone => 'הצגת מה שבוצע';
+  String foldEarlier(int count) {
+    return 'עוד $count מוקדם יותר היום';
+  }
 
   @override
-  String get hideDone => 'הסתרת מה שבוצע';
+  String foldLater(int count) {
+    return 'עוד $count בהמשך היום';
+  }
+
+  @override
+  String foldNotices(int count) {
+    return '$count דברים כשיהיה זמן';
+  }
+
+  @override
+  String get showFold => 'הצגת הרשימה';
+
+  @override
+  String get hideFold => 'הסתרת הרשימה';
 
   @override
   String markDone(String title) {

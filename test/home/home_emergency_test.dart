@@ -5,7 +5,9 @@ import 'package:pet_companion/features/health/emergency/emergency.dart';
 import 'package:pet_companion/features/home/widgets/home_header.dart';
 import 'package:pet_companion/theme/app_colors.dart';
 import 'package:pet_companion/widgets/pet_selector.dart';
+import 'package:pet_companion/services/today/today_logic.dart';
 
+import '../helpers.dart' show openTodayFold;
 import 'home_test_helpers.dart';
 
 void main() {
@@ -95,13 +97,16 @@ void main() {
       await tapAndSettle(tester, find.text('Soya'));
       expect(find.descendant(of: emergencyPill, matching: emergencyDot), findsOneWidget);
       expect(find.bySemanticsLabel(RegExp('^Emergency contacts for Soya. No phone number saved yet')), findsOneWidget);
-      expect(find.byKey(TodayCard.rowKey('essentials:soya')), findsOneWidget);
       // The pill looks and works the same with the dot.
       expect(find.text('Emergency'), findsOneWidget);
       expect(emergencyPill.hitTestable(), findsOneWidget);
 
       await tapAndSettle(tester, find.text('Kelly'));
       expect(emergencyDot, findsNothing);
+
+      // Last: opening the notices scrolls the page.
+      await openTodayFold(tester, TodayFold.notices);
+      expect(find.byKey(TodayCard.rowKey('essentials:soya')), findsOneWidget);
     });
 
     testWidgets('loses the dot once a vet is saved for the pet', (tester) async {

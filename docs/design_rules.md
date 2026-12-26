@@ -66,6 +66,20 @@ rounded cards, the illustrated Home icons, Nunito (Latin) with Fredoka
   Parks, the insight line on the Health Overview (at most one per pet a
   week).
 
+## Lists that grow
+
+A list that gets longer with use needs a limit, set when it is designed:
+
+* **Home's Today:** four rows still to do. The others fold into one line per
+  group: from earlier, later today, for when you have time (everything
+  without a time), done. A line says how many it holds and names one of them.
+  The row just ticked stays in view, so a slip is undone where it happened.
+* **A medicine is never folded while it waits:** a dose that is due, or will
+  be within the hour, shows even past the four, and a line that holds a later
+  dose names it first. A single row is never folded.
+* **Unanswered doses:** one card per medicine, not one per day. An answer for
+  several doses is always a person's tap, and can be undone.
+
 ## One plus per tab
 
 * Health, Community, Outside and Store each have exactly ONE floating "+"

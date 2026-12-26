@@ -8,7 +8,9 @@ import 'package:pet_companion/features/budget/expense_form_screen.dart';
 import 'package:pet_companion/presentation/budget_widgets.dart';
 import 'package:pet_companion/features/today/today_card.dart';
 import 'package:pet_companion/l10n/l10n.dart';
+import 'package:pet_companion/services/today/today_logic.dart';
 
+import '../helpers.dart' show openTodayFold;
 import 'budget_test_helpers.dart';
 
 // The sample budget on 10 June 2025 (see FakeBudgetRepository):
@@ -59,7 +61,8 @@ void main() {
       expect(find.descendant(of: spending, matching: find.textContaining('Services')), findsNothing);
       expect(find.descendant(of: spending, matching: find.textContaining('Equipment')), findsNothing);
 
-      // What runs low is a row of Home's Today list.
+      // What runs low is a row of Home's Today list, with the other notices.
+      await openTodayFold(tester, TodayFold.notices);
       final low = find.byKey(TodayCard.rowKey('basket:b-kelly-food'));
       await tester.ensureVisible(low);
       expect(find.descendant(of: low, matching: plain('Adult dry food runs out in 3 days · Kelly')), findsOneWidget);
@@ -79,6 +82,7 @@ void main() {
     ) async {
       await pumpBudgetApp(tester);
 
+      await openTodayFold(tester, TodayFold.notices);
       await tapVisible(tester, find.byKey(TodayCard.rowKey('basket:b-kelly-food')));
       await tapVisible(tester, find.byKey(const ValueKey('basket-bought-b-kelly-food')));
       expect(plain('Bought again: Adult dry food'), findsOneWidget);
@@ -105,6 +109,7 @@ void main() {
     testWidgets('neither card shows without expenses or products', (tester) async {
       await pumpBudgetApp(tester, budget: FakeBudgetRepository(latency: Duration.zero, seeded: false));
       expect(find.byKey(SpendingCard.cardKey), findsNothing);
+      await openTodayFold(tester, TodayFold.notices);
       expect(find.byKey(TodayCard.rowKey('basket:b-kelly-food')), findsNothing);
       // The rest of Home is there as usual.
       expect(plain('Feeding'), findsOneWidget);
@@ -464,7 +469,8 @@ void main() {
       await pumpBudgetApp(tester, language: AppLanguage.hebrew);
 
       expect(plain('ההוצאות החודש'), findsOneWidget);
-      // What runs low is a row of Home's Today list.
+      // What runs low is a row of Home's Today list, with the other notices.
+      await openTodayFold(tester, TodayFold.notices);
       expect(plain('המלאי של Adult dry food ייגמר בעוד 3 ימים · Kelly'), findsOneWidget);
 
       await tapVisible(tester, find.byKey(SpendingCard.cardKey));

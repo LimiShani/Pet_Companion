@@ -5,7 +5,9 @@ import 'package:pet_companion/features/home/widgets/pet_hero.dart';
 import 'package:pet_companion/features/pets/pets.dart';
 import 'package:pet_companion/features/today/today_card.dart';
 import 'package:pet_companion/l10n/l10n.dart';
+import 'package:pet_companion/services/today/today_logic.dart';
 
+import '../helpers.dart' show openTodayFold;
 import '../pets/pets_test_helpers.dart';
 
 // Home after the clean-up, on the demo account: Kelly has everything, Soya
@@ -106,6 +108,7 @@ void main() {
       tester,
     ) async {
       await pumpPetsApp(tester, harness: harnessFor(language), size: small);
+      await openTodayFold(tester, TodayFold.notices);
       // Kelly is complete; the compact reminder card is gone from Home.
       expect(find.byKey(TodayCard.rowKey('essentials:kelly')), findsNothing);
       expect(find.byType(PetReminderCard), findsNothing);

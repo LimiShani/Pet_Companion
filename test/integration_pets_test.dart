@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pet_companion/features/today/today_card.dart';
+import 'package:pet_companion/services/today/today_logic.dart';
 
 import 'helpers.dart';
 
@@ -33,6 +34,8 @@ void main() {
 
   testWidgets('Home reminds about missing essentials for Soya and not for Kelly', (tester) async {
     await pumpHome(tester);
+
+    await openTodayFold(tester, TodayFold.notices);
 
     // Kelly is complete; Soya's reminder is a row of the Today list,
     // whichever pet is selected.
@@ -67,6 +70,7 @@ void main() {
   testWidgets('the Health overview has no reminder card: the one nag is on Home', (tester) async {
     await pumpHome(tester);
     await tapAndSettle(tester, find.text('Soya'));
+    await openTodayFold(tester, TodayFold.notices);
     expect(find.byKey(TodayCard.rowKey('essentials:soya')), findsOneWidget);
 
     // "Health" is also the title of a dashboard card; the tab is the last.

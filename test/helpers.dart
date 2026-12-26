@@ -9,6 +9,8 @@ import 'package:pet_companion/features/budget/budget.dart';
 import 'package:pet_companion/services/care/data/care_repository.dart';
 import 'package:pet_companion/services/care/state/care_providers.dart';
 import 'package:pet_companion/features/firstdays/firstdays.dart';
+import 'package:pet_companion/features/today/today_card.dart';
+import 'package:pet_companion/services/today/today_logic.dart';
 import 'package:pet_companion/services/pet_records/data/fake_health_repository.dart';
 import 'package:pet_companion/services/pet_records/state/health_providers.dart';
 import 'package:pet_companion/l10n/l10n.dart';
@@ -76,6 +78,18 @@ Future<void> signInAsDemo(WidgetTester tester) async {
   await tester.enterText(find.byType(TextFormField).at(0), FakeAuthRepository.demoEmail);
   await tester.enterText(find.byType(TextFormField).at(1), FakeAuthRepository.demoPassword);
   await tester.tap(find.byType(PrimaryButton));
+  await tester.pumpAndSettle();
+}
+
+/// Opens the line that [fold]'s rows are folded into on Home's Today card.
+/// A single row is not folded: then there is no line, and nothing to do.
+Future<void> openTodayFold(WidgetTester tester, TodayFold fold) async {
+  final line = find.byKey(TodayCard.foldKey(fold));
+  if (line.evaluate().isEmpty) return;
+  // Centred: at the top of a long Home it would sit under the pinned bar.
+  await Scrollable.ensureVisible(tester.element(line), alignment: 0.5);
+  await tester.pumpAndSettle();
+  await tester.tap(line);
   await tester.pumpAndSettle();
 }
 

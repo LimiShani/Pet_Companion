@@ -44,6 +44,18 @@ void main() {
   testWidgets('Today lists the day of both pets, with their names, in order', (tester) async {
     await pumpHome(tester);
 
+    // Notices and what is done are a line each, saying what they hold.
+    expect(find.descendant(of: find.byKey(TodayCard.cardKey), matching: find.byType(TodayRow)), findsNWidgets(3));
+    expect(inCard(en.foldNotices(3)), findsOneWidget);
+    expect(inCard(en.withPet(en.runsOutIn(3, 'Adult dry food'), 'Kelly')), findsOneWidget);
+    expect(inCard(en.foldDone(2)), findsOneWidget);
+    expect(
+      inCard('${isolate(en.withPet('Joint tablets', 'Kelly'))} · ${isolate(en.doneBy('08:05', en.you))}'),
+      findsOneWidget,
+    );
+    await openTodayFold(tester, TodayFold.notices);
+    await openTodayFold(tester, TodayFold.done);
+
     expect(inCard(en.title), findsOneWidget);
     expect(inCard(en.headerDone('Tue 10 June', 2, 5)), findsOneWidget);
     expect(inRow('kelly:p-walk', en.withPet('Evening walk', 'Kelly')), findsOneWidget);
@@ -96,8 +108,13 @@ void main() {
     expect(inCard(en.headerDone('Tue 10 June', 3, 5)), findsOneWidget);
     // 140 g of Kelly's food: 504 cal again.
     expect(find.descendant(of: find.byType(FeedingCard), matching: find.text('1,008')), findsOneWidget);
-    // Done rows sink: dinner now comes after the undated rows.
-    expect(tester.getTopLeft(row('kelly:p-dinner')).dy, greaterThan(tester.getTopLeft(row('essentials:soya')).dy));
+    // Done rows sink, but the one just ticked stays in view, under the line
+    // of the others, to be taken back where it happened.
+    expect(inCard(en.foldDone(2)), findsOneWidget);
+    expect(
+      tester.getTopLeft(row('kelly:p-dinner')).dy,
+      greaterThan(tester.getTopLeft(find.byKey(TodayCard.foldKey(TodayFold.done))).dy),
+    );
 
     await tapVisible(tester, tick('kelly:p-dinner'));
     expect(inRow('kelly:p-dinner', '19:30'), findsOneWidget);
@@ -105,8 +122,19 @@ void main() {
     expect(find.descendant(of: find.byType(FeedingCard), matching: find.text('504')), findsOneWidget);
   });
 
+  testWidgets('the next tick takes the place of the last one, which folds away', (tester) async {
+    await pumpHome(tester);
+
+    await tapVisible(tester, tick('kelly:p-dinner'));
+    await tapVisible(tester, tick('kelly:p-walk'));
+    expect(inCard(en.foldDone(3)), findsOneWidget);
+    expect(row('kelly:p-walk'), findsOneWidget);
+    expect(row('kelly:p-dinner'), findsNothing);
+  });
+
   testWidgets('a row done more than an hour ago opens its sheet instead of being undone', (tester) async {
     await pumpHome(tester);
+    await openTodayFold(tester, TodayFold.done);
 
     await tapVisible(tester, tick('kelly:p-breakfast'));
     expect(find.text('Change a meal'), findsOneWidget);
@@ -155,6 +183,7 @@ void main() {
     tester,
   ) async {
     await pumpHome(tester);
+    await openTodayFold(tester, TodayFold.notices);
 
     await tapVisible(tester, row('basket:b-kelly-food'));
     expect(find.byKey(BasketView.viewKey), findsOneWidget);
@@ -189,7 +218,7 @@ void main() {
     expect(find.text('Feeding · Soya'), findsOneWidget);
   });
 
-  testWidgets('more than five done rows fold into one "N done" row that opens', (tester) async {
+  testWidgets('done rows fold into one "N done" line that opens and closes', (tester) async {
     final items = [
       for (var hour = 6; hour < 12; hour++)
         () {
@@ -234,10 +263,57 @@ void main() {
     expect(inCard(en.foldDone(6)), findsOneWidget);
     expect(row('kelly:r6'), findsNothing);
 
-    await tapVisible(tester, find.byKey(TodayCard.foldKey));
+    await tapVisible(tester, find.byKey(TodayCard.foldKey(TodayFold.done)));
     for (var hour = 6; hour < 12; hour++) {
       expect(row('kelly:r$hour'), findsOneWidget);
     }
+    await tapVisible(tester, find.byKey(TodayCard.foldKey(TodayFold.done)));
+    expect(row('kelly:r6'), findsNothing);
+  });
+
+  testWidgets('a busy day shows four rows and folds the others by side of the day', (tester) async {
+    TodayItem meal(int hour) {
+      final due = DateTime(2025, 6, 10, hour);
+      return TodayItem(
+        id: 'kelly:m$hour',
+        kind: TodayKind.meal,
+        petId: 'kelly',
+        title: 'Meal $hour',
+        time: due,
+        entry: ScheduleEntry(
+          item: CarePlanItem(
+            id: 'm$hour',
+            petId: 'kelly',
+            kind: CareKind.feeding,
+            title: 'Meal $hour',
+            time: TimeOfDay(hour: hour, minute: 0),
+          ),
+          due: due,
+        ),
+      );
+    }
+
+    await pumpHome(
+      tester,
+      overrides: [
+        todayProvider.overrideWithValue(
+          AsyncData(TodayDay(now: afternoon, items: [for (var h = 6; h < 23; h++) meal(h)], petCount: 1)),
+        ),
+      ],
+    );
+    final rows = find.descendant(of: find.byKey(TodayCard.cardKey), matching: find.byType(TodayRow));
+    expect(rows, findsNWidgets(4));
+    expect(row('kelly:m15'), findsOneWidget);
+    // 6 to 12 are behind, 17 to 22 are ahead.
+    final (early, late) = (find.byKey(TodayCard.foldKey(TodayFold.earlier)), find.byKey(TodayCard.foldKey(TodayFold.later)));
+    expect(early, findsOneWidget);
+    expect(late, findsOneWidget);
+    expect(inCard(en.headerDone('Tue 10 June', 0, 17)), findsOneWidget);
+
+    await openTodayFold(tester, TodayFold.later);
+    await openTodayFold(tester, TodayFold.earlier);
+    expect(rows, findsNWidgets(17));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('the Home cards keep their status but lose their pills; each opens its page', (tester) async {
@@ -270,6 +346,12 @@ void main() {
     final he = lookupTodayL10n(hebrewLocale);
 
     expect(inCard(he.title), findsOneWidget);
+    expect(inCard(he.foldNotices(3)), findsOneWidget);
+    expect(inCard(he.foldDone(2)), findsOneWidget);
+    // Not isolated as a whole: the title and the pet keep the row's order.
+    expect(inCard('${he.withPet('Joint tablets', 'Kelly')} · ${he.doneBy('08:05', he.you)}'), findsOneWidget);
+    await openTodayFold(tester, TodayFold.notices);
+    await openTodayFold(tester, TodayFold.done);
     expect(inRow('kelly:p-breakfast', he.doneBy('07:35', he.you)), findsOneWidget);
     expect(inRow('kelly:p-dinner', he.withPet('Dinner', 'Kelly')), findsOneWidget);
     expect(inRow('basket:b-kelly-food', he.withPet(he.runsOutIn(3, 'Adult dry food'), 'Kelly')), findsOneWidget);

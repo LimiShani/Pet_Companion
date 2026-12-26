@@ -111,13 +111,40 @@
       }
     }
   },
-  "showDone": "Show what is done",
-  "@showDone": {
-    "description": "Screen reader hint of the folded done row."
+  "foldEarlier": "{count} more from earlier",
+  "@foldEarlier": {
+    "description": "The row that open items from earlier today fold into (always two or more).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
-  "hideDone": "Hide what is done",
-  "@hideDone": {
-    "description": "Screen reader hint of the open done row."
+  "foldLater": "{count} more later today",
+  "@foldLater": {
+    "description": "The row that open items of later today fold into (always two or more).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foldNotices": "{count} for when you have time",
+  "@foldNotices": {
+    "description": "The row that things without a time fold into: food running low, a profile to finish, the first 30 days (always two or more).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showFold": "Show the list",
+  "@showFold": {
+    "description": "Screen reader hint of a folded row."
+  },
+  "hideFold": "Hide the list",
+  "@hideFold": {
+    "description": "Screen reader hint of a folded row that is open."
   },
   "markDone": "Mark {title} as done",
   "@markDone": {

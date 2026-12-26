@@ -35,8 +35,11 @@ enum TodayKind {
 /// A done row can be ticked off again for this long after it was logged.
 const todayUndoWindow = Duration(hours: 1);
 
-/// More done rows than this fold into one "N done" row.
-const todayFoldAfter = 5;
+/// How many rows still to do the Today card shows before it folds the rest.
+const todayOpenRows = 4;
+
+/// A dose due within this long is shown whatever else is on the list.
+const todayDoseAhead = Duration(hours: 1);
 
 /// A tick on a walk records this many minutes: a plan item has no length,
 /// and this is what the walk sheet starts on.
@@ -108,7 +111,8 @@ class TodayItem {
   /// When it was done (or answered).
   DateTime? get doneAt => log?.doneAt ?? log?.loggedAt;
 
-  bool isOverdue(DateTime now) => !isDone && time != null && time!.isBefore(now);
+  bool isOverdue(DateTime now) =>
+      !isDone && time != null && time!.isBefore(now);
 
   /// A tick on the done row takes the answer back: only the account's own
   /// answer, and only within [todayUndoWindow] of logging it.
@@ -131,8 +135,124 @@ class TodayItem {
   return (done: done, total: total);
 }
 
-/// Whether [doneCount] done rows fold into one "N done" row.
-bool todayFoldsDone(int doneCount) => doneCount > todayFoldAfter;
+/// The lines the Today card folds rows into, in the order they are shown.
+enum TodayFold {
+  /// Still to do, from earlier today.
+  earlier,
+
+  /// Still to do, later today.
+  later,
+
+  /// The undated rows: runs out, first days, essentials.
+  notices,
+
+  /// Answered.
+  done,
+}
+
+/// What the Today card shows of the day, and what it folds away.
+class TodayLayout {
+  const TodayLayout({required this.open, required this.folds, this.justDone});
+
+  /// The rows still to do that are always in view, by time.
+  final List<TodayItem> open;
+
+  /// What each line holds: the rows it opens to. A single row is not worth
+  /// folding, so a list here may have one row, which is shown as itself.
+  final Map<TodayFold, List<TodayItem>> folds;
+
+  /// The row answered last while the card was on screen: it stays in view
+  /// under the done line, so a slip can be taken back where it happened.
+  final TodayItem? justDone;
+}
+
+/// Splits [items] (in the list's order) into what the card shows and what
+/// it folds, so that a busy day is as short as a quiet one.
+///
+/// Up to [todayOpenRows] rows still to do stay in view. A dose that is due,
+/// or will be within [todayDoseAhead], always does, even past that number:
+/// a medicine is never folded away while it waits. The rows nearest to
+/// [now] take the places left. [justDone] is the id of the row answered
+/// last, if any.
+TodayLayout todayLayout(
+  Iterable<TodayItem> items,
+  DateTime now, {
+  String? justDone,
+}) {
+  final open = <TodayItem>[];
+  final notices = <TodayItem>[];
+  final done = <TodayItem>[];
+  TodayItem? last;
+  for (final item in items) {
+    if (item.isDone) {
+      if (item.id == justDone) {
+        last = item;
+      } else {
+        done.add(item);
+      }
+    } else {
+      (item.isDated ? open : notices).add(item);
+    }
+  }
+
+  final doseLimit = now.add(todayDoseAhead);
+  final shown = {
+    for (final item in open)
+      if (item.kind == TodayKind.dose && !item.time!.isAfter(doseLimit))
+        item.id,
+  };
+  Duration away(TodayItem item) => item.time!.difference(now).abs();
+  final others =
+      [
+        for (final item in open)
+          if (!shown.contains(item.id)) item,
+      ].asMap().entries.toList()..sort((a, b) {
+        final byDistance = away(a.value).compareTo(away(b.value));
+        return byDistance != 0 ? byDistance : a.key.compareTo(b.key);
+      });
+  for (final entry in others) {
+    if (shown.length >= todayOpenRows) break;
+    shown.add(entry.value.id);
+  }
+
+  List<TodayItem> hidden({required bool earlier}) => [
+    for (final item in open)
+      if (!shown.contains(item.id) && item.time!.isBefore(now) == earlier) item,
+  ];
+  // A line that opens to one row takes the room of that row.
+  for (final earlier in [true, false]) {
+    final rows = hidden(earlier: earlier);
+    if (rows.length == 1) shown.add(rows.single.id);
+  }
+  return TodayLayout(
+    open: [
+      for (final item in open)
+        if (shown.contains(item.id)) item,
+    ],
+    folds: {
+      TodayFold.earlier: hidden(earlier: true),
+      TodayFold.later: hidden(earlier: false),
+      TodayFold.notices: notices,
+      TodayFold.done: done,
+    },
+    justDone: last,
+  );
+}
+
+/// The row a fold line names under its count: the first dose, so that a
+/// medicine is in sight even while it is folded, else the first row; the
+/// last one answered for what is done.
+TodayItem todayFoldPreview(TodayFold fold, List<TodayItem> items) {
+  if (fold == TodayFold.done) {
+    return items.reduce(
+      (a, b) => (b.doneAt ?? b.time!).isBefore(a.doneAt ?? a.time!) ? a : b,
+    );
+  }
+  for (final item in items) {
+    if (item.kind == TodayKind.dose) return item;
+  }
+  return items.first;
+}
 
 /// Who answered [log]: `(null, true)` for the signed-in account [me] (and
 /// for a log that names no account: stored before households, or on a
