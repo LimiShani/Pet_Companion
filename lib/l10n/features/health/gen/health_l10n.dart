@@ -1969,6 +1969,48 @@ abstract class HealthL10n {
   /// **'Not sure'**
   String get notSure;
 
+  /// On the card of a medicine whose reminders of the past days nobody answered.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 dose without an answer} other{{count} doses without an answer}}'**
+  String dosesWithoutAnswer(int count);
+
+  /// The first and the last day of the unanswered doses.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String dosesFromTo(String from, String to);
+
+  /// Button: every unanswered dose of this medicine was given.
+  ///
+  /// In en, this message translates to:
+  /// **'All given'**
+  String get allGiven;
+
+  /// Button: opens the list of unanswered doses, to answer each day on its own.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick days'**
+  String get pickDays;
+
+  /// No description provided for @whatHappenedEachDose.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened with each dose? Skip the ones you want to leave for later.'**
+  String get whatHappenedEachDose;
+
+  /// No description provided for @saveAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Save answers'**
+  String get saveAnswers;
+
+  /// No description provided for @answersSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 answer saved.} other{{count} answers saved.}}'**
+  String answersSaved(int count);
+
   /// No description provided for @movedToHistory.
   ///
   /// In en, this message translates to:

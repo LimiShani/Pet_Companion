@@ -3,6 +3,7 @@ import 'dart:async';
 import '../../../access/access_provider.dart';
 import '../../../platform/session.dart';
 import '../../../platform/usage.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
@@ -1013,6 +1014,63 @@ class CarePlanController extends SessionSafeAsyncNotifier<CarePlan> {
           ],
         ),
       );
+      return saved;
+    });
+  }
+
+  /// Answers several past reminders of medicines at once, each with its own
+  /// status. "Given" is recorded at the time the dose was due.
+  ///
+  /// The plan changes once, when all are stored. If one fails, the ones
+  /// before it are kept and the error is thrown: the rest stay unanswered.
+  Future<List<CareLog>> answerDoses(
+    Map<ScheduleEntry, CareLogStatus> answers,
+  ) async {
+    return sessionOperation(ref, () async {
+      requireCapability(ref, 'health.schedule.edit');
+      final now = ref.read(healthClockProvider)();
+      final name = _userName(ref);
+      final saved = <CareLog>[];
+      try {
+        for (final MapEntry(key: entry, value: status) in answers.entries) {
+          saved.add(
+            await _repo.saveLog(
+              CareLog(
+                id: '',
+                petId: petId,
+                planItemId: entry.item.id,
+                medicationId: entry.item.medicationId,
+                title: entry.item.title,
+                dueOn: dateOnly(entry.due),
+                dueTime: entry.item.time,
+                status: status,
+                doneAt: status == CareLogStatus.done ? entry.due : null,
+                loggedByName: name,
+                loggedAt: now,
+              ),
+            ),
+          );
+          ref.read(usageProvider).count(UsageKind.doseRecorded);
+        }
+      } finally {
+        final plan = _plan;
+        bool replaced(CareLog old) => saved.any(
+          (l) =>
+              l.id == old.id ||
+              (l.planItemId == old.planItemId && isSameDay(l.dueOn, old.dueOn)),
+        );
+        if (saved.isNotEmpty) {
+          _set(
+            plan.copyWith(
+              logs: [
+                for (final l in plan.logs)
+                  if (!replaced(l)) l,
+                ...saved,
+              ],
+            ),
+          );
+        }
+      }
       return saved;
     });
   }

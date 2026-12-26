@@ -129,6 +129,21 @@ List<ScheduleEntry> entriesNeedingReview(CarePlan plan, DateTime now) {
   return entries;
 }
 
+/// [entries] in one group per medicine, in the order the medicines first
+/// come up. A medicine with several reminders a day is one group.
+List<List<ScheduleEntry>> entriesByMedicine(List<ScheduleEntry> entries) {
+  final groups = <String, List<ScheduleEntry>>{};
+  for (final entry in entries) {
+    (groups[medicineKey(entry)] ??= []).add(entry);
+  }
+  return groups.values.toList();
+}
+
+/// What [entriesByMedicine] groups by: the medicine, or the reminder itself
+/// when its medicine is gone.
+String medicineKey(ScheduleEntry entry) =>
+    entry.item.medicationId ?? entry.item.id;
+
 /// Planned records (appointments and due dates), soonest first.
 List<HealthRecord> plannedRecords(List<HealthRecord> records) => [
   for (final r in records)

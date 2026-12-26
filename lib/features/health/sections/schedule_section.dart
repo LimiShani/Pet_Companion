@@ -1,4 +1,5 @@
 import '../../../access/feature_gate.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,6 +19,8 @@ import '../records/record_detail_screen.dart';
 import '../records/record_form_screen.dart';
 import '../schedule/medicine_form_screen.dart';
 import '../schedule/record_dose_sheet.dart';
+import '../schedule/small_buttons.dart';
+import '../schedule/unanswered_doses.dart';
 import '../../../presentation/schedule/routine_form_screen.dart';
 import '../../../services/pet_records/state/health_providers.dart';
 import '../../../services/pet_records/state/schedule_logic.dart';
@@ -154,8 +157,12 @@ class ScheduleSection extends ConsumerWidget {
             l10n.needsReview,
             count: reviewEntries.length + reviewRecords.length,
           ),
-          for (final entry in reviewEntries) ...[
-            _ReviewEntryRow(pet: pet, entry: entry),
+          // One question per medicine, however many days went by.
+          for (final doses in entriesByMedicine(reviewEntries)) ...[
+            if (doses.length == 1)
+              _ReviewEntryRow(pet: pet, entry: doses.single)
+            else
+              UnansweredDosesCard(pet: pet, doses: doses),
             const SizedBox(height: 8),
           ],
           for (final record in reviewRecords) ...[
@@ -352,7 +359,7 @@ class _MedicineRow extends StatelessWidget {
           OutlinedButton(
             key: ValueKey('record-${item.id}'),
             onPressed: () => showRecordDoseSheet(context, pet, entry: entry),
-            style: _smallOutlined(),
+            style: smallOutlinedButton(),
             child: Text(l10n.recordDose),
           ),
         ],
@@ -568,18 +575,6 @@ class _PlannedRow extends StatelessWidget {
   }
 }
 
-ButtonStyle _smallFilled() => FilledButton.styleFrom(
-  minimumSize: const Size(kHealthTapTarget, kHealthTapTarget),
-  padding: const EdgeInsets.symmetric(horizontal: 16),
-  textStyle: AppText.button(14),
-);
-
-ButtonStyle _smallOutlined() => OutlinedButton.styleFrom(
-  minimumSize: const Size(kHealthTapTarget, kHealthTapTarget),
-  padding: const EdgeInsets.symmetric(horizontal: 16),
-  textStyle: AppText.button(14),
-);
-
 /// A medicine reminder of a past day that nobody answered.
 class _ReviewEntryRow extends ConsumerWidget {
   const _ReviewEntryRow({required this.pet, required this.entry});
@@ -659,19 +654,19 @@ class _ReviewEntryRow extends ConsumerWidget {
             children: [
               FilledButton(
                 key: ValueKey('review-given-$tag'),
-                style: _smallFilled(),
+                style: smallFilledButton(),
                 onPressed: () => _answer(context, ref, CareLogStatus.done),
                 child: Text(l10n.given),
               ),
               OutlinedButton(
                 key: ValueKey('review-not-given-$tag'),
-                style: _smallOutlined(),
+                style: smallOutlinedButton(),
                 onPressed: () => _answer(context, ref, CareLogStatus.skipped),
                 child: Text(l10n.notGiven),
               ),
               OutlinedButton(
                 key: ValueKey('review-not-sure-$tag'),
-                style: _smallOutlined(),
+                style: smallOutlinedButton(),
                 onPressed: () => _answer(context, ref, CareLogStatus.unknown),
                 child: Text(l10n.notSure),
               ),
@@ -754,13 +749,13 @@ class _ReviewRecordRow extends ConsumerWidget {
             children: [
               FilledButton(
                 key: ValueKey('review-done-${record.id}'),
-                style: _smallFilled(),
+                style: smallFilledButton(),
                 onPressed: () => _done(context, ref),
                 child: Text(l10n.itHappened),
               ),
               OutlinedButton(
                 key: ValueKey('review-change-${record.id}'),
-                style: _smallOutlined(),
+                style: smallOutlinedButton(),
                 onPressed: () => openRecordForm(context, pet, record: record),
                 child: Text(l10n.changeOrDelete),
               ),
@@ -859,7 +854,7 @@ class _MedicineCard extends ConsumerWidget {
           if (asNeeded && active)
             OutlinedButton(
               key: ValueKey('record-as-needed-${medication.id}'),
-              style: _smallOutlined(),
+              style: smallOutlinedButton(),
               onPressed: () =>
                   showRecordDoseSheet(context, pet, medication: medication),
               child: Text(l10n.recordDose),

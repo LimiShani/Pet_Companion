@@ -1156,6 +1156,47 @@ class HealthL10nHe extends HealthL10n {
   String get notSure => 'לא ידוע';
 
   @override
+  String dosesWithoutAnswer(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count מנות ללא תשובה',
+      two: 'שתי מנות ללא תשובה',
+      one: 'מנה אחת ללא תשובה',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dosesFromTo(String from, String to) {
+    return '\u2068$from\u2069 עד \u2068$to\u2069';
+  }
+
+  @override
+  String get allGiven => 'כולן ניתנו';
+
+  @override
+  String get pickDays => 'בחירת ימים';
+
+  @override
+  String get whatHappenedEachDose => 'מה היה עם כל מנה? אפשר לדלג על מנות ולהשאיר אותן לאחר כך.';
+
+  @override
+  String get saveAnswers => 'שמירת התשובות';
+
+  @override
+  String answersSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count תשובות נשמרו.',
+      two: 'שתי תשובות נשמרו.',
+      one: 'תשובה אחת נשמרה.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get movedToHistory => 'הועבר לרשומות.';
 
   @override
