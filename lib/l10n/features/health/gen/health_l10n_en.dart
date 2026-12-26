@@ -1050,7 +1050,13 @@ class HealthL10nEn extends HealthL10n {
   }
 
   @override
+  String get medicinesToday => 'Medicines today';
+
+  @override
   String get nothingDueToday => 'Nothing is due today.';
+
+  @override
+  String get nothingDueTodayHome => 'No medicines today. Meals and walks are on Home.';
 
   @override
   String get allAnsweredToday => 'Everything for today is answered.';
@@ -1070,7 +1076,51 @@ class HealthL10nEn extends HealthL10n {
   }
 
   @override
+  String showAllUpcoming(int count) {
+    return 'Show all $count';
+  }
+
+  @override
   String get medicinesAndRoutines => 'Medicines and routines';
+
+  @override
+  String petsRoutines(String name) {
+    return '$name\'s routines';
+  }
+
+  @override
+  String medicinesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count medicines',
+      one: '1 medicine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routinesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count routines',
+      one: '1 routine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routinesMeals => 'Meals';
+
+  @override
+  String get routinesWalks => 'Walks';
+
+  @override
+  String get routinesPlay => 'Play';
+
+  @override
+  String get routinesOther => 'Other care';
 
   @override
   String markNamedAsDone(String title) {

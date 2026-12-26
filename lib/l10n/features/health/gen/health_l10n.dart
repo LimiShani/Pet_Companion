@@ -1819,11 +1819,23 @@ abstract class HealthL10n {
   /// **'Appointments, medicine reminders and daily routines for {name} will show here.'**
   String scheduleEmptyNote(String name);
 
+  /// Heading in the Schedule for a day with medicines only.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines today'**
+  String get medicinesToday;
+
   /// No description provided for @nothingDueToday.
   ///
   /// In en, this message translates to:
   /// **'Nothing is due today.'**
   String get nothingDueToday;
+
+  /// Under Medicines today, for a pet with meals or walks: they are ticked on the Home tab.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicines today. Meals and walks are on Home.'**
+  String get nothingDueTodayHome;
 
   /// No description provided for @allAnsweredToday.
   ///
@@ -1855,11 +1867,59 @@ abstract class HealthL10n {
   /// **'No answer was recorded for these. Nothing is counted as missed; a medicine reminder leaves this list after {days} days.'**
   String needsReviewNote(int days);
 
+  /// Button under the next three dates of Upcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {count}'**
+  String showAllUpcoming(int count);
+
   /// No description provided for @medicinesAndRoutines.
   ///
   /// In en, this message translates to:
   /// **'Medicines and routines'**
   String get medicinesAndRoutines;
+
+  /// Title of the page with everything set up for a pet: medicines, meals, walks. Short: it is one line.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s routines'**
+  String petsRoutines(String name);
+
+  /// No description provided for @medicinesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 medicine} other{{count} medicines}}'**
+  String medicinesCount(int count);
+
+  /// No description provided for @routinesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 routine} other{{count} routines}}'**
+  String routinesCount(int count);
+
+  /// No description provided for @routinesMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Meals'**
+  String get routinesMeals;
+
+  /// No description provided for @routinesWalks.
+  ///
+  /// In en, this message translates to:
+  /// **'Walks'**
+  String get routinesWalks;
+
+  /// Heading over the walk routines of a pet that does not go for walks (a cat).
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get routinesPlay;
+
+  /// No description provided for @routinesOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other care'**
+  String get routinesOther;
 
   /// What a screen reader says for the tick box of a routine.
   ///

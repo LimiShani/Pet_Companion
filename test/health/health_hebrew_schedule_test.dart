@@ -58,16 +58,15 @@ void main() {
         final format = HealthFormat.forLocale(hebrewLocale);
 
         // Today.
-        expect(find.text('היום'), findsOneWidget);
+        expect(find.text('תרופות להיום'), findsOneWidget);
         expect(find.text(he.sectionDetailDay(format.shortDay(fixedNow))), findsOneWidget);
         expect(hasHebrew(format.shortDay(fixedNow)), isTrue); // יום ג׳, 10 ביוני
         expect(find.byKey(const Key('add-fab')), findsOneWidget);
         expect(find.textContaining('בשעה \u206820:00\u2069'), findsOneWidget);
         expect(find.text(he.recordDose), findsOneWidget);
-        expect(find.text(he.doneTodayCount(2)), findsOneWidget);
+        expect(find.text(he.doneTodayCount(1)), findsOneWidget);
         expect(find.textContaining('ניתנה בשעה'), findsOneWidget);
-        expect(find.bySemanticsLabel(he.markNamedAsDone('Evening walk')), findsOneWidget);
-        expect(directionOf(tester, find.text('היום')), TextDirection.rtl);
+        expect(directionOf(tester, find.text('תרופות להיום')), TextDirection.rtl);
 
         // Upcoming: the kind of record in Hebrew, the month of the badge too.
         expect(find.text('בקרוב'), findsOneWidget);
@@ -93,12 +92,9 @@ void main() {
         expect(find.text('לא ידוע'), findsOneWidget);
         expect(find.text(he.needsReviewNote(7)), findsOneWidget);
 
-        // The plan.
+        // The plan: a row here, and a page of its own.
         expect(find.text(he.medicinesAndRoutines), findsOneWidget);
-        expect(find.textContaining('כל יום'), findsWidgets);
-        // Saturday is "ש׳", and a routine named in English still says its kind.
-        expect(find.textContaining('טיפוח'), findsOneWidget);
-        expect(find.textContaining('ש׳'), findsOneWidget);
+        expect(find.textContaining('תרופה אחת'), findsOneWidget);
 
         for (final english in [
           'Today',
@@ -115,13 +111,25 @@ void main() {
         expect(find.textContaining('Every day'), findsNothing);
         expect(find.textContaining('Vet visit'), findsNothing);
 
-        // A routine is ticked and undone.
-        await tapVisible(tester, find.byKey(const ValueKey('tick-p-walk')));
-        expect(find.text(he.doneTodayCount(3)), findsOneWidget);
+        await openRoutinesPage(tester);
+        expect(find.text(he.petsRoutines('Kelly')), findsOneWidget);
+        for (final title in ['תרופות', 'ארוחות', 'טיולים', 'טיפול נוסף']) {
+          expect(find.text(title), findsOneWidget, reason: title);
+        }
+        expect(find.textContaining('כל יום'), findsWidgets);
+        // Saturday is "ש׳", and a routine named in English still says its kind.
+        expect(find.textContaining('טיפוח'), findsOneWidget);
+        expect(find.textContaining('ש׳'), findsOneWidget);
+        expect(find.textContaining('Every day'), findsNothing);
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.byTooltip('חזרה'));
+        await tester.pumpAndSettle();
+
+        // What was answered opens, and can be taken back.
         await tapVisible(tester, find.byKey(const Key('done-today')));
-        expect(find.text(he.undo), findsNWidgets(3));
-        await tapVisible(tester, find.byKey(const ValueKey('undo-p-walk')));
-        expect(find.byKey(const ValueKey('today-p-walk')), findsOneWidget);
+        expect(find.text(he.undo), findsOneWidget);
+        await tapVisible(tester, find.byKey(const ValueKey('undo-p-joint-am')));
+        expect(find.byKey(const ValueKey('today-p-joint-am')), findsOneWidget);
 
         // An answer given from "Needs review".
         await tapVisible(tester, find.text('לא ידוע'));
@@ -188,8 +196,10 @@ void main() {
 
         await tapVisible(tester, find.text(he.saveRoutine));
         expect(find.text('שגרה חדשה'), findsNothing);
-        // Once in today's list (it is due on a Tuesday), once in the plan.
-        expect(find.text('טיול בוקר'), findsNWidgets(2));
+        // A walk is not in the Schedule itself, only in the plan.
+        expect(find.text('טיול בוקר'), findsNothing);
+        await openRoutinesPage(tester);
+        expect(find.text('טיול בוקר'), findsOneWidget);
         expect(find.textContaining('ימי חול'), findsOneWidget);
 
         final items = await real(tester, () => h.repository.fetchPlanItems(kelly));
@@ -249,6 +259,7 @@ void main() {
 
         await tapVisible(tester, find.text(he.saveMedicine));
         expect(find.text('תרופה חדשה'), findsNothing);
+        await openRoutinesPage(tester);
         // The instructions as one whole line, the way of giving in Hebrew.
         expect(
           find.text(he.medicineHowAndOften(he.medicineDoseAndRoute('3 טיפות', 'באוזן'), 'פעם ביום')),
@@ -400,20 +411,21 @@ void main() {
         ),
       );
       await openSchedule(tester, harness: h);
+      await openRoutinesPage(tester);
 
       // The Israeli week: Monday to Friday is just a list of days.
-      expect(find.text('Walk · 06:30 · Mon, Tue, Wed, Thu, Fri'), findsOneWidget);
+      expect(find.text('06:30 · Mon, Tue, Wed, Thu, Fri'), findsOneWidget);
 
-      final container = ProviderScope.containerOf(tester.element(find.byType(HealthScreen)), listen: false);
+      final container = ProviderScope.containerOf(tester.element(find.byType(HealthScreen, skipOffstage: false)), listen: false);
       await tester.runAsync(() => container.read(weekSettingsProvider.notifier).use(WeekSettings.mondayToFriday));
       await tester.pumpAndSettle();
-      expect(find.text('Walk · 06:30 · Weekdays'), findsOneWidget);
+      expect(find.text('06:30 · Weekdays'), findsOneWidget);
       expect(h.settings.values[weekFirstDaySettingKey], '1');
 
       // And back: Sunday to Thursday are the weekdays again.
       await tester.runAsync(() => container.read(weekSettingsProvider.notifier).use(WeekSettings.israeli));
       await tester.pumpAndSettle();
-      expect(find.text('Walk · 06:30 · Mon, Tue, Wed, Thu, Fri'), findsOneWidget);
+      expect(find.text('06:30 · Mon, Tue, Wed, Thu, Fri'), findsOneWidget);
     });
 
     test('the Settings note no longer says "soon"', () {

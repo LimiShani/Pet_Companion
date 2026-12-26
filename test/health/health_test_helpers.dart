@@ -390,6 +390,9 @@ Future<AsyncValue<T>> settled<T>(WidgetTester tester, ProviderListenable<AsyncVa
 }
 
 /// Opens one of the tab's three sections by its label in the switcher.
+/// From the Schedule to the page with every medicine and routine.
+Future<void> openRoutinesPage(WidgetTester tester) => tapVisible(tester, find.byKey(const Key('open-routines')));
+
 Future<void> openSection(WidgetTester tester, String label) async {
   await tester.tap(find.descendant(of: find.byType(CoralSegmentedControl), matching: find.text(label)));
   await tester.pumpAndSettle();

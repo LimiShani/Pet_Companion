@@ -19,6 +19,7 @@ import '../records/record_detail_screen.dart';
 import '../records/record_form_screen.dart';
 import '../schedule/medicine_form_screen.dart';
 import '../schedule/record_dose_sheet.dart';
+import '../schedule/routines_screen.dart';
 import '../schedule/small_buttons.dart';
 import '../schedule/unanswered_doses.dart';
 import '../../../presentation/schedule/routine_form_screen.dart';
@@ -26,9 +27,13 @@ import '../../../services/pet_records/state/health_providers.dart';
 import '../../../services/pet_records/state/schedule_logic.dart';
 import '../../../presentation/health_widgets.dart';
 
-/// Today, Upcoming and Needs review. Routines are ticked directly; a
+/// The pet's health day: today's medicines, Needs review and Upcoming. A
 /// medicine opens "Record dose". A reminder nobody answered is never
 /// counted as missed: it waits under Needs review.
+///
+/// Meals and walks are not here: they are ticked in Home's Today. All that
+/// was set up, they included, is one row at the end, which opens
+/// [RoutinesScreen].
 class ScheduleSection extends ConsumerWidget {
   const ScheduleSection({super.key, required this.pet, required this.data});
 
@@ -50,7 +55,6 @@ class ScheduleSection extends ConsumerWidget {
     final reviewRecords = recordsNeedingReview(data.records, now);
     final l10n = context.healthL10n;
     final format = HealthFormat.of(context);
-    final settings = SpeciesSettings.of(pet.species);
 
     if (plan.isEmpty && planned.isEmpty && reviewRecords.isEmpty) {
       return EmptyState(
@@ -70,7 +74,10 @@ class ScheduleSection extends ConsumerWidget {
       );
     }
 
-    final entries = entriesOn(plan, now);
+    final entries = [
+      for (final e in entriesOn(plan, now))
+        if (e.item.isMedication || !_tickedOnHome(e.item.kind)) e,
+    ];
     final open = [
       for (final e in entries)
         if (!e.isAnswered) e,
@@ -113,44 +120,34 @@ class ScheduleSection extends ConsumerWidget {
         ),
     ]..sort((a, b) => a.$1.compareTo(b.$1));
 
+    // "Medicines today", unless something else is on today as well.
+    final onlyMedicines =
+        todayRecords.isEmpty && entries.every((e) => e.item.isMedication);
+    final homeRoutines = plan.items.any(
+      (i) => !i.isMedication && _tickedOnHome(i.kind),
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         HealthSectionTitle(
-          context.l10n.commonToday,
+          onlyMedicines ? l10n.medicinesToday : context.l10n.commonToday,
           detail: l10n.sectionDetailDay(format.shortDay(now)),
         ),
         if (today.isEmpty)
           Padding(
             padding: const EdgeInsetsDirectional.only(bottom: 8),
             child: Text(
-              answered.isEmpty ? l10n.nothingDueToday : l10n.allAnsweredToday,
+              answered.isNotEmpty
+                  ? l10n.allAnsweredToday
+                  : homeRoutines
+                  ? l10n.nothingDueTodayHome
+                  : l10n.nothingDueToday,
               style: AppText.body.copyWith(color: AppColors.brown),
             ),
           ),
         for (final (_, row) in today) ...[row, const SizedBox(height: 8)],
         if (answered.isNotEmpty) _DoneToday(pet: pet, entries: answered),
-        const SizedBox(height: 8),
-        HealthSectionTitle(
-          l10n.upcoming,
-          count: upcoming.isEmpty ? null : upcoming.length,
-        ),
-        if (upcoming.isEmpty)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(bottom: 8),
-            child: Text(
-              l10n.noUpcoming,
-              style: AppText.body.copyWith(color: AppColors.brown),
-            ),
-          ),
-        for (final record in upcoming) ...[
-          _PlannedRow(
-            record: record,
-            now: now,
-            onTap: () => openRecordDetail(context, pet, record),
-          ),
-          const SizedBox(height: 8),
-        ],
         if (reviewEntries.isNotEmpty || reviewRecords.isNotEmpty) ...[
           const SizedBox(height: 8),
           HealthSectionTitle(
@@ -171,36 +168,32 @@ class ScheduleSection extends ConsumerWidget {
           ],
           FinePrint(l10n.needsReviewNote(needsReviewDays), center: false),
         ],
+        const SizedBox(height: 8),
+        HealthSectionTitle(
+          l10n.upcoming,
+          count: upcoming.isEmpty ? null : upcoming.length,
+        ),
+        if (upcoming.isEmpty)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(bottom: 8),
+            child: Text(
+              l10n.noUpcoming,
+              style: AppText.body.copyWith(color: AppColors.brown),
+            ),
+          ),
+        if (upcoming.isNotEmpty)
+          _UpcomingList(pet: pet, records: upcoming, now: now),
         if (!plan.isEmpty) ...[
-          const SizedBox(height: 16),
-          HealthSectionTitle(l10n.medicinesAndRoutines),
-          for (final medication in plan.medications) ...[
-            _MedicineCard(
-              pet: pet,
-              medication: medication,
-              plan: plan,
-              now: now,
-            ),
-            const SizedBox(height: 8),
-          ],
-          for (final item in _routines(plan)) ...[
-            _RoutineCard(
-              item: item,
-              kindLabel: l10n.routineKind(settings, item.kind),
-              kindLabelInEnglish: settings.routineLabel(item.kind),
-              onTap: () => openRoutineForm(context, pet, item: item),
-            ),
-            const SizedBox(height: 8),
-          ],
+          const SizedBox(height: 8),
+          _PlanRow(pet: pet, plan: plan),
         ],
       ],
     );
   }
 
-  static List<CarePlanItem> _routines(CarePlan plan) => [
-    for (final item in plan.items)
-      if (!item.isMedication) item,
-  ]..sort((a, b) => minutesOf(a.time).compareTo(minutesOf(b.time)));
+  /// The routines that are ticked in Home's Today and not here.
+  static bool _tickedOnHome(CareKind kind) =>
+      kind == CareKind.feeding || kind == CareKind.walk;
 
   Future<void> _tick(
     BuildContext context,
@@ -222,15 +215,6 @@ class ScheduleSection extends ConsumerWidget {
     }
   }
 }
-
-/// Whether a routine's title already says its kind (in the language of the
-/// screen, or in English for one that was created in English): the kind is
-/// then not said twice.
-bool _namedAfterKind(
-  String title,
-  String kindLabel,
-  String kindLabelInEnglish,
-) => title.trim() == kindLabel || title.trim() == kindLabelInEnglish;
 
 /// A routine due today: ticked with one tap.
 class _RoutineRow extends StatelessWidget {
@@ -283,7 +267,7 @@ class _RoutineRow extends StatelessWidget {
               children: [
                 TypedText(item.title, style: AppText.cardTitle),
                 // A routine named after its kind does not say it twice.
-                if (!_namedAfterKind(
+                if (!routineNamedAfterKind(
                   item.title,
                   kindLabel,
                   settings.routineLabel(item.kind),
@@ -767,136 +751,74 @@ class _ReviewRecordRow extends ConsumerWidget {
   }
 }
 
-/// A medicine in the care plan: its instructions and reminder times. The
-/// days of its reminders are said in the owner's week.
-class _MedicineCard extends ConsumerWidget {
-  const _MedicineCard({
+/// The dates ahead: the next [shown], and a button for the others.
+class _UpcomingList extends StatefulWidget {
+  const _UpcomingList({
     required this.pet,
-    required this.medication,
-    required this.plan,
+    required this.records,
     required this.now,
   });
 
+  static const shown = 3;
+
   final Pet pet;
-  final Medication medication;
-  final CarePlan plan;
+  final List<HealthRecord> records;
   final DateTime now;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => FeatureGate(
-    capability: 'health.schedule.view',
-    hidden: false,
-    builder: (context) =>
-        Consumer(builder: (context, ref, _) => _buildAuthorized(context, ref)),
-  );
+  State<_UpcomingList> createState() => _UpcomingListState();
+}
 
-  Widget _buildAuthorized(BuildContext context, WidgetRef ref) {
-    final l10n = context.healthL10n;
-    final format = HealthFormat.of(context);
-    final week = ref.watch(weekSettingsProvider);
-    final items = plan.itemsOf(medication.id);
-    final asNeeded = items.isEmpty;
-    final active = medication.isActiveOn(now);
-    final instructions = format.instructions(medication);
-    final reminders = asNeeded
-        ? l10n.onlyWhenNeeded
-        : format.dots([
-            format.commas([
-              for (final item in items) format.timeOfDay(item.time),
-            ]),
-            format.days(items.first.days, week),
-          ]);
-    final ends = medication.endsOn;
-    final starts = medication.startsOn;
+class _UpcomingListState extends State<_UpcomingList> {
+  bool _all = false;
 
-    return HealthCard(
-      key: ValueKey('medicine-${medication.id}'),
-      onTap: () => openMedicineForm(context, pet, medication: medication),
-      padding: const EdgeInsetsDirectional.only(
-        start: 14,
-        end: 10,
-        top: 12,
-        bottom: 12,
-      ),
-      child: Row(
-        children: [
-          const IconDisc(Icons.medication_rounded),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TypedText(medication.displayName, style: AppText.cardTitle),
-                if (instructions.isNotEmpty)
-                  Text(
-                    instructions,
-                    style: AppText.secondary.copyWith(color: AppColors.brown),
-                  ),
-                Text(
-                  reminders,
-                  style: AppText.secondary.copyWith(color: AppColors.brown),
-                ),
-                if (!active)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(top: 4),
-                    child: HealthTag(
-                      ends != null && dateOnly(now).isAfter(ends)
-                          ? l10n.medicineEnded(format.date(ends))
-                          : starts != null
-                          ? l10n.medicineStarts(format.date(starts))
-                          : l10n.medicineNotActive,
-                    ),
-                  ),
-              ],
+  @override
+  Widget build(BuildContext context) {
+    final records = widget.records;
+    // A button in place of a single row would save nothing.
+    final fold = !_all && records.length > _UpcomingList.shown + 1;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final record in fold ? records.take(_UpcomingList.shown) : records)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: _PlannedRow(
+              record: record,
+              now: widget.now,
+              onTap: () => openRecordDetail(context, widget.pet, record),
             ),
           ),
-          const SizedBox(width: 8),
-          if (asNeeded && active)
-            OutlinedButton(
-              key: ValueKey('record-as-needed-${medication.id}'),
-              style: smallOutlinedButton(),
-              onPressed: () =>
-                  showRecordDoseSheet(context, pet, medication: medication),
-              child: Text(l10n.recordDose),
-            )
-          else
-            const AppIcon(Icons.chevron_right_rounded, color: AppColors.brown),
-        ],
-      ),
+        if (fold)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: HealthLink(
+              context.healthL10n.showAllUpcoming(records.length),
+              key: const Key('upcoming-show-all'),
+              onPressed: () => setState(() => _all = true),
+            ),
+          ),
+      ],
     );
   }
 }
 
-/// A routine in the care plan. Its days are said in the owner's week.
-class _RoutineCard extends ConsumerWidget {
-  const _RoutineCard({
-    required this.item,
-    required this.kindLabel,
-    required this.kindLabelInEnglish,
-    required this.onTap,
-  });
+/// "Medicines and routines · 2 medicines, 5 routines": opens
+/// [RoutinesScreen].
+class _PlanRow extends StatelessWidget {
+  const _PlanRow({required this.pet, required this.plan});
 
-  final CarePlanItem item;
-
-  /// What the routine's kind is called for this pet's species.
-  final String kindLabel;
-  final String kindLabelInEnglish;
-  final VoidCallback onTap;
+  final Pet pet;
+  final CarePlan plan;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => FeatureGate(
-    capability: 'health.schedule.view',
-    hidden: false,
-    builder: (context) =>
-        Consumer(builder: (context, ref, _) => _buildAuthorized(context, ref)),
-  );
-
-  Widget _buildAuthorized(BuildContext context, WidgetRef ref) {
-    final format = HealthFormat.of(context);
-    final week = ref.watch(weekSettingsProvider);
+  Widget build(BuildContext context) {
+    final l10n = context.healthL10n;
+    final medicines = plan.medications.length;
+    final routines = plan.items.where((item) => !item.isMedication).length;
     return HealthCard(
-      key: ValueKey('routine-${item.id}'),
-      onTap: onTap,
+      key: const Key('open-routines'),
+      onTap: () => openRoutines(context, pet),
       padding: const EdgeInsetsDirectional.only(
         start: 14,
         end: 10,
@@ -905,35 +827,20 @@ class _RoutineCard extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          IconDisc(
-            careKindIcon(item.kind),
-            color: careKindArea(item.kind).disc,
-          ),
+          const IconDisc(Icons.checklist_rounded),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TypedText(item.title, style: AppText.cardTitle),
+                Text(l10n.medicinesAndRoutines, style: AppText.cardTitle),
                 Text(
-                  format.dots([
-                    // A routine named after its kind does not say it twice.
-                    if (!_namedAfterKind(
-                      item.title,
-                      kindLabel,
-                      kindLabelInEnglish,
-                    ))
-                      kindLabel,
-                    format.timeOfDay(item.time),
-                    format.days(item.days, week),
+                  HealthFormat.of(context).commas([
+                    if (medicines > 0) l10n.medicinesCount(medicines),
+                    if (routines > 0) l10n.routinesCount(routines),
                   ]),
                   style: AppText.secondary.copyWith(color: AppColors.brown),
                 ),
-                if (!item.active)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(top: 4),
-                    child: HealthTag(format.l10n.paused),
-                  ),
               ],
             ),
           ),

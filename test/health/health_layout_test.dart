@@ -232,7 +232,7 @@ void main() {
 
           await tapVisible(tester, find.byKey(const Key('done-today')));
           expect(
-            find.byKey(const ValueKey('undo-p-breakfast')),
+            find.byKey(const ValueKey('undo-p-joint-am')),
             findsOneWidget,
           );
 
@@ -241,6 +241,8 @@ void main() {
           expect(tester.takeException(), isNull);
           await closeSheet(tester);
 
+          await openRoutinesPage(tester);
+          expect(tester.takeException(), isNull);
           await tapVisible(
             tester,
             find.byKey(const ValueKey('medicine-m-joint')),
@@ -254,6 +256,7 @@ void main() {
             find.byKey(const ValueKey('routine-p-brush')),
           );
           expect(find.text('Edit routine'), findsOneWidget);
+          await back(tester);
           await back(tester);
 
           await tapVisible(

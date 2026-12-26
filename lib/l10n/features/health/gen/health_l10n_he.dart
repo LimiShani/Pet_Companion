@@ -1057,7 +1057,13 @@ class HealthL10nHe extends HealthL10n {
   }
 
   @override
+  String get medicinesToday => 'תרופות להיום';
+
+  @override
   String get nothingDueToday => 'אין שום דבר להיום.';
+
+  @override
+  String get nothingDueTodayHome => 'אין תרופות להיום. ארוחות וטיולים מסמנים במסך הבית.';
 
   @override
   String get allAnsweredToday => 'כל מה שהיה להיום כבר עודכן.';
@@ -1077,7 +1083,51 @@ class HealthL10nHe extends HealthL10n {
   }
 
   @override
+  String showAllUpcoming(int count) {
+    return 'הצגת כל ה-$count';
+  }
+
+  @override
   String get medicinesAndRoutines => 'תרופות ושגרות';
+
+  @override
+  String petsRoutines(String name) {
+    return 'השגרות של \u2068$name\u2069';
+  }
+
+  @override
+  String medicinesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count תרופות',
+      one: 'תרופה אחת',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routinesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count שגרות',
+      one: 'שגרה אחת',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routinesMeals => 'ארוחות';
+
+  @override
+  String get routinesWalks => 'טיולים';
+
+  @override
+  String get routinesPlay => 'משחק';
+
+  @override
+  String get routinesOther => 'טיפול נוסף';
 
   @override
   String markNamedAsDone(String title) {

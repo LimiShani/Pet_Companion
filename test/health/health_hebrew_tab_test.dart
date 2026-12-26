@@ -167,7 +167,7 @@ void main() {
     expect(find.text('Dr. Levi, Park Vet Clinic'), findsOneWidget);
 
     await openSection(tester, 'לוח זמנים');
-    expect(find.text('היום'), findsOneWidget);
+    expect(find.text(he.medicinesToday), findsOneWidget);
     await openSection(tester, 'רשומות');
     expect(find.text('12 רשומות'), findsOneWidget);
     await tapVisible(tester, find.byKey(const Key('filter-journal')));

@@ -257,6 +257,7 @@ void main() {
       expect(find.text('Sat'), findsNWidgets(2));
       await tapVisible(tester, find.text('Save routine'));
 
+      await openRoutinesPage(tester);
       // Named after its kind, so the kind is not said twice.
       expect(find.text('Litter change'), findsOneWidget);
       expect(find.text('10:00 · Sat'), findsOneWidget);
@@ -316,6 +317,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('routine-title')), 'Clean the tank');
       await tapVisible(tester, find.text('Save routine'));
 
+      await openRoutinesPage(tester);
       expect(find.text('Clean the tank'), findsOneWidget);
       expect(find.text('Enclosure cleaning · 10:00 · Sat'), findsOneWidget);
     });

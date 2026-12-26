@@ -120,7 +120,8 @@ void main() {
         expect(page, findsNothing);
       },
     );
-    expect(find.text('Calming drops'), findsOneWidget);
+    // Saved: the plan now has a second medicine.
+    expect(find.textContaining('2 medicines'), findsOneWidget);
 
     // The arrow in the header, and a choice (not typed text) as the change.
     await open();

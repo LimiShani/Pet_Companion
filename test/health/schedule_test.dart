@@ -23,24 +23,19 @@ void main() {
     testWidgets('shows today, what is coming up and what needs review', (tester) async {
       await openSchedule(tester);
 
-      expect(find.text('Today'), findsOneWidget);
+      expect(find.text('Medicines today'), findsOneWidget);
       expect(find.text('· Tue, Jun 10'), findsOneWidget);
 
-      // Open items, in time order.
-      expect(find.byKey(const ValueKey('today-p-walk')), findsOneWidget);
-      expect(find.byKey(const ValueKey('today-p-dinner')), findsOneWidget);
+      // Meals and walks are ticked on Home, not here.
       expect(find.text('1 tablet · due 20:00'), findsOneWidget);
-      final walk = tester.getTopLeft(find.byKey(const ValueKey('today-p-walk'))).dy;
-      final dinner = tester.getTopLeft(find.byKey(const ValueKey('today-p-dinner'))).dy;
-      final tablets = tester.getTopLeft(find.byKey(const ValueKey('today-p-joint-pm'))).dy;
-      expect(walk, lessThan(dinner));
-      expect(dinner, lessThan(tablets));
+      expect(find.byKey(const ValueKey('today-p-walk')), findsNothing);
+      expect(find.byKey(const ValueKey('today-p-dinner')), findsNothing);
       // A routine of another weekday is not due.
       expect(find.byKey(const ValueKey('today-p-brush')), findsNothing);
 
       // What is answered folds into one row.
-      expect(find.text('Done today · 2'), findsOneWidget);
-      expect(find.text('Breakfast 07:30 · Joint tablets given 08:05'), findsOneWidget);
+      expect(find.text('Done today · 1'), findsOneWidget);
+      expect(find.text('Joint tablets given 08:05'), findsOneWidget);
 
       // Appointments and due dates with a date badge.
       expect(find.text('Upcoming'), findsOneWidget);
@@ -55,32 +50,96 @@ void main() {
       expect(find.text('Mon 09.06.25 · 20:00 · no answer recorded'), findsOneWidget);
       expect(find.textContaining('missed dose'), findsNothing);
       expect(find.textContaining('Nothing is counted as missed'), findsOneWidget);
+      // A question to the owner comes before the dates ahead.
+      expect(
+        tester.getTopLeft(find.text('Needs review')).dy,
+        lessThan(tester.getTopLeft(find.text('Upcoming')).dy),
+      );
 
-      // The whole plan, including what is not due today.
+      // The whole plan is one row, with a page of its own.
       expect(find.text('Medicines and routines'), findsOneWidget);
+      expect(find.text('1 medicine, 4 routines'), findsOneWidget);
+      expect(find.byKey(const ValueKey('medicine-m-joint')), findsNothing);
+      await openRoutinesPage(tester);
+      expect(find.text("Kelly's routines"), findsOneWidget);
       expect(find.text('08:00, 20:00 · Every day'), findsOneWidget);
       expect(find.text('Grooming · 10:00 · Sat'), findsOneWidget);
+      double top(Finder finder) => tester.getTopLeft(finder).dy;
+      final order = [
+        find.text('Medicines'),
+        find.byKey(const ValueKey('medicine-m-joint')),
+        find.text('Meals'),
+        find.byKey(const ValueKey('routine-p-breakfast')),
+        find.byKey(const ValueKey('routine-p-dinner')),
+        find.text('Walks'),
+        find.byKey(const ValueKey('routine-p-walk')),
+        find.text('Other care'),
+        find.byKey(const ValueKey('routine-p-brush')),
+      ];
+      for (var i = 1; i < order.length; i++) {
+        expect(top(order[i - 1]), lessThan(top(order[i])), reason: '${order[i]}');
+      }
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(find.text('Upcoming'), findsOneWidget);
     });
 
-    testWidgets('a routine is ticked with one tap and can be undone', (tester) async {
-      final h = await openSchedule(tester);
+    testWidgets('a day without medicines says where the meals and walks are', (tester) async {
+      final h = HealthHarness();
+      await real(tester, () => h.repository.deleteMedication('m-joint'));
+      await openSchedule(tester, harness: h);
+      expect(find.text('Medicines today'), findsOneWidget);
+      expect(find.text('No medicines today. Meals and walks are on Home.'), findsOneWidget);
+    });
 
-      await tapVisible(tester, find.byKey(const ValueKey('tick-p-walk')));
-      expect(find.byKey(const ValueKey('today-p-walk')), findsNothing);
-      expect(find.text('Done today · 3'), findsOneWidget);
+    testWidgets('three dates show, and a button for the others', (tester) async {
+      final h = HealthHarness();
+      await real(tester, () async {
+        for (var i = 1; i <= 4; i++) {
+          await h.repository.saveRecord(
+            HealthRecord(
+              id: '',
+              petId: kelly,
+              kind: RecordKind.checkup,
+              title: 'Visit $i',
+              scheduledAt: DateTime(2025, 7, i, 9),
+            ),
+          );
+        }
+      });
+      await openSchedule(tester, harness: h);
+      final dates = find.byWidgetPredicate((w) => w.key is ValueKey && '${(w.key! as ValueKey).value}'.startsWith('planned-'));
+      expect(dates, findsNWidgets(3));
+      expect(find.text('General check'), findsOneWidget);
+      expect(find.text('Visit 4'), findsNothing);
 
-      // Earlier days of the sample week have their own walks.
-      bool todaysWalk(CareLog l) => l.planItemId == 'p-walk' && l.dueOn == today;
-      var saved = (await logs(tester, h)).where(todaysWalk).single;
+      await tapVisible(tester, find.text('Show all 7'));
+      expect(dates, findsNWidgets(7));
+      expect(find.text('Visit 4'), findsOneWidget);
+      expect(find.byKey(const Key('upcoming-show-all')), findsNothing);
+    });
+
+    testWidgets('other care is ticked with one tap and can be undone', (tester) async {
+      // Saturday: Kelly's coat is brushed.
+      final saturday = DateTime(2025, 6, 14);
+      final h = HealthHarness()..now = DateTime(2025, 6, 14, 17, 40);
+      await openSchedule(tester, harness: h);
+      expect(find.text('Today'), findsOneWidget);
+      expect(find.text('Medicines today'), findsNothing);
+
+      await tapVisible(tester, find.byKey(const ValueKey('tick-p-brush')));
+      expect(find.byKey(const ValueKey('today-p-brush')), findsNothing);
+      expect(find.text('Done today · 1'), findsOneWidget);
+
+      bool todaysBrush(CareLog l) => l.planItemId == 'p-brush' && l.dueOn == saturday;
+      var saved = (await logs(tester, h)).where(todaysBrush).single;
       expect(saved.status, CareLogStatus.done);
-      expect(saved.dueOn, today);
       expect(saved.loggedByName, 'Alex');
-      expect(saved.loggedAt, fixedNow);
 
       await tapVisible(tester, find.byKey(const Key('done-today')));
-      await tapVisible(tester, find.byKey(const ValueKey('undo-p-walk')));
-      expect(find.byKey(const ValueKey('today-p-walk')), findsOneWidget);
-      expect((await logs(tester, h)).where(todaysWalk), isEmpty);
+      await tapVisible(tester, find.byKey(const ValueKey('undo-p-brush')));
+      expect(find.byKey(const ValueKey('today-p-brush')), findsOneWidget);
+      expect((await logs(tester, h)).where(todaysBrush), isEmpty);
     });
 
     testWidgets('an empty schedule offers to add something', (tester) async {
@@ -149,7 +208,7 @@ void main() {
       await tapVisible(tester, find.byKey(const Key('dose-given-now')));
 
       expect(find.byKey(const ValueKey('today-p-joint-pm')), findsNothing);
-      expect(find.text('Done today · 3'), findsOneWidget);
+      expect(find.text('Done today · 2'), findsOneWidget);
       final saved = (await logs(tester, h)).where((l) => l.planItemId == 'p-joint-pm' && l.dueOn == today).single;
       expect(saved.status, CareLogStatus.done);
       expect(saved.doneAt, fixedNow);
@@ -247,6 +306,7 @@ void main() {
 
     testWidgets('editing a medicine with a strength opens More details', (tester) async {
       await openSchedule(tester);
+      await openRoutinesPage(tester);
       await tapVisible(tester, find.byKey(const ValueKey('medicine-m-joint')));
       expect(find.text('Fewer details'), findsOneWidget);
       expect(find.byKey(const Key('medicine-strength')), findsOneWidget);
@@ -305,10 +365,11 @@ void main() {
 
       await tapVisible(tester, find.text('Save medicine'));
       expect(find.text('New medicine'), findsNothing);
-      expect(find.text('3 drops in the ear, once a day for ten days'), findsOneWidget);
-      expect(find.text('08:00 · Every day'), findsOneWidget);
       // Its reminder of this morning is open, waiting for an answer.
       expect(find.text('3 drops · due 08:00'), findsOneWidget);
+      await openRoutinesPage(tester);
+      expect(find.text('3 drops in the ear, once a day for ten days'), findsOneWidget);
+      expect(find.text('08:00 · Every day'), findsOneWidget);
 
       final medications = await real(tester, () => h.repository.fetchMedications(kelly));
       final saved = medications.firstWhere((m) => m.name == 'Ear drops');
@@ -330,6 +391,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('medicine-name')), 'Calming drops');
       await tapVisible(tester, find.text('Save medicine'));
 
+      await openRoutinesPage(tester);
       expect(find.text('Only when needed'), findsOneWidget);
       final saved = (await real(
         tester,
@@ -347,6 +409,7 @@ void main() {
 
     testWidgets('editing a medicine shows its dose log and changes its reminders', (tester) async {
       final h = await openSchedule(tester);
+      await openRoutinesPage(tester);
       await tapVisible(tester, find.byKey(const ValueKey('medicine-m-joint')));
 
       expect(find.text('Edit medicine'), findsOneWidget);
@@ -366,6 +429,8 @@ void main() {
 
       expect(find.text('Edit medicine'), findsNothing);
       expect(find.text('08:00 · Every day'), findsOneWidget);
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('today-p-joint-pm')), findsNothing);
       final items = await real(tester, () => h.repository.fetchPlanItems(kelly));
       expect(items.where((i) => i.medicationId == 'm-joint').map((i) => i.id), ['p-joint-am']);
@@ -373,6 +438,7 @@ void main() {
 
     testWidgets('a medicine is deleted only after a confirmation', (tester) async {
       final h = await openSchedule(tester);
+      await openRoutinesPage(tester);
       await tapVisible(tester, find.byKey(const ValueKey('medicine-m-joint')));
 
       await tester.tap(find.byTooltip('Delete medicine'));
@@ -389,6 +455,9 @@ void main() {
 
       expect(find.text('Edit medicine'), findsNothing);
       expect(find.byKey(const ValueKey('medicine-m-joint')), findsNothing);
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(find.text('Upcoming'), findsOneWidget);
       expect(find.text('Needs review'), findsNothing);
       expect(await real(tester, () => h.repository.fetchMedications(kelly)), isEmpty);
       final items = await real(tester, () => h.repository.fetchPlanItems(kelly));
@@ -422,20 +491,22 @@ void main() {
 
       await tapVisible(tester, find.text('Save routine'));
       expect(find.text('New routine'), findsNothing);
-      expect(find.text('Walk · 08:00 · Weekdays'), findsOneWidget);
+      // A routine nobody ticked never needs review.
+      expect(find.text('Needs review'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Morning walk.*no answer')), findsNothing);
+      await openRoutinesPage(tester);
+      expect(find.text('08:00 · Weekdays'), findsOneWidget);
 
       final items = await real(tester, () => h.repository.fetchPlanItems(kelly));
       final saved = items.firstWhere((i) => i.title == 'Morning walk');
       expect(saved.kind, CareKind.walk);
       expect(saved.days, {1, 2, 3, 4, 7});
       expect(saved.active, isTrue);
-      // A routine nobody ticked never needs review.
-      expect(find.text('Needs review'), findsOneWidget);
-      expect(find.bySemanticsLabel(RegExp('Morning walk.*no answer')), findsNothing);
     });
 
     testWidgets('a routine can be paused and deleted', (tester) async {
       final h = await openSchedule(tester);
+      await openRoutinesPage(tester);
       await tapVisible(tester, find.byKey(const ValueKey('routine-p-dinner')));
       expect(find.text('Edit routine'), findsOneWidget);
 
@@ -443,7 +514,6 @@ void main() {
       expect(find.text('Paused: kept here, but not due'), findsOneWidget);
       await tapVisible(tester, find.text('Save routine'));
 
-      expect(find.byKey(const ValueKey('today-p-dinner')), findsNothing);
       expect(find.text('Paused'), findsOneWidget);
       // A paused routine is not handed to the reminder hook.
       expect(h.scheduler.last.items.map((i) => i.id), isNot(contains('p-dinner')));
