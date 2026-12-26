@@ -70,7 +70,7 @@ class UnreadMessagesCard extends ConsumerWidget {
       for (final (chat, _) in unread.take(3)) l10n.privateChatName(chat, me),
     ].join(' · ');
     return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.cardGap),
+      padding: const EdgeInsets.only(bottom: AppSpacing.cardGap),
       child: DashboardCard(
         key: cardKey,
         color: AppColors.sage,

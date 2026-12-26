@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pet_companion/features/community/chat/chat_section.dart';
 import 'package:pet_companion/features/community/chat/unread.dart';
 import 'package:pet_companion/services/community/data/fake_chat_repository.dart';
+import 'package:pet_companion/features/care/widgets/feeding_card.dart';
 import 'package:pet_companion/l10n/l10n.dart';
+import 'package:pet_companion/theme/app_theme.dart';
 import 'package:pet_companion/widgets/app_bottom_nav.dart';
 
 import 'community_helpers.dart';
@@ -88,6 +90,13 @@ void main() {
       expect(
         find.descendant(of: card, matching: find.textContaining('Maya')),
         findsOneWidget,
+      );
+
+      // It stands apart from the card under it.
+      expect(
+        tester.getTopLeft(find.byType(FeedingCard)).dy -
+            tester.getBottomLeft(card).dy,
+        greaterThanOrEqualTo(AppSpacing.cardGap),
       );
 
       // In the middle of the page: not under the header or the bar.
