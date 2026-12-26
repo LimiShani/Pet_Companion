@@ -99,6 +99,41 @@
     "description": "Button on a reminder: show it again in 15 minutes."
   },
   "done": "Done",
+  "allDone": "All done",
+  "@allDone": {
+    "description": "Button on a reminder that is for several pets: records it for every one of them. Short."
+  },
+  "joinedTitle": "{routine} for {pets} and {last}",
+  "@joinedTitle": {
+    "description": "Title of a reminder for the same meal or walk of several pets: Dinner for Soya, Mimi and Kelly. {pets} is every name but the last, separated by commas.",
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      },
+      "pets": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "joinedLater": "{pet}'s is at {time}",
+  "@joinedLater": {
+    "description": "In a reminder for several pets: the own, later time of one of them. Kelly's is at 19:30.",
+    "placeholders": {
+      "pet": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "joinedNow": "It's time",
+  "@joinedNow": {
+    "description": "Text of a reminder for several pets that are all due at the same time."
+  },
   "@done": {
     "description": "Button on a meal, walk or medicine reminder: records it as done (the dose as given now) without opening the app."
   },

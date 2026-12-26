@@ -7,7 +7,8 @@
 ///   a fake in tests. [notificationPlatformProvider] is `null` unless
 ///   `main.dart` sets it, so tests and the web run without notifications.
 /// - [LocalNotificationSink]: applies the owner's choices
-///   ([notificationSettingsProvider]) and schedules what should ring.
+///   ([notificationSettingsProvider]), joins the same meal or walk of
+///   several pets ([joinReminders]) and schedules what should ring.
 /// - [NotificationReminderScheduler]: turns each pet's `ReminderPlan`
 ///   into reminders.
 /// - [ReminderCoordinator]: loads every pet's plan at sign-in, so all pets
@@ -41,6 +42,7 @@ import 'notification_sink.dart';
 import 'reminder_planner.dart';
 import 'weekly_summary_planner.dart';
 
+export 'joined_reminders.dart';
 export 'local_notification_sink.dart';
 export 'notification_done.dart';
 export 'notification_done_recorder.dart';
@@ -158,6 +160,7 @@ NotificationChrome notificationChromeOf(NotificationsL10n l10n) =>
       },
       snoozeLabel: l10n.snooze,
       doneLabel: l10n.done,
+      joined: l10n,
     );
 
 /// Builds the real sink; `main.dart` overrides [notificationSinkProvider]

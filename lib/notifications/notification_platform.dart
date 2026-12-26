@@ -9,6 +9,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:url_launcher/url_launcher.dart';
 
+import 'joined_reminders.dart';
 import 'notification_done.dart';
 import 'notification_sink.dart';
 
@@ -32,6 +33,7 @@ class ScheduledNotification {
     this.snoozeLabel = '',
     this.done,
     this.doneLabel = '',
+    this.parts = const [],
   });
 
   final String group;
@@ -61,8 +63,22 @@ class ScheduledNotification {
   final CareDone? done;
   final String doneLabel;
 
+  /// The reminders of a joined notification, the first one's first; empty
+  /// for a reminder of one pet. [group] and [key] are the first one's, and
+  /// "Done" records every part's in place of [done].
+  final List<JoinedPart> parts;
+
+  /// The groups whose reminders it shows.
+  Set<String> get groups =>
+      parts.isEmpty ? {group} : {for (final part in parts) part.group};
+
+  /// Everything "Done" records: one occurrence, or one per pet.
+  List<CareDone> get dones => parts.isEmpty
+      ? [?done]
+      : [for (final part in parts) ?part.item.done];
+
   /// Whether the notification shows a "Done" button.
-  bool get hasDone => done != null && doneLabel.isNotEmpty;
+  bool get hasDone => dones.isNotEmpty && doneLabel.isNotEmpty;
 
   /// Stable for a (group, key), so scheduling it again replaces it. A
   /// snoozed copy has an id of its own and does not replace the planned one.
@@ -83,6 +99,7 @@ class ScheduledNotification {
         snoozeLabel: snoozeLabel,
         done: done,
         doneLabel: doneLabel,
+        parts: parts,
       );
 
   /// The plugin's payload: everything above as JSON.
@@ -100,6 +117,7 @@ class ScheduledNotification {
     'z': snoozeLabel,
     if (done != null) 'd': done!.toJson(),
     if (doneLabel.isNotEmpty) 'y': doneLabel,
+    if (parts.isNotEmpty) 'j': [for (final part in parts) part.toJson()],
   });
 
   /// The notification behind a payload, or `null` when it is not one of
@@ -132,19 +150,22 @@ class ScheduledNotification {
         snoozeLabel: map['z'] as String? ?? '',
         done: CareDone.fromJson(map['d']),
         doneLabel: map['y'] as String? ?? '',
+        parts: [
+          for (final part in map['j'] as List? ?? const [])
+            ?JoinedPart.fromJson(part, kind),
+        ],
       );
     } catch (_) {
       return null;
     }
   }
 
-  /// "Done" pressed on this notification at [actedAt]; `null` when it has
-  /// nothing to record.
-  DoneAction? doneAt(DateTime actedAt) {
-    final done = this.done;
-    if (done == null) return null;
-    return DoneAction(done: done, actedAt: actedAt, group: group, key: key);
-  }
+  /// "Done" pressed on this notification at [actedAt]: one action for each
+  /// of [dones]; none when it has nothing to record.
+  List<DoneAction> doneAt(DateTime actedAt) => [
+    for (final done in dones)
+      DoneAction(done: done, actedAt: actedAt, group: group, key: key),
+  ];
 }
 
 /// The notification id of [key] in [group]: a 31-bit hash (FNV-1a), never
@@ -243,6 +264,9 @@ const snoozeDelay = Duration(minutes: 15);
 /// "Done" and "In 15 min" for the care reminders.
 const _iosCategory = 'petloop_reminder';
 const _iosCareCategory = 'petloop_care';
+
+/// The care reminders of several pets: "All done" and "In 15 min".
+const _iosJoinedCategory = 'petloop_care_joined';
 const _smallIcon = 'ic_stat_wegotpets';
 const _settingsChannel = MethodChannel('wegotpets/system_settings');
 
@@ -276,7 +300,11 @@ NotificationDetails _details(ScheduledNotification n) => NotificationDetails(
     ],
   ),
   iOS: DarwinNotificationDetails(
-    categoryIdentifier: n.hasDone ? _iosCareCategory : _iosCategory,
+    categoryIdentifier: !n.hasDone
+        ? _iosCategory
+        : n.parts.isEmpty
+        ? _iosCareCategory
+        : _iosJoinedCategory,
   ),
 );
 
@@ -363,17 +391,23 @@ Future<void> queueDoneInBackground(
   DoneQueueStore? store,
   DateTime? now,
 }) async {
-  final action = ScheduledNotification.decode(
-    payload,
-  )?.doneAt(now ?? DateTime.now());
-  if (action == null) return;
+  final actions =
+      ScheduledNotification.decode(payload)?.doneAt(now ?? DateTime.now()) ??
+      const <DoneAction>[];
+  if (actions.isEmpty) return;
   try {
     if (store == null) DartPluginRegistrant.ensureInitialized();
-    await DoneQueue(store ?? const SharedPrefsDoneQueueStore()).add(action);
+    final queue = DoneQueue(store ?? const SharedPrefsDoneQueueStore());
+    for (final action in actions) {
+      await queue.add(action);
+    }
   } catch (error) {
     debugPrint('WeGotPets: could not keep a "Done": $error');
   }
-  IsolateNameServer.lookupPortByName(donePortName)?.send(action.encode());
+  final app = IsolateNameServer.lookupPortByName(donePortName);
+  for (final action in actions) {
+    app?.send(action.encode());
+  }
 }
 
 /// The real notifications, through `flutter_local_notifications`.
@@ -401,12 +435,13 @@ class FlutterNotificationPlatform implements NotificationPlatform {
       >();
 
   /// Sets up the plugin, or returns `null` where the app has no phone
-  /// notifications (web, desktop) or they cannot be set up. [snoozeLabel]
-  /// and [doneLabel] name the buttons on iOS, where they are fixed at
-  /// start-up.
+  /// notifications (web, desktop) or they cannot be set up. [snoozeLabel],
+  /// [doneLabel] and [allDoneLabel] name the buttons on iOS, where they are
+  /// fixed at start-up.
   static Future<FlutterNotificationPlatform?> start({
     required String snoozeLabel,
     required String doneLabel,
+    required String allDoneLabel,
   }) async {
     if (kIsWeb || !(Platform.isAndroid || Platform.isIOS)) return null;
     final plugin = FlutterLocalNotificationsPlugin();
@@ -430,13 +465,17 @@ class FlutterNotificationPlatform implements NotificationPlatform {
               ),
               // Neither button opens the app: both run in the background
               // isolate.
-              DarwinNotificationCategory(
-                _iosCareCategory,
-                actions: [
-                  DarwinNotificationAction.plain(doneActionId, doneLabel),
-                  DarwinNotificationAction.plain(snoozeActionId, snoozeLabel),
-                ],
-              ),
+              for (final (category, label) in [
+                (_iosCareCategory, doneLabel),
+                (_iosJoinedCategory, allDoneLabel),
+              ])
+                DarwinNotificationCategory(
+                  category,
+                  actions: [
+                    DarwinNotificationAction.plain(doneActionId, label),
+                    DarwinNotificationAction.plain(snoozeActionId, snoozeLabel),
+                  ],
+                ),
             ],
           ),
         ),
@@ -490,10 +529,9 @@ class FlutterNotificationPlatform implements NotificationPlatform {
       return;
     }
     if (response.actionId == doneActionId) {
-      final action = ScheduledNotification.decode(
+      ScheduledNotification.decode(
         response.payload,
-      )?.doneAt(DateTime.now());
-      if (action != null) _done(action);
+      )?.doneAt(DateTime.now()).forEach(_done);
       return;
     }
     final target = ScheduledNotification.decode(response.payload)?.target;

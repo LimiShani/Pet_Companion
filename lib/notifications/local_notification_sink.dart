@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../l10n/l10n.dart';
+import 'joined_reminders.dart';
 import 'notification_platform.dart';
 import 'notification_settings.dart';
 import 'notification_sink.dart';
@@ -14,30 +16,38 @@ const _margin = Duration(seconds: 10);
 
 /// The texts the sink adds to every notification: the phone's name of each
 /// kind's channel, the label of the snooze button, and the label of the
-/// "Done" button (on the reminders that have one).
+/// "Done" button (on the reminders that have one). With [joined] the same
+/// meal or walk of several pets rings as one, in those words.
 @immutable
 class NotificationChrome {
   const NotificationChrome({
     this.channelNames = const {},
     this.snoozeLabel = '',
     this.doneLabel = '',
+    this.joined,
   });
 
   final Map<NotificationKind, String> channelNames;
   final String snoozeLabel;
   final String doneLabel;
 
+  /// The words of a joined notification; `null`: every reminder rings
+  /// alone.
+  final NotificationsL10n? joined;
+
   @override
   bool operator ==(Object other) =>
       other is NotificationChrome &&
       other.snoozeLabel == snoozeLabel &&
       other.doneLabel == doneLabel &&
+      other.joined?.localeName == joined?.localeName &&
       mapEquals(other.channelNames, channelNames);
 
   @override
   int get hashCode => Object.hash(
     snoozeLabel,
     doneLabel,
+    joined?.localeName,
     Object.hashAllUnordered(channelNames.entries.map((e) => e.toString())),
   );
 }
@@ -88,6 +98,7 @@ List<PlannedNotification> applySettings(
         body: item.body,
         payload: item.payload,
         done: item.done,
+        join: item.join,
       ),
     );
   }
@@ -95,45 +106,77 @@ List<PlannedNotification> applySettings(
 }
 
 /// What the phone should have waiting for [groups]: [applySettings] per
-/// group, nothing before [now], the soonest [perGroup] of each group, and
-/// the soonest [total] of all.
+/// group, nothing before [now], the soonest [perGroup] of each group, the
+/// same meal or walk of several pets as one ([joinReminders]), and the
+/// soonest [total] of all.
+///
+/// What has passed is dropped before joining: a pet whose own time is still
+/// ahead, and which nobody ticked, rings then even when the joined
+/// notification it was in has already rung. [carried] are reminders of
+/// groups that are not in [groups], out of joined notifications.
 List<ScheduledNotification> notificationsToSchedule({
   required Map<String, List<PlannedNotification>> groups,
   required NotificationSettings settings,
   required DateTime now,
   bool exact = false,
   NotificationChrome chrome = const NotificationChrome(),
+  List<JoinedPart> carried = const [],
   int perGroup = maxPerGroup,
   int total = 250,
 }) {
   final earliest = now.add(_margin);
-  final all = <ScheduledNotification>[];
+  final reminders = <JoinedPart>[
+    for (final part in carried)
+      if (settings.allows(part.item.kind) && part.item.at.isAfter(earliest))
+        part,
+  ];
   for (final MapEntry(key: group, value: items) in groups.entries) {
     final upcoming = [
       for (final item in applySettings(items, settings))
         if (item.at.isAfter(earliest)) item,
     ]..sort((a, b) => a.at.compareTo(b.at));
-    for (final item in upcoming.take(perGroup)) {
-      all.add(
-        ScheduledNotification(
-          group: group,
-          key: item.key,
-          kind: item.kind,
-          at: item.at,
-          title: item.title,
-          body: item.body,
-          target: item.payload,
-          exact: exact,
-          channelName: chrome.channelNames[item.kind] ?? '',
-          snoozeLabel: chrome.snoozeLabel,
-          done: item.done,
-          doneLabel: item.done == null ? '' : chrome.doneLabel,
-        ),
-      );
-    }
+    reminders.addAll([
+      for (final item in upcoming.take(perGroup)) JoinedPart(group, item),
+    ]);
   }
-  all.sort((a, b) => a.at.compareTo(b.at));
+  final sets = chrome.joined == null
+      ? [for (final reminder in reminders) [reminder]]
+      : joinReminders(reminders);
+  final all = [
+    for (final parts in sets) _scheduled(parts, chrome: chrome, exact: exact),
+  ]..sort((a, b) => a.at.compareTo(b.at));
   return all.take(total).toList();
+}
+
+/// The notification of one reminder, or of several that ring as one: at the
+/// first one's time, under its group and key. A tap on a joined one opens
+/// Home, where Today has the pets together.
+ScheduledNotification _scheduled(
+  List<JoinedPart> parts, {
+  required NotificationChrome chrome,
+  required bool exact,
+}) {
+  final JoinedPart(:group, :item) = parts.first;
+  final l10n = parts.length > 1 ? chrome.joined : null;
+  return ScheduledNotification(
+    group: group,
+    key: item.key,
+    kind: item.kind,
+    at: item.at,
+    title: l10n == null ? item.title : joinedTitle(l10n, parts),
+    body: l10n == null ? item.body : joinedBody(l10n, parts),
+    target: l10n == null ? item.payload : homeTarget,
+    exact: exact,
+    channelName: chrome.channelNames[item.kind] ?? '',
+    snoozeLabel: chrome.snoozeLabel,
+    done: l10n == null ? item.done : null,
+    doneLabel: l10n != null
+        ? l10n.allDone
+        : item.done == null
+        ? ''
+        : chrome.doneLabel,
+    parts: l10n == null ? const [] : parts,
+  );
 }
 
 /// The real [NotificationSink]: schedules the reminders on the phone
@@ -145,10 +188,12 @@ List<ScheduledNotification> notificationsToSchedule({
 /// on the phone with what does ([NotificationPlatform.pending]) and only
 /// schedules or cancels the difference. A group nobody synced since the app
 /// started is left as it is, so reminders of a feature that has not loaded
-/// yet survive a restart.
+/// yet survive a restart; that holds for its part of a joined notification
+/// too, which is planned again with the parts that are known.
 ///
 /// A reminder snoozed with "In 15 min" stays while its key is still in its
-/// group (with its kind on), and goes when the occurrence is answered.
+/// group (with its kind on), and goes when the occurrence is answered. A
+/// joined one stays for the pets that are still waiting.
 class LocalNotificationSink implements NotificationSink {
   LocalNotificationSink(
     this._platform, {
@@ -217,9 +262,10 @@ class LocalNotificationSink implements NotificationSink {
     return _run(() async {
       final pending = await _platform.pending();
       for (final (_, notification) in pending) {
-        final group = notification?.group;
-        if (group != null && group.startsWith(prefix) && !keep.contains(group)) {
-          _groups[group] = const [];
+        for (final group in notification?.groups ?? const <String>{}) {
+          if (group.startsWith(prefix) && !keep.contains(group)) {
+            _groups[group] = const [];
+          }
         }
       }
       for (final group in [..._groups.keys]) {
@@ -255,8 +301,20 @@ class LocalNotificationSink implements NotificationSink {
 
   Future<void> _reconcile() async {
     final settings = _settings;
+    final pending = await _platform.pending();
+    bool known(String group) => _groups.containsKey(group);
     final wanted = notificationsToSchedule(
       groups: _groups,
+      // A joined notification that has to be planned again keeps the pets
+      // whose own plan has not loaded yet.
+      carried: [
+        for (final (_, notification) in pending)
+          if (notification != null &&
+              !notification.snoozed &&
+              notification.groups.any(known))
+            for (final part in notification.parts)
+              if (!known(part.group)) part,
+      ],
       settings: settings,
       now: _now(),
       exact: _exact,
@@ -273,15 +331,21 @@ class LocalNotificationSink implements NotificationSink {
     };
 
     final waiting = <int, ScheduledNotification>{};
-    for (final (id, notification) in await _platform.pending()) {
+    for (final (id, notification) in pending) {
       if (notification == null) {
         await _platform.cancel(id);
         continue;
       }
-      final live = liveKeys[notification.group];
-      if (live == null) continue;
-      if (notification.snoozed) {
-        if (!live.contains(notification.key)) await _platform.cancel(id);
+      if (!notification.groups.any(known)) continue;
+      if (notification.snoozed && notification.parts.isNotEmpty) {
+        await _refreshSnoozed(id, notification, [
+          for (final part in notification.parts)
+            if (liveKeys[part.group]?.contains(part.item.key) ?? true) part,
+        ]);
+      } else if (notification.snoozed) {
+        if (!liveKeys[notification.group]!.contains(notification.key)) {
+          await _platform.cancel(id);
+        }
       } else if (!wantedById.containsKey(id)) {
         await _platform.cancel(id);
       } else {
@@ -292,5 +356,24 @@ class LocalNotificationSink implements NotificationSink {
       if (waiting[notification.id]?.encode() == notification.encode()) continue;
       await _platform.schedule(notification);
     }
+  }
+
+  /// A joined reminder waiting its 15 minutes, now that only [left] of its
+  /// pets still wait: gone without any, else for those alone.
+  Future<void> _refreshSnoozed(
+    int id,
+    ScheduledNotification notification,
+    List<JoinedPart> left,
+  ) async {
+    if (left.length == notification.parts.length) return;
+    await _platform.cancel(id);
+    if (left.isEmpty) return;
+    await _platform.schedule(
+      _scheduled(
+        left,
+        chrome: _chrome,
+        exact: notification.exact,
+      ).copyWith(at: notification.at, snoozed: true),
+    );
   }
 }

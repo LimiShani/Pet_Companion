@@ -68,6 +68,7 @@ Future<void> main() async {
   final notificationsStart = FlutterNotificationPlatform.start(
     snoozeLabel: lookupNotificationsL10n(locale).snooze,
     doneLabel: lookupNotificationsL10n(locale).done,
+    allDoneLabel: lookupNotificationsL10n(locale).allDone,
   );
   // Push notifications from the community: only with Firebase settings.
   final pushStart = FirebasePushMessaging.start(

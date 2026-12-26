@@ -77,6 +77,15 @@ A list that gets longer with use needs a limit, set when it is designed:
 * **A medicine is never folded while it waits:** a dose that is due, or will
   be within the hour, shows even past the four, and a line that holds a later
   dose names it first. A single row is never folded.
+* **Several pets:** the same meal, walk or routine (same kind and name, up
+  to an hour apart) is one row with one tick for all of them; tapping it
+  shows a row for each pet. Medicines never share a row.
+* **Reminders:** the same meal or walk of several pets, up to 30 minutes
+  apart, rings once, at the first one's time, and names the later times.
+  Every dose rings alone, at its own time.
+* **Health's Schedule** has today's medicines, open questions, the next three
+  dates and one row for all that is set up. Meals and walks are ticked on
+  Home only.
 * **Unanswered doses:** one card per medicine, not one per day. An answer for
   several doses is always a person's tap, and can be undone.
 

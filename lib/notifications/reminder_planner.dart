@@ -100,6 +100,15 @@ List<PlannedNotification> planReminders(
       NotificationKind.walk => _or(item.title, l10n.walkFallback),
       _ => _medicineBody(l10n, item, medication),
     };
+    // The same meal or walk of several pets can ring as one notification;
+    // a medicine never does.
+    final name = item.title.trim();
+    final join =
+        petName.isEmpty ||
+            name.isEmpty ||
+            (kind != NotificationKind.meal && kind != NotificationKind.walk)
+        ? null
+        : JoinAs(pet: petName, routine: name);
     final target = switch (kind) {
       NotificationKind.meal => feedingTarget(petId),
       NotificationKind.walk => activityTarget(petId),
@@ -127,6 +136,7 @@ List<PlannedNotification> planReminders(
             dueMinutes: minutesOf(item.time),
             shiftDays: shift,
           ),
+          join: join,
         ),
       );
     }

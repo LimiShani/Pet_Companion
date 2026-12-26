@@ -58,6 +58,22 @@ class NotificationsL10nEn extends NotificationsL10n {
   String get done => 'Done';
 
   @override
+  String get allDone => 'All done';
+
+  @override
+  String joinedTitle(String routine, String pets, String last) {
+    return '$routine for $pets and $last';
+  }
+
+  @override
+  String joinedLater(String pet, String time) {
+    return '$pet\'s is at $time';
+  }
+
+  @override
+  String get joinedNow => 'It\'s time';
+
+  @override
   String get sectionTitle => 'Notifications';
 
   @override

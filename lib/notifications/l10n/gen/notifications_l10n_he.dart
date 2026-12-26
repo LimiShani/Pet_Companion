@@ -58,6 +58,22 @@ class NotificationsL10nHe extends NotificationsL10n {
   String get done => 'בוצע';
 
   @override
+  String get allDone => 'בוצע לכולם';
+
+  @override
+  String joinedTitle(String routine, String pets, String last) {
+    return '\u2068$routine\u2069 · \u2068$pets\u2069, \u2068$last\u2069';
+  }
+
+  @override
+  String joinedLater(String pet, String time) {
+    return '\u2068$pet\u2069 בשעה \u2068$time\u2069';
+  }
+
+  @override
+  String get joinedNow => 'הגיע הזמן';
+
+  @override
   String get sectionTitle => 'התראות';
 
   @override

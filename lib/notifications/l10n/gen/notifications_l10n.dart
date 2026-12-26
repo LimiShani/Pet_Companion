@@ -163,6 +163,30 @@ abstract class NotificationsL10n {
   /// **'Done'**
   String get done;
 
+  /// Button on a reminder that is for several pets: records it for every one of them. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'All done'**
+  String get allDone;
+
+  /// Title of a reminder for the same meal or walk of several pets: Dinner for Soya, Mimi and Kelly. {pets} is every name but the last, separated by commas.
+  ///
+  /// In en, this message translates to:
+  /// **'{routine} for {pets} and {last}'**
+  String joinedTitle(String routine, String pets, String last);
+
+  /// In a reminder for several pets: the own, later time of one of them. Kelly's is at 19:30.
+  ///
+  /// In en, this message translates to:
+  /// **'{pet}\'s is at {time}'**
+  String joinedLater(String pet, String time);
+
+  /// Text of a reminder for several pets that are all due at the same time.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s time'**
+  String get joinedNow;
+
   /// Section of the Settings page.
   ///
   /// In en, this message translates to:

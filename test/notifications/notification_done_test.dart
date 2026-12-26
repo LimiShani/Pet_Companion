@@ -56,7 +56,7 @@ void main() {
       expect(back.doneLabel, 'Done');
       expect(back.hasDone, isTrue);
       expect(back.encode(), n.encode());
-      final action = back.doneAt(DateTime(2026, 10, 3, 19, 40))!;
+      final action = back.doneAt(DateTime(2026, 10, 3, 19, 40)).single;
       expect(action.done, _dinner);
       expect(action.group, 'health:kelly');
       expect(action.key, 'item:dinner@2026-10-03');
@@ -93,7 +93,7 @@ void main() {
       expect(n.snoozeLabel, 'In 15 min');
       expect(n.done, isNull);
       expect(n.hasDone, isFalse);
-      expect(n.doneAt(_now), isNull);
+      expect(n.doneAt(_now), isEmpty);
     });
 
     test('with an unreadable Done is a reminder without Done', () {

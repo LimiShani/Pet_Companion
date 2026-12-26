@@ -8,6 +8,15 @@ import 'notification_done.dart';
 /// each pet ("Kelly's week").
 enum NotificationKind { meal, walk, medicine, appointment, basket, weekly }
 
+/// What lets a meal or a walk ring together with the same one of the other
+/// pets: whose it is and what it is called. See `joined_reminders.dart`.
+class JoinAs {
+  const JoinAs({required this.pet, required this.routine});
+
+  final String pet;
+  final String routine;
+}
+
 /// One notification the phone should show at [at].
 class PlannedNotification {
   const PlannedNotification({
@@ -18,6 +27,7 @@ class PlannedNotification {
     required this.body,
     this.payload,
     this.done,
+    this.join,
   });
 
   /// Stable within its group (e.g. `<planItemId>@2026-10-03`), so syncing
@@ -36,7 +46,15 @@ class PlannedNotification {
   /// What its "Done" button records; `null` for a reminder without one
   /// (appointments, the basket).
   final CareDone? done;
+
+  /// Set on a meal or walk that may ring together with another pet's;
+  /// `null` for what always rings alone (medicines, appointments).
+  final JoinAs? join;
 }
+
+/// The [PlannedNotification.payload] that opens Home, for what is about
+/// several pets.
+const homeTarget = 'home';
 
 /// Schedules the phone's notifications.
 ///
@@ -49,7 +67,9 @@ class PlannedNotification {
 /// notification opens the page its [PlannedNotification.payload] names:
 /// `feeding:<petId>` the feeding page, `activity:<petId>` the activity
 /// page, `health:<petId>` Health's Schedule, `basket:<petId>` the Store
-/// tab; the pet becomes the selected pet first. The real sink is
+/// tab; the pet becomes the selected pet first. [homeTarget] opens Home. The
+/// same meal or walk of several pets may ring as one notification (see
+/// `joined_reminders.dart`). The real sink is
 /// `LocalNotificationSink` (`local_notification_sink.dart`).
 abstract class NotificationSink {
   Future<void> syncGroup(String group, List<PlannedNotification> items);

@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pet_companion/features/today/today_card.dart';
 import 'package:pet_companion/notifications/notifications.dart';
 import 'package:pet_companion/services/pet_records/data/fake_health_repository.dart';
 import 'package:pet_companion/services/pet_records/data/health_models.dart';
 import 'package:pet_companion/services/pet_records/state/health_providers.dart';
+import 'package:pet_companion/widgets/app_bottom_nav.dart';
 
 import '../helpers.dart';
 import 'notification_test_helpers.dart';
@@ -128,6 +130,61 @@ void main() {
     phone.pressDone(action);
     await _settle(tester);
     expect(health.saved.length, saves);
+  });
+
+  testWidgets('dinner of two pets rings once: a tap opens Home, and "All done" records both', (tester) async {
+    final phone = FakeNotificationPlatform(currentAccess: const NotificationAccess(allowed: true, exact: true));
+    final health = _Health();
+    await tester.runAsync(
+      () => health.savePlanItem(
+        const CarePlanItem(
+          id: '',
+          petId: 'soya',
+          kind: CareKind.feeding,
+          title: 'Dinner',
+          time: TimeOfDay(hour: 19, minute: 15),
+        ),
+      ),
+    );
+    await pumpAppWithNotifications(tester, phone, health: health);
+    await signInAsDemo(tester);
+    await _settle(tester);
+
+    final joined = phone.scheduled.values.where((n) => n.parts.isNotEmpty).toList()
+      ..sort((a, b) => a.at.compareTo(b.at));
+    expect(joined, isNotEmpty);
+    expect({for (final n in joined) n.title}, {'Dinner for Soya and Kelly'});
+    expect({for (final n in joined) n.body}, {"Kelly's is at 19:30"});
+    // Dinner rings in no other way.
+    expect(phone.scheduled.values.where((n) => n.parts.isEmpty && n.body.startsWith('Dinner')), isEmpty);
+    // Kelly's evening dose still rings alone.
+    expect(phone.of('health:kelly').any((n) => n.kind == NotificationKind.medicine), isTrue);
+
+    await tester.tap(find.descendant(of: find.byType(AppBottomNav), matching: find.text('Health')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(TodayCard.cardKey), findsNothing);
+    phone.tap(joined.first.target!);
+    await _settle(tester);
+    expect(find.byKey(TodayCard.cardKey), findsOneWidget);
+
+    // The first day that rings, whichever it is by the real clock.
+    final next = joined.first;
+    final actions = next.doneAt(DateTime.now());
+    expect(actions, hasLength(2));
+    final due = {for (final action in actions) action.done.itemId: action.done.dueOn};
+    actions.forEach(phone.pressDone);
+    await _settle(tester);
+    expect({for (final log in health.saved) log.petId}, {'soya', 'kelly'});
+    for (final log in health.saved) {
+      expect(log.status, CareLogStatus.done);
+      expect(isSameDay(log.dueOn, due[log.planItemId]!), isTrue);
+    }
+    // Neither rings again that day.
+    expect(
+      phone.scheduled.values.where((n) => isSameDay(n.at, next.at) && n.title.contains('Dinner')),
+      isEmpty,
+    );
+    expect(phone.scheduled.containsKey(next.id), isFalse);
   });
 
   testWidgets('Done records the walk, the dose given at the press, and a routine', (tester) async {
