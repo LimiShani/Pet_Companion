@@ -175,6 +175,35 @@ class TodayController extends Notifier<void> {
     return log;
   }
 
+  /// Ticks a merged row: every pet of it that is still open, at once (each
+  /// has a plan of its own). When one fails the others are kept, and the
+  /// first failure is thrown once all have been tried.
+  Future<void> tickAll(TodayItem merged) =>
+      _all(merged.members.where((m) => !m.isDone), tick);
+
+  /// Takes back every answer of a merged row, as [tickAll] gives them.
+  Future<void> undoAll(TodayItem merged) =>
+      _all(merged.members.where((m) => m.isDone), undo);
+
+  Future<void> _all(
+    Iterable<TodayItem> items,
+    Future<Object?> Function(TodayItem item) action,
+  ) async {
+    (Object, StackTrace)? failed;
+    await Future.wait([
+      for (final item in items)
+        action(item).then<void>(
+          (_) {},
+          onError: (Object error, StackTrace stack) {
+            failed ??= (error, stack);
+          },
+        ),
+    ]);
+    if (failed case (final error, final stack)) {
+      Error.throwWithStackTrace(error, stack);
+    }
+  }
+
   /// Takes back the answer of a done row (see [TodayItem.canUndo]).
   Future<void> undo(TodayItem item) async {
     final log = item.log;

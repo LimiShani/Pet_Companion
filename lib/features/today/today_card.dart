@@ -186,8 +186,18 @@ class _TodayList extends StatefulWidget {
 class _TodayListState extends State<_TodayList> {
   final _unfolded = <TodayFold>{};
 
-  /// The id of the row answered last while the list was on screen.
-  String? _justDone;
+  /// What was answered last while the list was on screen: one row's id, or
+  /// the ids behind a merged row.
+  List<String> _justDone = const [];
+
+  /// While a merged row is being written ([_justDone]), what its pets will
+  /// be: done, or open again. Each pet's plan reports by itself, and the
+  /// row must not come apart in between.
+  bool? _writing;
+
+  /// The merged rows opened to their pets, by the ids of the pets' rows, so
+  /// that a row stays open when one of its pets leaves it.
+  final _opened = <String>{};
 
   @override
   void didUpdateWidget(_TodayList old) {
@@ -197,9 +207,38 @@ class _TodayListState extends State<_TodayList> {
         if (!item.isDone) item.id,
     };
     for (final item in widget.day.items) {
-      if (item.isDone && wasOpen.contains(item.id)) _justDone = item.id;
+      if (!item.isDone || !wasOpen.contains(item.id)) continue;
+      if (_writing == true && _justDone.contains(item.id)) continue;
+      _justDone = [item.id];
+      _writing = null;
+    }
+    final writing = _writing;
+    if (writing != null &&
+        widget.day.items
+            .where((item) => _justDone.contains(item.id))
+            .every((item) => item.isDone == writing)) {
+      _writing = null;
+      if (!writing) _justDone = const [];
     }
   }
+
+  /// A merged row is about to be ticked ([done]) or taken back.
+  void _answering(TodayItem merged, bool done) => setState(() {
+    _justDone = [for (final member in merged.members) member.id];
+    _writing = done;
+  });
+
+  /// It could not be saved for every pet: those that were fold away, and
+  /// the others are a row again.
+  void _failed() => setState(() {
+    _justDone = const [];
+    _writing = null;
+  });
+
+  void _toggleMembers(TodayItem merged) => setState(() {
+    final ids = [for (final member in merged.members) member.id];
+    ids.any(_opened.contains) ? _opened.removeAll(ids) : _opened.addAll(ids);
+  });
 
   void _toggle(TodayFold fold) => setState(
     () =>
@@ -211,19 +250,39 @@ class _TodayListState extends State<_TodayList> {
     final day = widget.day;
     final namePet = day.petCount > 1;
     final layout = todayLayout(day.items, day.now, justDone: _justDone);
-    Widget row(TodayItem item) => TodayRow(
-      key: TodayCard.rowKey(item.id),
-      item: item,
-      now: day.now,
-      namePet: namePet,
-    );
+    List<Widget> row(TodayItem item) {
+      final opened =
+          item.isMerged && item.members.any((m) => _opened.contains(m.id));
+      return [
+        TodayRow(
+          key: TodayCard.rowKey(item.id),
+          item: item,
+          now: day.now,
+          namePet: namePet,
+          opened: opened,
+          onToggle: () => _toggleMembers(item),
+          onAnswering: (done) => _answering(item, done),
+          onFailed: _failed,
+        ),
+        if (opened)
+          for (final member in item.members)
+            TodayRow(
+              key: TodayCard.rowKey(member.id),
+              item: member,
+              now: day.now,
+              namePet: false,
+              underMerged: true,
+            ),
+      ];
+    }
+
     final justDone = layout.justDone;
     // One flat list of keyed rows: a row that moves from one group to
     // another keeps its state, and with it the tick that is filling.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final item in layout.open) row(item),
+        for (final item in layout.open) ...row(item),
         for (final fold in TodayFold.values)
           if (layout.folds[fold] case final items? when items.isNotEmpty) ...[
             if (items.length > 1)
@@ -236,9 +295,9 @@ class _TodayListState extends State<_TodayList> {
                 onTap: () => _toggle(fold),
               ),
             if (items.length == 1 || _unfolded.contains(fold))
-              for (final item in items) row(item),
+              for (final item in items) ...row(item),
           ],
-        if (justDone != null) row(justDone),
+        if (justDone != null) ...row(justDone),
       ],
     );
   }
@@ -273,10 +332,10 @@ class _FoldRow extends ConsumerWidget {
       TodayFold.done => (Icons.done_all_rounded, l10n.foldDone(count)),
     };
     final preview = todayFoldPreview(fold, items);
-    final petName = ref.watch(
-      petsProvider.select((pets) => _petOf(pets, preview.petId)?.name),
+    final petNames = ref.watch(
+      petsProvider.select((pets) => _namesOf(pets, preview)),
     );
-    final title = _titleOf(context, preview, petName, namePet: namePet);
+    final title = _titleOf(context, preview, petNames, namePet: namePet);
     // A notice's second line would only repeat how far along it is.
     final when = fold == TodayFold.notices
         ? null
@@ -354,6 +413,12 @@ Pet? _petOf(List<Pet> pets, String id) {
   return null;
 }
 
+/// The pets a row is for: "Kelly", or "Soya, Mimi, Kelly".
+String? _namesOf(List<Pet> pets, TodayItem item) {
+  final names = [for (final id in item.petIds) ?_petOf(pets, id)?.name];
+  return names.isEmpty ? null : names.join(', ');
+}
+
 /// What a row says: the item's name, with the pet's when [namePet].
 String _titleOf(
   BuildContext context,
@@ -411,7 +476,10 @@ String? _subtitleOf(BuildContext context, TodayItem item) {
   final at = item.isDone ? item.doneAt : item.time;
   if (at == null) return null;
   final time = format.time(at);
-  if (!item.isDone) return time;
+  if (!item.isDone) {
+    final last = format.time(item.lastTime ?? at);
+    return last == time ? time : l10n.timeSpan(time, last);
+  }
   final who = item.doneByMe ? l10n.you : (item.doneBy ?? '');
   if (item.isSkipped) {
     return who.isEmpty ? l10n.notDoneAt(time) : l10n.notDoneBy(time, who);
@@ -468,15 +536,38 @@ class _EmptyDay extends ConsumerWidget {
 ///
 /// Tapping the rest of the row opens what it is about (the meal, walk or
 /// dose sheet, the routine, the basket, the first 30 days, the checklist).
+///
+/// A merged row ([TodayItem.isMerged]) ticks for all of its pets; tapping
+/// the rest of it shows a row for each pet under it ([underMerged]).
 class TodayRow extends ConsumerStatefulWidget {
   const TodayRow({
     super.key,
     required this.item,
     required this.now,
     required this.namePet,
+    this.opened = false,
+    this.underMerged = false,
+    this.onToggle,
+    this.onAnswering,
+    this.onFailed,
   });
 
   final TodayItem item;
+
+  /// The rows of a merged row's pets are shown.
+  final bool opened;
+
+  /// One pet's row under a merged one: it says only whose it is and when.
+  final bool underMerged;
+
+  /// Shows or hides a merged row's pets.
+  final VoidCallback? onToggle;
+
+  /// A merged row is about to be written: done, or taken back.
+  final ValueChanged<bool>? onAnswering;
+
+  /// A merged row could not be written for every pet.
+  final VoidCallback? onFailed;
 
   /// When the list was worked out (what the row shows; a tick reads the
   /// clock again).
@@ -522,6 +613,10 @@ class _TodayRowState extends ConsumerState<TodayRow> {
 
   Future<void> _open() async {
     final item = _item;
+    if (item.isMerged) {
+      widget.onToggle?.call();
+      return;
+    }
     switch (item.kind) {
       case TodayKind.meal:
         await openFeature<Object>(context, 'log-meal', item.petId, {
@@ -573,12 +668,18 @@ class _TodayRowState extends ConsumerState<TodayRow> {
     String errorText(Object error) => healthErrorOf(context, error);
     try {
       final controller = ref.read(todayControllerProvider.notifier);
-      if (item.isDone) {
+      if (item.isMerged) {
+        widget.onAnswering?.call(!item.isDone);
+        await (item.isDone
+            ? controller.undoAll(item)
+            : controller.tickAll(item));
+      } else if (item.isDone) {
         await controller.undo(item);
       } else {
         await controller.tick(item);
       }
     } catch (error) {
+      if (item.isMerged && mounted) widget.onFailed?.call();
       messenger
         ?..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(errorText(error))));
@@ -612,7 +713,18 @@ class _TodayRowState extends ConsumerState<TodayRow> {
     final pet = ref.watch(
       petsProvider.select((pets) => _petOf(pets, item.petId)),
     );
-    final title = _titleOf(context, item, pet?.name, namePet: widget.namePet);
+    final names = ref.watch(
+      petsProvider.select((pets) => _namesOf(pets, item)),
+    );
+    // A pet's row under a merged one says only its name, but its tick still
+    // says what it is for.
+    final full = _titleOf(
+      context,
+      item,
+      names,
+      namePet: widget.namePet || widget.underMerged,
+    );
+    final title = widget.underMerged ? names ?? '' : full;
     final subtitle = _subtitleOf(context, item);
     final done = item.isDone;
     final canEdit =
@@ -623,13 +735,16 @@ class _TodayRowState extends ConsumerState<TodayRow> {
     if (canEdit) {
       final undo = done && item.canUndo(widget.now);
       trailing = Semantics(
+        // Its own stop for a screen reader: the row around it opens.
+        container: true,
+        onTap: _busy ? null : _tick,
         button: true,
         checked: done,
         label: !done
-            ? l10n.markDone(title)
+            ? l10n.markDone(full)
             : undo
-            ? l10n.undoDone(title)
-            : l10n.doneSemantics(title),
+            ? l10n.undoDone(full)
+            : l10n.doneSemantics(full),
         excludeSemantics: true,
         child: InkResponse(
           key: TodayCard.tickKey(item.id),
@@ -662,7 +777,11 @@ class _TodayRowState extends ConsumerState<TodayRow> {
           padding: const EdgeInsets.symmetric(vertical: 2),
           child: Row(
             children: [
-              AreaDisc(icon, area: area),
+              // Under a merged row: in line with its text, without a disc.
+              if (widget.underMerged)
+                const SizedBox(width: AreaDisc.defaultSize)
+              else
+                AreaDisc(icon, area: area),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -679,13 +798,30 @@ class _TodayRowState extends ConsumerState<TodayRow> {
                       overflow: TextOverflow.ellipsis,
                     ),
                     if (subtitle != null)
-                      Text(
-                        subtitle,
-                        style: AppText.secondary.copyWith(
-                          color: AppColors.brown,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              subtitle,
+                              style: AppText.secondary.copyWith(
+                                color: AppColors.brown,
+                              ),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          // The row opens to its pets.
+                          if (item.isMerged) ...[
+                            const SizedBox(width: 2),
+                            AppIcon(
+                              widget.opened
+                                  ? Icons.expand_less_rounded
+                                  : Icons.expand_more_rounded,
+                              size: 18,
+                              color: AppColors.brown,
+                            ),
+                          ],
+                        ],
                       ),
                   ],
                 ),
@@ -702,7 +838,13 @@ class _TodayRowState extends ConsumerState<TodayRow> {
       opacity: done ? TodayRow.doneOpacity : 1,
       duration: AppMotion.of(context, AppMotion.settle),
       curve: AppMotion.curve,
-      child: row,
+      child: !item.isMerged
+          ? row
+          : Semantics(
+              expanded: widget.opened,
+              onTapHint: widget.opened ? l10n.hidePets : l10n.showPets,
+              child: row,
+            ),
     );
   }
 }

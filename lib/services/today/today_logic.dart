@@ -41,6 +41,10 @@ const todayOpenRows = 4;
 /// A dose due within this long is shown whatever else is on the list.
 const todayDoseAhead = Duration(hours: 1);
 
+/// The same meal, walk or routine of several pets shares a row when none of
+/// them is more than this long after the first.
+const todayMergeWindow = Duration(hours: 1);
+
 /// A tick on a walk records this many minutes: a plan item has no length,
 /// and this is what the walk sheet starts on.
 const todayWalkMinutes = 30;
@@ -61,13 +65,36 @@ class TodayItem {
     this.line,
     this.firstDays,
     this.essentials,
+    this.members = const [],
   });
+
+  /// One row for the same thing of several pets ([mergeToday]): [members]
+  /// by time, one per pet, at least two.
+  factory TodayItem.merged(List<TodayItem> members) {
+    final first = members.first;
+    // Who answered last speaks for the row once it is all done.
+    final last = members.reduce(
+      (a, b) => (b.doneAt ?? b.time!).isBefore(a.doneAt ?? a.time!) ? a : b,
+    );
+    return TodayItem(
+      id: 'pets:${([for (final m in members) m.id]..sort()).join('+')}',
+      kind: first.kind,
+      petId: first.petId,
+      title: first.title,
+      time: first.time,
+      entry: first.entry,
+      doneBy: last.doneBy,
+      doneByMe: last.doneByMe,
+      members: members,
+    );
+  }
 
   /// Unique within the day (also the row's key).
   final String id;
   final TodayKind kind;
 
-  /// The pet it is for; empty for a basket product of the whole home.
+  /// The pet it is for (the first one of a merged row); empty for a basket
+  /// product of the whole home.
   final String petId;
 
   /// The plan item's or the product's name, as the owner typed it. Empty
@@ -97,26 +124,52 @@ class TodayItem {
   final FirstDaysView? firstDays;
   final PetCompleteness? essentials;
 
+  /// The rows a merged row stands for, one per pet; empty for a row of its
+  /// own.
+  final List<TodayItem> members;
+
+  bool get isMerged => members.isNotEmpty;
+
+  /// The pets it is for, in the order the row names them.
+  List<String> get petIds =>
+      isMerged ? [for (final member in members) member.petId] : [petId];
+
+  /// When the last pet of a merged row is due; [time] for any other.
+  DateTime? get lastTime => isMerged ? members.last.time : time;
+
   CareLog? get log => entry?.log;
 
   /// A row with a tick (a meal, walk, routine or dose); the others only
   /// open a page.
   bool get isTickable => entry != null;
   bool get isDated => time != null;
-  bool get isDone => log != null;
+  bool get isDone =>
+      isMerged ? members.every((member) => member.isDone) : log != null;
 
   /// Answered, but not as done ("Not eaten", "Not given").
-  bool get isSkipped => log != null && log!.status != CareLogStatus.done;
+  bool get isSkipped => isMerged
+      ? members.every((member) => member.isSkipped)
+      : log != null && log!.status != CareLogStatus.done;
 
   /// When it was done (or answered).
-  DateTime? get doneAt => log?.doneAt ?? log?.loggedAt;
+  DateTime? get doneAt {
+    if (!isMerged) return log?.doneAt ?? log?.loggedAt;
+    DateTime? latest;
+    for (final member in members) {
+      final at = member.doneAt;
+      if (at != null && (latest == null || at.isAfter(latest))) latest = at;
+    }
+    return latest;
+  }
 
   bool isOverdue(DateTime now) =>
       !isDone && time != null && time!.isBefore(now);
 
   /// A tick on the done row takes the answer back: only the account's own
-  /// answer, and only within [todayUndoWindow] of logging it.
+  /// answer, and only within [todayUndoWindow] of logging it. A merged row
+  /// takes back all of its answers or none.
   bool canUndo(DateTime now) {
+    if (isMerged) return members.every((member) => member.canUndo(now));
     final logged = log?.loggedAt;
     if (logged == null || !doneByMe) return false;
     return now.difference(logged) < todayUndoWindow;
@@ -133,6 +186,71 @@ class TodayItem {
     if (item.isDone) done++;
   }
   return (done: done, total: total);
+}
+
+/// [items] with the same meal, walk or routine of several pets put into one
+/// row: the same kind and the same name ([sameRoutineName]), each at most
+/// [todayMergeWindow] after the first. What is answered keeps a row of its
+/// own, with its own time and who did it.
+///
+/// A dose never merges, even of the same medicine: a tick on it must say
+/// which pet got it. [together] are the ids of a merged row that is being
+/// answered: they stay one row whatever has been saved of it so far.
+List<TodayItem> mergeToday(
+  List<TodayItem> items, {
+  List<String> together = const [],
+}) {
+  bool same(TodayItem a, TodayItem b) =>
+      a.kind == b.kind &&
+      a.entry!.item.kind == b.entry!.item.kind &&
+      sameRoutineName(a.title, b.title);
+
+  final held = together.length < 2
+      ? const <TodayItem>[]
+      : ([
+          for (final item in items)
+            if (together.contains(item.id)) item,
+        ]..sort(
+          (a, b) => together.indexOf(a.id).compareTo(together.indexOf(b.id)),
+        ));
+  final taken = <String>{};
+  if (held.length > 1) taken.addAll([for (final item in held) item.id]);
+  final result = <TodayItem>[];
+  var heldShown = false;
+  for (final (i, item) in items.indexed) {
+    if (held.length > 1 && !heldShown && together.contains(item.id)) {
+      heldShown = true;
+      result.add(TodayItem.merged(held));
+      continue;
+    }
+    if (taken.contains(item.id)) continue;
+    final merges =
+        !item.isDone &&
+        item.isDated &&
+        (item.kind == TodayKind.meal ||
+            item.kind == TodayKind.walk ||
+            item.kind == TodayKind.routine);
+    if (!merges) {
+      result.add(item);
+      continue;
+    }
+    final last = item.time!.add(todayMergeWindow);
+    final members = [item];
+    for (final other in items.skip(i + 1)) {
+      if (other.isDone ||
+          !other.isDated ||
+          taken.contains(other.id) ||
+          !same(item, other) ||
+          other.time!.isAfter(last) ||
+          members.any((member) => member.petId == other.petId)) {
+        continue;
+      }
+      members.add(other);
+      taken.add(other.id);
+    }
+    result.add(members.length == 1 ? item : TodayItem.merged(members));
+  }
+  return result;
 }
 
 /// The lines the Today card folds rows into, in the order they are shown.
@@ -172,20 +290,23 @@ class TodayLayout {
 /// Up to [todayOpenRows] rows still to do stay in view. A dose that is due,
 /// or will be within [todayDoseAhead], always does, even past that number:
 /// a medicine is never folded away while it waits. The rows nearest to
-/// [now] take the places left. [justDone] is the id of the row answered
-/// last, if any.
+/// [now] take the places left. [justDone] is what was answered last, if
+/// anything: the id of one row, or those of a merged one.
+///
+/// Rows of several pets are merged first ([mergeToday]), so "Dinner" for
+/// three pets takes one place.
 TodayLayout todayLayout(
   Iterable<TodayItem> items,
   DateTime now, {
-  String? justDone,
+  List<String> justDone = const [],
 }) {
   final open = <TodayItem>[];
   final notices = <TodayItem>[];
   final done = <TodayItem>[];
   TodayItem? last;
-  for (final item in items) {
+  for (final item in mergeToday(items.toList(), together: justDone)) {
     if (item.isDone) {
-      if (item.id == justDone) {
+      if (item.isMerged || justDone.contains(item.id)) {
         last = item;
       } else {
         done.add(item);
@@ -194,6 +315,14 @@ TodayLayout todayLayout(
       (item.isDated ? open : notices).add(item);
     }
   }
+
+  // A merged row that is half saved comes from among the done ones.
+  final byTime = open.indexed.toList()
+    ..sort((a, b) {
+      final c = a.$2.time!.compareTo(b.$2.time!);
+      return c != 0 ? c : a.$1.compareTo(b.$1);
+    });
+  open.setAll(0, [for (final (_, item) in byTime) item]);
 
   final doseLimit = now.add(todayDoseAhead);
   final shown = {

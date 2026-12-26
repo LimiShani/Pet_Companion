@@ -187,6 +187,24 @@ abstract class TodayL10n {
   /// **'{count} for when you have time'**
   String foldNotices(int count);
 
+  /// Under a row for several pets: from the first pet's time to the last one's. 19:00 to 19:30.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String timeSpan(String from, String to);
+
+  /// Screen reader hint on a row for several pets.
+  ///
+  /// In en, this message translates to:
+  /// **'Show each pet'**
+  String get showPets;
+
+  /// Screen reader hint on a row for several pets that is open.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide each pet'**
+  String get hidePets;
+
   /// Screen reader hint of a folded row.
   ///
   /// In en, this message translates to:

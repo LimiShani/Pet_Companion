@@ -138,6 +138,26 @@
       }
     }
   },
+  "timeSpan": "{from} to {to}",
+  "@timeSpan": {
+    "description": "Under a row for several pets: from the first pet's time to the last one's. 19:00 to 19:30.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "showPets": "Show each pet",
+  "@showPets": {
+    "description": "Screen reader hint on a row for several pets."
+  },
+  "hidePets": "Hide each pet",
+  "@hidePets": {
+    "description": "Screen reader hint on a row for several pets that is open."
+  },
   "showFold": "Show the list",
   "@showFold": {
     "description": "Screen reader hint of a folded row."

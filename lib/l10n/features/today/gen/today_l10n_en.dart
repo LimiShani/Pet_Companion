@@ -85,6 +85,17 @@ class TodayL10nEn extends TodayL10n {
   }
 
   @override
+  String timeSpan(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get showPets => 'Show each pet';
+
+  @override
+  String get hidePets => 'Hide each pet';
+
+  @override
   String get showFold => 'Show the list';
 
   @override

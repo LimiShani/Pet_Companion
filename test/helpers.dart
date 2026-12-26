@@ -40,6 +40,8 @@ Future<void> pumpApp(
   double textScale = 1,
   DateTime? now,
   FakeAuthRepository? auth,
+  // The health data of the day [now]; the sample data unless given.
+  FakeHealthRepository? health,
   List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size * 3;
@@ -59,7 +61,9 @@ Future<void> pumpApp(
         settingsStoreProvider.overrideWithValue(store),
         if (now != null) ...[
           healthClockProvider.overrideWithValue(() => now),
-          healthRepositoryProvider.overrideWithValue(FakeHealthRepository(latency: Duration.zero, now: () => now)),
+          healthRepositoryProvider.overrideWithValue(
+            health ?? FakeHealthRepository(latency: Duration.zero, now: () => now),
+          ),
           careRepositoryProvider.overrideWithValue(FakeCareRepository(latency: Duration.zero)),
           budgetRepositoryProvider.overrideWithValue(FakeBudgetRepository(latency: Duration.zero, now: () => now)),
           firstDaysRepositoryProvider.overrideWithValue(FakeFirstDaysRepository(latency: Duration.zero)),

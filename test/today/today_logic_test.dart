@@ -278,7 +278,7 @@ void main() {
         _row('late', time: _at(12), done: true),
         _row('now', time: _at(14), done: true),
       ]);
-      final layout = todayLayout(items, _at(15), justDone: 'now');
+      final layout = todayLayout(items, _at(15), justDone: const ['now']);
       expect(_ids(layout.open), ['walk']);
       expect(fold(layout, TodayFold.notices), ['runs-out', 'essentials']);
       expect(fold(layout, TodayFold.done), ['early', 'late']);
@@ -289,7 +289,7 @@ void main() {
         for (final item in items)
           if (item.id != 'now') item,
         _row('now', time: _at(14)),
-      ], _at(15), justDone: 'now');
+      ], _at(15), justDone: const ['now']);
       expect(undone.justDone, isNull);
       expect(_ids(undone.open), containsAll(['walk', 'now']));
     });
@@ -301,7 +301,7 @@ void main() {
         _row('runs-out', kind: TodayKind.runsOut),
       ]);
       for (var hour = 0; hour < 24; hour++) {
-        final layout = todayLayout(items, _at(hour), justDone: 'r10');
+        final layout = todayLayout(items, _at(hour), justDone: const ['r10']);
         final placed = [
           ..._ids(layout.open),
           for (final rows in layout.folds.values) ..._ids(rows),
@@ -309,6 +309,101 @@ void main() {
         ];
         expect(placed..sort(), _ids(items)..sort(), reason: 'at $hour');
       }
+    });
+  });
+
+  group('mergeToday', () {
+    TodayItem routine(
+      String pet,
+      String title,
+      DateTime at, {
+      CareKind kind = CareKind.feeding,
+      bool done = false,
+    }) {
+      final item = _item('$pet-$title-${at.hour}', kind, at.hour, pet: pet, title: title);
+      return TodayItem(
+        id: item.id,
+        kind: switch (kind) {
+          CareKind.feeding => TodayKind.meal,
+          CareKind.walk => TodayKind.walk,
+          CareKind.medication => TodayKind.dose,
+          _ => TodayKind.routine,
+        },
+        petId: pet,
+        title: title,
+        time: at,
+        entry: ScheduleEntry(item: item, due: at, log: done ? _log(item, at: at) : null),
+      );
+    }
+
+    List<List<String>> pets(List<TodayItem> rows) => [for (final row in rows) row.petIds];
+
+    test('the same meal of several pets is one row, in the order of their times', () {
+      final rows = mergeToday([
+        routine('soya', 'Dinner', _at(19)),
+        routine('mimi', 'dinner ', _at(19)),
+        routine('kelly', 'Dinner', _at(20)),
+      ]);
+      expect(pets(rows), [['soya', 'mimi', 'kelly']]);
+      expect(rows.single.time, _at(19));
+      expect(rows.single.lastTime, _at(20));
+      expect(rows.single.isTickable, isTrue);
+      expect(rows.single.isDone, isFalse);
+    });
+
+    test('more than an hour apart, another name, another kind, or two of one pet stay apart', () {
+      for (final other in [
+        routine('kelly', 'Dinner', _at(20, 1)),
+        routine('kelly', 'Supper', _at(19)),
+        routine('kelly', 'Dinner', _at(19), kind: CareKind.walk),
+        routine('soya', 'Dinner', _at(19, 30)),
+        routine('kelly', 'Dinner', _at(19), done: true),
+      ]) {
+        expect(mergeToday([routine('soya', 'Dinner', _at(19)), other]), hasLength(2), reason: '${other.id} ${other.time}');
+      }
+      // Two routines that are both "other care" to Today, but not the same.
+      expect(
+        mergeToday([
+          routine('soya', 'Weekly', _at(10), kind: CareKind.grooming),
+          routine('kelly', 'Weekly', _at(10), kind: CareKind.cleaning),
+        ]),
+        hasLength(2),
+      );
+    });
+
+    test('a medicine never merges, even the same one at the same time', () {
+      final rows = mergeToday([
+        routine('soya', 'Drops', _at(20), kind: CareKind.medication),
+        routine('kelly', 'Drops', _at(20), kind: CareKind.medication),
+      ]);
+      expect(pets(rows), [['soya'], ['kelly']]);
+    });
+
+    test('a row being answered stays whole while its pets are saved one by one', () {
+      TodayItem dinner(String pet, {bool done = false}) => routine(pet, 'Dinner', _at(19), done: done);
+      final whole = mergeToday([dinner('soya'), dinner('mimi'), dinner('kelly')]).single;
+      final together = [for (final member in whole.members) member.id];
+
+      final half = todayLayout([dinner('mimi'), dinner('kelly'), dinner('soya', done: true)], _at(19), justDone: together);
+      expect(half.open.single.id, whole.id);
+      expect(half.open.single.petIds, ['soya', 'mimi', 'kelly']);
+      expect(half.folds[TodayFold.done], isEmpty);
+
+      final all = todayLayout([for (final p in ['soya', 'mimi', 'kelly']) dinner(p, done: true)], _at(19), justDone: together);
+      expect(all.open, isEmpty);
+      expect(all.justDone?.id, whole.id);
+      expect(all.justDone?.isDone, isTrue);
+      expect(all.folds[TodayFold.done], isEmpty);
+    });
+
+    test('a merged row takes one of the four places', () {
+      final layout = todayLayout([
+        for (final (hour, title) in [(16, 'Snack'), (17, 'Walk'), (18, 'Play'), (19, 'Dinner'), (21, 'Late'), (22, 'Last')])
+          for (final pet in ['soya', 'mimi', 'kelly']) routine(pet, title, _at(hour)),
+      ], _at(15));
+      expect([for (final row in layout.open) row.title], ['Snack', 'Walk', 'Play', 'Dinner']);
+      expect(layout.folds[TodayFold.later], hasLength(2));
+      expect(layout.open.every((row) => row.members.length == 3), isTrue);
     });
   });
 }

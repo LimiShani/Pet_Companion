@@ -185,3 +185,13 @@ List<Observation> weightEntries(List<Observation> observations) => [
   for (final o in observations)
     if (o.isWeight) o,
 ]..sort((a, b) => a.observedAt.compareTo(b.observedAt));
+
+/// Whether two routines go by the same name, whatever the capitals and the
+/// spaces: "Dinner" and "dinner " do, "Dinner" and "Supper" do not. Routines
+/// without a name are never the same.
+bool sameRoutineName(String a, String b) {
+  String plain(String s) =>
+      s.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+  final name = plain(a);
+  return name.isNotEmpty && name == plain(b);
+}

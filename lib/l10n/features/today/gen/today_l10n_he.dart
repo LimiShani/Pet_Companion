@@ -86,6 +86,17 @@ class TodayL10nHe extends TodayL10n {
   }
 
   @override
+  String timeSpan(String from, String to) {
+    return '\u2068$from\u2069 עד \u2068$to\u2069';
+  }
+
+  @override
+  String get showPets => 'הצגת כל אחת מהחיות';
+
+  @override
+  String get hidePets => 'הסתרת הפירוט';
+
+  @override
   String get showFold => 'הצגת הרשימה';
 
   @override
