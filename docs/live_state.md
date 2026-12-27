@@ -73,15 +73,15 @@ SQL editor and deployment:
     households). Until then the app shows no group buttons.
 9d. Run `0043_contact_swap.sql` ("Continue on WhatsApp" in chats of two,
     numbers swapped only when both agree). Until then asking says it failed.
+9e. Run `0044_policy_speedups.sql`: the database advisor's performance
+    warnings (policies that ran auth.uid() per row, three doubled read policies,
+    indexes for deleting an account). Nobody's access changes.
 9f. Run `0047_moderation_and_limits.sql`. App versions from before it keep
     working, and this version works without it (posts then carry no small
     photo).
 9g. Run `scheduling/community_push.sql` again: the job then calls the
     function only when something waits. Once the secrets are stored, the
     placeholders need no editing. Run `scheduling/cron_log_housekeeping.sql`.
-9e. Run `0044_policy_speedups.sql`: the database advisor's performance
-    warnings (policies that ran auth.uid() per row, three doubled read policies,
-    indexes for deleting an account). Nobody's access changes.
 
 Decisions only the owner can make:
 
