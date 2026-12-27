@@ -253,6 +253,12 @@ abstract class TodayL10n {
   /// **'Could not load today\'s list. Tap to try again.'**
   String get loadFailed;
 
+  /// A line above the Today list when some pets' rows could not be loaded: their names, separated by commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load {pets}. Tap to try again.'**
+  String loadFailedFor(String pets);
+
   /// The Android home screen widget "Today" while nobody is signed in to the app.
   ///
   /// In en, this message translates to:

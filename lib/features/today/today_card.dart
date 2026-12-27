@@ -39,6 +39,9 @@ class TodayCard extends ConsumerWidget {
   static const cardKey = Key('today-card');
   static const setUpKey = Key('today-set-up-feeding');
 
+  /// The line about the pets whose rows could not be loaded.
+  static const loadFailedKey = Key('today-load-failed');
+
   /// The line that [fold]'s rows are folded into.
   static Key foldKey(TodayFold fold) => ValueKey('today-fold-${fold.name}');
 
@@ -62,13 +65,7 @@ class TodayCard extends ConsumerWidget {
     var allDone = false;
     if (day == null) {
       body = value.hasError
-          ? InkWell(
-              onTap: () => retryToday(ref),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(l10n.loadFailed, style: AppText.body),
-              ),
-            )
+          ? _LoadFailed(text: l10n.loadFailed)
           // A quiet blank while the plans load: a spinner would only
           // flicker.
           : const SizedBox(height: 48);
@@ -76,13 +73,29 @@ class TodayCard extends ConsumerWidget {
       final progress = todayProgress(day.items);
       final date = _dayLabel(context, day.now);
       allDone =
-          celebrate && progress.total > 0 && progress.done == progress.total;
+          celebrate &&
+          day.failedPets.isEmpty &&
+          progress.total > 0 &&
+          progress.done == progress.total;
       line = progress.total == 0
           ? date
           : allDone
           ? l10n.allDone
           : l10n.headerDone(date, progress.done, progress.total);
-      body = day.isEmpty ? const _EmptyDay() : _TodayList(day: day);
+      body = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (day.failedPets.isNotEmpty)
+            _LoadFailed(
+              key: loadFailedKey,
+              text: l10n.loadFailedFor(day.failedPets.join(', ')),
+            ),
+          if (!day.isEmpty)
+            _TodayList(day: day)
+          else if (day.failedPets.isEmpty)
+            const _EmptyDay(),
+        ],
+      );
     }
 
     final card = _TodayKeeper(
@@ -132,6 +145,25 @@ class TodayCard extends ConsumerWidget {
       return AppFormat.of(context).date(now);
     }
   }
+}
+
+/// What could not be loaded; a tap tries again.
+class _LoadFailed extends ConsumerWidget {
+  const _LoadFailed({super.key, required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => InkWell(
+    onTap: () => retryToday(ref),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(text, style: AppText.body),
+      ),
+    ),
+  );
 }
 
 /// Keeps the Today list's data active while Home is covered by a page

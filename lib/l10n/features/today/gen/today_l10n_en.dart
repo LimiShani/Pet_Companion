@@ -126,6 +126,11 @@ class TodayL10nEn extends TodayL10n {
   String get loadFailed => 'Could not load today\'s list. Tap to try again.';
 
   @override
+  String loadFailedFor(String pets) {
+    return 'Could not load $pets. Tap to try again.';
+  }
+
+  @override
   String get widgetSignedOut => 'Sign in to WeGotPets to see your pets’ day';
 
   @override

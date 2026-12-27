@@ -26,6 +26,7 @@ class TodayDay {
     required this.now,
     required this.items,
     required this.petCount,
+    this.failedPets = const [],
   });
 
   /// The moment the list was worked out (the health clock).
@@ -36,6 +37,10 @@ class TodayDay {
   /// is more than one.
   final int petCount;
 
+  /// The names of the pets whose plan could not be loaded: their rows are
+  /// missing, so the day is not known to be empty or done.
+  final List<String> failedPets;
+
   bool get isEmpty => items.isEmpty;
 }
 
@@ -44,8 +49,10 @@ class TodayDay {
 /// basket products running low, the first 30 days' next step and the
 /// essentials reminder.
 ///
-/// Loading while any pet's care plan loads; failed when one failed (Home
-/// offers to try again). The other sources add their rows once they have
+/// Loading while any pet's care plan loads. A plan that could not be loaded
+/// again keeps its last rows; one that never loaded leaves the other pets'
+/// rows and is named in [TodayDay.failedPets]; when none loaded the list
+/// failed (Home offers to try again). The other sources add their rows once they have
 /// them and leave them out when not allowed.
 final todayProvider = Provider.autoDispose<AsyncValue<TodayDay>>((ref) {
   ref.watch(currentDayProvider);
@@ -60,13 +67,15 @@ final todayProvider = Provider.autoDispose<AsyncValue<TodayDay>>((ref) {
   // together rather than one source after the other.
   final plans = <String, CarePlan>{};
   AsyncValue<CarePlan>? failed;
+  final failedPets = <String>[];
   var loading = false;
   for (final pet in pets) {
     final value = ref.watch(carePlanProvider(pet.id));
-    if (value.hasError) {
+    if (value.value case final plan?) {
+      plans[pet.id] = plan;
+    } else if (value.hasError) {
       failed ??= value;
-    } else if (value.hasValue) {
-      plans[pet.id] = value.requireValue;
+      failedPets.add(pet.name);
     } else {
       loading = true;
     }
@@ -93,14 +102,15 @@ final todayProvider = Provider.autoDispose<AsyncValue<TodayDay>>((ref) {
       ? ref.watch(runningLowProvider).value ?? const <BasketLine>[]
       : const <BasketLine>[];
 
-  if (failed != null) {
+  if (loading) return const AsyncLoading();
+  if (failed != null && plans.isEmpty) {
     return AsyncError(failed.error!, failed.stackTrace ?? StackTrace.current);
   }
-  if (loading) return const AsyncLoading();
   return AsyncData(
     TodayDay(
       now: now,
       petCount: pets.length,
+      failedPets: failedPets,
       items: todayItems(
         pets: pets,
         plans: plans,

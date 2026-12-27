@@ -55,7 +55,8 @@ final todayWidgetSnapshotProvider = Provider.autoDispose<TodayWidgetSnapshot?>((
   if (auth.value == null) return TodayWidgetSnapshot.signedOut(words);
   if (ref.watch(petsGateProvider) != PetsGate.ready) return null;
   final day = ref.watch(todayProvider).value;
-  if (day == null) return null;
+  // A list without one of the pets is not the day: keep what is shown.
+  if (day == null || day.failedPets.isNotEmpty) return null;
   return todayWidgetSnapshot(
     day: day,
     pets: ref.watch(petsProvider),
