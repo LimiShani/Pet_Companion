@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/l10n.dart';
@@ -21,6 +22,7 @@ class AuthTextField extends StatefulWidget {
     this.onSubmitted,
     this.leftToRight = false,
     this.leftToRightHint = false,
+    this.maxLength,
   });
 
   final String label;
@@ -43,6 +45,9 @@ class AuthTextField extends StatefulWidget {
   /// The hint is itself left-to-right text (`you@example.com`), so it sits
   /// where the typing will start. A hint in words follows the screen.
   final bool leftToRightHint;
+
+  /// Typing stops at this many characters.
+  final int? maxLength;
 
   @override
   State<AuthTextField> createState() => _AuthTextFieldState();
@@ -71,6 +76,10 @@ class _AuthTextFieldState extends State<AuthTextField> {
           keyboardType: widget.keyboardType,
           textInputAction: widget.textInputAction,
           autofillHints: widget.autofillHints,
+          inputFormatters: [
+            if (widget.maxLength case final max?)
+              LengthLimitingTextInputFormatter(max),
+          ],
           obscureText: _hidden,
           enabled: widget.enabled,
           onFieldSubmitted: widget.onSubmitted,

@@ -81,6 +81,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 hint: l10n.authYourNameHint,
                 controller: _name,
                 validator: validators.displayName,
+                // As the database keeps it (0047).
+                maxLength: 80,
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.name],
