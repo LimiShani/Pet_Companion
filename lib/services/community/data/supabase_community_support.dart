@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart' show compute;
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 import 'package:uuid/uuid.dart';
 
 import '../../../platform/photo_metadata.dart';
+import '../../../platform/small_photo.dart';
 import '../../../platform/storage_cleanup.dart';
 import 'community_models.dart';
 
@@ -94,18 +96,23 @@ class ProfileNames {
   Future<Map<String, String>> resolve(Iterable<String> userIds) async {
     final missing = userIds.toSet().difference(_names.keys.toSet()).toList();
     if (missing.isNotEmpty) {
-      final rows = await _client
-          .from('profiles')
-          .select('id, display_name')
-          .inFilter('id', missing);
-      for (final row in rows) {
-        _names[row['id'] as String] = storedAuthorName(
-          row['display_name'] as String?,
-        );
-      }
-      // No profile row: do not ask again on every message.
-      for (final id in missing) {
-        _names.putIfAbsent(id, () => '');
+      try {
+        final rows = await _client
+            .from('profiles')
+            .select('id, display_name')
+            .inFilter('id', missing);
+        for (final row in rows) {
+          _names[row['id'] as String] = storedAuthorName(
+            row['display_name'] as String?,
+          );
+        }
+        // No profile row: do not ask again on every message.
+        for (final id in missing) {
+          _names.putIfAbsent(id, () => '');
+        }
+      } catch (_) {
+        // The conversation matters more than the names in it: they show the
+        // fallback, and are asked for again with the next list.
       }
     }
     return {for (final id in userIds) id: _names[id] ?? ''};
@@ -182,6 +189,22 @@ class CommunityPhotos {
           ),
         );
     return path;
+  }
+
+  /// Uploads a copy of [photo] made for a card in the feed, and returns its
+  /// path. `null` when the photo is small already, or when anything fails:
+  /// the feed then shows the full one.
+  Future<String?> uploadSmall(String authorId, PickedPhoto photo) async {
+    try {
+      final bytes = await compute(smallPhoto, photo.bytes);
+      if (bytes == null) return null;
+      return await upload(
+        authorId,
+        PickedPhoto(bytes: bytes, name: 'small.jpg', mimeType: 'image/jpeg'),
+      );
+    } catch (_) {
+      return null;
+    }
   }
 
   /// The row using [path] is saved: the photo is no longer a candidate for

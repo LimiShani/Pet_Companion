@@ -1,3 +1,4 @@
+import '../../../platform/create_once.dart';
 import '../../../platform/session.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
@@ -28,6 +29,7 @@ class SupabaseFeedRepository implements FeedRepository {
 
   final ProfileNames _names;
   late final CommunityPhotos _photos;
+  final _creates = CreateOnce();
 
   static const photoBucket = CommunityPhotos.bucket;
 
@@ -74,8 +76,10 @@ class SupabaseFeedRepository implements FeedRepository {
       }
     }
     final urls = await _photos.links([
-      for (final row in rows)
+      for (final row in rows) ...[
         if (row['photo_path'] case final String path) path,
+        if (row['thumb_path'] case final String path) path,
+      ],
     ]);
     return [for (final row in rows) _toPost(row, urls)];
   });
@@ -224,9 +228,14 @@ class SupabaseFeedRepository implements FeedRepository {
         ? trimmedPlace
         : null;
 
+    // Both at once; the small copy never fails the post.
+    final smallCopy = photo == null
+        ? Future<String?>.value()
+        : _photos.uploadSmall(author.id, photo);
     final photoPath = photo == null
         ? null
         : await _photos.upload(author.id, photo);
+    final thumbPath = await smallCopy;
 
     final values = {
       'author_id': author.id,
@@ -234,41 +243,76 @@ class SupabaseFeedRepository implements FeedRepository {
       'pet_name': pet.isEmpty ? null : pet,
       'photo_path': photoPath,
     };
-    Future<Map<String, dynamic>> insert(Map<String, dynamic> values) => _client
+    Future<Map<String, dynamic>> insert(
+      String id,
+      Map<String, dynamic> values,
+    ) => _client
         .from('community_posts')
-        .insert(values)
-        .select('id, created_at')
+        .insert({'id': id, ...values})
+        .select('id, created_at, photo_path')
         .single();
     final kinds = {
       ...values,
       if (kind != PostKind.moment) 'kind': kind.key,
       if (audience != Audience.everyone) 'audience': audience.key,
     };
+    final placed = {
+      ...kinds,
+      'locality_code': ?localityCode,
+      'place_name': ?place,
+    };
+    // The newest columns first; each step is for a database without them:
+    // before 0047 a post has no small photo, before 0036 no locality or
+    // place, before 0022 no kind or animal.
+    final attempts = [
+      if (thumbPath != null) {...placed, 'thumb_path': thumbPath},
+      placed,
+      if (localityCode != null || place != null) kinds,
+      if (kinds.length > values.length) values,
+    ];
+    var stored = attempts.first;
     final Map<String, dynamic> row;
     try {
-      row =
-          await insert({
-            ...kinds,
-            'locality_code': ?localityCode,
-            'place_name': ?place,
-          }).catchError((Object e) {
-            if (e is! sb.PostgrestException || !_missingColumn(e)) throw e;
-            // Before 0036 a post has no locality or place, and before 0022
-            // no kind or animal: post it without.
-            final withoutPlace = localityCode != null || place != null;
-            return (withoutPlace ? insert(kinds) : insert(values)).catchError(
-              (Object e) => e is sb.PostgrestException && _missingColumn(e)
-                  ? insert(values)
-                  : throw e,
-            );
-          });
-    } catch (_) {
-      // Do not leave an orphan picture behind.
-      if (photoPath != null) await _photos.remove(photoPath);
+      row = await _creates.run(
+        table: 'community_posts',
+        content: {...placed, 'photo_path': photo?.bytes.length},
+        insert: (id) async {
+          for (final attempt in attempts) {
+            stored = attempt;
+            try {
+              return await insert(id, attempt);
+            } on sb.PostgrestException catch (e) {
+              if (!_missingColumn(e) || identical(attempt, attempts.last)) {
+                rethrow;
+              }
+            }
+          }
+          throw StateError('No attempt');
+        },
+        find: (id) => _client
+            .from('community_posts')
+            .select('id, created_at, photo_path')
+            .eq('id', id)
+            .maybeSingle(),
+      );
+    } catch (error) {
+      // Do not leave an orphan picture behind. When the answer was lost the
+      // post may still appear, so its pictures stay reserved instead.
+      if (CreateOnce.refused(error)) {
+        if (photoPath != null) await _photos.remove(photoPath);
+        if (thumbPath != null) await _photos.remove(thumbPath);
+      }
       rethrow;
     }
 
-    if (photoPath != null) await _photos.attached(photoPath);
+    // An earlier try may have been stored, with its own copy of the picture:
+    // then this copy stays reserved, and the clean-up removes it.
+    if (photoPath != null && row['photo_path'] == photoPath) {
+      await _photos.attached(photoPath);
+      if (stored['thumb_path'] case final String path) {
+        await _photos.attached(path);
+      }
+    }
     return Post(
       id: row['id'] as String,
       authorId: author.id,
@@ -372,11 +416,21 @@ class SupabaseFeedRepository implements FeedRepository {
     if (body.isEmpty) {
       throw const CommunityException(CommunityFailure.emptyMessage);
     }
-    final row = await _client
-        .from('community_comments')
-        .insert({'post_id': postId, 'author_id': author.id, 'body': body})
-        .select('id, created_at')
-        .single();
+    final values = {'post_id': postId, 'author_id': author.id, 'body': body};
+    final row = await _creates.run(
+      table: 'community_comments',
+      content: values,
+      insert: (id) => _client
+          .from('community_comments')
+          .insert({'id': id, ...values})
+          .select('id, created_at')
+          .single(),
+      find: (id) => _client
+          .from('community_comments')
+          .select('id, created_at')
+          .eq('id', id)
+          .maybeSingle(),
+    );
     _names.remember(author.id, author.displayName);
     return Comment(
       id: row['id'] as String,
@@ -407,6 +461,8 @@ class SupabaseFeedRepository implements FeedRepository {
   Post _toPost(Map<String, dynamic> row, Map<String, String> photoUrls) {
     final path = row['photo_path'] as String?;
     final url = path == null ? null : photoUrls[path];
+    final thumb = row['thumb_path'] as String?;
+    final thumbUrl = thumb == null ? null : photoUrls[thumb];
     return Post(
       id: row['id'] as String,
       authorId: row['author_id'] as String,
@@ -415,7 +471,13 @@ class SupabaseFeedRepository implements FeedRepository {
       text: row['body'] as String,
       photo: path == null || url == null
           ? null
-          : RemotePostPhoto(url: url, cacheKey: path),
+          : RemotePostPhoto(
+              url: url,
+              cacheKey: path,
+              small: thumb == null || thumbUrl == null
+                  ? null
+                  : RemotePostPhoto(url: thumbUrl, cacheKey: thumb),
+            ),
       createdAt: parseTimestamp(row['created_at']),
       likeCount: (row['like_count'] as num?)?.toInt() ?? 0,
       likedByMe: row['liked_by_me'] as bool? ?? false,

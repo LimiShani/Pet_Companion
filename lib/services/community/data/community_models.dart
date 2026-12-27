@@ -121,10 +121,14 @@ class MemoryPostPhoto extends PostPhoto {
 /// A picture in remote storage. [url] may be short-lived (a signed URL), so
 /// [cacheKey] (the storage path) identifies the picture for caching.
 class RemotePostPhoto extends PostPhoto {
-  const RemotePostPhoto({required this.url, required this.cacheKey});
+  const RemotePostPhoto({required this.url, required this.cacheKey, this.small});
 
   final String url;
   final String cacheKey;
+
+  /// The same picture with fewer pixels, for a card in a list; `null` when
+  /// there is only the full one.
+  final RemotePostPhoto? small;
 }
 
 /// A picture chosen from the gallery or the camera, ready to upload.

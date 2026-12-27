@@ -1,3 +1,4 @@
+import '../../../platform/create_once.dart';
 import '../../../platform/session.dart';
 import 'dart:async';
 
@@ -35,6 +36,7 @@ class SupabaseChatRepository implements ChatRepository {
 
   final ProfileNames _names;
   late final CommunityPhotos _photos;
+  final _creates = CreateOnce();
 
   /// Messages a reply points at that were not in the same batch.
   final _replyRows = <String, Map<String, dynamic>?>{};
@@ -43,7 +45,8 @@ class SupabaseChatRepository implements ChatRepository {
   final _private = <String, bool>{};
 
   /// Whether [channelId] is a private chat, whose photos go to its own
-  /// folder. A room (or a database before 0026) is not.
+  /// folder. A room (or a database before 0026) is not. Without an answer
+  /// it throws: a private photo must not go to the rooms' folder.
   Future<bool> _isPrivate(String channelId) async {
     if (_private[channelId] case final known?) return known;
     try {
@@ -53,8 +56,9 @@ class SupabaseChatRepository implements ChatRepository {
           .eq('id', channelId)
           .maybeSingle();
       return _private[channelId] = row?['kind'] == 'private';
-    } catch (_) {
-      return false;
+    } on sb.PostgrestException catch (e) {
+      if (e.code == '42703' || e.code == 'PGRST204') return false;
+      rethrow;
     }
   }
 
@@ -175,6 +179,8 @@ class SupabaseChatRepository implements ChatRepository {
             .from('chat_message_reactions')
             .stream(primaryKey: ['message_id', 'user_id', 'emoji'])
             .eq('channel_id', channelId)
+            // The latest ones: the messages on screen are the latest too.
+            .order('created_at', ascending: false)
             .limit(2000)
             .listen(
               (rows) {
@@ -251,24 +257,41 @@ class SupabaseChatRepository implements ChatRepository {
           );
     final Map<String, dynamic> row;
     try {
-      row = await _client
-          .from('chat_messages')
-          .insert({
-            'channel_id': channelId,
-            'author_id': author.id,
-            'body': body,
-            // Only sent when used, so text messages still work before
-            // 0021_community_chat_safety.sql has run.
-            'reply_to': ?replyToId,
-            'photo_path': ?photoPath,
-          })
-          .select('id, created_at')
-          .single();
-    } catch (_) {
-      if (photoPath != null) await _photos.remove(photoPath);
+      final values = {
+        'channel_id': channelId,
+        'author_id': author.id,
+        'body': body,
+        // Only sent when used, so text messages still work before
+        // 0021_community_chat_safety.sql has run.
+        'reply_to': ?replyToId,
+        'photo_path': ?photoPath,
+      };
+      final columns = 'id, created_at${photoPath == null ? '' : ', photo_path'}';
+      row = await _creates.run(
+        table: 'chat_messages',
+        content: {...values, 'photo_path': photo?.bytes.length},
+        insert: (id) => _client
+            .from('chat_messages')
+            .insert({'id': id, ...values})
+            .select(columns)
+            .single(),
+        find: (id) => _client
+            .from('chat_messages')
+            .select(columns)
+            .eq('id', id)
+            .maybeSingle(),
+      );
+    } catch (error) {
+      // When the answer was lost the message may still appear: its photo
+      // then stays reserved, for the clean-up to look at.
+      if (photoPath != null && CreateOnce.refused(error)) {
+        await _photos.remove(photoPath);
+      }
       rethrow;
     }
-    if (photoPath != null) await _photos.attached(photoPath);
+    if (photoPath != null && row['photo_path'] == photoPath) {
+      await _photos.attached(photoPath);
+    }
     return ChatMessage(
       id: row['id'] as String,
       channelId: channelId,

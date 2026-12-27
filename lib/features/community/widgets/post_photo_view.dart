@@ -58,26 +58,51 @@ class PostPhotoView extends StatelessWidget {
             excludeFromSemantics: true,
             errorBuilder: (context, error, stack) => const _PhotoFallback(),
           ),
-          RemotePostPhoto(:final url, :final cacheKey) => LayoutBuilder(
-            builder: (context, constraints) => CachedNetworkImage(
-              imageUrl: url,
-              cacheKey: cacheKey,
-              fit: fit,
-              // In a card or a chat tile the picture is decoded at the
-              // size it is shown, not at its 1280 px; the full screen
-              // viewer keeps every pixel for zooming.
-              memCacheWidth: aspectRatio == null
-                  ? null
-                  : decodeWidth(context, constraints.maxWidth),
-              placeholder: (context, url) =>
-                  const _PhotoFallback(loading: true),
-              errorWidget: (context, url, error) => const _PhotoFallback(),
-            ),
+          final RemotePostPhoto remote => LayoutBuilder(
+            builder: (context, constraints) =>
+                // A card downloads the small copy; the full screen viewer,
+                // and a card whose small copy is gone, the full one.
+                switch (aspectRatio == null ? null : remote.small) {
+                  null => _remote(
+                    context,
+                    remote,
+                    constraints.maxWidth,
+                    orElse: const _PhotoFallback(),
+                  ),
+                  final small => _remote(
+                    context,
+                    small,
+                    constraints.maxWidth,
+                    orElse: _remote(
+                      context,
+                      remote,
+                      constraints.maxWidth,
+                      orElse: const _PhotoFallback(),
+                    ),
+                  ),
+                },
           ),
         }),
       ),
     );
   }
+
+  Widget _remote(
+    BuildContext context,
+    RemotePostPhoto photo,
+    double width, {
+    required Widget orElse,
+  }) => CachedNetworkImage(
+    imageUrl: photo.url,
+    cacheKey: photo.cacheKey,
+    fit: fit,
+    // In a card or a chat tile the picture is decoded at the size it is
+    // shown, not at its 1280 px; the full screen viewer keeps every pixel
+    // for zooming.
+    memCacheWidth: aspectRatio == null ? null : decodeWidth(context, width),
+    placeholder: (context, url) => const _PhotoFallback(loading: true),
+    errorWidget: (context, url, error) => orElse,
+  );
 
   Widget _shaped(BuildContext context, Widget child) => aspectRatio == null
       ? child
