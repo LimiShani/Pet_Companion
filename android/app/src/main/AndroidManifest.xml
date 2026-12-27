@@ -12,11 +12,16 @@
          "Use my location". Android 12+ lets the owner pick "approximate". -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <!-- No backup and no copy to a new phone: the app's folder holds the
+         signed-in session and the pets' health data kept for offline use.
+         All of it is on the server; on a new phone the owner signs in. -->
     <application
         android:label="WeGotPets"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:supportsRtl="true">
         <activity
             android:name=".MainActivity"
