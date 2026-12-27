@@ -14,7 +14,9 @@
 -- What it does: stores the project URL and the job secret in Vault (the
 -- comment, like and answer triggers read them to call the function at
 -- once), and schedules a run every five minutes for anything a failed
--- call left waiting. Safe to run more than once.
+-- call left waiting; a run with nothing waiting calls nothing. Safe to run
+-- more than once: once the two secrets are stored, the placeholders are not
+-- read again, so a later run needs no editing.
 
 create extension if not exists pg_cron;
 create extension if not exists pg_net with schema extensions;
@@ -47,7 +49,9 @@ select cron.schedule(
     ),
     body := '{}'::jsonb,
     timeout_milliseconds := 30000
-  );
+  )
+  -- What push_claim would take (0023).
+  where exists (select 1 from public.push_outbox o where o.sent_at is null and o.attempts < 5);
   $job$
 );
 

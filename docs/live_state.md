@@ -29,6 +29,7 @@ Last checked: 30 October 2026, read-only.
 | `community-push` | `community_push.sql` | **No.** No pushes, lost-pet alerts or going-out pushes are sent |
 | `storage-cleanup` | `storage_cleanup.sql` | **No.** Deleted accounts' files stay |
 | `crash-reports-housekeeping` | `crash_reports_housekeeping.sql` | **No** (needs `0040`) |
+| `cron-log-housekeeping` | `cron_log_housekeeping.sql` | **No** (new, no other step needed) |
 | `rewards-rollup` | `rewards_rollup.sql` | **No.** Milestones and standing are not computed |
 
 Vault holds `vet_*` and `parks_*` secrets only.
@@ -72,6 +73,12 @@ SQL editor and deployment:
     households). Until then the app shows no group buttons.
 9d. Run `0043_contact_swap.sql` ("Continue on WhatsApp" in chats of two,
     numbers swapped only when both agree). Until then asking says it failed.
+9f. Run `0047_moderation_and_limits.sql`. App versions from before it keep
+    working, and this version works without it (posts then carry no small
+    photo).
+9g. Run `scheduling/community_push.sql` again: the job then calls the
+    function only when something waits. Once the secrets are stored, the
+    placeholders need no editing. Run `scheduling/cron_log_housekeeping.sql`.
 9e. Run `0044_policy_speedups.sql`: the database advisor's performance
     warnings (policies that ran auth.uid() per row, three doubled read policies,
     indexes for deleting an account). Nobody's access changes.
