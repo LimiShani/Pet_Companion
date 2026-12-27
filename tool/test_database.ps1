@@ -72,6 +72,8 @@ docker exec $ContainerName psql --username postgres --set ON_ERROR_STOP=1 --file
 if ($LASTEXITCODE -ne 0) { throw 'Contact swap tests failed.' }
 docker exec $ContainerName psql --username postgres --set ON_ERROR_STOP=1 --file /tests/tests/policy_speedups_test.sql
 if ($LASTEXITCODE -ne 0) { throw 'Policy speed-up tests failed.' }
+docker exec $ContainerName psql --username postgres --set ON_ERROR_STOP=1 --file /tests/tests/moderation_and_limits_test.sql
+if ($LASTEXITCODE -ne 0) { throw 'Moderation and limits tests failed.' }
 docker exec $ContainerName psql --username postgres --set ON_ERROR_STOP=1 --file /tests/tests/history_persistence_write.sql
 if ($LASTEXITCODE -ne 0) { throw 'History persistence write failed.' }
 docker restart $ContainerName | Out-Null

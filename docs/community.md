@@ -40,6 +40,12 @@ Near me, places and hazard reports (October 2026): backup, run
 before: "Near me" finds nothing and posts are written without a city or
 a place.
 
+Small feed photos, column rights and length limits (December 2026): run
+`supabase/migrations/0047_moderation_and_limits.sql`. A new post then has a
+second, smaller copy of its photo for the feed (`thumb_path`, 720 px); the
+full one opens on a tap. Older posts keep the full one. Members can write
+only the columns the app uses.
+
 Before 0026 the app still works: the server does not grant
 `community.chat.private` yet, so nothing of private chats shows (no My
 chats, no New chat, no Private message, no new push switches); the topic
