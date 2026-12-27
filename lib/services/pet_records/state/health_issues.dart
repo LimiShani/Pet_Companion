@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../access/access_provider.dart';
+import '../../../platform/offline_store.dart';
 import '../../../platform/session.dart';
 import '../data/health_models.dart';
 import '../data/health_repository.dart';
@@ -32,6 +33,7 @@ class IssuesController extends SessionSafeAsyncNotifier<List<HealthIssue>> {
   @override
   Future<List<HealthIssue>> build() async {
     ref.watch(sessionEpochProvider);
+    ref.watch(onlineAgainProvider);
     if (!ref.watch(capabilityProvider('health.records.view'))) {
       return const <HealthIssue>[];
     }
@@ -113,6 +115,7 @@ class EntryPhotosController
   @override
   Future<List<HealthDocument>> build() async {
     ref.watch(sessionEpochProvider);
+    ref.watch(onlineAgainProvider);
     if (!ref.watch(capabilityProvider('health.records.view'))) {
       return const <HealthDocument>[];
     }

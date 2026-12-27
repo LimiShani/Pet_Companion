@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../auth/auth_controller.dart';
 import '../config/app_config.dart';
+import '../platform/offline_store.dart';
 import '../platform/session.dart';
 import 'access_repository.dart';
 
@@ -14,13 +15,18 @@ export 'access_repository.dart';
 
 final accessRepositoryProvider = Provider<AccessRepository>(
   (ref) => AppConfig.hasSupabase
-      ? SupabaseAccessRepository(Supabase.instance.client)
+      ? SupabaseAccessRepository(
+          Supabase.instance.client,
+          offline: ref.watch(offlineStoreProvider),
+        )
       : FakeAccessRepository(),
 );
 
 /// How long the last confirmed permissions stay in use while background
 /// refreshes fail for reasons unrelated to the account (offline, timeout,
-/// server briefly unavailable). The database enforces revocation on every
+/// server briefly unavailable) and nothing is kept on the phone either: with
+/// a kept copy the repository answers from that ([OfflineStore]), so the
+/// app opens and stays open offline. The database enforces revocation on every
 /// request regardless; this only keeps the app's screens from closing.
 final accessOfflineGraceProvider = Provider<Duration>(
   (ref) => const Duration(minutes: 10),
@@ -37,17 +43,8 @@ final accessLoadTimeoutProvider = Provider<Duration>(
   (ref) => const Duration(seconds: 15),
 );
 
-/// A failure that says nothing about the account's permissions. A server
-/// that answered (a database or auth error) is authoritative; anything
-/// else is connectivity, and so are gateway errors (HTTP 5xx).
-bool isTransientAccessFailure(Object error) => switch (error) {
-  AuthRetryableFetchException() => true,
-  AuthException() => false,
-  PostgrestException(:final code) =>
-    code != null && RegExp(r'^5\d\d$').hasMatch(code),
-  FormatException() || TypeError() => false,
-  _ => true,
-};
+/// A failure that says nothing about the account's permissions.
+bool isTransientAccessFailure(Object error) => isConnectionFailure(error);
 
 /// How often the app checks whether its permissions changed, and how often
 /// it loads them in full whatever the check says (a safety net for a change

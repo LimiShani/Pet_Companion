@@ -1,4 +1,5 @@
 import '../../../access/access_provider.dart';
+import '../../../platform/offline_store.dart';
 import '../../../platform/session.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
@@ -17,7 +18,10 @@ import 'care_logic.dart';
 /// configuration, otherwise the in-memory sample data.
 final careRepositoryProvider = Provider<CareRepository>(
   (ref) => AppConfig.hasSupabase
-      ? SupabaseCareRepository(sb.Supabase.instance.client)
+      ? SupabaseCareRepository(
+          sb.Supabase.instance.client,
+          offline: ref.watch(offlineStoreProvider),
+        )
       : FakeCareRepository(),
 );
 
@@ -31,6 +35,7 @@ class CareSettingsController extends SessionSafeAsyncNotifier<CareSettings> {
   @override
   Future<CareSettings> build() async {
     ref.watch(sessionEpochProvider);
+    ref.watch(onlineAgainProvider);
     if (!ref.watch(capabilityProvider('care.view'))) {
       return CareSettings(petId: petId);
     }

@@ -1,3 +1,5 @@
+import '../../../platform/offline_files.dart';
+import '../../../platform/offline_store.dart';
 import '../../../platform/session.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
@@ -10,9 +12,11 @@ typedef Row = Map<String, dynamic>;
 /// [CareRepository] on the `pet_care_settings` table of
 /// `supabase/migrations/0009_daily_care.sql`.
 class SupabaseCareRepository implements CareRepository {
-  SupabaseCareRepository(this._backend);
+  SupabaseCareRepository(this._backend, {OfflineStore? offline})
+    : _offline = offline ?? OfflineStore(MemoryOfflineFiles());
 
   final sb.SupabaseClient _backend;
+  final OfflineStore _offline;
   sb.SupabaseClient get _client {
     checkSession();
     return _backend;
@@ -27,12 +31,18 @@ class SupabaseCareRepository implements CareRepository {
   @override
   Future<CareSettings> fetchSettings(String petId) => _guard(() async {
     if (!_uuid.hasMatch(petId)) return CareSettings(petId: petId);
-    final row = await _client
-        .from(_table)
-        .select()
-        .eq('pet_id', petId)
-        .maybeSingle();
-    return row == null ? CareSettings(petId: petId) : settingsFromRow(row);
+    return _offline.read(
+      userId: _backend.auth.currentUser?.id,
+      key: '$_table.$petId',
+      load: () async =>
+          await _client.from(_table).select().eq('pet_id', petId),
+      parse: (json) {
+        final row = (json! as List).firstOrNull;
+        return row == null
+            ? CareSettings(petId: petId)
+            : settingsFromRow(Map<String, dynamic>.from(row as Map));
+      },
+    );
   });
 
   @override
@@ -45,6 +55,14 @@ class SupabaseCareRepository implements CareRepository {
         .upsert(settingsToRow(settings), onConflict: 'pet_id')
         .select()
         .single();
+    _offline
+        .put(
+          _backend.auth.currentUser?.id,
+          '$_table.${settings.petId}',
+          row,
+          id: const ['pet_id'],
+        )
+        .ignore();
     return settingsFromRow(row);
   });
 

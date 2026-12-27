@@ -250,6 +250,8 @@
   "groupOpenWhatsApp": "Open the WhatsApp group",
   "groupOpenTelegram": "Open the Telegram group",
   "groupOpenFailed": "Couldn't open the group. Is the app on this phone?",
+  "offlineBanner": "No connection. Showing what was saved at {when}. Tap to try again.",
+  "@offlineBanner": {"description": "The line above every page while the app shows data kept on the phone; when: a time ('14:20') or a date and a time ('27.12.26, 14:20').", "placeholders": {"when": {"type": "String"}}},
   "navNewCount": "{label}, {count, plural, =1{1 new message} other{{count} new messages}}",
   "@navNewCount": {"description": "What a screen reader says for a bottom-bar tab with unread messages.", "placeholders": {"label": {"type": "String"}, "count": {"type": "int"}}}
 }

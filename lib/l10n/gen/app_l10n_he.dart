@@ -611,6 +611,11 @@ class AppL10nHe extends AppL10n {
   String get groupOpenFailed => 'לא הצלחנו לפתוח את הקבוצה. האפליקציה מותקנת בטלפון?';
 
   @override
+  String offlineBanner(String when) {
+    return 'אין חיבור. מוצג מה שנשמר ב-\u2068$when\u2069. אפשר להקיש כדי לנסות שוב.';
+  }
+
+  @override
   String navNewCount(String label, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -199,5 +199,6 @@
   "groupOpenWhatsApp": "לקבוצה בוואטסאפ",
   "groupOpenTelegram": "לקבוצה בטלגרם",
   "groupOpenFailed": "לא הצלחנו לפתוח את הקבוצה. האפליקציה מותקנת בטלפון?",
+  "offlineBanner": "אין חיבור. מוצג מה שנשמר ב-\u2068{when}\u2069. אפשר להקיש כדי לנסות שוב.",
   "navNewCount": "\u2068{label}\u2069, {count, plural, =1{הודעה חדשה אחת} =2{שתי הודעות חדשות} other{{count} הודעות חדשות}}"
 }

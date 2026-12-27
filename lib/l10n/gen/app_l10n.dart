@@ -1225,6 +1225,12 @@ abstract class AppL10n {
   /// **'Couldn\'t open the group. Is the app on this phone?'**
   String get groupOpenFailed;
 
+  /// The line above every page while the app shows data kept on the phone; when: a time ('14:20') or a date and a time ('27.12.26, 14:20').
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Showing what was saved at {when}. Tap to try again.'**
+  String offlineBanner(String when);
+
   /// What a screen reader says for a bottom-bar tab with unread messages.
   ///
   /// In en, this message translates to:

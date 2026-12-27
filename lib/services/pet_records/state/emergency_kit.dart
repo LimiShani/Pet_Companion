@@ -1,4 +1,5 @@
 import '../../../access/access_provider.dart';
+import '../../../platform/offline_store.dart';
 import '../../../platform/session.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,6 +19,7 @@ class KitController extends SessionSafeAsyncNotifier<List<KitCheck>> {
   @override
   Future<List<KitCheck>> build() async {
     ref.watch(sessionEpochProvider);
+    ref.watch(onlineAgainProvider);
     if (!ref.watch(capabilityProvider('health.emergency.view'))) {
       return const <KitCheck>[];
     }

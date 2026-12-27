@@ -1,4 +1,5 @@
 import '../../../access/access_provider.dart';
+import '../../../platform/offline_store.dart';
 import '../../../platform/session.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,6 +17,7 @@ class LostCardController extends SessionSafeAsyncNotifier<LostPetCard?> {
   @override
   Future<LostPetCard?> build() async {
     ref.watch(sessionEpochProvider);
+    ref.watch(onlineAgainProvider);
     if (!ref.watch(capabilityProvider('health.emergency.view'))) return null;
     return ref.watch(emergencyRepositoryProvider).fetchLostCard(petId);
   }

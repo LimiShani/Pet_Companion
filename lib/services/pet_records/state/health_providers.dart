@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../../../access/access_provider.dart';
+import '../../../platform/offline_store.dart';
 import '../../../platform/session.dart';
 import '../../../platform/usage.dart';
 
@@ -88,7 +89,10 @@ final currentDayProvider = NotifierProvider<CurrentDay, DateTime>(
 /// configuration, otherwise the in-memory sample data.
 final healthRepositoryProvider = Provider<HealthRepository>(
   (ref) => AppConfig.hasSupabase
-      ? SupabaseHealthRepository(sb.Supabase.instance.client)
+      ? SupabaseHealthRepository(
+          sb.Supabase.instance.client,
+          offline: ref.watch(offlineStoreProvider),
+        )
       : FakeHealthRepository(
           now: ref.watch(healthClockProvider),
           seedIssue: true,
@@ -327,6 +331,7 @@ class RecordsController extends SessionSafeAsyncNotifier<List<HealthRecord>> {
   @override
   Future<List<HealthRecord>> build() async {
     ref.watch(sessionEpochProvider);
+    ref.watch(onlineAgainProvider);
     if (!ref.watch(capabilityProvider('health.records.view'))) {
       return const <HealthRecord>[];
     }
@@ -506,6 +511,7 @@ class DocumentsController
   @override
   Future<List<HealthDocument>> build() async {
     ref.watch(sessionEpochProvider);
+    ref.watch(onlineAgainProvider);
     if (!ref.watch(capabilityProvider('health.records.view'))) {
       return const <HealthDocument>[];
     }
@@ -555,6 +561,7 @@ class VetsController extends SessionSafeAsyncNotifier<List<Vet>> {
   @override
   Future<List<Vet>> build() async {
     ref.watch(sessionEpochProvider);
+    ref.watch(onlineAgainProvider);
     if (!ref.watch(capabilityProvider('health.emergency.view'))) {
       return const <Vet>[];
     }
@@ -608,6 +615,7 @@ class ProfileController extends SessionSafeAsyncNotifier<HealthProfile> {
   @override
   Future<HealthProfile> build() async {
     ref.watch(sessionEpochProvider);
+    ref.watch(onlineAgainProvider);
     if (!ref.watch(capabilityProvider('health.emergency.view'))) {
       return HealthProfile(petId: petId);
     }
@@ -698,6 +706,7 @@ class CarePlanController extends SessionSafeAsyncNotifier<CarePlan> {
   @override
   Future<CarePlan> build() async {
     ref.watch(sessionEpochProvider);
+    ref.watch(onlineAgainProvider);
     final careAllowed = ref.watch(capabilityProvider('care.view'));
     final healthAllowed = ref.watch(capabilityProvider('health.schedule.view'));
     if (!careAllowed && !healthAllowed) return const CarePlan();
@@ -1129,6 +1138,7 @@ class ObservationsController
   @override
   Future<List<Observation>> build() async {
     ref.watch(sessionEpochProvider);
+    ref.watch(onlineAgainProvider);
     if (!ref.watch(capabilityProvider('health.records.view'))) {
       return const <Observation>[];
     }

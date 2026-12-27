@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import '../../../config/app_config.dart';
+import '../../../platform/offline_store.dart';
 import 'fake_pets_repository.dart';
 import 'pets_repository.dart';
 import 'supabase_pets_repository.dart';
@@ -15,7 +16,10 @@ import 'supabase_pets_repository.dart';
 /// false)`.
 final petsRepositoryProvider = Provider<PetsRepository>(
   (ref) => AppConfig.hasSupabase
-      ? SupabasePetsRepository(sb.Supabase.instance.client)
+      ? SupabasePetsRepository(
+          sb.Supabase.instance.client,
+          offline: ref.watch(offlineStoreProvider),
+        )
       : FakePetsRepository(latency: Duration.zero),
 );
 

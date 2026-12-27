@@ -1,3 +1,5 @@
+import '../../../platform/offline_files.dart';
+import '../../../platform/offline_store.dart';
 import '../../../platform/session.dart';
 import '../../../platform/storage_cleanup.dart';
 import 'dart:async';
@@ -14,9 +16,11 @@ import 'pets_repository.dart';
 /// Row level security does the enforcing: a user only ever sees and writes
 /// their own rows, and only files under their own folder.
 class SupabasePetsRepository implements PetsRepository {
-  SupabasePetsRepository(this._backend);
+  SupabasePetsRepository(this._backend, {OfflineStore? offline})
+    : _offline = offline ?? OfflineStore(MemoryOfflineFiles());
 
   final sb.SupabaseClient _backend;
+  final OfflineStore _offline;
   sb.SupabaseClient get _client {
     checkSession();
     return _backend;
@@ -39,11 +43,15 @@ class SupabasePetsRepository implements PetsRepository {
         if (_client.auth.currentUser?.id != ownerId) {
           throw PetsException.of(PetsFailure.signInAgain);
         }
-        final rows = await _client.rpc('get_my_pet_context') as List;
-        return [
-          for (final row in rows)
-            petFromRow(Map<String, dynamic>.from(row as Map)),
-        ];
+        return _offline.read(
+          userId: ownerId,
+          key: _table,
+          load: () async => await _client.rpc('get_my_pet_context'),
+          parse: (rows) => [
+            for (final row in rows! as List)
+              petFromRow(Map<String, dynamic>.from(row as Map)),
+          ],
+        );
       });
 
   @override
@@ -57,6 +65,7 @@ class SupabasePetsRepository implements PetsRepository {
         // Today's feeding, activity and health events are not stored in
         // this table: keep what the app had.
         final stored = petFromRow(row);
+        _offline.put(ownerId, _table, row).ignore();
         if (stored.photoPath != null) {
           try {
             await StorageCleanup(
@@ -89,6 +98,8 @@ class SupabasePetsRepository implements PetsRepository {
           .delete()
           .eq('id', pet.id)
           .eq('owner_id', ownerId);
+      _offline.remove(ownerId, _table, pet.id).ignore();
+      _offline.forgetPet(pet.id).ignore();
       if (files.isEmpty) return;
       try {
         await _client.storage.from(photoBucket).remove([

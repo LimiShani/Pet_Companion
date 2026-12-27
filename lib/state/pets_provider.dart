@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../auth/auth_controller.dart';
 import '../access/access_provider.dart';
+import '../platform/offline_store.dart';
 import '../platform/session.dart';
 import '../services/pets/data/pets_repository.dart';
 import '../services/pets/data/pets_repository_provider.dart';
@@ -88,6 +89,9 @@ class PetsStore extends Notifier<PetsState> {
     _ownerId = ownerId;
     final load = ++_load;
 
+    // Kept pets were shown while the server was away.
+    ref.listen(onlineAgainProvider, (_, _) => reload());
+
     final cached = repository.cachedPets(ownerId);
     if (cached != null || ownerId == null) {
       return PetsState(status: PetsStatus.ready, all: cached ?? const []);
@@ -118,6 +122,23 @@ class PetsStore extends Notifier<PetsState> {
     // Another owner signed in, or the app closed, while this was on its way.
     if (!ref.mounted || load != _load) return;
     state = next;
+  }
+
+  /// Loads the pets again behind the ones on screen, which stay when that
+  /// fails.
+  Future<void> reload() async {
+    final ownerId = _ownerId;
+    if (ownerId == null || state.status != PetsStatus.ready) return;
+    final load = ++_load;
+    final before = state;
+    try {
+      final pets = await ref.read(petsRepositoryProvider).fetchPets(ownerId);
+      // A pet saved meanwhile is newer than this answer.
+      if (!ref.mounted || load != _load || !identical(state, before)) return;
+      state = PetsState(status: PetsStatus.ready, all: pets);
+    } catch (error) {
+      debugPrint('WeGotPets: could not load the pets again: $error');
+    }
   }
 
   /// Loads the pets again after a failure.

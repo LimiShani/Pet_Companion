@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../platform/offline_store.dart';
 import '../l10n/l10n.dart';
 import '../platform/session.dart';
 import 'app_user.dart';
@@ -51,6 +53,7 @@ final afterSignOutProvider = Provider<List<Future<void> Function()>>(
         await store.write(key, null);
       }
     },
+    () => ref.read(offlineStoreProvider).clear(),
     () async => PaintingBinding.instance.imageCache.clear(),
     () async => ref.read(emptyPhotoCacheProvider)?.call(),
   ],
@@ -64,7 +67,13 @@ class AuthController extends AsyncNotifier<AppUser?> {
     final repo = ref.watch(authRepositoryProvider);
     // Keep in step with the backend: token refreshes, sign-outs from other
     // tabs, links opened from emails.
-    final sub = repo.userChanges.listen((user) => state = AsyncData(user));
+    final sub = repo.userChanges.listen(
+      (user) => state = AsyncData(user),
+      // A token that could not be refreshed (offline): the session stays,
+      // and the refresh is tried again.
+      onError: (Object error) =>
+          debugPrint('WeGotPets: the session was not refreshed: $error'),
+    );
     ref.onDispose(sub.cancel);
     return repo.restoreSession();
   }

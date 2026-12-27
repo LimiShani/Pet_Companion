@@ -109,9 +109,15 @@ The app refreshes real-account access at most every 60 seconds and on Android/iO
 resume. Database requests enforce revocation immediately. Device content already
 viewed or exported cannot be recalled; export controls gate app export actions.
 When a refresh fails for a reason unrelated to the account (offline, timeout,
-gateway error), the app keeps the last confirmed permissions for up to 10
-minutes so open screens and unsaved forms survive; a database or auth refusal,
-or a longer outage, still closes access at once.
+gateway error), the app goes on with the last permissions the server sent, kept
+on the phone for up to 30 days (`lib/platform/offline_store.dart`), and shows a
+"No connection" line above every page. Pets, the day's plan, records, vets and
+the emergency card open from the same store; nothing can be changed until the
+server answers. A database or auth refusal closes access at once and is never
+covered by the kept copy. Signing out, or another account signing in, removes
+it, and so does a permission taken away. One taken away while the phone is
+offline reaches it when it is online again; the database refuses its requests
+meanwhile.
 
 ## Include or omit implementations
 

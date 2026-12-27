@@ -18,6 +18,8 @@ import 'services/pet_records/data/reminder_scheduler.dart';
 import 'l10n/l10n.dart';
 import 'notifications/notifications.dart';
 import 'platform/crash_reporting.dart';
+import 'platform/offline_files.dart';
+import 'platform/offline_store.dart';
 import 'platform/home_widget/today_widget.dart';
 import 'platform/wegotpets_links.dart';
 import 'platform/timeout_client.dart';
@@ -106,6 +108,10 @@ Future<void> main() async {
         if (!kIsWeb)
           emptyPhotoCacheProvider.overrideWithValue(
             () => CachedNetworkImageProvider.defaultCacheManager.emptyCache(),
+          ),
+        if (!kIsWeb)
+          offlineStoreProvider.overrideWithValue(
+            OfflineStore(PhoneOfflineFiles()),
           ),
         if (supabaseAuth != null)
           authRepositoryProvider.overrideWithValue(supabaseAuth),

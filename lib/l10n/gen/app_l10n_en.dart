@@ -611,6 +611,11 @@ class AppL10nEn extends AppL10n {
   String get groupOpenFailed => 'Couldn\'t open the group. Is the app on this phone?';
 
   @override
+  String offlineBanner(String when) {
+    return 'No connection. Showing what was saved at $when. Tap to try again.';
+  }
+
+  @override
   String navNewCount(String label, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

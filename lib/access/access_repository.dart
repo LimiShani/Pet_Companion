@@ -1,5 +1,7 @@
 import 'package:wegotpets_access/wegotpets_access.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../platform/offline_files.dart';
+import '../platform/offline_store.dart';
 import 'access_audit.dart';
 
 export 'package:wegotpets_access/wegotpets_access.dart';
@@ -22,8 +24,10 @@ abstract interface class AccessRepository {
 }
 
 class SupabaseAccessRepository implements AccessRepository {
-  SupabaseAccessRepository(this.client);
+  SupabaseAccessRepository(this.client, {OfflineStore? offline})
+    : _offline = offline ?? OfflineStore(MemoryOfflineFiles());
   final SupabaseClient client;
+  final OfflineStore _offline;
 
   @override
   Future<AccessAuditPage> history(
@@ -41,9 +45,23 @@ class SupabaseAccessRepository implements AccessRepository {
   );
 
   @override
-  Future<AccessSnapshot> fetch(String? userId) async => AccessSnapshot.fromJson(
-    Map<String, dynamic>.from(await client.rpc('get_my_access') as Map),
-  );
+  Future<AccessSnapshot> fetch(String? userId) async {
+    const key = 'access';
+    AccessSnapshot parse(Object? json) =>
+        AccessSnapshot.fromJson(Map<String, dynamic>.from(json! as Map));
+    final before = userId == null ? null : await _offline.peek(userId, key);
+    final access = await _offline.read(
+      userId: userId,
+      key: key,
+      load: () async => await client.rpc('get_my_access'),
+      parse: parse,
+    );
+    // What a permission taken away had left on the phone goes with it.
+    if (before != null && !access.allowed.containsAll(parse(before).allowed)) {
+      await _offline.forgetAllBut(key);
+    }
+    return access;
+  }
 
   @override
   Future<int?> currentRevision() async {

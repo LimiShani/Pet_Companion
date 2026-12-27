@@ -1,4 +1,5 @@
 import 'config/app_config.dart';
+import 'platform/offline_banner.dart';
 import 'platform/storage_cleanup.dart';
 import 'platform/home_widget/today_widget.dart';
 import 'platform/session_navigation_host.dart';
@@ -38,13 +39,15 @@ class WeGotPetsApp extends ConsumerWidget {
             child: TodayWidgetHost(
               // A shared WeGotPets link opens its page (inert in tests).
               child: IncomingLinkHost(
-                child: AppConfig.isDemo
-                    ? Banner(
-                        message: 'DEMO',
-                        location: BannerLocation.topEnd,
-                        child: child ?? const SizedBox.shrink(),
-                      )
-                    : child ?? const SizedBox.shrink(),
+                child: OfflineBannerHost(
+                  child: AppConfig.isDemo
+                      ? Banner(
+                          message: 'DEMO',
+                          location: BannerLocation.topEnd,
+                          child: child ?? const SizedBox.shrink(),
+                        )
+                      : child ?? const SizedBox.shrink(),
+                ),
               ),
             ),
           ),
