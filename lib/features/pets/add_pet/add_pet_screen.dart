@@ -25,6 +25,7 @@ import '../widgets/kind_picker.dart';
 import '../widgets/pet_basics_fields.dart';
 import '../../../presentation/pets_widgets.dart';
 import 'all_set_view.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// The add-a-pet flow, full screen.
 ///
@@ -93,7 +94,11 @@ class _AddPetScreenState extends ConsumerState<AddPetScreen> {
     final navigator = Navigator.of(context);
     if (navigator.canPop()) {
       navigator.pop(pet);
-      if (toDashboard) router?.go(PetsRoutes.start);
+      if (toDashboard) {
+        // "My pets" may still be open on Home.
+        closeTabPages(context);
+        router?.go(PetsRoutes.start);
+      }
     } else {
       // Opened from the first-pet welcome: the router decides where to land.
       router?.go(PetsRoutes.start);

@@ -340,6 +340,8 @@ void main() {
       expect(arrow, findsOneWidget);
       expect(find.descendant(of: arrow, matching: find.byType(Transform)), findsOneWidget);
 
+      await tester.ensureVisible(find.text('יציאה מהחשבון'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('יציאה מהחשבון'));
       await tester.pumpAndSettle();
       expect(find.text('טוב לראות אותך שוב'), findsOneWidget);

@@ -14,6 +14,7 @@ import '../community_words.dart';
 import '../safety/safety_providers.dart';
 import 'chat_providers.dart';
 import 'private_chat_providers.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// The private chats (direct and group) with messages the member has not
 /// read, most unread first. Muted and closed chats, and chats with someone
@@ -49,6 +50,7 @@ void openChats(BuildContext context) {
     context,
     listen: false,
   ).read(communityChatRequestProvider.notifier).request();
+  closeTabPages(context);
   GoRouter.maybeOf(context)?.go(CommunityRoutes.root);
 }
 

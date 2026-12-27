@@ -12,13 +12,10 @@ import 'access_provider.dart';
 import 'access_audit_view.dart';
 import 'feature_gate.dart';
 import '../widgets/app_loader.dart';
+import '../navigation/tab_pages.dart';
 
 void openAccessAdministration(BuildContext context) =>
-    Navigator.of(context, rootNavigator: true).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const AccessAdministrationScreen(),
-      ),
-    );
+    openTabPage<void>(context, (_) => const AccessAdministrationScreen());
 
 class AccessAdministrationScreen extends StatelessWidget {
   const AccessAdministrationScreen({super.key});

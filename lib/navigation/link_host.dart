@@ -9,6 +9,7 @@ import '../platform/feature_ui.dart';
 import '../platform/wegotpets_links.dart';
 import '../state/pets_provider.dart';
 import 'app_router.dart';
+import 'tab_pages.dart';
 
 /// Opens the page a WeGotPets link names (`https://<host>/p/<id>`, see
 /// [parseWeGotPetsLink]) when the phone hands one to the app.
@@ -102,6 +103,7 @@ class _IncomingLinkHostState extends ConsumerState<IncomingLinkHost> {
     );
     final context = router.routerDelegate.navigatorKey.currentContext;
     if (context == null || !context.mounted) return;
+    closeTabPages(context);
     if (!canOpenFeature(context, link.kind.action)) {
       router.go(AppRoutes.home);
       return;

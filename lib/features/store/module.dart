@@ -9,6 +9,7 @@ import '../../services/store/data/deal.dart';
 import '../../services/store/state/store_providers.dart';
 import 'share_deal_screen.dart';
 import 'store_routes.dart';
+import '../../navigation/tab_pages.dart';
 
 final storeModule = FeatureModule(
   id: 'store',
@@ -45,6 +46,7 @@ final storeModule = FeatureModule(
           ..setAllAnimals(false)
           ..setCategory(r.value<DealCategory>('category'));
         Navigator.of(c).maybePop();
+        closeTabPages(c);
         GoRouter.maybeOf(c)?.go(StoreRoutes.root);
       },
     ),

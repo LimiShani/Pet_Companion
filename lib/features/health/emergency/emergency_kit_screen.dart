@@ -16,6 +16,7 @@ import '../../../services/pet_records/state/emergency_kit.dart';
 import '../../../services/pet_records/state/health_providers.dart';
 import '../../../presentation/health_widgets.dart';
 import 'health_profile_form.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// Opens the emergency kit checklist of [petId] over the whole app. Nothing
 /// opens for an unknown pet id.
@@ -25,7 +26,7 @@ Future<void> openEmergencyKit(BuildContext context, String petId) {
     listen: false,
   ).read(petsProvider)) {
     if (pet.id == petId) {
-      return pushHealthPage<void>(context, EmergencyKitScreen(pet: pet));
+      return openTabPage<void>(context, (_) => EmergencyKitScreen(pet: pet));
     }
   }
   assert(false, 'openEmergencyKit: no pet with id "$petId" in petsProvider');

@@ -20,6 +20,7 @@ import '../insights/quick_log_sheet.dart';
 import '../share/issue_share.dart';
 import 'follow_problem_sheet.dart';
 import 'issue_widgets.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// One followed problem: how long it has gone on, its entries (newest
 /// first, with their photos), "Add an entry", "Mark as resolved" or "Open
@@ -44,9 +45,9 @@ class IssuePage extends ConsumerStatefulWidget {
     Pet pet,
     String issueId, {
     bool openQuickLog = false,
-  }) => pushHealthPage<void>(
+  }) => openTabPage<void>(
     context,
-    IssuePage(pet: pet, issueId: issueId, openQuickLog: openQuickLog),
+    (_) => IssuePage(pet: pet, issueId: issueId, openQuickLog: openQuickLog),
   );
 
   @override

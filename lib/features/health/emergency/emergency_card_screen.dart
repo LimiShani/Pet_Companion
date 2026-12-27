@@ -20,6 +20,7 @@ import 'emergency_kit_screen.dart';
 import 'health_profile_form.dart';
 import 'lost_pet_card_screen.dart';
 import 'vets_screen.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// Opens the full Emergency card of [petId] over the whole app. Nothing
 /// opens for an unknown pet id.
@@ -29,7 +30,7 @@ Future<void> openEmergencyCard(BuildContext context, String petId) {
     listen: false,
   ).read(petsProvider)) {
     if (pet.id == petId) {
-      return pushHealthPage<void>(context, EmergencyCardScreen(pet: pet));
+      return openTabPage<void>(context, (_) => EmergencyCardScreen(pet: pet));
     }
   }
   assert(false, 'openEmergencyCard: no pet with id "$petId" in petsProvider');

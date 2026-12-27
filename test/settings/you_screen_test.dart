@@ -38,8 +38,9 @@ void main() {
     await openYou(tester, l10n);
     expect(find.text(l10n.youTitle), findsOneWidget);
     expect(Directionality.of(tester.element(youPage)), hebrew ? TextDirection.rtl : TextDirection.ltr);
-    // A full page: no bottom bar, and a back arrow at the start.
-    expect(find.byType(AppBottomNav), findsNothing);
+    // A page inside the tab: the bottom bar stays, and a back arrow at the
+    // start.
+    expect(find.byType(AppBottomNav).hitTestable(), findsOneWidget);
     final back = tester.getCenter(find.byTooltip(l10n.commonBack)).dx;
     expect(back, hebrew ? greaterThan(phone.width / 2) : lessThan(phone.width / 2));
 
@@ -139,7 +140,7 @@ void main() {
     await openSettingsFromYou(tester, l10n);
 
     expect(find.text(l10n.settingsTitle), findsOneWidget);
-    expect(find.byType(AppBottomNav), findsNothing);
+    expect(find.byType(AppBottomNav).hitTestable(), findsOneWidget);
 
     await tester.tap(find.byTooltip(l10n.commonBack));
     await settle(tester);
@@ -220,6 +221,8 @@ void main() {
     await pumpHome(tester, language: language);
     await openYou(tester, l10n);
 
+    await tester.ensureVisible(find.byKey(YouScreen.signOutKey));
+    await settle(tester);
     await tester.tap(find.byKey(YouScreen.signOutKey));
     await settle(tester);
     expect(find.text(l10n.authWelcomeBack), findsOneWidget);

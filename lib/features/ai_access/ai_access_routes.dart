@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 
 import 'connected_ai_screen.dart';
 import 'connection_screen.dart';
+import '../../navigation/tab_pages.dart';
 
-/// The Connected AI pages: full screen, beside the tabs.
+/// The Connected AI pages, away from the tabs. In the app they open inside
+/// the current tab ([openConnectedAi]).
 abstract final class AiAccessRoutes {
   static const connectedAi = '/connected-ai';
 
@@ -25,31 +27,15 @@ final aiAccessRoutes = <RouteBase>[
 ];
 
 /// Opens the Connected AI page above the current one.
-Future<void> openConnectedAi(BuildContext context) => _push(
+Future<void> openConnectedAi(BuildContext context) => openTabRoute(
   context,
   AiAccessRoutes.connectedAi,
   (_) => const ConnectedAiScreen(),
 );
 
 /// Opens one connection's page.
-Future<void> openConnection(BuildContext context, String id) => _push(
+Future<void> openConnection(BuildContext context, String id) => openTabRoute(
   context,
   AiAccessRoutes.connection(id),
   (_) => ConnectionScreen(connectionId: id),
 );
-
-Future<void> _push(
-  BuildContext context,
-  String location,
-  WidgetBuilder builder,
-) async {
-  final router = GoRouter.maybeOf(context);
-  if (router != null) {
-    await router.push<void>(location);
-  } else {
-    await Navigator.of(
-      context,
-      rootNavigator: true,
-    ).push<void>(MaterialPageRoute(builder: builder));
-  }
-}

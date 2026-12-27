@@ -21,11 +21,10 @@ import '../outdoors_words.dart';
 import 'hazard_line.dart';
 import 'report_hazard_sheet.dart';
 import '../../../widgets/app_loader.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// The hazard list, over the Outside tab (its bottom bar stays).
-Future<void> openHazards(BuildContext context) => Navigator.of(
-  context,
-).push<void>(MaterialPageRoute(builder: (_) => const HazardsScreen()));
+Future<void> openHazards(BuildContext context) => openTabPage<void>(context, (_) => const HazardsScreen());
 
 /// "Hazards near you": the current reports around Outside's area, newest
 /// first, each with "Still there" / "Not there any more" (one's own: its

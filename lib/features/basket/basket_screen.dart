@@ -3,11 +3,9 @@ import '../../l10n/l10n.dart';
 import '../../widgets/coral_header.dart';
 import '../../access/feature_gate.dart';
 import 'basket_view.dart';
+import '../../navigation/tab_pages.dart';
 
-Future<void> openBasket(BuildContext context) async => Navigator.of(
-  context,
-  rootNavigator: true,
-).push<void>(MaterialPageRoute(builder: (_) => const BasketScreen()));
+Future<void> openBasket(BuildContext context) async => openTabPage<void>(context, (_) => const BasketScreen());
 
 class BasketScreen extends StatelessWidget {
   const BasketScreen({super.key});

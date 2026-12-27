@@ -56,6 +56,8 @@ void main() {
     expect(find.byKey(YouScreen.screenKey), findsOneWidget);
     expect(find.text(FakeAuthRepository.demoEmail), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Sign out'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Sign out'));
     await tester.pumpAndSettle();
     expect(find.text('Welcome back'), findsOneWidget);

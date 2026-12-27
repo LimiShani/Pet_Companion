@@ -18,12 +18,10 @@ import '../../presentation/first_days_words.dart';
 import '../../services/firstdays/state/first_days_logic.dart';
 import '../../services/firstdays/state/first_days_providers.dart';
 import 'widgets/first_days_keeper.dart';
+import '../../navigation/tab_pages.dart';
 
 /// Opens the first 30 days of the pet with [petId] over the whole app.
-Future<void> openFirstDays(BuildContext context, String petId) => Navigator.of(
-  context,
-  rootNavigator: true,
-).push<void>(MaterialPageRoute(builder: (_) => FirstDaysScreen(petId: petId)));
+Future<void> openFirstDays(BuildContext context, String petId) => openTabPage<void>(context, (_) => FirstDaysScreen(petId: petId));
 
 /// "The first 30 days · Mitzi": the arrival day, the day of the path, the
 /// progress, and the tasks of the first week and of weeks 2 to 4. Each task

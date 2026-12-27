@@ -19,10 +19,11 @@ import '../../services/care/state/care_providers.dart';
 import 'walk_sheet.dart';
 import '../../presentation/care_widgets.dart';
 import '../../widgets/pulse_dot.dart';
+import '../../navigation/tab_pages.dart';
 
 /// Opens the activity page of [pet] over the whole app.
 Future<void> openActivity(BuildContext context, Pet pet) =>
-    pushHealthPage<void>(context, ActivityScreen(petId: pet.id));
+    openTabPage<void>(context, (_) => ActivityScreen(petId: pet.id));
 
 /// Today's walks (or play), the week's minutes, the goal and the walk
 /// times.

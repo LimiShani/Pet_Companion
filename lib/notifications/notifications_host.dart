@@ -14,6 +14,7 @@ import '../navigation/app_router.dart';
 import '../state/pets_provider.dart';
 import 'notifications.dart';
 import 'widgets/permission_sheet.dart';
+import '../navigation/tab_pages.dart';
 
 /// Where a tapped reminder's target leads: `feeding:<petId>` the feeding
 /// page, `activity:<petId>` the activity page, `health:<petId>` the
@@ -39,6 +40,8 @@ Future<void> openNotificationTarget(
   router.routerDelegate.navigatorKey.currentState?.popUntil(
     (route) => route.settings is Page,
   );
+  final root = router.routerDelegate.navigatorKey.currentContext;
+  if (root != null) closeTabPages(root);
 
   switch (where) {
     case 'feeding' || 'activity':

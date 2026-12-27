@@ -17,6 +17,11 @@ rounded cards, the illustrated Home icons, Nunito (Latin) with Fredoka
   holds the account: My pets, Budget, Settings, Community safety, About,
   Admin tools (administrators only), Sign out, Delete account. There is no
   side menu and no account sheet.
+* **The bottom bar stays** on every page an owner reads or browses: open it
+  with `openTabPage` (`lib/navigation/tab_pages.dart`). Only forms, pickers
+  and photos cover the bar, because one tap on it would leave what was typed.
+  A tab comes back as it was left; tapping the open tab again returns to its
+  first page. A jump to a tab (`router.go`) calls `closeTabPages` first.
 * **One door per destination.** Before adding a second entry point to a
   page, check whether the first one is enough. Today: Emergency = the pill
   (Home, Health) + "Looks urgent?" in the Quick log; Health profile = the

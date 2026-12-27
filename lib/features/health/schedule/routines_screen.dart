@@ -21,11 +21,12 @@ import '../../../widgets/empty_state.dart';
 import 'medicine_form_screen.dart';
 import 'record_dose_sheet.dart';
 import 'small_buttons.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// Opens everything set up for [pet]: its medicines, meals, walks and other
 /// routines.
 Future<void> openRoutines(BuildContext context, Pet pet) =>
-    pushHealthPage<void>(context, RoutinesScreen(pet: pet));
+    openTabPage<void>(context, (_) => RoutinesScreen(pet: pet));
 
 /// Everything set up for a pet, by kind. A row opens its form. What is due
 /// today is not marked here: that is Home's Today and Health's Schedule.

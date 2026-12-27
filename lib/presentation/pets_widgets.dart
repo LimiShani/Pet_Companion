@@ -830,7 +830,8 @@ class TwoWaySwitch extends StatelessWidget {
   }
 }
 
-/// Pushes [page] over everything, without the bottom bar.
+/// Pushes [page] over everything, without the bottom bar: a form or a
+/// picker. Pages to read or browse open with `openTabPage`.
 Future<T?> pushPetsPage<T>(BuildContext context, Widget page) => Navigator.of(
   context,
   rootNavigator: true,

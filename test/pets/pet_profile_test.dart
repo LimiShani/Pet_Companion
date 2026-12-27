@@ -59,7 +59,7 @@ void main() {
       await pumpPetsApp(tester);
       await openProfile(tester, 'Soya');
 
-      expect(find.text('Home'), findsNothing); // full screen: no bottom bar
+      expect(find.text('Home').hitTestable(), findsOneWidget); // the bottom bar stays
       expect(find.byKey(PetProfileScreen.pictureKey), findsOneWidget);
       expect(find.byKey(PetProfileScreen.moreKey), findsOneWidget);
       expect(find.byTooltip('More'), findsOneWidget);

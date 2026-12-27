@@ -18,10 +18,11 @@ import 'log_meal_sheet.dart';
 import '../../services/care/state/care_logic.dart';
 import '../../services/care/state/care_providers.dart';
 import '../../presentation/care_widgets.dart';
+import '../../navigation/tab_pages.dart';
 
 /// Opens the feeding page of [pet] over the whole app.
 Future<void> openFeeding(BuildContext context, Pet pet) =>
-    pushHealthPage<void>(context, FeedingScreen(petId: pet.id));
+    openTabPage<void>(context, (_) => FeedingScreen(petId: pet.id));
 
 /// Today's meals, the week's calories, the food and the meal times.
 class FeedingScreen extends ConsumerWidget {

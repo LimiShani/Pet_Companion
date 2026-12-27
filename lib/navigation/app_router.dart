@@ -13,9 +13,11 @@ import '../features/auth/signup_screen.dart';
 import '../features/auth/splash_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/settings/settings_routes.dart';
+import '../features/settings/you_screen.dart';
 import '../state/pets_provider.dart';
 import '../widgets/app_bottom_nav.dart';
 import '../widgets/swipe_switcher.dart';
+import 'tab_pages.dart';
 
 abstract final class AppRoutes {
   static const resetPassword = '/reset-password';
@@ -103,11 +105,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
         ],
       ),
-      // The first-pet welcome, the add-a-pet flow, the pet profile and "My
-      // pets": full screen, beside the tabs (see pets_routes.dart).
+      // Beside the tabs: the first-pet welcome and the add-a-pet flow, and
+      // the locations of pages that open inside a tab when there is one (My
+      // pets, a pet's profile, Household; see tab_pages.dart).
       for (final module in modules) ...module.routes,
-      // The You page (behind the avatar of every header), Settings, About
-      // and Admin tools: full screen too.
+      // The same for the You page (behind the avatar of every header),
+      // Settings, About and Admin tools.
       ...settingsRoutes,
     ],
   );
@@ -218,7 +221,29 @@ class _AppShell extends ConsumerStatefulWidget {
 /// root, report "cannot pop": the system then closed the app from the root
 /// of every tab. Away from Home this shell turns their reports into "can
 /// pop", and says so itself whenever the tab changes.
-class _AppShellState extends ConsumerState<_AppShell> {
+class _AppShellState extends ConsumerState<_AppShell> implements TabHost {
+  late final TabHostHolder _holder = ref.read(tabHostProvider);
+
+  /// The page the tabs are on: not the current one while a form or a sheet
+  /// covers them.
+  ModalRoute<Object?>? _route;
+
+  @override
+  NavigatorState? get openTab => _route?.isCurrent ?? false
+      ? widget.branchKeys[widget.shell.currentIndex].currentState
+      : null;
+
+  @override
+  void closePages() => widget.branchKeys.forEach(_closePagesOf);
+
+  /// The tab's own pages are the router's; what [openTabPage] opened over
+  /// them is not.
+  void _closePagesOf(GlobalKey<NavigatorState> tab) =>
+      tab.currentState?.popUntil((route) => route.settings is Page);
+
+  @override
+  Widget youPage(BuildContext context) => const YouScreen();
+
   bool get _onHome => widget.shell.currentIndex == _AppShell._homeTab;
 
   /// A page is open inside the current tab (its own navigator can pop),
@@ -253,7 +278,20 @@ class _AppShellState extends ConsumerState<_AppShell> {
   @override
   void initState() {
     super.initState();
+    _holder.host = this;
     _report();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _route = ModalRoute.of(context);
+  }
+
+  @override
+  void dispose() {
+    if (identical(_holder.host, this)) _holder.host = null;
+    super.dispose();
   }
 
   @override
@@ -298,10 +336,13 @@ class _AppShellState extends ConsumerState<_AppShell> {
           bottomNavigationBar: AppBottomNav(
             tabs: widget.tabs,
             currentIndex: shell.currentIndex,
-            onSelect: (index) => shell.goBranch(
-              index,
-              initialLocation: index == shell.currentIndex,
-            ),
+            // Another tab opens as it was left; the open one goes back to
+            // its first page.
+            onSelect: (index) {
+              final again = index == shell.currentIndex;
+              if (again) _closePagesOf(widget.branchKeys[index]);
+              shell.goBranch(index, initialLocation: again);
+            },
           ),
         ),
       ),

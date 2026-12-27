@@ -19,6 +19,7 @@ import 'profile/pet_profile_screen.dart';
 import '../../services/pets/state/pet_completeness.dart';
 import 'widgets/pet_basics_fields.dart';
 import '../../presentation/pets_widgets.dart';
+import '../../navigation/tab_pages.dart';
 
 /// Opens the add-a-pet flow, full screen (no bottom bar). Returns the new
 /// pet, which is already saved and selected, or `null` when the owner left
@@ -35,24 +36,17 @@ Future<Pet?> openAddPet(BuildContext context) {
 /// opens for an unknown id.
 Future<void> openPetProfile(BuildContext context, String petId) async {
   if (_petOf(context, petId, 'openPetProfile') == null) return;
-  final router = GoRouter.maybeOf(context);
-  if (router != null) {
-    await router.push<void>(PetsRoutes.profile(petId));
-  } else {
-    await pushPetsPage<void>(context, PetProfileScreen(petId: petId));
-  }
+  await openTabRoute(
+    context,
+    PetsRoutes.profile(petId),
+    (_) => PetProfileScreen(petId: petId),
+  );
 }
 
 /// Opens "My pets": all the owner's pets, the archived ones and "Add a
 /// pet".
-Future<void> openMyPets(BuildContext context) async {
-  final router = GoRouter.maybeOf(context);
-  if (router != null) {
-    await router.push<void>(PetsRoutes.myPets);
-  } else {
-    await pushPetsPage<void>(context, const MyPetsScreen());
-  }
-}
+Future<void> openMyPets(BuildContext context) =>
+    openTabRoute(context, PetsRoutes.myPets, (_) => const MyPetsScreen());
 
 /// The owner's pet with [petId], archived or not; `null` (and an assert in
 /// debug builds) when there is none.

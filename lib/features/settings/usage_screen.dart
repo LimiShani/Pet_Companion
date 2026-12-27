@@ -10,12 +10,11 @@ import '../../theme/app_theme.dart';
 import '../../widgets/coral_header.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/app_loader.dart';
+import '../../navigation/tab_pages.dart';
 
 /// Opens the Usage page (Admin tools), full screen.
-Future<void> openUsage(BuildContext context) => Navigator.of(
-  context,
-  rootNavigator: true,
-).push<void>(MaterialPageRoute(builder: (_) => const UsageScreen()));
+Future<void> openUsage(BuildContext context) =>
+    openTabPage<void>(context, (_) => const UsageScreen());
 
 /// Admin tools > Usage: the last 28 days of usage counts (docs/usage_counts.md).
 /// A day per row (active accounts, the share that ticked Today), then each

@@ -27,6 +27,7 @@ import 'meetups_words.dart';
 import 'mine/meetup_screen.dart';
 import 'mine/my_meetups_screen.dart';
 import '../../theme/app_motion.dart';
+import '../../navigation/tab_pages.dart';
 
 /// Shares [ad] outside the app: what, with which pet, when and where.
 Future<void> shareMeetup(BuildContext context, WidgetRef ref, Meetup ad) {
@@ -67,16 +68,13 @@ Future<void> openMeetupPage(
   BuildContext context,
   String id, {
   Meetup? initial,
-}) => Navigator.of(context).push<void>(
-  MaterialPageRoute(
-    builder: (_) => MeetupScreen(meetupId: id, initial: initial),
-  ),
+}) => openTabPage<void>(
+  context,
+  (_) => MeetupScreen(meetupId: id, initial: initial),
 );
 
 /// "My ads".
-Future<void> openMyMeetups(BuildContext context) => Navigator.of(
-  context,
-).push<void>(MaterialPageRoute(builder: (_) => const MyMeetupsScreen()));
+Future<void> openMyMeetups(BuildContext context) => openTabPage<void>(context, (_) => const MyMeetupsScreen());
 
 /// "I want to join": the rules once, the message sheet, then the chat of
 /// two with the author, the message ready in the field. The answer is

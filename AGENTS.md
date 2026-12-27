@@ -57,7 +57,8 @@ with `flutter pub add`, and must list it in your final report.
 - **Routes.** `lib/features/<feature>/<feature>_routes.dart` exports the
   route list of your tab's branch. The router already consumes it. Keep the
   first route as the tab root. Add sub-pages as nested `routes:` of the root
-  so the bottom bar stays visible; for full-screen flows (composer, photo
+  so the bottom bar stays visible, or open the page with `openTabPage`
+  (`lib/navigation/tab_pages.dart`); for full-screen flows (forms, composer, photo
   viewer) push a `MaterialPageRoute` on the root navigator:
   `Navigator.of(context, rootNavigator: true).push(...)`.
 - **The signed-in user.** `ref.watch(authControllerProvider).value` is an

@@ -187,7 +187,7 @@ void main() {
 
     await tapVisible(tester, row('basket:b-kelly-food'));
     expect(find.byKey(BasketView.viewKey), findsOneWidget);
-    Navigator.of(tester.element(find.byKey(BasketView.viewKey)), rootNavigator: true).pop();
+    Navigator.of(tester.element(find.byKey(BasketView.viewKey))).pop();
     await tester.pumpAndSettle();
 
     await tapVisible(tester, row('firstdays:soya'));

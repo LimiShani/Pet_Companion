@@ -22,6 +22,7 @@ import 'update_details_sheet.dart';
 import '../../../widgets/app_tag.dart';
 import '../../../widgets/app_toast.dart';
 import '../../../widgets/app_loader.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// The slots another feature (meetups) fills on the park page. Each gets
 /// the values `parkId`, `parkName` (with the city) and `parkTags` (the
@@ -41,10 +42,9 @@ Future<void> openParkPage(
   BuildContext context,
   String parkId, {
   DogPark? initial,
-}) => Navigator.of(context).push<void>(
-  MaterialPageRoute(
-    builder: (_) => ParkScreen(parkId: parkId, initial: initial),
-  ),
+}) => openTabPage<void>(
+  context,
+  (_) => ParkScreen(parkId: parkId, initial: initial),
 );
 
 class ParkScreen extends ConsumerWidget {

@@ -12,6 +12,7 @@ import '../../../presentation/health_format.dart';
 import '../../../services/pet_records/state/health_providers.dart';
 import '../../../presentation/health_widgets.dart';
 import 'attachments.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// Every photo and PDF attached to a pet's records, newest record first,
 /// each under the record it belongs to. Reached from the emergency kit,
@@ -22,7 +23,7 @@ class PetDocumentsScreen extends ConsumerWidget {
   final Pet pet;
 
   static Future<void> open(BuildContext context, Pet pet) =>
-      pushHealthPage<void>(context, PetDocumentsScreen(pet: pet));
+      openTabPage<void>(context, (_) => PetDocumentsScreen(pet: pet));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => FeatureGate(

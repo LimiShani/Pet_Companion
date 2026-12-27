@@ -20,12 +20,10 @@ import '../../services/budget/state/budget_logic.dart';
 import '../../services/budget/state/budget_providers.dart';
 import '../../presentation/budget_widgets.dart';
 import '../../widgets/app_loader.dart';
+import '../../navigation/tab_pages.dart';
 
 /// Opens the budget page over the whole app.
-Future<void> openBudget(BuildContext context) => Navigator.of(
-  context,
-  rootNavigator: true,
-).push<void>(MaterialPageRoute(builder: (_) => const BudgetScreen()));
+Future<void> openBudget(BuildContext context) => openTabPage<void>(context, (_) => const BudgetScreen());
 
 /// What the pets cost: one month at a time, for one pet or the whole home,
 /// with the month before, the monthly average, the categories and every

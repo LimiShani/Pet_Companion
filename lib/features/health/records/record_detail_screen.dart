@@ -17,16 +17,14 @@ import '../../../services/pet_records/state/health_providers.dart';
 import '../../../presentation/health_widgets.dart';
 import 'attachments.dart';
 import 'record_form_screen.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// Opens one record over the whole app.
 Future<void> openRecordDetail(
   BuildContext context,
   Pet pet,
   HealthRecord record,
-) => pushHealthPage<void>(
-  context,
-  RecordDetailScreen(pet: pet, recordId: record.id),
-);
+) => openTabPage<void>(context, (_) => RecordDetailScreen(pet: pet, recordId: record.id));
 
 /// Everything about one record: when, the next due date, the product, the
 /// vet, the notes and the attached photos and PDFs. Edit (and, inside it,

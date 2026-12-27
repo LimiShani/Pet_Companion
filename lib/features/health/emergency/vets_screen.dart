@@ -16,6 +16,7 @@ import '../../../presentation/health_widgets.dart';
 import 'contact_actions.dart';
 import 'vet_form_screen.dart';
 import 'vet_picker.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// The Vet section: the pet's regular vet and its emergency vet, each with
 /// address, phone, opening hours, notes and the Call / Message / Map
@@ -26,7 +27,7 @@ class VetsScreen extends ConsumerWidget {
   final Pet pet;
 
   static Future<void> open(BuildContext context, Pet pet) =>
-      pushHealthPage<void>(context, VetsScreen(pet: pet));
+      openTabPage<void>(context, (_) => VetsScreen(pet: pet));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => FeatureGate(

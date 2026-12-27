@@ -7,6 +7,7 @@ import 'admin_tools_screen.dart';
 import 'settings_pages.dart';
 import 'settings_screen.dart';
 import 'you_screen.dart';
+import '../../navigation/tab_pages.dart';
 
 /// The locations of the You page, Settings (and its Language, Week and
 /// Notifications pages), About and Admin tools. Only the router uses them;
@@ -22,7 +23,8 @@ abstract final class SettingsRoutes {
   static const admin = '/admin';
 }
 
-/// Full-screen routes (no bottom bar), placed beside the tabs.
+/// The same pages beside the tabs, for a location opened from outside. In
+/// the app they open inside the current tab (see [openTabRoute]).
 final settingsRoutes = <RouteBase>[
   GoRoute(
     path: SettingsRoutes.you,
@@ -54,86 +56,52 @@ final settingsRoutes = <RouteBase>[
   ),
 ];
 
-/// Opens the You page (the avatar of every header), full screen above the
-/// current tab. Completes when it is closed.
-Future<void> openYou(BuildContext context) => _push(
+/// Opens the You page (the avatar of every header) inside the current tab.
+/// Completes when it is closed.
+Future<void> openYou(BuildContext context) => openTabRoute(
   context,
   SettingsRoutes.you,
   (_) => const YouScreen(),
 );
 
-/// Opens the Settings page, full screen. Completes when it is closed.
-Future<void> openSettings(BuildContext context) => pushSettings(
-  router: GoRouter.maybeOf(context),
-  navigator: Navigator.of(context, rootNavigator: true),
+/// Opens the Settings page. Completes when it is closed.
+Future<void> openSettings(BuildContext context) => openTabRoute(
+  context,
+  SettingsRoutes.root,
+  (_) => const SettingsScreen(),
 );
 
-/// As [openSettings], for a caller that is about to close itself (a sheet):
-/// take the [router] and the [navigator] first, close, then call this.
-Future<void> pushSettings({
-  required GoRouter? router,
-  required NavigatorState navigator,
-}) async {
-  if (router != null) {
-    await router.push<void>(SettingsRoutes.root);
-  } else {
-    // A page shown on its own, outside the app's router.
-    await navigator.push<void>(
-      MaterialPageRoute(builder: (_) => const SettingsScreen()),
-    );
-  }
-}
-
 /// Opens Settings > Language.
-Future<void> openLanguageSettings(BuildContext context) => _push(
+Future<void> openLanguageSettings(BuildContext context) => openTabRoute(
   context,
   SettingsRoutes.language,
   (_) => const LanguageSettingsScreen(),
 );
 
 /// Opens Settings > Week.
-Future<void> openWeekSettings(BuildContext context) => _push(
+Future<void> openWeekSettings(BuildContext context) => openTabRoute(
   context,
   SettingsRoutes.week,
   (_) => const WeekSettingsScreen(),
 );
 
 /// Opens Settings > Notifications.
-Future<void> openNotificationSettings(BuildContext context) => _push(
+Future<void> openNotificationSettings(BuildContext context) => openTabRoute(
   context,
   SettingsRoutes.notifications,
   (_) => const NotificationSettingsScreen(),
 );
 
 /// Opens the About page.
-Future<void> openAbout(BuildContext context) => _push(
+Future<void> openAbout(BuildContext context) => openTabRoute(
   context,
   SettingsRoutes.about,
   (_) => const AboutScreen(),
 );
 
 /// Opens the Admin tools page.
-Future<void> openAdminTools(BuildContext context) => _push(
+Future<void> openAdminTools(BuildContext context) => openTabRoute(
   context,
   SettingsRoutes.admin,
   (_) => const AdminToolsScreen(),
 );
-
-/// Pushes [location] on the app's router, so the page opens on the root
-/// navigator above the tabs; a widget shown on its own, outside the
-/// router (a test), gets a plain route built by [builder] instead.
-Future<void> _push(
-  BuildContext context,
-  String location,
-  WidgetBuilder builder,
-) async {
-  final router = GoRouter.maybeOf(context);
-  if (router != null) {
-    await router.push<void>(location);
-  } else {
-    await Navigator.of(
-      context,
-      rootNavigator: true,
-    ).push<void>(MaterialPageRoute(builder: builder));
-  }
-}

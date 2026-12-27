@@ -561,7 +561,8 @@ class HealthPage extends StatelessWidget {
   }
 }
 
-/// Pushes [page] over the whole app (above the bottom bar).
+/// Pushes [page] over the whole app, without the bottom bar: a form or a
+/// photo. Pages to read or browse open with `openTabPage`.
 Future<T?> pushHealthPage<T>(BuildContext context, Widget page) => Navigator.of(
   context,
   rootNavigator: true,

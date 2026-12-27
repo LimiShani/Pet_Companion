@@ -15,6 +15,7 @@ import '../health_routes.dart';
 import '../../../services/pet_records/state/health_providers.dart';
 import '../../../presentation/dashboard_card.dart';
 import '../../../presentation/dashboard_state.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// The two soonest health items: today's medicine doses nobody answered
 /// yet, planned visits, vaccinations and treatments. Tapping the card
@@ -59,6 +60,7 @@ class HealthCard extends ConsumerWidget {
               ref
                   .read(healthSectionProvider.notifier)
                   .show(HealthSection.schedule);
+              closeTabPages(context);
               GoRouter.maybeOf(context)?.go(HealthRoutes.root);
             },
       child: items == null

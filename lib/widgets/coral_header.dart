@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../auth/auth_controller.dart';
 import '../l10n/l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'app_icon.dart';
+import '../navigation/tab_pages.dart';
 
 /// The coral page header every tab and sub-page uses, so screens built by
 /// different people look like one app.
@@ -138,9 +138,8 @@ class HeaderAvatar extends ConsumerWidget {
   static const size = 40.0;
 
   /// The location of the You page (`SettingsRoutes.you` is this). The
-  /// page is pushed on the app's router, so it opens on the root navigator
-  /// above the tabs; a header shown on its own, outside the router (a
-  /// test), has nowhere to go.
+  /// page opens inside the current tab, with the bottom bar; a header shown
+  /// on its own, outside the app (a test), has nowhere to go.
   static const route = '/you';
 
   @override
@@ -165,7 +164,10 @@ class HeaderAvatar extends ConsumerWidget {
             customBorder: const CircleBorder(),
             onTap: user == null
                 ? null
-                : () => GoRouter.maybeOf(context)?.push<void>(route),
+                : () {
+                    final tabs = tabHostOf(context);
+                    if (tabs != null) openTabPage<void>(context, tabs.youPage);
+                  },
             child: SizedBox(
               width: size,
               height: size,

@@ -30,14 +30,13 @@ import 'widgets/area_picker.dart';
 import 'widgets/vet_result_card.dart';
 import '../../widgets/app_toast.dart';
 import '../../widgets/app_loader.dart';
+import '../../navigation/tab_pages.dart';
 
-/// Opens Find a vet over the whole app (also from the sign-in screen: it
-/// needs no account). With [mode], it opens straight on that path; the
+/// Opens Find a vet inside the current tab (from the sign-in screen, over
+/// everything: it needs no account). With [mode], it opens straight on that path; the
 /// Emergency sheet opens it on [VetSearchMode.emergency].
 Future<void> openFindVet(BuildContext context, {VetSearchMode? mode}) =>
-    Navigator.of(context, rootNavigator: true).push<void>(
-      MaterialPageRoute(builder: (_) => FindVetScreen(initialMode: mode)),
-    );
+    openTabPage<void>(context, (_) => FindVetScreen(initialMode: mode));
 
 class FindVetScreen extends ConsumerStatefulWidget {
   const FindVetScreen({super.key, this.initialMode});

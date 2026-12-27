@@ -22,6 +22,7 @@ import '../../presentation/schedule/routine_form_screen.dart';
 import 'widgets/upcoming_card.dart';
 import '../../state/pets_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../navigation/tab_pages.dart';
 
 final healthModule = FeatureModule(
   id: 'health',
@@ -119,6 +120,7 @@ final healthModule = FeatureModule(
           listen: false,
         ).read(healthSectionProvider.notifier).show(HealthSection.schedule);
         Navigator.of(c).maybePop();
+        closeTabPages(c);
         GoRouter.maybeOf(c)?.go(HealthRoutes.root);
       },
     ),

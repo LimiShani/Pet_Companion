@@ -11,13 +11,11 @@ import '../../../presentation/health_widgets.dart'
 import '../../../services/findvet/data/vet_admin_repository.dart';
 import '../findvet_words.dart';
 import '../../../services/findvet/state/find_vet_providers.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// Opens the directory review page (admins only; the side menu shows the
 /// entry only to them, and the server refuses everyone else anyway).
-Future<void> openDirectoryReview(BuildContext context) => Navigator.of(
-  context,
-  rootNavigator: true,
-).push<void>(MaterialPageRoute(builder: (_) => const DirectoryReviewScreen()));
+Future<void> openDirectoryReview(BuildContext context) => openTabPage<void>(context, (_) => const DirectoryReviewScreen());
 
 final _reviewItemsProvider = FutureProvider.autoDispose<List<ReviewItem>>(
   (ref) => ref.watch(vetAdminRepositoryProvider).reviewItems(),

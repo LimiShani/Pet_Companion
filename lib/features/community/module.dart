@@ -16,6 +16,7 @@ import 'feed/feed_controller.dart';
 import 'guides/guide_reader_screen.dart';
 import 'members/community_push_card.dart';
 import 'chat/unread.dart';
+import '../../navigation/tab_pages.dart';
 
 final communityModule = FeatureModule(
   id: 'community',
@@ -98,6 +99,7 @@ final communityModule = FeatureModule(
         } catch (_) {
           // The post page says it is gone.
         }
+        if (c.mounted) closeTabPages(c);
         router.go(CommunityRoutes.post(id));
       },
     ),
@@ -106,17 +108,16 @@ final communityModule = FeatureModule(
       open: (c, r) async {
         final id = r.value<String>('id');
         if (id == null) return;
+        closeTabPages(c);
         GoRouter.of(c).go(CommunityRoutes.chat(id));
       },
     ),
     'guide': FeatureAction.task(
       capability: 'community.guides.view',
       open: (c, r) async {
-        await Navigator.of(c, rootNavigator: true).push<void>(
-          MaterialPageRoute(
-            builder: (_) =>
-                GuideReaderScreen(guideId: r.value<String>('guideId')!),
-          ),
+        await openTabPage<void>(
+          c,
+          (_) => GuideReaderScreen(guideId: r.value<String>('guideId')!),
         );
       },
     ),
@@ -128,6 +129,7 @@ final communityModule = FeatureModule(
           listen: false,
         ).read(communityGuidesRequestProvider.notifier).request();
         Navigator.of(c).maybePop();
+        closeTabPages(c);
         GoRouter.maybeOf(c)?.go(CommunityRoutes.root);
       },
     ),

@@ -16,13 +16,12 @@ import '../../../widgets/empty_state.dart';
 import '../outdoors_words.dart';
 import '../widgets/park_widgets.dart';
 import '../../../widgets/app_loader.dart';
+import '../../../navigation/tab_pages.dart';
 
 /// The park reviewers' page: members' suggestions (new parks, details) and
 /// the parks that vanished from OpenStreetMap. Every decision is checked
 /// on the server.
-Future<void> openParksReview(BuildContext context) => Navigator.of(
-  context,
-).push<void>(MaterialPageRoute(builder: (_) => const ParksReviewScreen()));
+Future<void> openParksReview(BuildContext context) => openTabPage<void>(context, (_) => const ParksReviewScreen());
 
 class ParksReviewScreen extends ConsumerStatefulWidget {
   const ParksReviewScreen({super.key});

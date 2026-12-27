@@ -18,6 +18,7 @@ import 'settings_routes.dart';
 import 'widgets/delete_account_dialog.dart';
 import 'widgets/menu_card.dart';
 import 'widgets/menu_entry.dart';
+import '../../navigation/tab_pages.dart';
 
 /// The You page, behind the avatar of every header: who is signed in, My
 /// pets and Budget, Settings, Community safety and About, the admin tools
@@ -135,8 +136,11 @@ class YouScreen extends ConsumerWidget {
                           subtitle: l10n.youCommunitySafetySummary,
                           subtitleMaxLines: 2,
                           // Into the Community tab: this page closes with it.
-                          onTap: () =>
-                              GoRouter.maybeOf(context)?.go(_communitySafety),
+                          onTap: () {
+                            final router = GoRouter.maybeOf(context);
+                            closeTabPages(context);
+                            router?.go(_communitySafety);
+                          },
                         ),
                       if (ref.watch(capabilityProvider('ai.connect')) &&
                           canOpenFeature(context, 'connected-ai'))

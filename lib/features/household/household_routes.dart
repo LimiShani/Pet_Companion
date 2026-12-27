@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 
 import 'household_screen.dart';
 import 'join_screen.dart';
+import '../../navigation/tab_pages.dart';
 
-/// The Household pages: full screen, beside the tabs.
+/// The Household pages. [openHousehold] opens the first inside a tab; these
+/// are where a link lands.
 abstract final class HouseholdRoutes {
   static const household = '/household';
 
@@ -29,29 +31,24 @@ final householdRoutes = <RouteBase>[
   ),
 ];
 
-/// Opens the Household page above the current one.
-Future<void> openHousehold(BuildContext context) =>
-    _push(context, HouseholdRoutes.household, (_) => const HouseholdScreen());
-
-/// Opens the join page, with [code] filled in when there is one.
-Future<void> openJoinHousehold(BuildContext context, {String? code}) => _push(
+/// Opens the Household page inside the current tab.
+Future<void> openHousehold(BuildContext context) => openTabRoute(
   context,
-  code == null ? HouseholdRoutes.join : HouseholdRoutes.joinCode(code),
-  (_) => JoinHouseholdScreen(code: code),
+  HouseholdRoutes.household,
+  (_) => const HouseholdScreen(),
 );
 
-Future<void> _push(
-  BuildContext context,
-  String location,
-  WidgetBuilder builder,
-) async {
+/// Opens the join page, with [code] filled in when there is one: a form,
+/// so over the whole app.
+Future<void> openJoinHousehold(BuildContext context, {String? code}) async {
   final router = GoRouter.maybeOf(context);
   if (router != null) {
-    await router.push<void>(location);
+    await router.push<void>(
+      code == null ? HouseholdRoutes.join : HouseholdRoutes.joinCode(code),
+    );
   } else {
-    await Navigator.of(
-      context,
-      rootNavigator: true,
-    ).push<void>(MaterialPageRoute(builder: builder));
+    await Navigator.of(context, rootNavigator: true).push<void>(
+      MaterialPageRoute(builder: (_) => JoinHouseholdScreen(code: code)),
+    );
   }
 }

@@ -6,6 +6,7 @@ import '../../services/safety/state/safety_providers.dart';
 import 'food_check_screen.dart';
 import 'lost_mode_screens.dart';
 import 'urgent_signs_screen.dart';
+import '../../navigation/tab_pages.dart';
 
 /// The safety tools of the Emergency sheet (`docs/safety.md`,
 /// `docs/lost_mode.md`): "Is it urgent?", "Can they eat this?" and Lost
@@ -22,11 +23,11 @@ final safetyModule = FeatureModule(
   actions: {
     'safety-urgent': FeatureAction.task(
       capability: SafetyCapabilities.lists,
-      open: (c, r) => _push(c, UrgentSignsScreen(pet: requestPet(c, r))),
+      open: (c, r) => _page(c, UrgentSignsScreen(pet: requestPet(c, r))),
     ),
     'safety-food': FeatureAction.task(
       capability: SafetyCapabilities.lists,
-      open: (c, r) => _push(c, FoodCheckScreen(pet: requestPet(c, r))),
+      open: (c, r) => _page(c, FoodCheckScreen(pet: requestPet(c, r))),
     ),
     'lost-mode': FeatureAction.task(
       capability: SafetyCapabilities.lost,
@@ -37,7 +38,7 @@ final safetyModule = FeatureModule(
       open: (c, r) {
         final alert = r.value<LostAlert>('alert');
         if (alert == null) return Future.value();
-        return _push(
+        return _page(
           c,
           LostAlertScreen(pet: requestPet(c, r), alertId: alert.id),
         );
@@ -46,7 +47,11 @@ final safetyModule = FeatureModule(
   },
 );
 
-/// Over the whole app, above the bottom bar.
+/// Inside the current tab: the bottom bar stays.
+Future<void> _page(BuildContext context, Widget page) =>
+    openTabPage<void>(context, (_) => page);
+
+/// Over the whole app, above the bottom bar: a form.
 Future<void> _push(BuildContext context, Widget page) =>
     Navigator.of(context, rootNavigator: true)
         .push<void>(MaterialPageRoute(builder: (_) => page));

@@ -91,7 +91,7 @@ void main() {
       await tapVisible(tester, find.byKey(BoughtAgainDialog.saveKey));
 
       expect(plain('₪240 added to the budget'), findsOneWidget);
-      Navigator.of(tester.element(find.byKey(BasketView.viewKey)), rootNavigator: true).pop();
+      Navigator.of(tester.element(find.byKey(BasketView.viewKey))).pop();
       await settle(tester);
       expect(find.byKey(TodayCard.rowKey('basket:b-kelly-food')), findsNothing);
       final spending = find.byKey(SpendingCard.cardKey);
