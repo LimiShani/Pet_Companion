@@ -217,14 +217,25 @@ class NotificationDoneRecorder {
 
   /// Takes the reminder of the occurrence off the phone, with its "In 15
   /// min" copy.
+  ///
+  /// One that waits for other pets too stays: the sink plans it again for
+  /// those, now that the plan is answered (its id is the first pet's).
   Future<void> _cancel(DoneAction action) async {
     final platform = _container.read(notificationPlatformProvider);
     if (platform == null || action.group.isEmpty || action.key.isEmpty) return;
     try {
-      await platform.cancel(notificationIdOf(action.group, action.key));
-      await platform.cancel(
-        notificationIdOf(action.group, action.key, snoozed: true),
-      );
+      final joined = {
+        for (final (id, waiting) in await platform.pending())
+          if (waiting != null && waiting.groups.length > 1) id,
+      };
+      for (final snoozed in [false, true]) {
+        final id = notificationIdOf(
+          action.group,
+          action.key,
+          snoozed: snoozed,
+        );
+        if (!joined.contains(id)) await platform.cancel(id);
+      }
     } catch (error) {
       debugPrint('WeGotPets: could not cancel a reminder: $error');
     }

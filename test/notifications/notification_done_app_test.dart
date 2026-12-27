@@ -187,6 +187,37 @@ void main() {
     expect(phone.scheduled.containsKey(next.id), isFalse);
   });
 
+  testWidgets('one of two pets fed: the joined reminder put off stays for the other', (tester) async {
+    final phone = FakeNotificationPlatform(currentAccess: const NotificationAccess(allowed: true, exact: true));
+    final health = _Health();
+    await tester.runAsync(
+      () => health.savePlanItem(
+        const CarePlanItem(
+          id: '',
+          petId: 'soya',
+          kind: CareKind.feeding,
+          title: 'Dinner',
+          time: TimeOfDay(hour: 19, minute: 15),
+        ),
+      ),
+    );
+    await pumpAppWithNotifications(tester, phone, health: health);
+    await signInAsDemo(tester);
+    await _settle(tester);
+
+    final joined = phone.scheduled.values.where((n) => n.parts.isNotEmpty).reduce((a, b) => a.at.isBefore(b.at) ? a : b);
+    final putOff = joined.copyWith(at: DateTime.now().add(const Duration(minutes: 15)), snoozed: true);
+    phone.scheduled[putOff.id] = putOff;
+
+    // "Fed" on the home screen widget, for the first pet alone.
+    phone.pressDone(joined.doneAt(DateTime.now()).first);
+    await _settle(tester);
+    expect(health.saved.single.petId, joined.parts.first.group.split(':').last);
+    final left = phone.scheduled.values.where((n) => n.snoozed).single;
+    expect(left.groups, {joined.parts.last.group});
+    expect(left.at, putOff.at);
+  });
+
   testWidgets('Done records the walk, the dose given at the press, and a routine', (tester) async {
     final phone = FakeNotificationPlatform(currentAccess: const NotificationAccess(allowed: true, exact: true));
     final health = _Health();
