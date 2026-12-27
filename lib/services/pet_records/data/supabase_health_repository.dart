@@ -1,3 +1,7 @@
+import '../../../platform/all_rows.dart';
+import '../../../platform/create_once.dart';
+import '../../../platform/offline_files.dart';
+import '../../../platform/offline_store.dart';
 import '../../../platform/session.dart';
 import '../../../platform/storage_cleanup.dart';
 import 'dart:typed_data';
@@ -16,9 +20,12 @@ import 'health_rows.dart';
 /// and changes rows of their own, and only for pets that belong to them.
 /// `owner_id` is never sent: every table defaults it to the signed-in user.
 class SupabaseHealthRepository implements HealthRepository {
-  SupabaseHealthRepository(this._backend);
+  SupabaseHealthRepository(this._backend, {OfflineStore? offline})
+    : _offline = offline ?? OfflineStore(MemoryOfflineFiles());
 
   final sb.SupabaseClient _backend;
+  final OfflineStore _offline;
+  final _creates = CreateOnce();
   sb.SupabaseClient get _client {
     checkSession();
     return _backend;
@@ -64,13 +71,47 @@ class SupabaseHealthRepository implements HealthRepository {
     String table,
     String petId,
     T Function(Row row) read, {
-    String? orderBy,
+    required String orderBy,
   }) => _guard(() async {
     if (!isStored(petId)) return <T>[];
-    final query = _client.from(table).select().eq('pet_id', petId);
-    final rows = orderBy == null ? await query : await query.order(orderBy);
-    return [for (final row in rows) read(row)];
+    return _rows(
+      '$table.$petId',
+      read,
+      () => allRows(
+        _client
+            .from(table)
+            .select()
+            .eq('pet_id', petId)
+            .order(orderBy)
+            .order('id'),
+      ),
+    );
   });
+
+  /// The rows of [load], or without a connection those kept under [key]
+  /// (see [OfflineStore]). What is written goes in with [_kept].
+  Future<List<T>> _rows<T>(
+    String key,
+    T Function(Row row) read,
+    Future<List<Row>> Function() load,
+  ) => _offline.read(
+    userId: _backend.auth.currentUser?.id,
+    key: key,
+    load: load,
+    parse: (rows) => [
+      for (final row in rows! as List)
+        read(Map<String, dynamic>.from(row as Map)),
+    ],
+  );
+
+  /// Puts a stored [row] into the copy for offline; returns it.
+  Row _kept(String key, Row row, {List<String> id = const ['id']}) {
+    _offline.put(_backend.auth.currentUser?.id, key, row, id: id).ignore();
+    return row;
+  }
+
+  void _forget(String table, String id) =>
+      _offline.remove(_backend.auth.currentUser?.id, table, id).ignore();
 
   /// Inserts ([id] empty) or updates a row and returns what is stored.
   /// [petId]: the pet the row belongs to, which must be a stored one.
@@ -83,9 +124,8 @@ class SupabaseHealthRepository implements HealthRepository {
     String? petId,
   }) => _guard(() async {
     if (petId != null) _requireStored(petId);
-    if (id.isEmpty) {
-      return read(await _client.from(table).insert(row).select().single());
-    }
+    final key = petId == null ? table : '$table.$petId';
+    if (id.isEmpty) return read(_kept(key, await _create(table, row)));
     final updated = await _client
         .from(table)
         .update(row)
@@ -93,12 +133,31 @@ class SupabaseHealthRepository implements HealthRepository {
         .select()
         .maybeSingle();
     if (updated == null) throw HealthException.of(gone);
-    return read(updated);
+    return read(_kept(key, updated));
   });
+
+  /// Stores a new row once, also when the answer is lost and the owner tries
+  /// again. [changing]: the columns that differ on every try.
+  Future<Row> _create(
+    String table,
+    Row row, {
+    Set<String> changing = const {},
+  }) => _creates.run(
+    table: table,
+    content: {
+      'owner': _userId,
+      for (final MapEntry(:key, :value) in row.entries)
+        if (!changing.contains(key)) key: value,
+    },
+    insert: (id) =>
+        _client.from(table).insert({'id': id, ...row}).select().single(),
+    find: (id) => _client.from(table).select().eq('id', id).maybeSingle(),
+  );
 
   Future<void> _delete(String table, String id) => _guard(() async {
     if (!isStored(id)) return;
     await _client.from(table).delete().eq('id', id);
+    _forget(table, id);
   });
 
   // --------------------------------------------------------------- records
@@ -127,6 +186,7 @@ class SupabaseHealthRepository implements HealthRepository {
         .select('storage_path')
         .eq('record_id', recordId);
     await _client.from(_records).delete().eq('id', recordId);
+    _forget(_records, recordId);
     await _removeOrphanedFiles([
       for (final row in rows) row['storage_path'] as String,
     ]);
@@ -140,13 +200,16 @@ class SupabaseHealthRepository implements HealthRepository {
   Future<List<HealthDocument>> fetchDocuments(String petId) =>
       _guard(() async {
         if (!isStored(petId)) return <HealthDocument>[];
-        final rows = await _client
-            .from(_documents)
-            .select()
-            .eq('pet_id', petId)
-            .not('record_id', 'is', null)
-            .order('created_at');
-        return [for (final row in rows) documentFromRow(row)];
+        return _rows(
+          '$_documents.record_id.$petId',
+          documentFromRow,
+          () async => await _client
+              .from(_documents)
+              .select()
+              .eq('pet_id', petId)
+              .not('record_id', 'is', null)
+              .order('created_at'),
+        );
       });
 
   static String _extension(String mimeType) => switch (mimeType) {
@@ -166,46 +229,75 @@ class SupabaseHealthRepository implements HealthRepository {
       _requireStored(petId);
       final problem = file.failure;
       if (problem != null) throw HealthException.of(problem);
-      // <user id>/<pet id>/<record id>/<random>.<ext>: the bucket's policies
-      // key off the first folder.
-      final path =
-          '$_userId/$petId/$recordId/${const Uuid().v4()}.${_extension(file.mimeType)}';
-      await StorageCleanup(_client).reserve(_bucket, path);
-      await _files.uploadBinary(
-        path,
-        file.bytes,
-        fileOptions: sb.FileOptions(contentType: file.mimeType),
+      return _storeFile(
+        petId: petId,
+        link: 'record_id',
+        id: recordId,
+        file: file,
       );
-      try {
-        final row = await _client
-            .from(_documents)
-            .insert({
-              'pet_id': petId,
-              'record_id': recordId,
-              'storage_path': path,
-              'file_name': file.name,
-              'mime_type': file.mimeType,
-              'size_bytes': file.bytes.length,
-            })
-            .select()
-            .single();
-        // The row is committed. A maintenance acknowledgement must not
-        // turn that successful save into a retry that creates a duplicate.
-        try {
-          await StorageCleanup(_client).attached(_bucket, path);
-        } catch (_) {}
-        return documentFromRow(row);
-      } catch (_) {
-        // Never leave a file nobody points to, and report why the row failed.
-        await _removeOrphanedFiles([path]);
-        rethrow;
-      }
     });
+  }
+
+  /// Uploads [file] for the record or entry [id] and stores its row.
+  ///
+  /// The file is never removed here: the row may be stored although its
+  /// answer was lost. A refused row queues the file for the clean-up, which
+  /// asks the server first; otherwise the reservation brings the clean-up to
+  /// it within the hour.
+  Future<HealthDocument> _storeFile({
+    required String petId,
+    required String link,
+    required String id,
+    required PickedFile file,
+  }) async {
+    // <user id>/<pet id>/<record or entry id>/<random>.<ext>: the bucket's
+    // policies key off the first folder.
+    final path =
+        '$_userId/$petId/$id/${const Uuid().v4()}.${_extension(file.mimeType)}';
+    final cleanup = StorageCleanup(_client);
+    await cleanup.reserve(_bucket, path);
+    await _files.uploadBinary(
+      path,
+      file.bytes,
+      fileOptions: sb.FileOptions(contentType: file.mimeType),
+    );
+    final Row row;
+    try {
+      row = await _create(
+        _documents,
+        {
+          'pet_id': petId,
+          link: id,
+          'storage_path': path,
+          'file_name': file.name,
+          'mime_type': file.mimeType,
+          'size_bytes': file.bytes.length,
+        },
+        changing: {'storage_path'},
+      );
+    } catch (error) {
+      if (CreateOnce.refused(error)) {
+        try {
+          await cleanup.enqueue(_bucket, path);
+        } catch (_) {}
+      }
+      rethrow;
+    }
+    // The row is stored. Tidying up must not turn that into a failure. A
+    // second try may have found the first one's row and file; this file then
+    // stays reserved, and the clean-up removes it.
+    if (row['storage_path'] == path) {
+      try {
+        await cleanup.attached(_bucket, path);
+      } catch (_) {}
+    }
+    return documentFromRow(_kept('$_documents.$link.$petId', row));
   }
 
   @override
   Future<void> deleteDocument(HealthDocument document) => _guard(() async {
     await _client.from(_documents).delete().eq('id', document.id);
+    _forget(_documents, document.id);
     await _removeOrphanedFiles([document.storagePath]);
   });
 
@@ -240,13 +332,17 @@ class SupabaseHealthRepository implements HealthRepository {
   /// any [_leftoverFiles] from before. Never throws: the delete the owner
   /// asked for has happened, and a file that stays is only kept for the
   /// next removal to try again. The database cleanup queue survives restarts.
+  ///
+  /// A file the server says is still in use is left alone.
   Future<void> _removeOrphanedFiles(List<String> paths) async {
     for (final path in paths.where((p) => p.isNotEmpty)) {
       try {
         await StorageCleanup(_client).enqueue(_bucket, path);
+      } on sb.PostgrestException catch (e) {
+        if (e.code == '23514') continue;
       } catch (_) {}
+      _leftoverFiles.add(path);
     }
-    _leftoverFiles.addAll(paths.where((path) => path.isNotEmpty));
     if (_leftoverFiles.isEmpty) return;
     final batch = [..._leftoverFiles];
     try {
@@ -272,10 +368,13 @@ class SupabaseHealthRepository implements HealthRepository {
   // ------------------------------------------------------ vets and profile
 
   @override
-  Future<List<Vet>> fetchVets() => _guard(() async {
-    final rows = await _client.from(_vets).select().order('created_at');
-    return [for (final row in rows) vetFromRow(row)];
-  });
+  Future<List<Vet>> fetchVets() => _guard(
+    () => _rows(
+      _vets,
+      vetFromRow,
+      () async => await _client.from(_vets).select().order('created_at'),
+    ),
+  );
 
   @override
   Future<Vet> saveVet(Vet vet) => _save(
@@ -292,12 +391,12 @@ class SupabaseHealthRepository implements HealthRepository {
   @override
   Future<HealthProfile> fetchProfile(String petId) => _guard(() async {
     if (!isStored(petId)) return HealthProfile(petId: petId);
-    final row = await _client
-        .from(_profiles)
-        .select()
-        .eq('pet_id', petId)
-        .maybeSingle();
-    return row == null ? HealthProfile(petId: petId) : profileFromRow(row);
+    final rows = await _rows(
+      '$_profiles.$petId',
+      profileFromRow,
+      () async => await _client.from(_profiles).select().eq('pet_id', petId),
+    );
+    return rows.firstOrNull ?? HealthProfile(petId: petId);
   });
 
   @override
@@ -309,7 +408,9 @@ class SupabaseHealthRepository implements HealthRepository {
           .upsert(profileToRow(profile), onConflict: 'pet_id')
           .select()
           .single();
-      return profileFromRow(row);
+      return profileFromRow(
+        _kept('$_profiles.${profile.petId}', row, id: const ['pet_id']),
+      );
     });
   }
 
@@ -356,14 +457,17 @@ class SupabaseHealthRepository implements HealthRepository {
   Future<List<CareLog>> fetchLogs(String petId, {required DateTime from}) =>
       _guard(() async {
         if (!isStored(petId)) return <CareLog>[];
-        final rows = await _client
-            .from(_logs)
-            .select()
-            .eq('pet_id', petId)
-            .gte('due_on', dayToDb(from))
-            .order('due_on')
-            .order('logged_at');
-        return [for (final row in rows) logFromRow(row)];
+        return _rows(
+          '$_logs.$petId',
+          logFromRow,
+          () async => await _client
+              .from(_logs)
+              .select()
+              .eq('pet_id', petId)
+              .gte('due_on', dayToDb(from))
+              .order('due_on')
+              .order('logged_at'),
+        );
       });
 
   @override
@@ -383,13 +487,13 @@ class SupabaseHealthRepository implements HealthRepository {
       _requireStored(log.petId);
       // One answer per reminder per day: a new answer replaces the old one.
       final stored = log.planItemId == null
-          ? await _client.from(_logs).insert(row).select().single()
+          ? await _create(_logs, row, changing: {'done_at', 'logged_at'})
           : await _client
                 .from(_logs)
                 .upsert(row, onConflict: 'plan_item_id,due_on')
                 .select()
                 .single();
-      return logFromRow(stored);
+      return logFromRow(_kept('$_logs.${log.petId}', stored));
     });
   }
 
@@ -428,6 +532,7 @@ class SupabaseHealthRepository implements HealthRepository {
       // A project without 0033 has no entry photos.
     }
     await _client.from(_observations).delete().eq('id', observationId);
+    _forget(_observations, observationId);
     await _removeOrphanedFiles(paths);
   });
 
@@ -478,20 +583,25 @@ class SupabaseHealthRepository implements HealthRepository {
             .select()
             .maybeSingle();
         if (updated == null) throw HealthException.of(HealthFailure.entryGone);
-        return observationFromRow(updated);
+        return observationFromRow(
+          _kept('$_observations.${entry.petId}', updated),
+        );
       });
 
   @override
   Future<List<HealthDocument>> fetchEntryPhotos(String petId) =>
       _guard(() async {
         if (!isStored(petId)) return <HealthDocument>[];
-        final rows = await _client
-            .from(_documents)
-            .select()
-            .eq('pet_id', petId)
-            .not('observation_id', 'is', null)
-            .order('created_at');
-        return [for (final row in rows) documentFromRow(row)];
+        return _rows(
+          '$_documents.observation_id.$petId',
+          documentFromRow,
+          () async => await _client
+              .from(_documents)
+              .select()
+              .eq('pet_id', petId)
+              .not('observation_id', 'is', null)
+              .order('created_at'),
+        );
       });
 
   @override
@@ -504,36 +614,12 @@ class SupabaseHealthRepository implements HealthRepository {
       _requireStored(petId);
       final problem = entryPhotoFailure(file);
       if (problem != null) throw HealthException.of(problem);
-      // <user id>/<pet id>/<entry id>/<random>.<ext>, as for a record.
-      final path =
-          '$_userId/$petId/$observationId/${const Uuid().v4()}.${_extension(file.mimeType)}';
-      await StorageCleanup(_client).reserve(_bucket, path);
-      await _files.uploadBinary(
-        path,
-        file.bytes,
-        fileOptions: sb.FileOptions(contentType: file.mimeType),
+      return _storeFile(
+        petId: petId,
+        link: 'observation_id',
+        id: observationId,
+        file: file,
       );
-      try {
-        final row = await _client
-            .from(_documents)
-            .insert({
-              'pet_id': petId,
-              'observation_id': observationId,
-              'storage_path': path,
-              'file_name': file.name,
-              'mime_type': file.mimeType,
-              'size_bytes': file.bytes.length,
-            })
-            .select()
-            .single();
-        try {
-          await StorageCleanup(_client).attached(_bucket, path);
-        } catch (_) {}
-        return documentFromRow(row);
-      } catch (_) {
-        await _removeOrphanedFiles([path]);
-        rethrow;
-      }
     });
   }
 
@@ -549,8 +635,12 @@ class SupabaseHealthRepository implements HealthRepository {
   @override
   Future<List<KitCheck>> fetchKit(String petId) => _guard(() async {
     if (!isStored(petId)) return <KitCheck>[];
-    final rows = await _client.from(_kit).select().eq('pet_id', petId);
-    return [for (final row in rows) ?kitCheckFromRow(row)];
+    final checks = await _rows(
+      '$_kit.$petId',
+      kitCheckFromRow,
+      () async => await _client.from(_kit).select().eq('pet_id', petId),
+    );
+    return [for (final check in checks) ?check];
   });
 
   @override
@@ -561,6 +651,7 @@ class SupabaseHealthRepository implements HealthRepository {
         .upsert(kitCheckToRow(check), onConflict: 'pet_id,item')
         .select()
         .single();
+    _kept('$_kit.${check.petId}', row, id: const ['pet_id', 'item']);
     return kitCheckFromRow(row) ?? check;
   });
 
@@ -569,12 +660,12 @@ class SupabaseHealthRepository implements HealthRepository {
   @override
   Future<LostPetCard?> fetchLostCard(String petId) => _guard(() async {
     if (!isStored(petId)) return null;
-    final row = await _client
-        .from(_lostCards)
-        .select()
-        .eq('pet_id', petId)
-        .maybeSingle();
-    return row == null ? null : lostCardFromRow(row);
+    final rows = await _rows(
+      '$_lostCards.$petId',
+      lostCardFromRow,
+      () async => await _client.from(_lostCards).select().eq('pet_id', petId),
+    );
+    return rows.firstOrNull;
   });
 
   @override
@@ -585,7 +676,9 @@ class SupabaseHealthRepository implements HealthRepository {
         .upsert(lostCardToRow(card), onConflict: 'pet_id')
         .select()
         .single();
-    return lostCardFromRow(row);
+    return lostCardFromRow(
+      _kept('$_lostCards.${card.petId}', row, id: const ['pet_id']),
+    );
   });
 
   // ---------------------------------------------------------------- errors

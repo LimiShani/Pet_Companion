@@ -1,4 +1,7 @@
+import '../../../platform/all_rows.dart';
+import '../../../platform/create_once.dart';
 import '../../../platform/session.dart';
+
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import '../../../config/app_config.dart';
@@ -26,6 +29,18 @@ class SupabaseBudgetRepository implements BudgetRepository {
     r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
   );
 
+  final _creates = CreateOnce();
+
+  /// Stores a new row once, also when the answer is lost and the owner
+  /// saves it again.
+  Future<Row> _create(String table, Row row) => _creates.run(
+    table: table,
+    content: {'owner': _client.auth.currentUser?.id, ...row},
+    insert: (id) =>
+        _client.from(table).insert({'id': id, ...row}).select().single(),
+    find: (id) => _client.from(table).select().eq('id', id).maybeSingle(),
+  );
+
   static void _checkPet(String? petId) {
     if (petId != null && !_uuid.hasMatch(petId)) {
       throw const BudgetException(BudgetFailure.petNotStored);
@@ -34,10 +49,13 @@ class SupabaseBudgetRepository implements BudgetRepository {
 
   @override
   Future<List<Expense>> fetchExpenses() => _guard(() async {
-    final rows = await _client
-        .from(_expenses)
-        .select()
-        .order('spent_on', ascending: false);
+    final rows = await allRows(
+      _client
+          .from(_expenses)
+          .select()
+          .order('spent_on', ascending: false)
+          .order('id'),
+    );
     return [for (final row in rows) expenseFromRow(row)];
   });
 
@@ -47,7 +65,7 @@ class SupabaseBudgetRepository implements BudgetRepository {
     final row = expenseToRow(expense);
     final Row saved;
     if (expense.isNew) {
-      saved = await _client.from(_expenses).insert(row).select().single();
+      saved = await _create(_expenses, row);
     } else {
       final rows = await _client
           .from(_expenses)
@@ -77,7 +95,7 @@ class SupabaseBudgetRepository implements BudgetRepository {
     final row = basketItemToRow(item);
     final Row saved;
     if (item.isNew) {
-      saved = await _client.from(_basket).insert(row).select().single();
+      saved = await _create(_basket, row);
     } else {
       final rows = await _client
           .from(_basket)
