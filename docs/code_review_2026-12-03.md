@@ -10,6 +10,17 @@ the live project's Supabase security and performance advisors (read-only).
 
 Baseline before the changes: `flutter analyze` clean, 2,052 tests passing.
 
+## Status on 28 December 2026
+
+| Finding | State |
+|---|---|
+| P1 heavy drawings | Smaller: 2.4 MB became 1.0 MB. Not precompiled yet |
+| P2 health lists without a limit | Read page by page, so nothing is cut at 1,000 rows, and kept on the phone. Still the whole list, not a window |
+| P5 chat reactions | Newest first |
+| P6 foreign keys without an index | Added in 0044 |
+| D4 a stored document losing its file | Fixed: the file is removed only when the server says no row uses it |
+| P3, P4, D1, D2, D3, D5 | Open |
+
 ## Done in this branch
 
 | Change | Why | Size |

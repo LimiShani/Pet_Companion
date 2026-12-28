@@ -179,7 +179,7 @@ Do not trust user-editable profile fields or `user_metadata` as permissions. Fet
 - Start feature workers only when their capabilities are allowed. On revocation stop polling/realtime subscriptions, cancel that module's pending notifications, invalidate its state, and clear account-owned caches.
 - Recheck access before mutations and exports. Display a denied or read-only state rather than silently falling back to fake data.
 - Refresh access after sign-in, on resume, on policy revision notifications and within a bounded TTL. Unknown initial access fails closed for protected modules. Backend enforcement is authoritative even if the client snapshot is briefly stale.
-- Explicitly document offline behavior. Already downloaded data and issued signed URLs cannot be retroactively erased everywhere by a database policy; clear local caches on observed revocation and keep signed-link lifetimes limited. Do not promise instantaneous revocation of previously delivered content.
+- Explicitly document offline behavior (as built: [offline.md](offline.md)). Already downloaded data and issued signed URLs cannot be retroactively erased everywhere by a database policy; clear local caches on observed revocation and keep signed-link lifetimes limited. Do not promise instantaneous revocation of previously delivered content.
 - Pet deletion and account cleanup operate through a durable server cleanup mechanism, including data/files of disabled features. Disabling UI must never disable required cleanup.
 
 ### Database, storage and Edge Functions

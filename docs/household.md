@@ -46,13 +46,16 @@ a function of each).
 - Carers see no Archive, Delete or Restore for a pet; the server refuses
   them anyway.
 
-**Not in phase 1:** a QR code on the invite sheet; the invitation link
-opening the app (needs the domain's link files, Android and iOS link
-settings, and keeping the link through sign-in: until then the shared text
-carries the code and the Household page has "I have an invitation code");
+**Not in phase 1:** a QR code on the invite sheet;
 "Which home?" when adding a pet; everything of phases 2 to 4 (events,
 Updates, push, the room, assignments, tasks, hand-over), whose tables go in
 later migrations (0031 on).
+
+**Since then:** the invitation link opens the app on the join page with the
+code filled in, also after signing in (November 2026). It waits for the link
+domain ([live_state.md](live_state.md), step 15); until then the shared text
+carries the code. The household can also have a WhatsApp group link (0042,
+below).
 
 ## The problem
 

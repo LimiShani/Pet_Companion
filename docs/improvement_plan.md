@@ -62,6 +62,21 @@ Still needs the owner:
 Tests at 161c8d6: 1,898 Flutter tests, 152 node tests, every SQL suite in
 `tool/test_database.ps1` green.
 
+### Since then (28 December 2026)
+
+This page stays the plan of the October round. What came after it:
+
+| When | What | Where |
+|---|---|---|
+| October | Lost mode's push switch in Settings; motion (glides, ticks, swipes between tabs and pets, reduced motion); AI access, built and **not live** | [ai_access.md](ai_access.md) |
+| 1 November | Fixes before the beta: photo metadata stripped, request deadlines, a one-number permissions check (0041), limits on crash reports (0040), account data removed from the phone at sign-out | [live_state.md](live_state.md) |
+| November | Share sheet, links that open the app, WhatsApp group links (0042), moving a chat to WhatsApp (0043), unread messages on the Community tab and on Home; Flutter 3.50; the rename to WeGotPets | [community.md](community.md), [household.md](household.md), [rename_wegotpets.md](rename_wegotpets.md) |
+| December | The Today widget on Android; a shorter Today and Schedule, one row and one reminder for several pets, the bottom bar on every page that is not a form | [today.md](today.md), [design_rules.md](design_rules.md) |
+| December | Opening without a connection, nothing sent twice, small feed photos, narrower write rights on community content (0047), the clean-up of leftover files live | [offline.md](offline.md), [community.md](community.md), [live_state.md](live_state.md) |
+
+Of the owner's list above, the housekeeping schedules and `community-push`
+are live. The vet's review is still open, and so are phases 2 and 6.
+
 ## What was approved
 
 Direction (five moves):

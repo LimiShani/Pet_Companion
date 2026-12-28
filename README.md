@@ -18,6 +18,10 @@ The Terms of Use and the Privacy Policy (published from `docs/legal` with
 GitHub Pages, linked from sign-up and Settings): [Legal pages](docs/legal_pages.md).
 Self-service account deletion (migration 0025, what goes with the
 account): [Account deletion](docs/account_deletion.md).
+Home's Today list, the Android widget and joined reminders:
+[Today](docs/today.md). What opens without a connection:
+[Without a connection](docs/offline.md).
+The rules every screen follows: [Design rules](docs/design_rules.md).
 What the live project runs today, and the steps left before a beta:
 [What is live](docs/live_state.md). Back up first with
 `tool/backup_database.ps1`.
@@ -47,10 +51,11 @@ in-memory demo. Releases require both settings or explicit `WEGOTPETS_DEMO=true`
    Free plan covers 2 active projects, 500 MB database, 1 GB storage and
    50,000 monthly active users). Pick a region close to you and save the
    database password somewhere safe; the app never needs it.
-2. In the dashboard open **SQL Editor > New query**, paste the contents of
-   `supabase/migrations/0001_profiles_and_pets.sql` and run it. This creates
-   the `profiles`, `pets` and `health_events` tables, the `pet-photos`
-   storage bucket, and the row level security policies.
+2. In the dashboard open **SQL Editor > New query** and run the files of
+   `supabase/migrations/` one by one, in number order (leave `0039` out while
+   AI access is off). They create the tables, the storage buckets and the row
+   level security policies. Then run the schedules in
+   `supabase/scheduling/` whose Edge Functions are deployed.
 3. Open **Project Settings > Data API** for the **Project URL**, and
    **Project Settings > API Keys** for the **Publishable key**
    (`sb_publishable_...`). A legacy **anon** key works too.
@@ -168,35 +173,35 @@ separate from the Deno setup.
 
 ```
 lib/
-  main.dart                 entry point (ProviderScope)
-  app.dart                  MaterialApp.router + theme
-  auth/                     AppUser, AuthRepository (Supabase + in-memory fake), AuthController, validators
-  config/                   AppConfig: SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY from --dart-define
-  theme/                    palette, spacing, type scale, ThemeData
-  models/                   Pet, FeedingStatus, ActivityStatus, HealthEvent
-  state/                    Riverpod providers (pets, selected pet)
-  navigation/               go_router: auth redirects + a 4-tab StatefulShellRoute
-  widgets/                  bottom nav, placeholder screen
-  features/
-    auth/                   splash, login, sign-up, account sheet (sign out)
-    home/                   dashboard (header, hero, feeding/activity/health cards)
-    health/ community/ store/   placeholder tabs
-assets/images/              pet photo + illustrated card icons
-supabase/migrations/        SQL schema (run in the Supabase SQL editor)
-env.example.json            template for the local env.json
+  main.dart, app.dart       entry point, MaterialApp.router and the hosts around it
+  auth/ access/             accounts; who may use which feature
+  services/<area>/          repositories (Supabase + in-memory fake), models, state
+  features/<area>/          the screens of each part of the app, and its module.dart
+  composition/              the generated list of modules in the build
+  platform/                 module contract, offline copy, request deadlines, links, widget
+  presentation/ widgets/    shared widgets
+  navigation/               go_router: redirects and the five tabs
+  notifications/            reminders on the phone, Done, pushes
+  theme/ l10n/              colours, type, motion; English and Hebrew
+packages/wegotpets_access/  the list of capabilities and the access rules
+android/ ios/               the platform projects (the Today widget is in android/)
+assets/                     drawings (SVG), fonts, the brand
+supabase/
+  migrations/               the database, one numbered file per step
+  functions/                Edge Functions and their tests
+  scheduling/ tests/        scheduled jobs; database tests
+tool/                       translations, module composition, version, backup, checks
+web_links/ web_consent/     pages for the link domain and for AI access
+docs/                       how each part works, the reviews, the legal pages
 ```
+
+Every tab, card and menu row comes from a module in `features/<area>/module.dart`.
+Screens reach data only through the repositories in `services/`.
 
 ## Design
 
-The home screen follows the redesign brief: coral header with a dog selector,
-large circular photo with Breed / Age / Weight pills, three colored dashboard
-cards and a Home / Health / Community / Store bottom bar. Colors and type sizes
-live in `lib/theme/`.
-
-## Planned stack
-
-- State: Riverpod
-- Navigation: go_router
-- Local data: Drift (SQLite)
-- Backend: Supabase (auth done; Postgres tables, storage, realtime chat next)
-- Reminders: flutter_local_notifications with timezone scheduling
+A coral header, cream pages, rounded cards in yellow, sage and peach, and five
+tabs: Home, Health, Community, Outside, Store. Colours, type sizes and motion
+live in `lib/theme/`; the rules are in [docs/design_rules.md](docs/design_rules.md).
+The full design, feature, technical and legal documents are in the
+[wiki](https://github.com/LimiShani/Pet_Companion/wiki).

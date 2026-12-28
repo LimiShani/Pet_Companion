@@ -69,7 +69,10 @@ Decisions only the owner can make:
     Beta testers and sees the yearly vaccine plan, "Is it urgent?" and "Can they
     eat this?". Get the vet review first, or turn it off and add testers by hand.
 11. Fill the `[company name]`, `[contact email]` and `[region]` placeholders in
-    `docs/legal` and have an Israeli lawyer read the pages.
+    `docs/legal` and have an Israeli lawyer read the pages. The Privacy Policy
+    (1.3) does not mention yet: swapping WhatsApp numbers in a chat, group
+    links, and the copy of the pets' data kept on the phone for use without a
+    connection.
 12. Add a second `access_admins` account and a support mailbox.
 13. Put the keystore, `key.properties`, `env.json`, the FCM service account, the
     job secrets and the Google Places key in a password manager. They exist only

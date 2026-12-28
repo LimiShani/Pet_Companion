@@ -11,7 +11,7 @@ comment / like / chat answer
      │                has access, has a phone; likes once an hour per post
      ├─ push_outbox row
      └─ pg_net poke ──> Edge Function community-push ──> FCM ──> phone
-                         (also every 5 minutes, for retries)
+                         (also every 5 minutes, only when something waits)
 ```
 
 ## Setup (owner, once)
@@ -53,7 +53,8 @@ pg_cron are on the Supabase free plan.
 7. **Connect the database to the function.** Open
    `supabase/scheduling/community_push.sql`, replace `<project-ref>` and
    `<same as PUSH_JOB_SECRET>` on their two lines only, and run it in the SQL
-   editor. Do not save the filled-in copy anywhere.
+   editor. Do not save the filled-in copy anywhere. Running the file again
+   later needs no editing: both values are in Vault by then.
 8. **Build the app** with the new `env.json`:
    ```bash
    flutter build apk --debug --dart-define-from-file=env.json
@@ -64,7 +65,7 @@ without the function secrets the outbox fills and waits.
 
 ## Checking it works
 
-- Settings → Notifications shows a **Community** card with three switches.
+- Settings → Notifications shows a **Community** card with its switches.
 - From a second account, comment on a post of the first one: within a few
   seconds the first phone shows "{name} commented on your post". Tapping it
   opens the post.
@@ -75,6 +76,11 @@ without the function secrets the outbox fills and waits.
   `sent_at` filled means FCM accepted it. Rows with `attempts` 5 and no
   `sent_at` failed five times: check the function's logs in the dashboard
   (they never contain tokens, names or texts).
+
+A quiet `community-push` job is normal: every five minutes it looks at the
+outbox and calls the function only when a row waits (since 28 December 2026).
+Its runs with nothing to send show "0 rows" in `cron.job_run_details`, which a
+daily job keeps short (`supabase/scheduling/cron_log_housekeeping.sql`).
 
 ## How it behaves
 
