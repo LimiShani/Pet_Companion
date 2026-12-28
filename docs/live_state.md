@@ -6,16 +6,16 @@ the repository cannot tell you. **Update this file on the day you change the
 live project.** Agents never touch the live project: every step below is the
 owner's.
 
-Last checked: 30 October 2026, read-only.
+Last checked: 28 December 2026, read-only.
 
 ## Database
 
 | Item | State |
 |---|---|
-| Migrations | `0001` to `0038` applied. `0039` not applied; see "AI access" below. `0040` and `0041` not applied yet. |
+| Migrations | `0001` to `0038`, `0040` to `0045` and `0047` applied. `0039` not applied; see "AI access" below. `0046` is on a branch of its own. |
 | Migration tracking | None (`supabase_migrations` is empty). This table is the record. |
 | Backups | None on the free plan. Use `tool/backup_database.ps1`. |
-| Last backup | Not taken yet |
+| Last backup | 28 December 2026, before `0047` |
 | Accounts | 1 |
 
 ## Edge Functions and scheduled jobs
@@ -26,13 +26,13 @@ Last checked: 30 October 2026, read-only.
 | `parks-import` | `parks_import.sql` | Yes, the 3rd of each month |
 | `usage-housekeeping` | `usage_housekeeping.sql` | Yes, daily |
 | `hazards-housekeeping` | `hazards_housekeeping.sql` | Yes, daily |
-| `community-push` | `community_push.sql` | **No.** No pushes, lost-pet alerts or going-out pushes are sent |
-| `storage-cleanup` | `storage_cleanup.sql` | **No.** Deleted accounts' files stay |
-| `crash-reports-housekeeping` | `crash_reports_housekeeping.sql` | **No** (needs `0040`) |
-| `cron-log-housekeeping` | `cron_log_housekeeping.sql` | **No** (new, no other step needed) |
+| `community-push` | `community_push.sql` | Yes, every 5 minutes; calls the function only when something waits |
+| `storage-cleanup` | `storage_cleanup.sql` | Yes, every 15 minutes, since 28 December 2026 |
+| `crash-reports-housekeeping` | `crash_reports_housekeeping.sql` | Yes, daily |
+| `cron-log-housekeeping` | `cron_log_housekeeping.sql` | Yes, daily, since 28 December 2026 |
 | `rewards-rollup` | `rewards_rollup.sql` | **No.** Milestones and standing are not computed |
 
-Vault holds `vet_*` and `parks_*` secrets only.
+Vault holds `vet_*`, `parks_*`, `push_*` and `cleanup_*` secrets.
 
 ## Before inviting beta testers
 
@@ -57,31 +57,11 @@ Authentication settings in the dashboard:
 
 SQL editor and deployment:
 
-6. Run `0040_crash_reports_limits.sql`, then
-   `scheduling/crash_reports_housekeeping.sql`.
-7. Deploy `storage-cleanup`, set `PETLOOP_CLEANUP_SECRET`, run
-   `scheduling/storage_cleanup.sql`.
-8. Redeploy `community-push` (it carries the wording of 0034 and 0035), set its
-   secrets, run `scheduling/community_push.sql`. Firebase settings must be in
-   the build's `env.json`, or the app has no push at all.
-9. Decide on `scheduling/rewards_rollup.sql`.
-9a. Run `0041_access_revision.sql`. Until then every phone keeps loading its
-    whole permissions snapshot every minute (it works, at a higher cost).
-9b. Redeploy `find-vet`: it now gives each caller three live searches a day
-    and reads the caller from `cf-connecting-ip`.
-9c. Run `0042_group_links.sql` (WhatsApp group links on meetup ads and
-    households). Until then the app shows no group buttons.
-9d. Run `0043_contact_swap.sql` ("Continue on WhatsApp" in chats of two,
-    numbers swapped only when both agree). Until then asking says it failed.
-9e. Run `0044_policy_speedups.sql`: the database advisor's performance
-    warnings (policies that ran auth.uid() per row, three doubled read policies,
-    indexes for deleting an account). Nobody's access changes.
-9f. Run `0047_moderation_and_limits.sql`. App versions from before it keep
-    working, and this version works without it (posts then carry no small
-    photo).
-9g. Run `scheduling/community_push.sql` again: the job then calls the
-    function only when something waits. Once the secrets are stored, the
-    placeholders need no editing. Run `scheduling/cron_log_housekeeping.sql`.
+6. Redeploy `find-vet` if that was not done since October: it gives each
+   caller three live searches a day and reads the caller from
+   `cf-connecting-ip`. The database cannot show which version is live.
+7. Decide on `scheduling/rewards_rollup.sql`.
+8. Pushes need the Firebase settings in the build's `env.json`.
 
 Decisions only the owner can make:
 
