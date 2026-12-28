@@ -45,7 +45,7 @@ build time with `--dart-define=WEGOTPETS_LEGAL_URL=https://…/legal`.
 
 The Privacy Policy lists what the app collects and which services see it
 (Supabase, Firebase Cloud Messaging for push, Google Places for vet
-searches, Google Fonts). When a feature adds a data category or a service,
+searches, WhatsApp and Telegram when a member opens them). When a feature adds a data category or a service,
 update both languages, bump the version and date at the top, and tell
 users in the app when the change matters.
 
