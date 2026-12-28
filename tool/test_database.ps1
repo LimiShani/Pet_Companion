@@ -2,16 +2,24 @@ param([string]$ContainerName = 'wegotpets-permission-tests')
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 if ($ContainerName -notmatch '^wegotpets-permission-tests[-a-z0-9]*$') { throw 'Only a WeGotPets test container is allowed.' }
+# On its first start the postgres image runs a temporary server to set itself up,
+# stops it, and only then starts the real one. The temporary server listens on
+# the Unix socket alone, so asking over TCP waits for the real one.
+function Wait-Database {
+  for ($attempt = 0; $attempt -lt 60; $attempt++) {
+    docker exec $ContainerName pg_isready --host 127.0.0.1 --username postgres | Out-Null
+    if ($LASTEXITCODE -eq 0) { return }
+    Start-Sleep -Milliseconds 500
+  }
+  docker logs --tail 30 $ContainerName
+  throw 'The test database did not start in time.'
+}
 $existing = docker ps -a --filter "name=^/$ContainerName$" --format '{{.Names}}'
 if ($existing) { throw "Test container already exists: $ContainerName. Use a fresh test name." }
 $schemaPath = Join-Path $projectRoot 'supabase'
 docker run --detach --name $ContainerName --label wegotpets.purpose=permission-tests --env POSTGRES_PASSWORD=local-test-only --mount "type=bind,source=$schemaPath,target=/tests,readonly" postgres:17-alpine
 if ($LASTEXITCODE -ne 0) { throw 'Could not create isolated PostgreSQL container.' }
-for ($attempt = 0; $attempt -lt 30; $attempt++) {
-  docker exec $ContainerName pg_isready --username postgres | Out-Null
-  if ($LASTEXITCODE -eq 0) { break }
-  Start-Sleep -Milliseconds 500
-}
+Wait-Database
 docker exec $ContainerName psql --username postgres --set ON_ERROR_STOP=1 --file /tests/tests/local_schema.sql
 if ($LASTEXITCODE -ne 0) { throw 'Fixture failed.' }
 foreach ($migration in (Get-ChildItem -LiteralPath "$projectRoot\supabase\migrations" -Filter '*.sql' | Sort-Object Name)) {
@@ -78,11 +86,7 @@ docker exec $ContainerName psql --username postgres --set ON_ERROR_STOP=1 --file
 if ($LASTEXITCODE -ne 0) { throw 'History persistence write failed.' }
 docker restart $ContainerName | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'Could not restart test database.' }
-for ($attempt = 0; $attempt -lt 30; $attempt++) {
-  docker exec $ContainerName pg_isready --username postgres | Out-Null
-  if ($LASTEXITCODE -eq 0) { break }
-  Start-Sleep -Milliseconds 500
-}
+Wait-Database
 docker exec $ContainerName psql --username postgres --set ON_ERROR_STOP=1 --file /tests/tests/history_persistence_read.sql
 if ($LASTEXITCODE -ne 0) { throw 'History did not survive database restart.' }
 Write-Output 'PostgreSQL migrations and feature permission tests passed.'
