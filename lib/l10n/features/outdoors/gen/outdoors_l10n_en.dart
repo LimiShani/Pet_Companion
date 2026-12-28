@@ -30,7 +30,7 @@ class OutdoorsL10nEn extends OutdoorsL10n {
   String get areaQuestion => 'Where should we look?';
 
   @override
-  String get locationWhy => '\"Near me\" asks the phone for its location once. It is never saved or sent.';
+  String get locationWhy => '\"Near me\" asks the phone for its location once. Only the area around you is searched; your exact position is never saved or sent.';
 
   @override
   String get nearMe => 'Near me';

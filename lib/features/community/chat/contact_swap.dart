@@ -18,9 +18,10 @@ import '../../../widgets/app_toast.dart';
 import '../../../widgets/primary_button.dart';
 import '../community_words.dart';
 
-/// Where the phone remembers the number the member gave last, to fill the
-/// field next time. It stays on this phone.
-const lastContactPhoneKey = 'contactSwap.phone';
+/// Where the phone remembers the number [userId] gave last, to fill the
+/// field next time. It stays on this phone, is offered to that account only
+/// and goes at sign-out (`accountKeyPrefixes`).
+String lastContactPhoneKey(String userId) => 'contactSwap.phone.$userId';
 
 /// What a chat of two shows about continuing on WhatsApp.
 class ContactSwapView {
@@ -106,8 +107,13 @@ class _PhoneSheet extends ConsumerStatefulWidget {
 }
 
 class _PhoneSheetState extends ConsumerState<_PhoneSheet> {
+  late final String? _userId = ref.read(authControllerProvider).value?.id;
   late final _field = TextEditingController(
-    text: ref.read(settingsStoreProvider).read(lastContactPhoneKey) ?? '',
+    text: switch (_userId) {
+      final id? =>
+        ref.read(settingsStoreProvider).read(lastContactPhoneKey(id)),
+      null => null,
+    },
   );
   bool _bad = false;
 
@@ -123,7 +129,9 @@ class _PhoneSheetState extends ConsumerState<_PhoneSheet> {
       setState(() => _bad = true);
       return;
     }
-    ref.read(settingsStoreProvider).write(lastContactPhoneKey, phone);
+    if (_userId case final id?) {
+      ref.read(settingsStoreProvider).write(lastContactPhoneKey(id), phone);
+    }
     Navigator.of(context).pop(phone);
   }
 

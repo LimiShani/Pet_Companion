@@ -142,7 +142,7 @@ abstract class OutdoorsL10n {
   /// The one sentence about location privacy, under every "Near me" button of Outside (the parks and the partners).
   ///
   /// In en, this message translates to:
-  /// **'\"Near me\" asks the phone for its location once. It is never saved or sent.'**
+  /// **'\"Near me\" asks the phone for its location once. Only the area around you is searched; your exact position is never saved or sent.'**
   String get locationWhy;
 
   /// No description provided for @nearMe.

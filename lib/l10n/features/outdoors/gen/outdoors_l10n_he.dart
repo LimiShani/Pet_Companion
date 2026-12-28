@@ -30,7 +30,7 @@ class OutdoorsL10nHe extends OutdoorsL10n {
   String get areaQuestion => 'איפה לחפש?';
 
   @override
-  String get locationWhy => '״לידי״ מבקש מהטלפון את המיקום שלו פעם אחת. המיקום לא נשמר ולא נשלח.';
+  String get locationWhy => '״לידי״ מבקש מהטלפון את המיקום שלו פעם אחת. החיפוש הוא באזור שסביבך בלבד, והמיקום המדויק לא נשמר ולא נשלח.';
 
   @override
   String get nearMe => 'לידי';

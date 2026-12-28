@@ -227,8 +227,8 @@ refresh in the middle of the next build when a full-screen chat closes.
 
 Two people who met in a chat of two can move to WhatsApp, and neither
 number is shown until both said yes. In the chat's details, **Continue on
-WhatsApp** asks for the member's number (filled with the one given last on
-this phone; `toE164` in `lib/platform/phone_numbers.dart` turns
+WhatsApp** asks for the member's number (filled with the one this
+account gave last on this phone, forgotten at sign-out; `toE164` in `lib/platform/phone_numbers.dart` turns
 "050-123-4567" into `+972501234567`) and sends the request. The other
 person sees it at the top of the chat: **Share my number** (with theirs) or
 **Not now**. Once both agreed, each sees **Open WhatsApp with Maya**, which

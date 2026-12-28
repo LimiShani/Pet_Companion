@@ -82,7 +82,7 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>WeGotPets uses your photo library so you can add pictures of your pets.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>WeGotPets uses your location once, when you ask it to find vets near you. It is not saved.</string>
+	<string>WeGotPets uses your location only when you ask: to find vets, dog parks and partner ads near you, or to suggest a dog park you are at. It is saved only for a park you suggest, as the park's location.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>WeGotPets uses the camera so you can take pictures of your pets.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

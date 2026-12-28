@@ -29,6 +29,9 @@ void main() {
     'care.walk.kelly': '{"startedAt":"2026-11-01T08:00:00Z"}',
     'notifications.done.queue.r1': 'done',
     'crash_reports.queue': '[{"message":"x"}]',
+    // Kept for every account together until December 2026, then per account.
+    'contactSwap.phone': '+972501234567',
+    'contactSwap.phone.demo': '+972501234567',
     'app.language': 'he',
   };
 

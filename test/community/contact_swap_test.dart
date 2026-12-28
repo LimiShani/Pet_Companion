@@ -104,6 +104,45 @@ void main() {
     },
   );
 
+  testWidgets(
+    'the number I gave is filled in next time, never someone else\'s',
+    (tester) async {
+      final h = await pumpCommunity(tester, harness: _withChats());
+      String offered() => tester
+          .widget<EditableText>(
+            find.descendant(
+              of: find.byKey(ContactSwapKeys.phoneField),
+              matching: find.byType(EditableText),
+            ),
+          )
+          .controller
+          .text;
+
+      // Left on this phone by another account, and by an older version.
+      await h.settings.write(lastContactPhoneKey('other'), '+972509999999');
+      await h.settings.write('contactSwap.phone', '+972508888888');
+      await _go(tester, CommunityRoutes.chatDetails(_chat));
+      await tester.tap(find.byKey(ContactSwapKeys.start));
+      await tester.pumpAndSettle();
+      expect(offered(), isEmpty);
+
+      await tester.enterText(
+        find.byKey(ContactSwapKeys.phoneField),
+        '050-123-4567',
+      );
+      await tester.tap(find.byKey(ContactSwapKeys.phoneDone));
+      await tester.pumpAndSettle();
+      expect(h.settings.read(lastContactPhoneKey('demo')), '+972501234567');
+
+      await tester.tap(find.byKey(ContactSwapKeys.withdraw));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(ContactSwapKeys.start));
+      await tester.pumpAndSettle();
+      expect(offered(), '+972501234567');
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('Maya asks: nothing is shared until I agree; Not now declines', (
     tester,
   ) async {

@@ -25,13 +25,14 @@ final beforeSignOutProvider = Provider<List<Future<void> Function()>>(
 
 /// What the phone keeps of an account and forgets once it signs out or is
 /// deleted (a shared phone must not show the next person the last one's
-/// tallies, queued reports or photos). The phone's own choices, such as the
-/// language, stay.
+/// tallies, queued reports, phone number or photos). The phone's own choices,
+/// such as the language, stay.
 const accountKeyPrefixes = [
   'usage_counts.',
   'care.walk.',
   'notifications.done.queue.',
   'crash_reports.',
+  'contactSwap.',
 ];
 
 /// Empties the photos cached on disk. `main.dart` sets it on a phone; tests
